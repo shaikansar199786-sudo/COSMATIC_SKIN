@@ -32,10 +32,10 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-xl border p-4 transition-all duration-200",
+        "relative overflow-hidden rounded-2xl border p-5 transition-all duration-200",
         highlight
-          ? "border-[#C9A24B]/40 bg-gradient-to-br from-[#0F2A1D] to-[#163827] text-[#FAF7F2] shadow-md"
-          : "border-[#E8E2D9] bg-white text-[#0F2A1D] shadow-sm hover:border-[#C9A24B]/40",
+          ? "border-[#0F2A1D] bg-gradient-to-br from-[#0F2A1D] to-[#163827] text-white shadow-md"
+          : "border-slate-200/90 bg-white text-[#0F2A1D] shadow-[0_1px_3px_rgba(15,23,42,0.05)] hover:border-slate-300",
         className
       )}
     >

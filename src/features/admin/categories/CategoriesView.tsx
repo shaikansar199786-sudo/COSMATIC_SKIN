@@ -195,6 +195,30 @@ export function CategoriesView() {
     }
   };
 
+  const handleDeleteCategory = async (cat: any) => {
+    if (
+      !confirm(
+        `Delete category "${cat.name}"? This cannot be undone.`
+      )
+    ) {
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/admin/categories/${cat.id}`, {
+        method: "DELETE",
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setCategories((prev) => prev.filter((c) => c.id !== cat.id));
+      } else {
+        alert(json.error || "Failed to delete category.");
+      }
+    } catch (e) {
+      alert("Error deleting category.");
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -218,13 +242,13 @@ export function CategoriesView() {
         </button>
       </div>
 
-      {/* Live Storefront Preview Section */}
-      <div className="rounded-xl border border-[#E8E2D9] bg-white p-5 shadow-sm space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E8E2D9] pb-3">
+      {/* Categories Table */}
+      <div className="rounded-xl border border-[#E8E2D9] bg-white shadow-sm overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[#E8E2D9] px-5 py-3.5">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-[#C9A24B]" />
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#0F2A1D]">
-              Live Storefront Category Grid Preview
+              Categories ({categories.length})
             </h2>
           </div>
           <Link
@@ -241,106 +265,135 @@ export function CategoriesView() {
           <div className="flex h-48 items-center justify-center">
             <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#C9A24B] border-t-transparent" />
           </div>
+        ) : categories.length === 0 ? (
+          <div className="p-8 text-center text-xs text-gray-500">
+            No categories found. Click &ldquo;Add Category Card&rdquo; to create one.
+          </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-2">
-            {categories.map((cat, idx) => (
-              <div
-                key={cat.id}
-                className={cn(
-                  "group relative flex flex-col rounded-lg border bg-white overflow-hidden transition-all shadow-xs",
-                  cat.isVisible ? "border-[#E8E2D9] hover:border-[#C9A24B]" : "border-dashed border-gray-300 opacity-60"
-                )}
-              >
-                {/* Badge if any */}
-                {cat.badge && (
-                  <div className="absolute top-2 left-2 z-10 bg-[#C9A24B] text-white text-[9px] font-bold tracking-wider px-1.5 py-0.5 uppercase rounded shadow-xs">
-                    {cat.badge}
-                  </div>
-                )}
-
-                {/* Show/Hide Pill Top-Right */}
-                <div className="absolute top-2 right-2 z-10">
-                  <span
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#E8E2D9] bg-[#FAF7F2] text-gray-600">
+                <tr>
+                  <th className="py-3 px-4 font-semibold">Order</th>
+                  <th className="py-3 px-4 font-semibold">Category</th>
+                  <th className="py-3 px-4 font-semibold">Link / Slug</th>
+                  <th className="py-3 px-4 font-semibold text-center">Products</th>
+                  <th className="py-3 px-4 font-semibold">Status</th>
+                  <th className="py-3 px-4 font-semibold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {categories.map((cat, idx) => (
+                  <tr
+                    key={cat.id}
                     className={cn(
-                      "rounded px-1.5 py-0.5 text-[9px] font-bold uppercase",
-                      cat.isVisible ? "bg-emerald-100 text-emerald-800" : "bg-gray-200 text-gray-700"
+                      "hover:bg-[#FAF7F2]/60 transition-colors",
+                      !cat.isVisible && "opacity-65"
                     )}
                   >
-                    {cat.isVisible ? "Visible" : "Hidden"}
-                  </span>
-                </div>
-
-                {/* Image Area */}
-                <div className="relative aspect-square w-full bg-[#FAF7F2] p-4 flex items-center justify-center border-b border-[#E8E2D9]">
-                  {cat.image ? (
-                    <img
-                      src={cat.image}
-                      alt={cat.name}
-                      className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
-                    />
-                  ) : (
-                    <div className="text-gray-400 text-xs">No Image</div>
-                  )}
-                </div>
-
-                {/* Card Title & Link */}
-                <div className="p-3 text-center space-y-1">
-                  <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#0F2A1D]">
-                    {cat.name}
-                  </p>
-                  <p className="text-[10px] text-gray-400 truncate">
-                    {cat.link || `/products`}
-                  </p>
-                  <p className="text-[10px] text-gray-500 font-semibold">
-                    {cat._count?.products || 0} Products
-                  </p>
-                </div>
-
-                {/* Card Control Bar */}
-                <div className="flex items-center justify-between border-t border-[#E8E2D9] bg-[#FAF7F2] px-2 py-1.5 text-xs">
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      disabled={idx === 0}
-                      onClick={() => handleMoveOrder(idx, "up")}
-                      className="rounded p-1 text-gray-600 hover:text-black disabled:opacity-30"
-                      title="Move Left/Up"
-                    >
-                      <ArrowUp className="h-3 w-3" />
-                    </button>
-                    <button
-                      type="button"
-                      disabled={idx === categories.length - 1}
-                      onClick={() => handleMoveOrder(idx, "down")}
-                      className="rounded p-1 text-gray-600 hover:text-black disabled:opacity-30"
-                      title="Move Right/Down"
-                    >
-                      <ArrowDown className="h-3 w-3" />
-                    </button>
-                  </div>
-
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => handleToggleVisibility(cat)}
-                      className="rounded p-1 text-gray-600 hover:text-[#C9A24B]"
-                      title={cat.isVisible ? "Hide from Storefront" : "Show on Storefront"}
-                    >
-                      {cat.isVisible ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5 text-gray-400" />}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => openEditModal(cat)}
-                      className="rounded p-1 text-gray-600 hover:text-[#0F2A1D]"
-                      title="Edit Category Card"
-                    >
-                      <Edit className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1">
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => handleMoveOrder(idx, "up")}
+                          className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg border border-[#E8E2D9] bg-white text-gray-600 hover:text-[#0F2A1D] disabled:opacity-30"
+                          title="Move Up"
+                        >
+                          <ArrowUp className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === categories.length - 1}
+                          onClick={() => handleMoveOrder(idx, "down")}
+                          className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg border border-[#E8E2D9] bg-white text-gray-600 hover:text-[#0F2A1D] disabled:opacity-30"
+                          title="Move Down"
+                        >
+                          <ArrowDown className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </td>
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-3">
+                        <div className="h-11 w-11 shrink-0 rounded-lg border border-[#E8E2D9] bg-[#FAF7F2] p-1 flex items-center justify-center overflow-hidden">
+                          {cat.image ? (
+                            <img
+                              src={cat.image}
+                              alt={cat.name}
+                              className="h-full w-full object-contain"
+                            />
+                          ) : (
+                            <span className="text-[10px] text-gray-400">None</span>
+                          )}
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <p className="font-bold text-[#0F2A1D]">{cat.name}</p>
+                            {cat.badge && (
+                              <span className="rounded bg-[#C9A24B] px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
+                                {cat.badge}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[11px] text-gray-400">/{cat.slug}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="py-3 px-4 text-gray-600">
+                      <span className="font-mono text-[11px]">{cat.link || "/products"}</span>
+                    </td>
+                    <td className="py-3 px-4 text-center font-semibold text-[#0F2A1D] tabular-nums">
+                      {cat._count?.products || 0}
+                    </td>
+                    <td className="py-3 px-4">
+                      <button
+                        type="button"
+                        onClick={() => handleToggleVisibility(cat)}
+                        className={cn(
+                          "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase transition-colors",
+                          cat.isVisible
+                            ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200"
+                            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                        )}
+                        title={cat.isVisible ? "Click to hide" : "Click to show"}
+                      >
+                        {cat.isVisible ? (
+                          <>
+                            <Eye className="h-3 w-3" /> Visible
+                          </>
+                        ) : (
+                          <>
+                            <EyeOff className="h-3 w-3" /> Hidden
+                          </>
+                        )}
+                      </button>
+                    </td>
+                    <td className="py-3 px-4 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => openEditModal(cat)}
+                          className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#E8E2D9] bg-white px-2.5 text-xs font-semibold text-[#0F2A1D] hover:bg-[#FAF7F2]"
+                          title="Edit Category"
+                        >
+                          <Edit className="h-3.5 w-3.5" />
+                          <span>Edit</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteCategory(cat)}
+                          className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                          title="Delete Category"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>Delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </div>

@@ -8,7 +8,7 @@ export async function GET(req: Request) {
 
   try {
     const url = new URL(req.url);
-    const preset = url.searchParams.get("preset") || "7d";
+    const preset = url.searchParams.get("preset") || "today";
     const startDate = url.searchParams.get("startDate");
     const endDate = url.searchParams.get("endDate");
 

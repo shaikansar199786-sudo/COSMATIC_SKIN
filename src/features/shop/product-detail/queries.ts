@@ -144,7 +144,7 @@ async function fetchProductDetailData(slug: string) {
       },
     }),
     db.coupon.findMany({
-      where: { active: true },
+      where: { active: true, isInfluencer: false },
       select: { id: true, code: true, type: true, value: true, minOrder: true, maxDiscount: true },
       take: 3,
     }),

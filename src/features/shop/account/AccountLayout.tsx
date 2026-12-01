@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -14,6 +14,7 @@ import {
   LogOut,
   Phone,
   ChevronRight,
+  Sparkles,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/Button";
@@ -26,6 +27,22 @@ interface AccountLayoutProps {
 export function AccountLayout({ children }: AccountLayoutProps) {
   const pathname = usePathname();
   const { user, isLoading, openLoginModal, logout } = useAuth();
+  const [isInfluencer, setIsInfluencer] = useState(false);
+
+  useEffect(() => {
+    if (!user) {
+      setIsInfluencer(false);
+      return;
+    }
+    fetch("/api/account/notifications", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (typeof data?.isInfluencer === "boolean") {
+          setIsInfluencer(data.isInfluencer);
+        }
+      })
+      .catch(() => {});
+  }, [user]);
 
   const SIDEBAR_ITEMS = [
     { label: "Account overview", href: "/account", icon: UserIcon, exact: true },
@@ -33,6 +50,9 @@ export function AccountLayout({ children }: AccountLayoutProps) {
     { label: "My orders", href: "/account/orders", icon: Package, exact: false },
     { label: "My addresses", href: "/account/addresses", icon: MapPin, exact: false },
     { label: "Wallet", href: "/account/wallet", icon: Wallet, exact: false },
+    ...(isInfluencer
+      ? [{ label: "Affiliate", href: "/account/affiliate", icon: Sparkles, exact: false }]
+      : []),
     { label: "Wishlist / saved items", href: "/wishlist", icon: Heart, exact: false },
     { label: "Help & support", href: "/contact", icon: HelpCircle, exact: false },
     { label: "Privacy & security", href: "/privacy", icon: ShieldCheck, exact: false },

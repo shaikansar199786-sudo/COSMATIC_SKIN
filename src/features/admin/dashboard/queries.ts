@@ -42,7 +42,7 @@ function computePercentDelta(current: number, previous: number): {
 }
 
 export async function getDashboardData(
-  preset = "7d",
+  preset = "today",
   startDate?: string | null,
   endDate?: string | null
 ) {
@@ -74,6 +74,8 @@ export async function getDashboardData(
     codPendingCourierOrders,
     rangeOrderItems,
     rangeCouponsUsed,
+    allInfluencers,
+    expiringCodesCount,
   ] = await Promise.all([
     db.order.findMany({
       where: {
@@ -250,6 +252,22 @@ export async function getDashboardData(
         discount: true,
         total: true,
         coupon: { select: { code: true } },
+      },
+    }),
+    db.influencer.findMany({
+      select: {
+        id: true,
+        isActive: true,
+        _count: { select: { codes: true } },
+      },
+    }),
+    db.influencerCode.count({
+      where: {
+        isPaused: false,
+        endsAt: {
+          gte: new Date(),
+          lte: new Date(Date.now() + 3 * 86400000),
+        },
       },
     }),
   ]);
@@ -439,6 +457,11 @@ export async function getDashboardData(
         ...computePercentDelta(newCustomersCount, prevCustomersCount),
       },
       loginsToday: todayLogins.length,
+      influencers: {
+        totalCount: allInfluencers.length,
+        notSetUpCount: allInfluencers.filter((i) => i._count.codes === 0).length,
+        expiringIn3DaysCount: expiringCodesCount,
+      },
     },
     salesBreakdown: {
       grossSales,

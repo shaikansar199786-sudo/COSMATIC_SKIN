@@ -5,6 +5,7 @@ import { verifySessionToken } from "@/lib/auth/session";
 import { paymentProvider } from "@/lib/providers/payment";
 import { calculateOrderPricing } from "@/lib/pricing";
 import { getStorePricingSettings } from "@/lib/pricing-server";
+import { attributeOrderToInfluencer } from "@/lib/influencers/attribution";
 
 const VERIFIED_PRICES: Record<string, { price: number; mrp: number; name: string }> = {
   "rice-water-amino-acid-face-wash": { price: 549, mrp: 749, name: "Rice Water & Amino Acid Face Wash" },
@@ -165,41 +166,57 @@ export async function POST(request: Request) {
     // Fallback Variant
     let fallbackVariant = await db.productVariant.findFirst();
 
-    // 9. Create Order
-    const order = await db.order.create({
-      data: {
-        orderNumber,
-        userId: user.id,
-        addressId: savedAddress.id,
-        couponId: appliedCouponId,
-        status: isPrepaid ? "PLACED" : "PLACED",
-        paymentMode: isPrepaid ? "PREPAID" : "COD",
-        subtotal: calculatedSubtotal,
-        discount: couponDiscount + prepaidDiscount,
-        total: finalTotal,
-      },
-    });
+    // 9. Create Order + Transactional Coupon / Influencer Attribution
+    const affCookieCode = cookies().get("aff")?.value || null;
+    const cleanCouponCode = couponCode ? String(couponCode).trim().toUpperCase() : null;
 
-    // 10. Create Order Items
-    for (const item of verifiedOrderItems) {
-      await db.orderItem.create({
+    const order = await db.$transaction(async (tx) => {
+      const ord = await tx.order.create({
         data: {
-          orderId: order.id,
-          variantId: item.variantId || fallbackVariant?.id || "",
-          quantity: item.quantity,
-          price: item.unitPrice,
-          mrp: item.mrp,
+          orderNumber,
+          userId: user.id,
+          addressId: savedAddress.id,
+          couponId: appliedCouponId,
+          status: "PLACED",
+          paymentMode: isPrepaid ? "PREPAID" : "COD",
+          subtotal: calculatedSubtotal,
+          discount: couponDiscount + prepaidDiscount,
+          total: finalTotal,
         },
       });
-    }
 
-    // Increment coupon usedCount if coupon applied
-    if (appliedCouponId) {
-      await db.coupon.update({
-        where: { id: appliedCouponId },
-        data: { usedCount: { increment: 1 } },
-      }).catch(() => {});
-    }
+      for (const item of verifiedOrderItems) {
+        await tx.orderItem.create({
+          data: {
+            orderId: ord.id,
+            variantId: item.variantId || fallbackVariant?.id || "",
+            quantity: item.quantity,
+            price: item.unitPrice,
+            mrp: item.mrp,
+          },
+        });
+      }
+
+      if (appliedCouponId) {
+        await tx.coupon.update({
+          where: { id: appliedCouponId },
+          data: { usedCount: { increment: 1 } },
+        });
+      }
+
+      await attributeOrderToInfluencer({
+        tx,
+        orderId: ord.id,
+        userId: user.id,
+        couponCode: cleanCouponCode,
+        affCookieCode,
+        subtotal: calculatedSubtotal,
+        totalDiscounts: couponDiscount + prepaidDiscount,
+        orderTotal: finalTotal,
+      });
+
+      return ord;
+    });
 
     // COD FLOW: Instant completion without gateway
     if (!isPrepaid) {

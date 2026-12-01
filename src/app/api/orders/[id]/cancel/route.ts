@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { verifySessionToken } from "@/lib/auth/session";
 import { OrderStatus } from "@/generated/client";
 import { sendOrderCancelledNotification } from "@/lib/notifications";
+import { syncInfluencerOrderOnStatusChange } from "@/lib/influencers/attribution";
 
 export async function POST(
   req: Request,
@@ -116,6 +117,11 @@ export async function POST(
           data: { trackingStatus: "CANCELLED" },
         });
       }
+    });
+
+    await syncInfluencerOrderOnStatusChange({
+      orderId: order.id,
+      newStatus: OrderStatus.CANCELLED,
     });
 
     // Send customer notification

@@ -35,6 +35,7 @@ export async function PUT(req: Request) {
         metaDescription,
       },
       create: {
+        key: slug,
         slug,
         title,
         contentHtml,

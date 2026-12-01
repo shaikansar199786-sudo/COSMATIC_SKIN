@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { verifySessionToken } from "@/lib/auth/session";
+import { getInfluencerCodeStatus } from "@/lib/influencers";
 
 export async function POST(request: Request) {
   try {
@@ -16,6 +17,11 @@ export async function POST(request: Request) {
 
     const coupon = await db.coupon.findUnique({
       where: { code: cleanCode },
+      include: {
+        influencerCode: {
+          include: { influencer: true },
+        },
+      },
     });
 
     if (!coupon || !coupon.active) {
@@ -23,6 +29,23 @@ export async function POST(request: Request) {
     }
 
     const now = new Date();
+
+    if (coupon.influencerCode) {
+      const infCode = coupon.influencerCode;
+      if (!infCode.influencer.isActive) {
+        return NextResponse.json({ valid: false, message: "This code is no longer active." }, { status: 400 });
+      }
+      const infStatus = getInfluencerCodeStatus(infCode, now);
+      if (infStatus === "NOT_STARTED") {
+        return NextResponse.json({ valid: false, message: "This code is not active yet." }, { status: 400 });
+      }
+      if (infStatus === "EXPIRED") {
+        return NextResponse.json({ valid: false, message: "This code has expired." }, { status: 400 });
+      }
+      if (infStatus === "PAUSED") {
+        return NextResponse.json({ valid: false, message: "This code is currently paused." }, { status: 400 });
+      }
+    }
 
     // Check Start & Expiry Dates
     if (coupon.startsAt && now < coupon.startsAt) {
@@ -50,11 +73,17 @@ export async function POST(request: Request) {
       );
     }
 
-    // Check Per-User Limit if User is Logged In
+    // Check Per-User Limit & Block Influencer Self-Use
     const token = cookies().get("ozelis_session")?.value;
     if (token) {
       const payload = verifySessionToken(token);
       if (payload?.userId) {
+        if (coupon.influencerCode?.influencer.userId === payload.userId) {
+          return NextResponse.json(
+            { valid: false, message: "You cannot use your own influencer code." },
+            { status: 400 }
+          );
+        }
         const userUsageCount = await db.order.count({
           where: {
             userId: payload.userId,

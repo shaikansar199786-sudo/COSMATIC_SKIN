@@ -53,8 +53,8 @@ export function DateFilter({
 
   return (
     <div className={cn("relative flex flex-wrap items-center gap-1.5", className)}>
-      <div className="flex items-center rounded-lg border border-[#E8E2D9] bg-[#FAF7F2] p-1 shadow-sm">
-        <Calendar className="ml-2 mr-1.5 h-3.5 w-3.5 text-[#C9A24B]" />
+      <div className="flex flex-wrap items-center gap-0.5 rounded-xl border border-slate-200 bg-slate-50/90 p-1 shadow-xs">
+        <Calendar className="ml-2 mr-1.5 h-3.5 w-3.5 text-[#0F2A1D]/60" />
         {PRESETS.map((p) => {
           const isActive = value === p.id;
           return (
@@ -63,10 +63,10 @@ export function DateFilter({
               type="button"
               onClick={() => handlePresetClick(p.id)}
               className={cn(
-                "rounded-md px-2.5 py-1 text-xs font-medium transition-all",
+                "min-h-[34px] rounded-lg px-3 py-1 text-xs font-medium transition-all",
                 isActive
-                  ? "bg-[#0F2A1D] text-[#FAF7F2] shadow-sm font-semibold"
-                  : "text-[#4A5568] hover:bg-[#F3EFEA] hover:text-[#0F2A1D]"
+                  ? "bg-[#0F2A1D] text-white shadow-sm font-semibold"
+                  : "text-slate-600 hover:bg-white hover:text-[#0F2A1D]"
               )}
             >
               {p.label}

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
+import { syncInfluencerOrderOnStatusChange } from "@/lib/influencers/attribution";
 import { OrderStatus, PaymentStatus } from "@/generated/client";
 
 export async function GET(
@@ -207,6 +208,11 @@ export async function POST(
             note: reason || "Order cancelled by admin",
           },
         });
+      });
+
+      await syncInfluencerOrderOnStatusChange({
+        orderId: order.id,
+        newStatus: OrderStatus.CANCELLED,
       });
 
       await logAdminActivity({

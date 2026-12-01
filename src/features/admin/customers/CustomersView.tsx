@@ -29,7 +29,7 @@ export function CustomersView() {
   const [metrics, setMetrics] = useState<any>({});
   const [loading, setLoading] = useState(true);
 
-  const [preset, setPreset] = useState<DateFilterPreset>("30d");
+  const [preset, setPreset] = useState<DateFilterPreset>("today");
   const [customStart, setCustomStart] = useState("");
   const [customEnd, setCustomEnd] = useState("");
   const [skinTypeFilter, setSkinTypeFilter] = useState("ALL");

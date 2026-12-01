@@ -1,0 +1,283 @@
+import { z } from "zod";
+
+/**
+ * Strip dangerous script tags, inline event handlers, and javascript: URIs.
+ */
+export function sanitizeRichHtml(html: string): string {
+  return html
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
+    .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, "")
+    .replace(/\son\w+\s*=\s*(['"]).*?\1/gi, "")
+    .replace(/\son\w+\s*=\s*[^\s>]+/gi, "")
+    .replace(/javascript:/gi, "");
+}
+
+const LinkItemSchema = z.object({
+  label: z.string().min(1, "Link label is required").max(80),
+  href: z.string().min(1, "Link URL is required").max(300),
+});
+
+export const AnnouncementSectionSchema = z.object({
+  messages: z
+    .array(
+      z.object({
+        id: z.string().optional(),
+        text: z.string().min(1, "Announcement text is required").max(160),
+        link: z.string().max(300).optional().default(""),
+      })
+    )
+    .min(1, "At least one announcement message is required"),
+});
+
+export const HeroBannerItemSchema = z.object({
+  id: z.string().optional(),
+  title: z.string().min(1, "Banner title is required").max(120),
+  subtitle: z.string().max(260).optional().default(""),
+  badge: z.string().max(50).optional().default(""),
+  buttonText: z.string().min(1, "Button text is required").max(40),
+  link: z.string().min(1, "Button link is required").max(300),
+  desktopImage: z.string().min(1, "Desktop image is required"),
+  desktopAlt: z.string().min(1, "Alt text is required for accessibility").max(160),
+  mobileImage: z.string().optional().default(""),
+  mobileAlt: z.string().max(160).optional().default(""),
+  sortOrder: z.number().int().min(0).default(0),
+  startsAt: z.string().nullable().optional(),
+  endsAt: z.string().nullable().optional(),
+});
+
+export const HeroSectionSchema = z.object({
+  banners: z.array(HeroBannerItemSchema).min(1, "Add at least one hero banner"),
+});
+
+export const CategoriesSectionSchema = z.object({
+  heading: z.string().min(1).max(100),
+  subheading: z.string().max(200).optional().default(""),
+  items: z.array(
+    z.object({
+      id: z.string().optional(),
+      categorySlug: z.string().min(1),
+      label: z.string().min(1).max(60),
+      image: z.string().min(1),
+      alt: z.string().min(1, "Alt text is required").max(160),
+      badge: z.string().max(40).optional().default(""),
+      link: z.string().min(1).max(300),
+      sortOrder: z.number().int().min(0).default(0),
+    })
+  ),
+});
+
+export const ProductPickerSectionSchema = z.object({
+  heading: z.string().min(1).max(100),
+  subheading: z.string().max(240).optional().default(""),
+  mode: z.enum(["automatic", "manual"]).default("automatic"),
+  productSlugs: z.array(z.string()).default([]),
+  ctaLabel: z.string().max(50).optional().default("Shop all"),
+  ctaLink: z.string().max(300).optional().default("/products"),
+});
+
+export const StorySectionSchema = z.object({
+  eyebrow: z.string().max(60).optional().default("Our Philosophy"),
+  heading: z.string().min(1).max(120),
+  body: z.string().min(1).max(1200),
+  image: z.string().min(1),
+  alt: z.string().min(1).max(160),
+  ctaLabel: z.string().max(50).optional().default("Read our story"),
+  ctaLink: z.string().max(300).optional().default("/about"),
+});
+
+export const RoutineSectionSchema = z.object({
+  heading: z.string().min(1).max(120),
+  subheading: z.string().max(240).optional().default(""),
+  steps: z.array(
+    z.object({
+      id: z.string().optional(),
+      stepNumber: z.string().min(1).max(10),
+      title: z.string().min(1).max(80),
+      description: z.string().min(1).max(240),
+      productSlug: z.string().optional().default(""),
+      image: z.string().optional().default(""),
+      alt: z.string().max(160).optional().default(""),
+    })
+  ),
+});
+
+export const FaqSectionSchema = z.object({
+  heading: z.string().min(1).max(120),
+  subheading: z.string().max(240).optional().default(""),
+  items: z.array(
+    z.object({
+      id: z.string().optional(),
+      question: z.string().min(1, "Question is required").max(200),
+      answer: z.string().min(1, "Answer is required").max(1000),
+    })
+  ),
+});
+
+export const ReviewsSectionSchema = z.object({
+  heading: z.string().min(1).max(120),
+  subheading: z.string().max(240).optional().default(""),
+  items: z.array(
+    z.object({
+      id: z.string().optional(),
+      author: z.string().min(1).max(80),
+      role: z.string().max(80).optional().default("Verified Customer"),
+      quote: z.string().min(1).max(500),
+      productName: z.string().max(100).optional().default(""),
+      rating: z.number().int().min(1).max(5).default(5),
+    })
+  ),
+});
+
+export const NewsletterSectionSchema = z.object({
+  heading: z.string().min(1).max(120),
+  subheading: z.string().max(260).optional().default(""),
+  buttonText: z.string().min(1).max(40).default("Subscribe"),
+  perkText: z.string().max(160).optional().default(""),
+});
+
+export const AboutHeroSchema = z.object({
+  eyebrow: z.string().max(60).optional().default("About OZELIS"),
+  heading: z.string().min(1).max(140),
+  subtitle: z.string().max(400).optional().default(""),
+  image: z.string().min(1),
+  alt: z.string().min(1).max(160),
+});
+
+export const AboutPillarsSchema = z.object({
+  heading: z.string().min(1).max(120),
+  pillars: z.array(
+    z.object({
+      id: z.string().optional(),
+      title: z.string().min(1).max(80),
+      text: z.string().min(1).max(400),
+      image: z.string().min(1),
+      alt: z.string().min(1).max(160),
+    })
+  ),
+});
+
+export const AboutBenefitsSchema = z.object({
+  heading: z.string().min(1).max(120),
+  benefits: z.array(
+    z.object({
+      id: z.string().optional(),
+      title: z.string().min(1).max(100),
+      description: z.string().min(1).max(300),
+    })
+  ),
+});
+
+export const ContactInfoSchema = z.object({
+  heading: z.string().min(1).max(120),
+  intro: z.string().max(400).optional().default(""),
+  topics: z.array(z.string().min(1).max(80)).min(1),
+  destinationNote: z.string().max(200).optional().default("Messages are saved to Admin Messages"),
+});
+
+export const ProductsConfigSchema = z.object({
+  heading: z.string().min(1).max(120),
+  introText: z.string().max(300).optional().default(""),
+  showFilters: z.boolean().default(true),
+  defaultSort: z.enum(["featured", "newest", "price_asc", "price_desc"]).default("featured"),
+});
+
+export const CheckoutConfigSchema = z.object({
+  offerBannerText: z.string().max(200).optional().default(""),
+  codNote: z.string().max(240).optional().default(""),
+  trustBadges: z.array(z.string().min(1).max(80)).default([]),
+});
+
+export const WalletConfigSchema = z.object({
+  heading: z.string().min(1).max(120),
+  introText: z.string().max(300).optional().default(""),
+  offerCards: z.array(
+    z.object({
+      id: z.string().optional(),
+      title: z.string().min(1).max(80),
+      description: z.string().min(1).max(200),
+      code: z.string().max(40).optional().default(""),
+    })
+  ),
+});
+
+export const PolicyRichTextSchema = z.object({
+  heading: z.string().min(1).max(140),
+  lastUpdated: z.string().min(1).max(60),
+  contentHtml: z
+    .string()
+    .min(1, "Policy content is required")
+    .transform((v) => sanitizeRichHtml(v)),
+});
+
+export const HeaderNavSchema = z.object({
+  menuLinks: z.array(LinkItemSchema).min(1),
+  showSearch: z.boolean().default(true),
+  showWishlist: z.boolean().default(true),
+});
+
+export const FooterLayoutSchema = z.object({
+  tagline: z.string().min(1).max(240),
+  copyright: z.string().min(1).max(160),
+  columns: z.array(
+    z.object({
+      id: z.string().optional(),
+      title: z.string().min(1).max(60),
+      links: z.array(LinkItemSchema),
+    })
+  ),
+  showSocialIcons: z.boolean().default(true),
+  paymentLabels: z.array(z.string().min(1).max(40)).default(["UPI", "Cards", "Netbanking", "COD"]),
+});
+
+export const SiteSettingsSchema = z.object({
+  brandName: z.string().min(1, "Brand name is required").max(80),
+  logo: z.string().min(1, "Logo URL is required"),
+  favicon: z.string().min(1, "Favicon URL is required"),
+  supportEmail: z.string().email("Valid email required"),
+  helplinePhone: z.string().min(5, "Phone number is required").max(40),
+  whatsapp: z.string().min(5, "WhatsApp number is required").max(40),
+  supportHours: z.string().min(2).max(120),
+  address: z.string().min(3).max(300),
+  socialLinks: z.object({
+    instagram: z.string().max(300).optional().default(""),
+    facebook: z.string().max(300).optional().default(""),
+    youtube: z.string().max(300).optional().default(""),
+  }),
+  announcementMessages: z.array(z.string().min(1).max(160)).min(1),
+  welcomeCouponCode: z.string().min(2).max(40),
+  freeDeliveryLimit: z.coerce.number().min(0).max(50000),
+  codFee: z.coerce.number().min(0).max(2000),
+  prepaidDiscountPercent: z.coerce.number().min(0).max(50),
+});
+
+export const SECTION_SCHEMAS: Record<string, z.ZodTypeAny> = {
+  announcement: AnnouncementSectionSchema,
+  hero: HeroSectionSchema,
+  categories: CategoriesSectionSchema,
+  products: ProductPickerSectionSchema,
+  combo: ProductPickerSectionSchema,
+  bestsellers: ProductPickerSectionSchema,
+  story: StorySectionSchema,
+  routine: RoutineSectionSchema,
+  faq: FaqSectionSchema,
+  reviews: ReviewsSectionSchema,
+  newsletter: NewsletterSectionSchema,
+  about_hero: AboutHeroSchema,
+  about_pillars: AboutPillarsSchema,
+  about_benefits: AboutBenefitsSchema,
+  contact_info: ContactInfoSchema,
+  products_config: ProductsConfigSchema,
+  checkout_config: CheckoutConfigSchema,
+  wallet_config: WalletConfigSchema,
+  policy_richtext: PolicyRichTextSchema,
+  header_nav: HeaderNavSchema,
+  footer_layout: FooterLayoutSchema,
+};
+
+export function validateSectionData(type: string, data: unknown) {
+  const schema = SECTION_SCHEMAS[type];
+  if (!schema) {
+    return z.record(z.string(), z.any()).safeParse(data);
+  }
+  return schema.safeParse(data);
+}

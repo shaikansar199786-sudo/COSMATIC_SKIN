@@ -89,6 +89,8 @@ model User {
   cart              Cart?
   wishlist          Wishlist[]
   loginHistories    LoginHistory[]
+  influencer        Influencer?
+  notifications     Notification[]
 
   @@index([createdAt])
   @@index([lastLoginAt])
@@ -108,6 +110,7 @@ model AdminUser {
 
   loginHistories    AdminLoginHistory[]
   adminActivityLogs AdminActivityLog[]
+  pagePermissions   PagePermission[]
 
   @@index([email])
   @@index([role])
@@ -337,13 +340,16 @@ model Order {
   courier         String?
   trackingUrl     String?
   adminNotes      String?
-  isTest          Boolean         @default(false)
+  isTest          Boolean          @default(false)
+  deliveredAt     DateTime?
+  returnedAmount  Float            @default(0)
   items           OrderItem[]
   payment         Payment?
   shipment        Shipment?
   stockMovements  StockMovement[]
   timeline        OrderTimeline[]
   statusLogs      OrderStatusLog[]
+  influencerOrder InfluencerOrder?
   createdAt       DateTime        @default(now())
   updatedAt       DateTime        @updatedAt
 
@@ -431,10 +437,12 @@ model Coupon {
   perUserLimit  Int                @default(1)
   startsAt      DateTime           @default(now())
   expiresAt     DateTime?
-  active        Boolean            @default(true)
-  discountType  CouponDiscountType @default(PERCENTAGE)
-  discountValue Float              @default(0)
-  orders        Order[]
+  active         Boolean            @default(true)
+  isInfluencer   Boolean            @default(false)
+  discountType   CouponDiscountType @default(PERCENTAGE)
+  discountValue  Float              @default(0)
+  orders         Order[]
+  influencerCode InfluencerCode?
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
 
@@ -734,17 +742,219 @@ model SiteSetting {
 }
 
 model Page {
-  id              String   @id @default(cuid())
-  slug            String   @unique // about, contact, privacy, terms, shipping, refund
+  id              String        @id @default(cuid())
+  key             String        @unique // home, about, contact, products, checkout, wallet, footer, header, shipping, returns, privacy, terms, faq
+  slug            String        @unique // backward-compatible slug
   title           String
-  contentHtml     String
+  contentHtml     String        @default("")
+  seoTitle        String?
+  seoDescription  String?
   metaTitle       String?
   metaDescription String?
-  published       Boolean  @default(true)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  published       Boolean       @default(true)
+  sections        PageSection[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
+  @@index([key])
   @@index([slug])
   @@index([published])
+}
+
+model PageSection {
+  id            String               @id @default(cuid())
+  pageId        String
+  page          Page                 @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  key           String               @unique // e.g. home.hero, home.categories
+  type          String               // announcement | hero | categories | products | combo | story | bestsellers | routine | faq | reviews | newsletter | about_hero | about_pillars | about_benefits | contact_info | contact_topics | products_config | checkout_config | wallet_config | policy_richtext | header_nav | footer_layout
+  title         String
+  description   String?
+  isVisible     Boolean              @default(true)
+  sortOrder     Int                  @default(0)
+  startsAt      DateTime?
+  endsAt        DateTime?
+  draftData     Json
+  publishedData Json
+  updatedBy     String?
+  versions      PageSectionVersion[]
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@index([pageId, sortOrder])
+  @@index([isVisible])
+}
+
+model PageSectionVersion {
+  id        String      @id @default(cuid())
+  sectionId String
+  section   PageSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  data      Json
+  createdBy String?
+  createdAt DateTime    @default(now())
+
+  @@index([sectionId, createdAt])
+}
+
+model SiteSettings {
+  id                     String   @id @default("default")
+  brandName              String   @default("OZELIS")
+  logo                   String   @default("/images/logo-ozelis.png")
+  favicon                String   @default("/favicon.ico")
+  supportEmail           String   @default("care@ozelis.in")
+  helplinePhone          String   @default("+91 98765 43210")
+  whatsapp               String   @default("+91 98765 43210")
+  supportHours           String   @default("Mon–Sat, 9:00 AM – 7:00 PM IST")
+  address                String   @default("OZELIS Botanicals, Mumbai, India")
+  socialLinks            Json     @default("{}")
+  announcementMessages   Json     @default("[]")
+  welcomeCouponCode      String   @default("FIRST10")
+  freeDeliveryLimit      Float    @default(499)
+  codFee                 Float    @default(40)
+  prepaidDiscountPercent Float    @default(10)
+  commissionReturnDays   Int      @default(7)
+  updatedAt              DateTime @updatedAt
+}
+
+enum InfluencerOrderStatus {
+  PENDING
+  APPROVED
+  PAID
+  CANCELLED
+}
+
+model Influencer {
+  id        String             @id @default(cuid())
+  userId    String             @unique
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isActive  Boolean            @default(true)
+  notes     String?
+  codes     InfluencerCode[]
+  clicks    InfluencerClick[]
+  orders    InfluencerOrder[]
+  payouts   InfluencerPayout[]
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  @@index([isActive])
+  @@index([createdAt])
+}
+
+model InfluencerCode {
+  id                    String            @id @default(cuid())
+  influencerId          String
+  influencer            Influencer        @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  name                  String
+  code                  String            @unique
+  slug                  String            @unique
+  couponId              String            @unique
+  coupon                Coupon            @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  customerDiscountType  CommissionType    @default(PERCENT)
+  customerDiscountValue Float             @default(10)
+  commissionType        CommissionType    @default(PERCENT)
+  commissionValue       Float             @default(10)
+  startsAt              DateTime
+  endsAt                DateTime
+  isPaused              Boolean           @default(false)
+  minOrder              Float?
+  usageLimit            Int?
+  usedCount             Int               @default(0)
+  reminderSentAt        DateTime?
+  clicks                InfluencerClick[]
+  orders                InfluencerOrder[]
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  @@index([influencerId])
+  @@index([code])
+  @@index([slug])
+  @@index([startsAt, endsAt])
+}
+
+model InfluencerClick {
+  id               String         @id @default(cuid())
+  influencerId     String
+  influencer       Influencer     @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  influencerCodeId String
+  influencerCode   InfluencerCode @relation(fields: [influencerCodeId], references: [id], onDelete: Cascade)
+  ipHash           String?
+  userAgent        String?
+  createdAt        DateTime       @default(now())
+
+  @@index([influencerId])
+  @@index([influencerCodeId, ipHash, createdAt])
+}
+
+model InfluencerOrder {
+  id                   String                @id @default(cuid())
+  influencerId         String
+  influencer           Influencer            @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  influencerCodeId     String
+  influencerCode       InfluencerCode        @relation(fields: [influencerCodeId], references: [id], onDelete: Cascade)
+  orderId              String                @unique
+  order                Order                 @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderAmount          Float
+  commissionBaseAmount Float
+  commissionAmount     Float
+  status               InfluencerOrderStatus @default(PENDING)
+  approvedAt           DateTime?
+  paidAt               DateTime?
+  payoutId             String?
+  payout               InfluencerPayout?     @relation(fields: [payoutId], references: [id])
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+
+  @@index([influencerId, status])
+  @@index([influencerCodeId])
+  @@index([createdAt])
+}
+
+model InfluencerPayout {
+  id              String            @id @default(cuid())
+  influencerId    String
+  influencer      Influencer        @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  amount          Float
+  referenceNumber String
+  note            String?
+  paidBy          String?
+  ordersCount     Int               @default(0)
+  orders          InfluencerOrder[]
+  createdAt       DateTime          @default(now())
+
+  @@index([influencerId, createdAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt, createdAt])
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  alt       String   @default("")
+  width     Int?
+  height    Int?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model PagePermission {
+  id        String    @id @default(cuid())
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pageKey   String
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, pageKey])
+  @@index([userId])
 }
 

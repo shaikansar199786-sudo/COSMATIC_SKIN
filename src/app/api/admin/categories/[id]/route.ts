@@ -86,6 +86,24 @@ export async function DELETE(
   if (!guard.authorized) return guard.response;
 
   try {
+    const existing = await db.category.findUnique({
+      where: { id: params.id },
+      include: { _count: { select: { products: true } } },
+    });
+
+    if (!existing) {
+      return NextResponse.json({ error: "Category not found." }, { status: 404 });
+    }
+
+    if (existing._count.products > 0) {
+      return NextResponse.json(
+        {
+          error: `Cannot delete "${existing.name}" because ${existing._count.products} product(s) belong to it. Reassign or remove those products first.`,
+        },
+        { status: 400 }
+      );
+    }
+
     await db.category.delete({
       where: { id: params.id },
     });

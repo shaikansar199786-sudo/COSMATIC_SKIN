@@ -3,6 +3,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
 import { OrderStatus, PaymentStatus } from "@/generated/client";
+import { syncInfluencerOrderOnStatusChange } from "@/lib/influencers/attribution";
 
 export async function GET(req: Request) {
   const guard = await requireAdmin(req, { allowedRoles: ["ADMIN", "STAFF"] });
@@ -120,6 +121,13 @@ export async function PATCH(req: Request) {
       targetId: orderId,
       details: { note },
     });
+
+    if (action === "MARK_RETURNED" || action === "MARK_RTO") {
+      await syncInfluencerOrderOnStatusChange({
+        orderId,
+        newStatus: nextStatus,
+      });
+    }
 
     return NextResponse.json({ success: true });
   } catch (error: any) {

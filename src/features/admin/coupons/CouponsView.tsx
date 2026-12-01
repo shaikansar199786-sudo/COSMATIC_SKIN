@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   Tag,
   Plus,
@@ -240,7 +241,14 @@ export function CouponsView() {
                 <tr key={c.id} className="hover:bg-[#FAF7F2]/60 transition-colors">
                   {/* Code */}
                   <td className="py-3 px-4 font-mono font-bold text-sm tracking-wider text-[#0F2A1D]">
-                    {c.code}
+                    <div className="flex items-center gap-2">
+                      <span>{c.code}</span>
+                      {c.isInfluencer && (
+                        <span className="rounded-full bg-purple-100 px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-normal text-purple-800">
+                          Influencer
+                        </span>
+                      )}
+                    </div>
                   </td>
 
                   {/* Discount */}
@@ -275,9 +283,11 @@ export function CouponsView() {
                   <td className="py-3 px-4 text-center">
                     <button
                       type="button"
-                      onClick={() => handleToggleActive(c.id, c.active)}
+                      disabled={Boolean(c.isInfluencer)}
+                      onClick={() => !c.isInfluencer && handleToggleActive(c.id, c.active)}
                       className={cn(
-                        "relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none",
+                        "relative inline-flex h-5 w-9 flex-shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none",
+                        c.isInfluencer ? "cursor-not-allowed opacity-50" : "cursor-pointer",
                         c.active ? "bg-[#0F2A1D]" : "bg-gray-300"
                       )}
                     >
@@ -301,22 +311,31 @@ export function CouponsView() {
 
                   {/* Actions */}
                   <td className="py-3 px-4 text-right">
-                    <div className="inline-flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => openEditModal(c)}
-                        className="rounded p-1 text-gray-600 hover:text-[#C9A24B]"
+                    {c.isInfluencer ? (
+                      <Link
+                        href="/admin/influencers"
+                        className="text-xs font-semibold text-[#0F2A1D] hover:underline"
                       >
-                        <Edit className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setDeleteId(c.id)}
-                        className="rounded p-1 text-gray-400 hover:text-rose-600"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
+                        Manage in Influencers →
+                      </Link>
+                    ) : (
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => openEditModal(c)}
+                          className="rounded p-1 text-gray-600 hover:text-[#C9A24B]"
+                        >
+                          <Edit className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteId(c.id)}
+                          className="rounded p-1 text-gray-400 hover:text-rose-600"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    )}
                   </td>
                 </tr>
               ))

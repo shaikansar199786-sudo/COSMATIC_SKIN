@@ -1,9 +1,19 @@
+import { Suspense } from "react";
 import { DashboardView } from "@/features/admin/dashboard";
 import { getDashboardData } from "@/features/admin/dashboard/queries";
+import AdminLoading from "./loading";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminDashboardPage() {
-  const initialData = await getDashboardData("7d");
+async function DashboardLoader() {
+  const initialData = await getDashboardData("today");
   return <DashboardView initialData={initialData} />;
+}
+
+export default function AdminDashboardPage() {
+  return (
+    <Suspense fallback={<AdminLoading />}>
+      <DashboardLoader />
+    </Suspense>
+  );
 }

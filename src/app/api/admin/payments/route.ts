@@ -10,7 +10,7 @@ export async function GET(req: Request) {
 
   try {
     const url = new URL(req.url);
-    const preset = url.searchParams.get("preset") || "30d";
+    const preset = url.searchParams.get("preset") || "today";
     const startDate = url.searchParams.get("startDate");
     const endDate = url.searchParams.get("endDate");
     const method = url.searchParams.get("method");

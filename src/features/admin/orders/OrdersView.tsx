@@ -37,7 +37,7 @@ const ORDER_STATUSES = [
 export function OrdersView() {
   const [orders, setOrders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [preset, setPreset] = useState<DateFilterPreset>("30d");
+  const [preset, setPreset] = useState<DateFilterPreset>("today");
   const [customStart, setCustomStart] = useState("");
   const [customEnd, setCustomEnd] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");

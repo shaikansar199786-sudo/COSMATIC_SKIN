@@ -74,22 +74,22 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
       { href: "/admin/coupons", label: "Coupons", icon: Tag },
       { href: "/admin/offers", label: "Offers", icon: Sparkles },
       { href: "/admin/reviews", label: "Reviews", icon: Star },
+      { href: "/admin/influencers", label: "Influencers", icon: Users, adminOnly: true },
     ],
   },
   {
     title: "Customers",
     items: [
       { href: "/admin/customers", label: "Customers", icon: Users },
-      { href: "/admin/messages", label: "Messages", icon: Mail },
     ],
   },
   {
-    title: "System",
+    title: "Pages",
     items: [
-      { href: "/admin/reports", label: "Reports", icon: BarChart3, adminOnly: true },
-      { href: "/admin/settings", label: "Settings", icon: Settings, adminOnly: true },
-      { href: "/admin/users", label: "Users", icon: UserCog, adminOnly: true },
-      { href: "/admin/activity", label: "Activity log", icon: Activity },
+      { href: "/admin/pages/home", label: "Home", icon: Home },
+      { href: "/admin/pages/about", label: "About Us", icon: Sparkles },
+      { href: "/admin/pages/contact", label: "Contact", icon: Mail },
+      { href: "/admin/pages/products", label: "Products page", icon: Package },
     ],
   },
 ];
@@ -106,6 +106,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     role?: string;
   } | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [navigatingTo, setNavigatingTo] = useState<string | null>(null);
+
+  useEffect(() => {
+    setNavigatingTo(null);
+  }, [pathname]);
 
   useEffect(() => {
     fetch("/api/admin/auth/session")
@@ -139,6 +144,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return <>{children}</>;
   }
 
+  const activePath = navigatingTo || pathname;
   const isStaff = adminUser?.role === "STAFF";
   const visibleGroups = ADMIN_NAV_GROUPS.map((group) => ({
     ...group,
@@ -146,17 +152,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   })).filter((group) => group.items.length > 0);
 
   return (
-    <div className="flex min-h-screen bg-[#FAF7F2] text-[#0F2A1D]">
+    <div className="admin-inter flex min-h-screen bg-white text-[#0F2A1D]">
       {/* Desktop Sticky Collapsible Sidebar (md+) */}
       <aside
         className={cn(
-          "hidden md:flex md:sticky md:top-0 md:h-screen shrink-0 flex-col border-r border-[#E8E2D9] bg-white transition-all duration-200 z-30",
+          "hidden md:flex md:sticky md:top-0 md:h-screen shrink-0 flex-col border-r border-slate-200/80 bg-[#FAFAFA] transition-all duration-200 z-30",
           isSidebarCollapsed ? "w-[72px]" : "w-64"
         )}
       >
         <div
           className={cn(
-            "flex h-16 items-center border-b border-[#E8E2D9]",
+            "flex h-16 items-center border-b border-slate-200/80 bg-white/60",
             isSidebarCollapsed ? "justify-center px-2" : "justify-between px-5"
           )}
         >
@@ -210,16 +216,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 const Icon = item.icon;
                 const isActive =
                   item.href === "/admin"
-                    ? pathname === "/admin"
-                    : pathname.startsWith(item.href);
+                    ? activePath === "/admin"
+                    : activePath.startsWith(item.href);
 
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch={true}
+                    onClick={() => {
+                      if (item.href !== pathname) setNavigatingTo(item.href);
+                    }}
                     title={isSidebarCollapsed ? item.label : undefined}
                     className={cn(
-                      "group flex min-h-[40px] items-center rounded-lg py-2 text-xs font-medium transition-all",
+                      "group flex min-h-[40px] items-center rounded-lg py-2 text-xs font-medium transition-all duration-150",
                       isSidebarCollapsed ? "justify-center px-2" : "gap-3 px-3",
                       isActive
                         ? "bg-[#0F2A1D] text-[#FAF7F2] font-semibold shadow-sm"
@@ -342,8 +352,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       )}
 
       {/* Main Content Area */}
-      <div className="flex flex-1 flex-col min-w-0">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-[#E8E2D9] bg-white px-4 md:px-8">
+      <div className="relative flex flex-1 flex-col min-w-0">
+        {navigatingTo && (
+          <div className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 overflow-hidden bg-transparent">
+            <div className="h-full w-1/2 animate-pulse bg-gradient-to-r from-[#0F2A1D] via-[#C9A24B] to-[#0F2A1D]" />
+          </div>
+        )}
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200/80 bg-white/95 backdrop-blur px-4 md:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -375,7 +390,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search orders, customers, tracking number..."
-                className="w-64 lg:w-80 rounded-lg border border-[#E8E2D9] bg-[#FAF7F2] py-2 pl-8 pr-3 text-xs text-[#0F2A1D] placeholder-gray-400 focus:border-[#C9A24B] focus:bg-white focus:outline-none transition-all"
+                className="w-64 lg:w-80 rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-8 pr-3 text-xs text-[#0F2A1D] placeholder-slate-400 focus:border-[#0F2A1D] focus:bg-white focus:outline-none transition-all"
               />
             </form>
           </div>
@@ -401,7 +416,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-4 pb-24 md:p-8 md:pb-8">{children}</main>
+        <main
+          className={cn(
+            "flex-1 overflow-y-auto bg-white p-4 pb-24 md:p-8 md:pb-8 transition-opacity duration-150",
+            navigatingTo ? "opacity-60" : "opacity-100"
+          )}
+        >
+          {children}
+        </main>
       </div>
 
       {/* Mobile Bottom Navigation */}
@@ -413,7 +435,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           { href: "/admin", label: "Overview", icon: LayoutDashboard },
           { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
           { href: "/admin/products", label: "Products", icon: Package },
-          { href: "/admin/messages", label: "Messages", icon: Mail },
+          { href: "/admin/customers", label: "Customers", icon: Users },
         ].map((item) => {
           const Icon = item.icon;
           const isActive =

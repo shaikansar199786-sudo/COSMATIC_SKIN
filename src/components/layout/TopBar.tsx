@@ -23,6 +23,7 @@ import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
+import { NotificationBell } from "./NotificationBell";
 
 export const NAV_ITEMS = [
   { label: "Home", href: "/" },
@@ -41,7 +42,35 @@ export function TopBar() {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [isInfluencer, setIsInfluencer] = useState(false);
+  const [announcements, setAnnouncements] = useState<string[]>(ANNOUNCEMENT_OFFERS);
   const accountMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!user) {
+      setIsInfluencer(false);
+      return;
+    }
+    fetch("/api/account/notifications", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (typeof data?.isInfluencer === "boolean") {
+          setIsInfluencer(data.isInfluencer);
+        }
+      })
+      .catch(() => {});
+  }, [user]);
+
+  useEffect(() => {
+    fetch("/api/settings/public")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (Array.isArray(data?.siteSettings?.announcementMessages) && data.siteSettings.announcementMessages.length > 0) {
+          setAnnouncements(data.siteSettings.announcementMessages);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Close account dropdown on outside click
   useEffect(() => {
@@ -98,7 +127,7 @@ export function TopBar() {
         >
           <div className="animate-marquee items-center gap-6 sm:gap-8">
             {/* Sequence 1 */}
-            {ANNOUNCEMENT_OFFERS.map((offer, idx) => (
+            {announcements.map((offer, idx) => (
               <span
                 key={`offer-1-${idx}`}
                 className="inline-flex items-center gap-3 sm:gap-4 shrink-0 tracking-wider"
@@ -108,7 +137,7 @@ export function TopBar() {
               </span>
             ))}
             {/* Duplicate sequence for smooth 100% infinite marquee loop */}
-            {ANNOUNCEMENT_OFFERS.map((offer, idx) => (
+            {announcements.map((offer, idx) => (
               <span
                 key={`offer-2-${idx}`}
                 className="inline-flex items-center gap-3 sm:gap-4 shrink-0 tracking-wider"
@@ -254,6 +283,16 @@ export function TopBar() {
                     <Package className="h-4 w-4 text-gold-dark" />
                     <span>Order List</span>
                   </Link>
+                  {isInfluencer && (
+                    <Link
+                      href="/account/affiliate"
+                      onClick={() => setAccountMenuOpen(false)}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-ink hover:bg-gold-surface/50 hover:text-moss transition-colors"
+                    >
+                      <Sparkles className="h-4 w-4 text-gold-dark" />
+                      <span>Affiliate</span>
+                    </Link>
+                  )}
                   <div className="border-t border-line mt-1 pt-1">
                     <button
                       type="button"
@@ -270,6 +309,8 @@ export function TopBar() {
                 </div>
               )}
             </div>
+
+            {user && <NotificationBell />}
 
             {/* Shopping Bag Icon Button: Triggers Right-Side Drawer */}
             <button

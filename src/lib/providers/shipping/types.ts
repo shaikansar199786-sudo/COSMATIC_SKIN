@@ -22,6 +22,8 @@ export interface ShipmentResponse {
   courier: string;
   trackingUrl: string;
   shipmentId?: string;
+  shiprocketOrderId?: string;
+  pickupScheduledDate?: string;
   error?: string;
 }
 

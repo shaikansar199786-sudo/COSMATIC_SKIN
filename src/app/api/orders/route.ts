@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { verifySessionToken } from "@/lib/auth/session";
 import { calculateOrderPricing } from "@/lib/pricing";
 import { getStorePricingSettings } from "@/lib/pricing-server";
+import { attributeOrderToInfluencer } from "@/lib/influencers/attribution";
 
 // Verified master price list for OZELIS catalog items (Server-side price verification)
 const VERIFIED_PRICES: Record<string, { price: number; mrp: number; name: string }> = {
@@ -289,18 +290,34 @@ export async function POST(request: Request) {
     // 8. Generate Unique Human-Readable Order ID (e.g., OZ-829144)
     const orderNumber = `OZ-${Math.floor(100000 + Math.random() * 900000)}`;
 
-    // 9. Create Order
-    const order = await db.order.create({
-      data: {
-        orderNumber,
+    // 9. Create Order + Influencer Attribution
+    const affCookieCode = cookies().get("aff")?.value || null;
+    const order = await db.$transaction(async (tx) => {
+      const ord = await tx.order.create({
+        data: {
+          orderNumber,
+          userId: user.id,
+          addressId: savedAddress.id,
+          status: "PLACED",
+          paymentMode: isPrepaid ? "PREPAID" : "COD",
+          subtotal: calculatedSubtotal,
+          discount: couponDiscount + prepaidDiscount,
+          total: finalTotal,
+        },
+      });
+
+      await attributeOrderToInfluencer({
+        tx,
+        orderId: ord.id,
         userId: user.id,
-        addressId: savedAddress.id,
-        status: "PLACED",
-        paymentMode: isPrepaid ? "PREPAID" : "COD",
+        couponCode: cleanCoupon || null,
+        affCookieCode,
         subtotal: calculatedSubtotal,
-        discount: couponDiscount + prepaidDiscount,
-        total: finalTotal,
-      },
+        totalDiscounts: couponDiscount + prepaidDiscount,
+        orderTotal: finalTotal,
+      });
+
+      return ord;
     });
 
     // 10. Create Order Items & Decrement Stock

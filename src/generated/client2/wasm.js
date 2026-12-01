@@ -301,6 +301,8 @@ exports.Prisma.OrderScalarFieldEnum = {
   trackingUrl: 'trackingUrl',
   adminNotes: 'adminNotes',
   isTest: 'isTest',
+  deliveredAt: 'deliveredAt',
+  returnedAmount: 'returnedAmount',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -364,6 +366,7 @@ exports.Prisma.CouponScalarFieldEnum = {
   startsAt: 'startsAt',
   expiresAt: 'expiresAt',
   active: 'active',
+  isInfluencer: 'isInfluencer',
   discountType: 'discountType',
   discountValue: 'discountValue',
   createdAt: 'createdAt',
@@ -583,14 +586,156 @@ exports.Prisma.SiteSettingScalarFieldEnum = {
 
 exports.Prisma.PageScalarFieldEnum = {
   id: 'id',
+  key: 'key',
   slug: 'slug',
   title: 'title',
   contentHtml: 'contentHtml',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
   metaTitle: 'metaTitle',
   metaDescription: 'metaDescription',
   published: 'published',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PageSectionScalarFieldEnum = {
+  id: 'id',
+  pageId: 'pageId',
+  key: 'key',
+  type: 'type',
+  title: 'title',
+  description: 'description',
+  isVisible: 'isVisible',
+  sortOrder: 'sortOrder',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  draftData: 'draftData',
+  publishedData: 'publishedData',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PageSectionVersionScalarFieldEnum = {
+  id: 'id',
+  sectionId: 'sectionId',
+  data: 'data',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SiteSettingsScalarFieldEnum = {
+  id: 'id',
+  brandName: 'brandName',
+  logo: 'logo',
+  favicon: 'favicon',
+  supportEmail: 'supportEmail',
+  helplinePhone: 'helplinePhone',
+  whatsapp: 'whatsapp',
+  supportHours: 'supportHours',
+  address: 'address',
+  socialLinks: 'socialLinks',
+  announcementMessages: 'announcementMessages',
+  welcomeCouponCode: 'welcomeCouponCode',
+  freeDeliveryLimit: 'freeDeliveryLimit',
+  codFee: 'codFee',
+  prepaidDiscountPercent: 'prepaidDiscountPercent',
+  commissionReturnDays: 'commissionReturnDays',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InfluencerScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  isActive: 'isActive',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InfluencerCodeScalarFieldEnum = {
+  id: 'id',
+  influencerId: 'influencerId',
+  name: 'name',
+  code: 'code',
+  slug: 'slug',
+  couponId: 'couponId',
+  customerDiscountType: 'customerDiscountType',
+  customerDiscountValue: 'customerDiscountValue',
+  commissionType: 'commissionType',
+  commissionValue: 'commissionValue',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  isPaused: 'isPaused',
+  minOrder: 'minOrder',
+  usageLimit: 'usageLimit',
+  usedCount: 'usedCount',
+  reminderSentAt: 'reminderSentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InfluencerClickScalarFieldEnum = {
+  id: 'id',
+  influencerId: 'influencerId',
+  influencerCodeId: 'influencerCodeId',
+  ipHash: 'ipHash',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.InfluencerOrderScalarFieldEnum = {
+  id: 'id',
+  influencerId: 'influencerId',
+  influencerCodeId: 'influencerCodeId',
+  orderId: 'orderId',
+  orderAmount: 'orderAmount',
+  commissionBaseAmount: 'commissionBaseAmount',
+  commissionAmount: 'commissionAmount',
+  status: 'status',
+  approvedAt: 'approvedAt',
+  paidAt: 'paidAt',
+  payoutId: 'payoutId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InfluencerPayoutScalarFieldEnum = {
+  id: 'id',
+  influencerId: 'influencerId',
+  amount: 'amount',
+  referenceNumber: 'referenceNumber',
+  note: 'note',
+  paidBy: 'paidBy',
+  ordersCount: 'ordersCount',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  body: 'body',
+  link: 'link',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.MediaScalarFieldEnum = {
+  id: 'id',
+  url: 'url',
+  alt: 'alt',
+  width: 'width',
+  height: 'height',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PagePermissionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  pageKey: 'pageKey',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -683,6 +828,13 @@ exports.MessageStatus = exports.$Enums.MessageStatus = {
   DONE: 'DONE'
 };
 
+exports.InfluencerOrderStatus = exports.$Enums.InfluencerOrderStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  PAID: 'PAID',
+  CANCELLED: 'CANCELLED'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   AdminUser: 'AdminUser',
@@ -721,7 +873,18 @@ exports.Prisma.ModelName = {
   Faq: 'Faq',
   Review: 'Review',
   SiteSetting: 'SiteSetting',
-  Page: 'Page'
+  Page: 'Page',
+  PageSection: 'PageSection',
+  PageSectionVersion: 'PageSectionVersion',
+  SiteSettings: 'SiteSettings',
+  Influencer: 'Influencer',
+  InfluencerCode: 'InfluencerCode',
+  InfluencerClick: 'InfluencerClick',
+  InfluencerOrder: 'InfluencerOrder',
+  InfluencerPayout: 'InfluencerPayout',
+  Notification: 'Notification',
+  Media: 'Media',
+  PagePermission: 'PagePermission'
 };
 
 /**

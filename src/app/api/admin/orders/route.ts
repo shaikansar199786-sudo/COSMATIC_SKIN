@@ -4,6 +4,7 @@ import { z } from "zod";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
 import { getDateRange } from "@/lib/admin/dateRange";
 import { db } from "@/lib/db";
+import { syncInfluencerOrderOnStatusChange } from "@/lib/influencers/attribution";
 import { OrderStatus, PaymentStatus, PaymentMode } from "@/generated/client";
 import {
   sendOrderShippedNotification,
@@ -17,7 +18,7 @@ export async function GET(req: Request) {
 
   try {
     const url = new URL(req.url);
-    const preset = url.searchParams.get("preset") || "30d";
+    const preset = url.searchParams.get("preset") || "today";
     const startDate = url.searchParams.get("startDate");
     const endDate = url.searchParams.get("endDate");
     const status = url.searchParams.get("status");
@@ -175,6 +176,11 @@ export async function PATCH(req: Request) {
       });
 
       return ord;
+    });
+
+    await syncInfluencerOrderOnStatusChange({
+      orderId,
+      newStatus: status,
     });
 
     // Revalidate paths for immediate customer reflection

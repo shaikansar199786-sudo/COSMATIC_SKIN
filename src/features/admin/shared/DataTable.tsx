@@ -151,16 +151,16 @@ export function DataTable<T>({
               setCurrentPage(1);
             }}
             placeholder={searchPlaceholder}
-            className="w-full rounded-lg border border-[#E8E2D9] bg-white py-1.5 pl-9 pr-3 text-xs text-[#0F2A1D] placeholder-gray-400 focus:border-[#C9A24B] focus:outline-none"
+            className="w-full min-h-[40px] rounded-xl border border-slate-200 bg-slate-50/60 py-2 pl-9 pr-3 text-xs text-[#0F2A1D] placeholder-slate-400 focus:border-[#0F2A1D] focus:bg-white focus:outline-none transition-colors"
           />
         </div>
         {actions && <div className="flex items-center gap-2">{actions}</div>}
       </div>
 
       {/* Table Surface */}
-      <div className="overflow-x-auto rounded-xl border border-[#E8E2D9] bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-[#E8E2D9] bg-[#FAF7F2] text-[#0F2A1D]">
+          <thead className="border-b border-slate-200/80 bg-slate-50/90 text-slate-600">
             <tr>
               {onSelectIds && getRowId && (
                 <th className="w-10 px-3 py-3">

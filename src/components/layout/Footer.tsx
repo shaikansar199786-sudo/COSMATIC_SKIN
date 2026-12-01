@@ -9,6 +9,7 @@ import {
   Facebook,
 } from "lucide-react";
 import { siteConfig } from "@/lib/site";
+import { getPublishedSiteSettings } from "@/lib/cms/queries";
 
 const SHOP_LINKS = [
   { label: "The 4-Step Barrier Protocol", href: "/products" },
@@ -46,7 +47,14 @@ const PAYMENT_METHODS = [
   "Cash on Delivery",
 ];
 
-export function Footer() {
+export async function Footer() {
+  const settings = await getPublishedSiteSettings();
+  const phone = settings.helplinePhone || siteConfig.company.phone;
+  const email = settings.supportEmail || siteConfig.company.email;
+  const hours = settings.supportHours || siteConfig.company.supportHours;
+  const logo = settings.logo || siteConfig.logo;
+  const brandName = settings.brandName || siteConfig.name;
+
   return (
     <footer className="w-full bg-[#0E1C14] text-white border-t border-gold/30">
       {/* Main Navigation Grid */}
@@ -57,8 +65,8 @@ export function Footer() {
             <Link href="/" className="inline-block group" aria-label="OZELIS Home">
               <div className="relative h-14 sm:h-16 w-36 sm:w-44 shrink-0 rounded-2xl overflow-hidden bg-white/10 p-1.5 border border-gold/40 transition-transform group-hover:scale-102">
                 <Image
-                  src={siteConfig.logo}
-                  alt={siteConfig.name}
+                  src={logo}
+                  alt={brandName}
                   fill
                   sizes="(max-width: 640px) 144px, 176px"
                   className="object-contain"
@@ -78,11 +86,11 @@ export function Footer() {
             <div className="pt-2 space-y-2">
               <div className="flex items-center gap-2.5 text-xs text-mist/90">
                 <Phone className="h-4 w-4 text-gold shrink-0" />
-                <span>Helpline: <strong>{siteConfig.company.phone}</strong> ({siteConfig.company.supportHours})</span>
+                <span>Helpline: <strong>{phone}</strong> ({hours})</span>
               </div>
               <div className="flex items-center gap-2.5 text-xs text-mist/90">
                 <Mail className="h-4 w-4 text-gold shrink-0" />
-                <span>Email: <strong>{siteConfig.company.email}</strong></span>
+                <span>Email: <strong>{email}</strong></span>
               </div>
             </div>
           </div>

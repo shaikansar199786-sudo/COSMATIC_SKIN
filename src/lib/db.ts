@@ -16,7 +16,12 @@ function getPooledDatabaseUrl(): string | undefined {
 const pooledUrl = getPooledDatabaseUrl();
 
 const cachedPrisma = globalForPrisma.prisma;
-const isStaleClient = cachedPrisma && !(cachedPrisma as any).message;
+const isStaleClient =
+  cachedPrisma &&
+  (!(cachedPrisma as any).message ||
+    !(cachedPrisma as any).pageSection ||
+    !(cachedPrisma as any).influencer ||
+    !(cachedPrisma as any).notification);
 
 export const db =
   (!isStaleClient && cachedPrisma) ||

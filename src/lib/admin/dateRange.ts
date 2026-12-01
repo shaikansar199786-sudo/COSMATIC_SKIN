@@ -106,26 +106,34 @@ export function getDateRange(
 
     case "custom": {
       if (customStart && customEnd) {
-        const start = new Date(customStart);
-        const end = new Date(customEnd);
-        // If user gave YYYY-MM-DD, set end to end-of-day
-        if (customEnd.length === 10) {
-          end.setHours(23, 59, 59, 999);
-        }
-        return {
-          start,
-          end,
-          preset: "custom",
-          label: `${start.toLocaleDateString("en-IN")} - ${end.toLocaleDateString("en-IN")}`,
+        const parseIST = (dateStr: string, isEnd: boolean): Date => {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+            const [y, m, d] = dateStr.split("-").map(Number);
+            const utcMs = isEnd
+              ? Date.UTC(y, m - 1, d, 23, 59, 59, 999) - IST_OFFSET_MS
+              : Date.UTC(y, m - 1, d, 0, 0, 0, 0) - IST_OFFSET_MS;
+            return new Date(utcMs);
+          }
+          return new Date(dateStr);
         };
+        const start = parseIST(customStart, false);
+        const end = parseIST(customEnd, true);
+        if (!Number.isNaN(start.getTime()) && !Number.isNaN(end.getTime())) {
+          return {
+            start,
+            end,
+            preset: "custom",
+            label: `${formatISTDate(start)} - ${formatISTDate(end)}`,
+          };
+        }
       }
-      // Fallback to 7d
-      const start = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+      // Fallback to today
+      const bounds = getISTDayBounds(0);
       return {
-        start,
-        end: now,
-        preset: "7d",
-        label: "Last 7 Days",
+        start: bounds.start,
+        end: bounds.end,
+        preset: "today",
+        label: "Today",
       };
     }
 

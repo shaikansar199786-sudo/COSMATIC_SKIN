@@ -203,6 +203,61 @@ export type SiteSetting = $Result.DefaultSelection<Prisma.$SiteSettingPayload>
  * 
  */
 export type Page = $Result.DefaultSelection<Prisma.$PagePayload>
+/**
+ * Model PageSection
+ * 
+ */
+export type PageSection = $Result.DefaultSelection<Prisma.$PageSectionPayload>
+/**
+ * Model PageSectionVersion
+ * 
+ */
+export type PageSectionVersion = $Result.DefaultSelection<Prisma.$PageSectionVersionPayload>
+/**
+ * Model SiteSettings
+ * 
+ */
+export type SiteSettings = $Result.DefaultSelection<Prisma.$SiteSettingsPayload>
+/**
+ * Model Influencer
+ * 
+ */
+export type Influencer = $Result.DefaultSelection<Prisma.$InfluencerPayload>
+/**
+ * Model InfluencerCode
+ * 
+ */
+export type InfluencerCode = $Result.DefaultSelection<Prisma.$InfluencerCodePayload>
+/**
+ * Model InfluencerClick
+ * 
+ */
+export type InfluencerClick = $Result.DefaultSelection<Prisma.$InfluencerClickPayload>
+/**
+ * Model InfluencerOrder
+ * 
+ */
+export type InfluencerOrder = $Result.DefaultSelection<Prisma.$InfluencerOrderPayload>
+/**
+ * Model InfluencerPayout
+ * 
+ */
+export type InfluencerPayout = $Result.DefaultSelection<Prisma.$InfluencerPayoutPayload>
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
+/**
+ * Model Media
+ * 
+ */
+export type Media = $Result.DefaultSelection<Prisma.$MediaPayload>
+/**
+ * Model PagePermission
+ * 
+ */
+export type PagePermission = $Result.DefaultSelection<Prisma.$PagePermissionPayload>
 
 /**
  * Enums
@@ -298,6 +353,16 @@ export const MessageStatus: {
 
 export type MessageStatus = (typeof MessageStatus)[keyof typeof MessageStatus]
 
+
+export const InfluencerOrderStatus: {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  PAID: 'PAID',
+  CANCELLED: 'CANCELLED'
+};
+
+export type InfluencerOrderStatus = (typeof InfluencerOrderStatus)[keyof typeof InfluencerOrderStatus]
+
 }
 
 export type AdminRole = $Enums.AdminRole
@@ -339,6 +404,10 @@ export const ConversionStatus: typeof $Enums.ConversionStatus
 export type MessageStatus = $Enums.MessageStatus
 
 export const MessageStatus: typeof $Enums.MessageStatus
+
+export type InfluencerOrderStatus = $Enums.InfluencerOrderStatus
+
+export const InfluencerOrderStatus: typeof $Enums.InfluencerOrderStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -842,6 +911,116 @@ export class PrismaClient<
     * ```
     */
   get page(): Prisma.PageDelegate<ExtArgs>;
+
+  /**
+   * `prisma.pageSection`: Exposes CRUD operations for the **PageSection** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PageSections
+    * const pageSections = await prisma.pageSection.findMany()
+    * ```
+    */
+  get pageSection(): Prisma.PageSectionDelegate<ExtArgs>;
+
+  /**
+   * `prisma.pageSectionVersion`: Exposes CRUD operations for the **PageSectionVersion** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PageSectionVersions
+    * const pageSectionVersions = await prisma.pageSectionVersion.findMany()
+    * ```
+    */
+  get pageSectionVersion(): Prisma.PageSectionVersionDelegate<ExtArgs>;
+
+  /**
+   * `prisma.siteSettings`: Exposes CRUD operations for the **SiteSettings** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SiteSettings
+    * const siteSettings = await prisma.siteSettings.findMany()
+    * ```
+    */
+  get siteSettings(): Prisma.SiteSettingsDelegate<ExtArgs>;
+
+  /**
+   * `prisma.influencer`: Exposes CRUD operations for the **Influencer** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Influencers
+    * const influencers = await prisma.influencer.findMany()
+    * ```
+    */
+  get influencer(): Prisma.InfluencerDelegate<ExtArgs>;
+
+  /**
+   * `prisma.influencerCode`: Exposes CRUD operations for the **InfluencerCode** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more InfluencerCodes
+    * const influencerCodes = await prisma.influencerCode.findMany()
+    * ```
+    */
+  get influencerCode(): Prisma.InfluencerCodeDelegate<ExtArgs>;
+
+  /**
+   * `prisma.influencerClick`: Exposes CRUD operations for the **InfluencerClick** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more InfluencerClicks
+    * const influencerClicks = await prisma.influencerClick.findMany()
+    * ```
+    */
+  get influencerClick(): Prisma.InfluencerClickDelegate<ExtArgs>;
+
+  /**
+   * `prisma.influencerOrder`: Exposes CRUD operations for the **InfluencerOrder** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more InfluencerOrders
+    * const influencerOrders = await prisma.influencerOrder.findMany()
+    * ```
+    */
+  get influencerOrder(): Prisma.InfluencerOrderDelegate<ExtArgs>;
+
+  /**
+   * `prisma.influencerPayout`: Exposes CRUD operations for the **InfluencerPayout** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more InfluencerPayouts
+    * const influencerPayouts = await prisma.influencerPayout.findMany()
+    * ```
+    */
+  get influencerPayout(): Prisma.InfluencerPayoutDelegate<ExtArgs>;
+
+  /**
+   * `prisma.notification`: Exposes CRUD operations for the **Notification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Notifications
+    * const notifications = await prisma.notification.findMany()
+    * ```
+    */
+  get notification(): Prisma.NotificationDelegate<ExtArgs>;
+
+  /**
+   * `prisma.media`: Exposes CRUD operations for the **Media** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Media
+    * const media = await prisma.media.findMany()
+    * ```
+    */
+  get media(): Prisma.MediaDelegate<ExtArgs>;
+
+  /**
+   * `prisma.pagePermission`: Exposes CRUD operations for the **PagePermission** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PagePermissions
+    * const pagePermissions = await prisma.pagePermission.findMany()
+    * ```
+    */
+  get pagePermission(): Prisma.PagePermissionDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -1320,7 +1499,18 @@ export namespace Prisma {
     Faq: 'Faq',
     Review: 'Review',
     SiteSetting: 'SiteSetting',
-    Page: 'Page'
+    Page: 'Page',
+    PageSection: 'PageSection',
+    PageSectionVersion: 'PageSectionVersion',
+    SiteSettings: 'SiteSettings',
+    Influencer: 'Influencer',
+    InfluencerCode: 'InfluencerCode',
+    InfluencerClick: 'InfluencerClick',
+    InfluencerOrder: 'InfluencerOrder',
+    InfluencerPayout: 'InfluencerPayout',
+    Notification: 'Notification',
+    Media: 'Media',
+    PagePermission: 'PagePermission'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1336,7 +1526,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "adminUser" | "adminLoginHistory" | "otp" | "address" | "category" | "product" | "productBundleItem" | "productVariant" | "productImage" | "cart" | "cartItem" | "wishlist" | "order" | "orderItem" | "payment" | "paymentEvent" | "shipment" | "coupon" | "notificationLog" | "offer" | "stockMovement" | "banner" | "searchLog" | "affiliate" | "affiliateClick" | "affiliateConversion" | "loginHistory" | "orderTimeline" | "orderStatusLog" | "message" | "adminActivityLog" | "homepageSection" | "reel" | "faq" | "review" | "siteSetting" | "page"
+      modelProps: "user" | "adminUser" | "adminLoginHistory" | "otp" | "address" | "category" | "product" | "productBundleItem" | "productVariant" | "productImage" | "cart" | "cartItem" | "wishlist" | "order" | "orderItem" | "payment" | "paymentEvent" | "shipment" | "coupon" | "notificationLog" | "offer" | "stockMovement" | "banner" | "searchLog" | "affiliate" | "affiliateClick" | "affiliateConversion" | "loginHistory" | "orderTimeline" | "orderStatusLog" | "message" | "adminActivityLog" | "homepageSection" | "reel" | "faq" | "review" | "siteSetting" | "page" | "pageSection" | "pageSectionVersion" | "siteSettings" | "influencer" | "influencerCode" | "influencerClick" | "influencerOrder" | "influencerPayout" | "notification" | "media" | "pagePermission"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4000,6 +4190,776 @@ export namespace Prisma {
           }
         }
       }
+      PageSection: {
+        payload: Prisma.$PageSectionPayload<ExtArgs>
+        fields: Prisma.PageSectionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PageSectionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PageSectionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionPayload>
+          }
+          findFirst: {
+            args: Prisma.PageSectionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PageSectionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionPayload>
+          }
+          findMany: {
+            args: Prisma.PageSectionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionPayload>[]
+          }
+          create: {
+            args: Prisma.PageSectionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionPayload>
+          }
+          createMany: {
+            args: Prisma.PageSectionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PageSectionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionPayload>[]
+          }
+          delete: {
+            args: Prisma.PageSectionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionPayload>
+          }
+          update: {
+            args: Prisma.PageSectionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionPayload>
+          }
+          deleteMany: {
+            args: Prisma.PageSectionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PageSectionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PageSectionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionPayload>
+          }
+          aggregate: {
+            args: Prisma.PageSectionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePageSection>
+          }
+          groupBy: {
+            args: Prisma.PageSectionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PageSectionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PageSectionCountArgs<ExtArgs>
+            result: $Utils.Optional<PageSectionCountAggregateOutputType> | number
+          }
+        }
+      }
+      PageSectionVersion: {
+        payload: Prisma.$PageSectionVersionPayload<ExtArgs>
+        fields: Prisma.PageSectionVersionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PageSectionVersionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionVersionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PageSectionVersionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionVersionPayload>
+          }
+          findFirst: {
+            args: Prisma.PageSectionVersionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionVersionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PageSectionVersionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionVersionPayload>
+          }
+          findMany: {
+            args: Prisma.PageSectionVersionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionVersionPayload>[]
+          }
+          create: {
+            args: Prisma.PageSectionVersionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionVersionPayload>
+          }
+          createMany: {
+            args: Prisma.PageSectionVersionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PageSectionVersionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionVersionPayload>[]
+          }
+          delete: {
+            args: Prisma.PageSectionVersionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionVersionPayload>
+          }
+          update: {
+            args: Prisma.PageSectionVersionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionVersionPayload>
+          }
+          deleteMany: {
+            args: Prisma.PageSectionVersionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PageSectionVersionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PageSectionVersionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PageSectionVersionPayload>
+          }
+          aggregate: {
+            args: Prisma.PageSectionVersionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePageSectionVersion>
+          }
+          groupBy: {
+            args: Prisma.PageSectionVersionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PageSectionVersionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PageSectionVersionCountArgs<ExtArgs>
+            result: $Utils.Optional<PageSectionVersionCountAggregateOutputType> | number
+          }
+        }
+      }
+      SiteSettings: {
+        payload: Prisma.$SiteSettingsPayload<ExtArgs>
+        fields: Prisma.SiteSettingsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SiteSettingsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SiteSettingsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SiteSettingsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SiteSettingsPayload>
+          }
+          findFirst: {
+            args: Prisma.SiteSettingsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SiteSettingsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SiteSettingsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SiteSettingsPayload>
+          }
+          findMany: {
+            args: Prisma.SiteSettingsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SiteSettingsPayload>[]
+          }
+          create: {
+            args: Prisma.SiteSettingsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SiteSettingsPayload>
+          }
+          createMany: {
+            args: Prisma.SiteSettingsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SiteSettingsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SiteSettingsPayload>[]
+          }
+          delete: {
+            args: Prisma.SiteSettingsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SiteSettingsPayload>
+          }
+          update: {
+            args: Prisma.SiteSettingsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SiteSettingsPayload>
+          }
+          deleteMany: {
+            args: Prisma.SiteSettingsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SiteSettingsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SiteSettingsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SiteSettingsPayload>
+          }
+          aggregate: {
+            args: Prisma.SiteSettingsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSiteSettings>
+          }
+          groupBy: {
+            args: Prisma.SiteSettingsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SiteSettingsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SiteSettingsCountArgs<ExtArgs>
+            result: $Utils.Optional<SiteSettingsCountAggregateOutputType> | number
+          }
+        }
+      }
+      Influencer: {
+        payload: Prisma.$InfluencerPayload<ExtArgs>
+        fields: Prisma.InfluencerFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InfluencerFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InfluencerFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayload>
+          }
+          findFirst: {
+            args: Prisma.InfluencerFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InfluencerFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayload>
+          }
+          findMany: {
+            args: Prisma.InfluencerFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayload>[]
+          }
+          create: {
+            args: Prisma.InfluencerCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayload>
+          }
+          createMany: {
+            args: Prisma.InfluencerCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InfluencerCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayload>[]
+          }
+          delete: {
+            args: Prisma.InfluencerDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayload>
+          }
+          update: {
+            args: Prisma.InfluencerUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayload>
+          }
+          deleteMany: {
+            args: Prisma.InfluencerDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InfluencerUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.InfluencerUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayload>
+          }
+          aggregate: {
+            args: Prisma.InfluencerAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInfluencer>
+          }
+          groupBy: {
+            args: Prisma.InfluencerGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InfluencerGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InfluencerCountArgs<ExtArgs>
+            result: $Utils.Optional<InfluencerCountAggregateOutputType> | number
+          }
+        }
+      }
+      InfluencerCode: {
+        payload: Prisma.$InfluencerCodePayload<ExtArgs>
+        fields: Prisma.InfluencerCodeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InfluencerCodeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerCodePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InfluencerCodeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerCodePayload>
+          }
+          findFirst: {
+            args: Prisma.InfluencerCodeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerCodePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InfluencerCodeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerCodePayload>
+          }
+          findMany: {
+            args: Prisma.InfluencerCodeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerCodePayload>[]
+          }
+          create: {
+            args: Prisma.InfluencerCodeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerCodePayload>
+          }
+          createMany: {
+            args: Prisma.InfluencerCodeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InfluencerCodeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerCodePayload>[]
+          }
+          delete: {
+            args: Prisma.InfluencerCodeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerCodePayload>
+          }
+          update: {
+            args: Prisma.InfluencerCodeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerCodePayload>
+          }
+          deleteMany: {
+            args: Prisma.InfluencerCodeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InfluencerCodeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.InfluencerCodeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerCodePayload>
+          }
+          aggregate: {
+            args: Prisma.InfluencerCodeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInfluencerCode>
+          }
+          groupBy: {
+            args: Prisma.InfluencerCodeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InfluencerCodeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InfluencerCodeCountArgs<ExtArgs>
+            result: $Utils.Optional<InfluencerCodeCountAggregateOutputType> | number
+          }
+        }
+      }
+      InfluencerClick: {
+        payload: Prisma.$InfluencerClickPayload<ExtArgs>
+        fields: Prisma.InfluencerClickFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InfluencerClickFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerClickPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InfluencerClickFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerClickPayload>
+          }
+          findFirst: {
+            args: Prisma.InfluencerClickFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerClickPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InfluencerClickFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerClickPayload>
+          }
+          findMany: {
+            args: Prisma.InfluencerClickFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerClickPayload>[]
+          }
+          create: {
+            args: Prisma.InfluencerClickCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerClickPayload>
+          }
+          createMany: {
+            args: Prisma.InfluencerClickCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InfluencerClickCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerClickPayload>[]
+          }
+          delete: {
+            args: Prisma.InfluencerClickDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerClickPayload>
+          }
+          update: {
+            args: Prisma.InfluencerClickUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerClickPayload>
+          }
+          deleteMany: {
+            args: Prisma.InfluencerClickDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InfluencerClickUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.InfluencerClickUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerClickPayload>
+          }
+          aggregate: {
+            args: Prisma.InfluencerClickAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInfluencerClick>
+          }
+          groupBy: {
+            args: Prisma.InfluencerClickGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InfluencerClickGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InfluencerClickCountArgs<ExtArgs>
+            result: $Utils.Optional<InfluencerClickCountAggregateOutputType> | number
+          }
+        }
+      }
+      InfluencerOrder: {
+        payload: Prisma.$InfluencerOrderPayload<ExtArgs>
+        fields: Prisma.InfluencerOrderFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InfluencerOrderFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerOrderPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InfluencerOrderFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerOrderPayload>
+          }
+          findFirst: {
+            args: Prisma.InfluencerOrderFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerOrderPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InfluencerOrderFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerOrderPayload>
+          }
+          findMany: {
+            args: Prisma.InfluencerOrderFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerOrderPayload>[]
+          }
+          create: {
+            args: Prisma.InfluencerOrderCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerOrderPayload>
+          }
+          createMany: {
+            args: Prisma.InfluencerOrderCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InfluencerOrderCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerOrderPayload>[]
+          }
+          delete: {
+            args: Prisma.InfluencerOrderDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerOrderPayload>
+          }
+          update: {
+            args: Prisma.InfluencerOrderUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerOrderPayload>
+          }
+          deleteMany: {
+            args: Prisma.InfluencerOrderDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InfluencerOrderUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.InfluencerOrderUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerOrderPayload>
+          }
+          aggregate: {
+            args: Prisma.InfluencerOrderAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInfluencerOrder>
+          }
+          groupBy: {
+            args: Prisma.InfluencerOrderGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InfluencerOrderGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InfluencerOrderCountArgs<ExtArgs>
+            result: $Utils.Optional<InfluencerOrderCountAggregateOutputType> | number
+          }
+        }
+      }
+      InfluencerPayout: {
+        payload: Prisma.$InfluencerPayoutPayload<ExtArgs>
+        fields: Prisma.InfluencerPayoutFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InfluencerPayoutFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayoutPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InfluencerPayoutFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayoutPayload>
+          }
+          findFirst: {
+            args: Prisma.InfluencerPayoutFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayoutPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InfluencerPayoutFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayoutPayload>
+          }
+          findMany: {
+            args: Prisma.InfluencerPayoutFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayoutPayload>[]
+          }
+          create: {
+            args: Prisma.InfluencerPayoutCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayoutPayload>
+          }
+          createMany: {
+            args: Prisma.InfluencerPayoutCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InfluencerPayoutCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayoutPayload>[]
+          }
+          delete: {
+            args: Prisma.InfluencerPayoutDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayoutPayload>
+          }
+          update: {
+            args: Prisma.InfluencerPayoutUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayoutPayload>
+          }
+          deleteMany: {
+            args: Prisma.InfluencerPayoutDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InfluencerPayoutUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.InfluencerPayoutUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InfluencerPayoutPayload>
+          }
+          aggregate: {
+            args: Prisma.InfluencerPayoutAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInfluencerPayout>
+          }
+          groupBy: {
+            args: Prisma.InfluencerPayoutGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InfluencerPayoutGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InfluencerPayoutCountArgs<ExtArgs>
+            result: $Utils.Optional<InfluencerPayoutCountAggregateOutputType> | number
+          }
+        }
+      }
+      Notification: {
+        payload: Prisma.$NotificationPayload<ExtArgs>
+        fields: Prisma.NotificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NotificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NotificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          findFirst: {
+            args: Prisma.NotificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NotificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          findMany: {
+            args: Prisma.NotificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          create: {
+            args: Prisma.NotificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          createMany: {
+            args: Prisma.NotificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NotificationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          delete: {
+            args: Prisma.NotificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          update: {
+            args: Prisma.NotificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.NotificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NotificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.NotificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          aggregate: {
+            args: Prisma.NotificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNotification>
+          }
+          groupBy: {
+            args: Prisma.NotificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NotificationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NotificationCountArgs<ExtArgs>
+            result: $Utils.Optional<NotificationCountAggregateOutputType> | number
+          }
+        }
+      }
+      Media: {
+        payload: Prisma.$MediaPayload<ExtArgs>
+        fields: Prisma.MediaFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MediaFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MediaPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MediaFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MediaPayload>
+          }
+          findFirst: {
+            args: Prisma.MediaFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MediaPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MediaFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MediaPayload>
+          }
+          findMany: {
+            args: Prisma.MediaFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MediaPayload>[]
+          }
+          create: {
+            args: Prisma.MediaCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MediaPayload>
+          }
+          createMany: {
+            args: Prisma.MediaCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MediaCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MediaPayload>[]
+          }
+          delete: {
+            args: Prisma.MediaDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MediaPayload>
+          }
+          update: {
+            args: Prisma.MediaUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MediaPayload>
+          }
+          deleteMany: {
+            args: Prisma.MediaDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MediaUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.MediaUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MediaPayload>
+          }
+          aggregate: {
+            args: Prisma.MediaAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMedia>
+          }
+          groupBy: {
+            args: Prisma.MediaGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MediaGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MediaCountArgs<ExtArgs>
+            result: $Utils.Optional<MediaCountAggregateOutputType> | number
+          }
+        }
+      }
+      PagePermission: {
+        payload: Prisma.$PagePermissionPayload<ExtArgs>
+        fields: Prisma.PagePermissionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PagePermissionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PagePermissionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PagePermissionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PagePermissionPayload>
+          }
+          findFirst: {
+            args: Prisma.PagePermissionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PagePermissionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PagePermissionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PagePermissionPayload>
+          }
+          findMany: {
+            args: Prisma.PagePermissionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PagePermissionPayload>[]
+          }
+          create: {
+            args: Prisma.PagePermissionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PagePermissionPayload>
+          }
+          createMany: {
+            args: Prisma.PagePermissionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PagePermissionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PagePermissionPayload>[]
+          }
+          delete: {
+            args: Prisma.PagePermissionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PagePermissionPayload>
+          }
+          update: {
+            args: Prisma.PagePermissionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PagePermissionPayload>
+          }
+          deleteMany: {
+            args: Prisma.PagePermissionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PagePermissionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PagePermissionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PagePermissionPayload>
+          }
+          aggregate: {
+            args: Prisma.PagePermissionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePagePermission>
+          }
+          groupBy: {
+            args: Prisma.PagePermissionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PagePermissionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PagePermissionCountArgs<ExtArgs>
+            result: $Utils.Optional<PagePermissionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4165,6 +5125,7 @@ export namespace Prisma {
     orders: number
     wishlist: number
     loginHistories: number
+    notifications: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4172,6 +5133,7 @@ export namespace Prisma {
     orders?: boolean | UserCountOutputTypeCountOrdersArgs
     wishlist?: boolean | UserCountOutputTypeCountWishlistArgs
     loginHistories?: boolean | UserCountOutputTypeCountLoginHistoriesArgs
+    notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
   }
 
   // Custom InputTypes
@@ -4213,6 +5175,13 @@ export namespace Prisma {
     where?: LoginHistoryWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+  }
+
 
   /**
    * Count Type AdminUserCountOutputType
@@ -4221,11 +5190,13 @@ export namespace Prisma {
   export type AdminUserCountOutputType = {
     loginHistories: number
     adminActivityLogs: number
+    pagePermissions: number
   }
 
   export type AdminUserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     loginHistories?: boolean | AdminUserCountOutputTypeCountLoginHistoriesArgs
     adminActivityLogs?: boolean | AdminUserCountOutputTypeCountAdminActivityLogsArgs
+    pagePermissions?: boolean | AdminUserCountOutputTypeCountPagePermissionsArgs
   }
 
   // Custom InputTypes
@@ -4251,6 +5222,13 @@ export namespace Prisma {
    */
   export type AdminUserCountOutputTypeCountAdminActivityLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AdminActivityLogWhereInput
+  }
+
+  /**
+   * AdminUserCountOutputType without action
+   */
+  export type AdminUserCountOutputTypeCountPagePermissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PagePermissionWhereInput
   }
 
 
@@ -4602,6 +5580,197 @@ export namespace Prisma {
 
 
   /**
+   * Count Type PageCountOutputType
+   */
+
+  export type PageCountOutputType = {
+    sections: number
+  }
+
+  export type PageCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sections?: boolean | PageCountOutputTypeCountSectionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PageCountOutputType without action
+   */
+  export type PageCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageCountOutputType
+     */
+    select?: PageCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PageCountOutputType without action
+   */
+  export type PageCountOutputTypeCountSectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PageSectionWhereInput
+  }
+
+
+  /**
+   * Count Type PageSectionCountOutputType
+   */
+
+  export type PageSectionCountOutputType = {
+    versions: number
+  }
+
+  export type PageSectionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    versions?: boolean | PageSectionCountOutputTypeCountVersionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PageSectionCountOutputType without action
+   */
+  export type PageSectionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionCountOutputType
+     */
+    select?: PageSectionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PageSectionCountOutputType without action
+   */
+  export type PageSectionCountOutputTypeCountVersionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PageSectionVersionWhereInput
+  }
+
+
+  /**
+   * Count Type InfluencerCountOutputType
+   */
+
+  export type InfluencerCountOutputType = {
+    codes: number
+    clicks: number
+    orders: number
+    payouts: number
+  }
+
+  export type InfluencerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    codes?: boolean | InfluencerCountOutputTypeCountCodesArgs
+    clicks?: boolean | InfluencerCountOutputTypeCountClicksArgs
+    orders?: boolean | InfluencerCountOutputTypeCountOrdersArgs
+    payouts?: boolean | InfluencerCountOutputTypeCountPayoutsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * InfluencerCountOutputType without action
+   */
+  export type InfluencerCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCountOutputType
+     */
+    select?: InfluencerCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * InfluencerCountOutputType without action
+   */
+  export type InfluencerCountOutputTypeCountCodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InfluencerCodeWhereInput
+  }
+
+  /**
+   * InfluencerCountOutputType without action
+   */
+  export type InfluencerCountOutputTypeCountClicksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InfluencerClickWhereInput
+  }
+
+  /**
+   * InfluencerCountOutputType without action
+   */
+  export type InfluencerCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InfluencerOrderWhereInput
+  }
+
+  /**
+   * InfluencerCountOutputType without action
+   */
+  export type InfluencerCountOutputTypeCountPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InfluencerPayoutWhereInput
+  }
+
+
+  /**
+   * Count Type InfluencerCodeCountOutputType
+   */
+
+  export type InfluencerCodeCountOutputType = {
+    clicks: number
+    orders: number
+  }
+
+  export type InfluencerCodeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    clicks?: boolean | InfluencerCodeCountOutputTypeCountClicksArgs
+    orders?: boolean | InfluencerCodeCountOutputTypeCountOrdersArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * InfluencerCodeCountOutputType without action
+   */
+  export type InfluencerCodeCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCodeCountOutputType
+     */
+    select?: InfluencerCodeCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * InfluencerCodeCountOutputType without action
+   */
+  export type InfluencerCodeCountOutputTypeCountClicksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InfluencerClickWhereInput
+  }
+
+  /**
+   * InfluencerCodeCountOutputType without action
+   */
+  export type InfluencerCodeCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InfluencerOrderWhereInput
+  }
+
+
+  /**
+   * Count Type InfluencerPayoutCountOutputType
+   */
+
+  export type InfluencerPayoutCountOutputType = {
+    orders: number
+  }
+
+  export type InfluencerPayoutCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orders?: boolean | InfluencerPayoutCountOutputTypeCountOrdersArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * InfluencerPayoutCountOutputType without action
+   */
+  export type InfluencerPayoutCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayoutCountOutputType
+     */
+    select?: InfluencerPayoutCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * InfluencerPayoutCountOutputType without action
+   */
+  export type InfluencerPayoutCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InfluencerOrderWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -4838,6 +6007,8 @@ export namespace Prisma {
     cart?: boolean | User$cartArgs<ExtArgs>
     wishlist?: boolean | User$wishlistArgs<ExtArgs>
     loginHistories?: boolean | User$loginHistoriesArgs<ExtArgs>
+    influencer?: boolean | User$influencerArgs<ExtArgs>
+    notifications?: boolean | User$notificationsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -4879,6 +6050,8 @@ export namespace Prisma {
     cart?: boolean | User$cartArgs<ExtArgs>
     wishlist?: boolean | User$wishlistArgs<ExtArgs>
     loginHistories?: boolean | User$loginHistoriesArgs<ExtArgs>
+    influencer?: boolean | User$influencerArgs<ExtArgs>
+    notifications?: boolean | User$notificationsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -4891,6 +6064,8 @@ export namespace Prisma {
       cart: Prisma.$CartPayload<ExtArgs> | null
       wishlist: Prisma.$WishlistPayload<ExtArgs>[]
       loginHistories: Prisma.$LoginHistoryPayload<ExtArgs>[]
+      influencer: Prisma.$InfluencerPayload<ExtArgs> | null
+      notifications: Prisma.$NotificationPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5275,6 +6450,8 @@ export namespace Prisma {
     cart<T extends User$cartArgs<ExtArgs> = {}>(args?: Subset<T, User$cartArgs<ExtArgs>>): Prisma__CartClient<$Result.GetResult<Prisma.$CartPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     wishlist<T extends User$wishlistArgs<ExtArgs> = {}>(args?: Subset<T, User$wishlistArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WishlistPayload<ExtArgs>, T, "findMany"> | Null>
     loginHistories<T extends User$loginHistoriesArgs<ExtArgs> = {}>(args?: Subset<T, User$loginHistoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoginHistoryPayload<ExtArgs>, T, "findMany"> | Null>
+    influencer<T extends User$influencerArgs<ExtArgs> = {}>(args?: Subset<T, User$influencerArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5726,6 +6903,41 @@ export namespace Prisma {
   }
 
   /**
+   * User.influencer
+   */
+  export type User$influencerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Influencer
+     */
+    select?: InfluencerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerInclude<ExtArgs> | null
+    where?: InfluencerWhereInput
+  }
+
+  /**
+   * User.notifications
+   */
+  export type User$notificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    cursor?: NotificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5938,6 +7150,7 @@ export namespace Prisma {
     updatedAt?: boolean
     loginHistories?: boolean | AdminUser$loginHistoriesArgs<ExtArgs>
     adminActivityLogs?: boolean | AdminUser$adminActivityLogsArgs<ExtArgs>
+    pagePermissions?: boolean | AdminUser$pagePermissionsArgs<ExtArgs>
     _count?: boolean | AdminUserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["adminUser"]>
 
@@ -5968,6 +7181,7 @@ export namespace Prisma {
   export type AdminUserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     loginHistories?: boolean | AdminUser$loginHistoriesArgs<ExtArgs>
     adminActivityLogs?: boolean | AdminUser$adminActivityLogsArgs<ExtArgs>
+    pagePermissions?: boolean | AdminUser$pagePermissionsArgs<ExtArgs>
     _count?: boolean | AdminUserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AdminUserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5977,6 +7191,7 @@ export namespace Prisma {
     objects: {
       loginHistories: Prisma.$AdminLoginHistoryPayload<ExtArgs>[]
       adminActivityLogs: Prisma.$AdminActivityLogPayload<ExtArgs>[]
+      pagePermissions: Prisma.$PagePermissionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6354,6 +7569,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     loginHistories<T extends AdminUser$loginHistoriesArgs<ExtArgs> = {}>(args?: Subset<T, AdminUser$loginHistoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminLoginHistoryPayload<ExtArgs>, T, "findMany"> | Null>
     adminActivityLogs<T extends AdminUser$adminActivityLogsArgs<ExtArgs> = {}>(args?: Subset<T, AdminUser$adminActivityLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminActivityLogPayload<ExtArgs>, T, "findMany"> | Null>
+    pagePermissions<T extends AdminUser$pagePermissionsArgs<ExtArgs> = {}>(args?: Subset<T, AdminUser$pagePermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PagePermissionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6743,6 +7959,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AdminActivityLogScalarFieldEnum | AdminActivityLogScalarFieldEnum[]
+  }
+
+  /**
+   * AdminUser.pagePermissions
+   */
+  export type AdminUser$pagePermissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PagePermission
+     */
+    select?: PagePermissionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PagePermissionInclude<ExtArgs> | null
+    where?: PagePermissionWhereInput
+    orderBy?: PagePermissionOrderByWithRelationInput | PagePermissionOrderByWithRelationInput[]
+    cursor?: PagePermissionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PagePermissionScalarFieldEnum | PagePermissionScalarFieldEnum[]
   }
 
   /**
@@ -18133,12 +19369,14 @@ export namespace Prisma {
     subtotal: number | null
     discount: number | null
     total: number | null
+    returnedAmount: number | null
   }
 
   export type OrderSumAggregateOutputType = {
     subtotal: number | null
     discount: number | null
     total: number | null
+    returnedAmount: number | null
   }
 
   export type OrderMinAggregateOutputType = {
@@ -18157,6 +19395,8 @@ export namespace Prisma {
     trackingUrl: string | null
     adminNotes: string | null
     isTest: boolean | null
+    deliveredAt: Date | null
+    returnedAmount: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -18177,6 +19417,8 @@ export namespace Prisma {
     trackingUrl: string | null
     adminNotes: string | null
     isTest: boolean | null
+    deliveredAt: Date | null
+    returnedAmount: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -18197,6 +19439,8 @@ export namespace Prisma {
     trackingUrl: number
     adminNotes: number
     isTest: number
+    deliveredAt: number
+    returnedAmount: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -18207,12 +19451,14 @@ export namespace Prisma {
     subtotal?: true
     discount?: true
     total?: true
+    returnedAmount?: true
   }
 
   export type OrderSumAggregateInputType = {
     subtotal?: true
     discount?: true
     total?: true
+    returnedAmount?: true
   }
 
   export type OrderMinAggregateInputType = {
@@ -18231,6 +19477,8 @@ export namespace Prisma {
     trackingUrl?: true
     adminNotes?: true
     isTest?: true
+    deliveredAt?: true
+    returnedAmount?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -18251,6 +19499,8 @@ export namespace Prisma {
     trackingUrl?: true
     adminNotes?: true
     isTest?: true
+    deliveredAt?: true
+    returnedAmount?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -18271,6 +19521,8 @@ export namespace Prisma {
     trackingUrl?: true
     adminNotes?: true
     isTest?: true
+    deliveredAt?: true
+    returnedAmount?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -18378,6 +19630,8 @@ export namespace Prisma {
     trackingUrl: string | null
     adminNotes: string | null
     isTest: boolean
+    deliveredAt: Date | null
+    returnedAmount: number
     createdAt: Date
     updatedAt: Date
     _count: OrderCountAggregateOutputType | null
@@ -18417,6 +19671,8 @@ export namespace Prisma {
     trackingUrl?: boolean
     adminNotes?: boolean
     isTest?: boolean
+    deliveredAt?: boolean
+    returnedAmount?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -18428,6 +19684,7 @@ export namespace Prisma {
     stockMovements?: boolean | Order$stockMovementsArgs<ExtArgs>
     timeline?: boolean | Order$timelineArgs<ExtArgs>
     statusLogs?: boolean | Order$statusLogsArgs<ExtArgs>
+    influencerOrder?: boolean | Order$influencerOrderArgs<ExtArgs>
     _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order"]>
 
@@ -18447,6 +19704,8 @@ export namespace Prisma {
     trackingUrl?: boolean
     adminNotes?: boolean
     isTest?: boolean
+    deliveredAt?: boolean
+    returnedAmount?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -18470,6 +19729,8 @@ export namespace Prisma {
     trackingUrl?: boolean
     adminNotes?: boolean
     isTest?: boolean
+    deliveredAt?: boolean
+    returnedAmount?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -18484,6 +19745,7 @@ export namespace Prisma {
     stockMovements?: boolean | Order$stockMovementsArgs<ExtArgs>
     timeline?: boolean | Order$timelineArgs<ExtArgs>
     statusLogs?: boolean | Order$statusLogsArgs<ExtArgs>
+    influencerOrder?: boolean | Order$influencerOrderArgs<ExtArgs>
     _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -18504,6 +19766,7 @@ export namespace Prisma {
       stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
       timeline: Prisma.$OrderTimelinePayload<ExtArgs>[]
       statusLogs: Prisma.$OrderStatusLogPayload<ExtArgs>[]
+      influencerOrder: Prisma.$InfluencerOrderPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -18521,6 +19784,8 @@ export namespace Prisma {
       trackingUrl: string | null
       adminNotes: string | null
       isTest: boolean
+      deliveredAt: Date | null
+      returnedAmount: number
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["order"]>
@@ -18896,6 +20161,7 @@ export namespace Prisma {
     stockMovements<T extends Order$stockMovementsArgs<ExtArgs> = {}>(args?: Subset<T, Order$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany"> | Null>
     timeline<T extends Order$timelineArgs<ExtArgs> = {}>(args?: Subset<T, Order$timelineArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderTimelinePayload<ExtArgs>, T, "findMany"> | Null>
     statusLogs<T extends Order$statusLogsArgs<ExtArgs> = {}>(args?: Subset<T, Order$statusLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderStatusLogPayload<ExtArgs>, T, "findMany"> | Null>
+    influencerOrder<T extends Order$influencerOrderArgs<ExtArgs> = {}>(args?: Subset<T, Order$influencerOrderArgs<ExtArgs>>): Prisma__InfluencerOrderClient<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18940,6 +20206,8 @@ export namespace Prisma {
     readonly trackingUrl: FieldRef<"Order", 'String'>
     readonly adminNotes: FieldRef<"Order", 'String'>
     readonly isTest: FieldRef<"Order", 'Boolean'>
+    readonly deliveredAt: FieldRef<"Order", 'DateTime'>
+    readonly returnedAmount: FieldRef<"Order", 'Float'>
     readonly createdAt: FieldRef<"Order", 'DateTime'>
     readonly updatedAt: FieldRef<"Order", 'DateTime'>
   }
@@ -19382,6 +20650,21 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrderStatusLogScalarFieldEnum | OrderStatusLogScalarFieldEnum[]
+  }
+
+  /**
+   * Order.influencerOrder
+   */
+  export type Order$influencerOrderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    where?: InfluencerOrderWhereInput
   }
 
   /**
@@ -23363,6 +24646,7 @@ export namespace Prisma {
     startsAt: Date | null
     expiresAt: Date | null
     active: boolean | null
+    isInfluencer: boolean | null
     discountType: $Enums.CouponDiscountType | null
     discountValue: number | null
     createdAt: Date | null
@@ -23382,6 +24666,7 @@ export namespace Prisma {
     startsAt: Date | null
     expiresAt: Date | null
     active: boolean | null
+    isInfluencer: boolean | null
     discountType: $Enums.CouponDiscountType | null
     discountValue: number | null
     createdAt: Date | null
@@ -23401,6 +24686,7 @@ export namespace Prisma {
     startsAt: number
     expiresAt: number
     active: number
+    isInfluencer: number
     discountType: number
     discountValue: number
     createdAt: number
@@ -23442,6 +24728,7 @@ export namespace Prisma {
     startsAt?: true
     expiresAt?: true
     active?: true
+    isInfluencer?: true
     discountType?: true
     discountValue?: true
     createdAt?: true
@@ -23461,6 +24748,7 @@ export namespace Prisma {
     startsAt?: true
     expiresAt?: true
     active?: true
+    isInfluencer?: true
     discountType?: true
     discountValue?: true
     createdAt?: true
@@ -23480,6 +24768,7 @@ export namespace Prisma {
     startsAt?: true
     expiresAt?: true
     active?: true
+    isInfluencer?: true
     discountType?: true
     discountValue?: true
     createdAt?: true
@@ -23586,6 +24875,7 @@ export namespace Prisma {
     startsAt: Date
     expiresAt: Date | null
     active: boolean
+    isInfluencer: boolean
     discountType: $Enums.CouponDiscountType
     discountValue: number
     createdAt: Date
@@ -23624,11 +24914,13 @@ export namespace Prisma {
     startsAt?: boolean
     expiresAt?: boolean
     active?: boolean
+    isInfluencer?: boolean
     discountType?: boolean
     discountValue?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     orders?: boolean | Coupon$ordersArgs<ExtArgs>
+    influencerCode?: boolean | Coupon$influencerCodeArgs<ExtArgs>
     _count?: boolean | CouponCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["coupon"]>
 
@@ -23645,6 +24937,7 @@ export namespace Prisma {
     startsAt?: boolean
     expiresAt?: boolean
     active?: boolean
+    isInfluencer?: boolean
     discountType?: boolean
     discountValue?: boolean
     createdAt?: boolean
@@ -23664,6 +24957,7 @@ export namespace Prisma {
     startsAt?: boolean
     expiresAt?: boolean
     active?: boolean
+    isInfluencer?: boolean
     discountType?: boolean
     discountValue?: boolean
     createdAt?: boolean
@@ -23672,6 +24966,7 @@ export namespace Prisma {
 
   export type CouponInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orders?: boolean | Coupon$ordersArgs<ExtArgs>
+    influencerCode?: boolean | Coupon$influencerCodeArgs<ExtArgs>
     _count?: boolean | CouponCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CouponIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -23680,6 +24975,7 @@ export namespace Prisma {
     name: "Coupon"
     objects: {
       orders: Prisma.$OrderPayload<ExtArgs>[]
+      influencerCode: Prisma.$InfluencerCodePayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -23694,6 +24990,7 @@ export namespace Prisma {
       startsAt: Date
       expiresAt: Date | null
       active: boolean
+      isInfluencer: boolean
       discountType: $Enums.CouponDiscountType
       discountValue: number
       createdAt: Date
@@ -24063,6 +25360,7 @@ export namespace Prisma {
   export interface Prisma__CouponClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     orders<T extends Coupon$ordersArgs<ExtArgs> = {}>(args?: Subset<T, Coupon$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany"> | Null>
+    influencerCode<T extends Coupon$influencerCodeArgs<ExtArgs> = {}>(args?: Subset<T, Coupon$influencerCodeArgs<ExtArgs>>): Prisma__InfluencerCodeClient<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -24104,6 +25402,7 @@ export namespace Prisma {
     readonly startsAt: FieldRef<"Coupon", 'DateTime'>
     readonly expiresAt: FieldRef<"Coupon", 'DateTime'>
     readonly active: FieldRef<"Coupon", 'Boolean'>
+    readonly isInfluencer: FieldRef<"Coupon", 'Boolean'>
     readonly discountType: FieldRef<"Coupon", 'CouponDiscountType'>
     readonly discountValue: FieldRef<"Coupon", 'Float'>
     readonly createdAt: FieldRef<"Coupon", 'DateTime'>
@@ -24439,6 +25738,21 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
+  }
+
+  /**
+   * Coupon.influencerCode
+   */
+  export type Coupon$influencerCodeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeInclude<ExtArgs> | null
+    where?: InfluencerCodeWhereInput
   }
 
   /**
@@ -41931,9 +43245,12 @@ export namespace Prisma {
 
   export type PageMinAggregateOutputType = {
     id: string | null
+    key: string | null
     slug: string | null
     title: string | null
     contentHtml: string | null
+    seoTitle: string | null
+    seoDescription: string | null
     metaTitle: string | null
     metaDescription: string | null
     published: boolean | null
@@ -41943,9 +43260,12 @@ export namespace Prisma {
 
   export type PageMaxAggregateOutputType = {
     id: string | null
+    key: string | null
     slug: string | null
     title: string | null
     contentHtml: string | null
+    seoTitle: string | null
+    seoDescription: string | null
     metaTitle: string | null
     metaDescription: string | null
     published: boolean | null
@@ -41955,9 +43275,12 @@ export namespace Prisma {
 
   export type PageCountAggregateOutputType = {
     id: number
+    key: number
     slug: number
     title: number
     contentHtml: number
+    seoTitle: number
+    seoDescription: number
     metaTitle: number
     metaDescription: number
     published: number
@@ -41969,9 +43292,12 @@ export namespace Prisma {
 
   export type PageMinAggregateInputType = {
     id?: true
+    key?: true
     slug?: true
     title?: true
     contentHtml?: true
+    seoTitle?: true
+    seoDescription?: true
     metaTitle?: true
     metaDescription?: true
     published?: true
@@ -41981,9 +43307,12 @@ export namespace Prisma {
 
   export type PageMaxAggregateInputType = {
     id?: true
+    key?: true
     slug?: true
     title?: true
     contentHtml?: true
+    seoTitle?: true
+    seoDescription?: true
     metaTitle?: true
     metaDescription?: true
     published?: true
@@ -41993,9 +43322,12 @@ export namespace Prisma {
 
   export type PageCountAggregateInputType = {
     id?: true
+    key?: true
     slug?: true
     title?: true
     contentHtml?: true
+    seoTitle?: true
+    seoDescription?: true
     metaTitle?: true
     metaDescription?: true
     published?: true
@@ -42078,9 +43410,12 @@ export namespace Prisma {
 
   export type PageGroupByOutputType = {
     id: string
+    key: string
     slug: string
     title: string
     contentHtml: string
+    seoTitle: string | null
+    seoDescription: string | null
     metaTitle: string | null
     metaDescription: string | null
     published: boolean
@@ -42107,21 +43442,29 @@ export namespace Prisma {
 
   export type PageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    key?: boolean
     slug?: boolean
     title?: boolean
     contentHtml?: boolean
+    seoTitle?: boolean
+    seoDescription?: boolean
     metaTitle?: boolean
     metaDescription?: boolean
     published?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    sections?: boolean | Page$sectionsArgs<ExtArgs>
+    _count?: boolean | PageCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["page"]>
 
   export type PageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    key?: boolean
     slug?: boolean
     title?: boolean
     contentHtml?: boolean
+    seoTitle?: boolean
+    seoDescription?: boolean
     metaTitle?: boolean
     metaDescription?: boolean
     published?: boolean
@@ -42131,9 +43474,12 @@ export namespace Prisma {
 
   export type PageSelectScalar = {
     id?: boolean
+    key?: boolean
     slug?: boolean
     title?: boolean
     contentHtml?: boolean
+    seoTitle?: boolean
+    seoDescription?: boolean
     metaTitle?: boolean
     metaDescription?: boolean
     published?: boolean
@@ -42141,15 +43487,25 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
+  export type PageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sections?: boolean | Page$sectionsArgs<ExtArgs>
+    _count?: boolean | PageCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $PagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Page"
-    objects: {}
+    objects: {
+      sections: Prisma.$PageSectionPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      key: string
       slug: string
       title: string
       contentHtml: string
+      seoTitle: string | null
+      seoDescription: string | null
       metaTitle: string | null
       metaDescription: string | null
       published: boolean
@@ -42519,6 +43875,7 @@ export namespace Prisma {
    */
   export interface Prisma__PageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    sections<T extends Page$sectionsArgs<ExtArgs> = {}>(args?: Subset<T, Page$sectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PageSectionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -42549,9 +43906,12 @@ export namespace Prisma {
    */ 
   interface PageFieldRefs {
     readonly id: FieldRef<"Page", 'String'>
+    readonly key: FieldRef<"Page", 'String'>
     readonly slug: FieldRef<"Page", 'String'>
     readonly title: FieldRef<"Page", 'String'>
     readonly contentHtml: FieldRef<"Page", 'String'>
+    readonly seoTitle: FieldRef<"Page", 'String'>
+    readonly seoDescription: FieldRef<"Page", 'String'>
     readonly metaTitle: FieldRef<"Page", 'String'>
     readonly metaDescription: FieldRef<"Page", 'String'>
     readonly published: FieldRef<"Page", 'Boolean'>
@@ -42570,6 +43930,10 @@ export namespace Prisma {
      */
     select?: PageSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
+    /**
      * Filter, which Page to fetch.
      */
     where: PageWhereUniqueInput
@@ -42584,6 +43948,10 @@ export namespace Prisma {
      */
     select?: PageSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
+    /**
      * Filter, which Page to fetch.
      */
     where: PageWhereUniqueInput
@@ -42597,6 +43965,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Page
      */
     select?: PageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
     /**
      * Filter, which Page to fetch.
      */
@@ -42642,6 +44014,10 @@ export namespace Prisma {
      */
     select?: PageSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
+    /**
      * Filter, which Page to fetch.
      */
     where?: PageWhereInput
@@ -42686,6 +44062,10 @@ export namespace Prisma {
      */
     select?: PageSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
+    /**
      * Filter, which Pages to fetch.
      */
     where?: PageWhereInput
@@ -42724,6 +44104,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Page
      */
     select?: PageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
     /**
      * The data needed to create a Page.
      */
@@ -42765,6 +44149,10 @@ export namespace Prisma {
      */
     select?: PageSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
+    /**
      * The data needed to update a Page.
      */
     data: XOR<PageUpdateInput, PageUncheckedUpdateInput>
@@ -42797,6 +44185,10 @@ export namespace Prisma {
      */
     select?: PageSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
+    /**
      * The filter to search for the Page to update in case it exists.
      */
     where: PageWhereUniqueInput
@@ -42819,6 +44211,10 @@ export namespace Prisma {
      */
     select?: PageSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
+    /**
      * Filter which Page to delete.
      */
     where: PageWhereUniqueInput
@@ -42835,6 +44231,26 @@ export namespace Prisma {
   }
 
   /**
+   * Page.sections
+   */
+  export type Page$sectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSection
+     */
+    select?: PageSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionInclude<ExtArgs> | null
+    where?: PageSectionWhereInput
+    orderBy?: PageSectionOrderByWithRelationInput | PageSectionOrderByWithRelationInput[]
+    cursor?: PageSectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PageSectionScalarFieldEnum | PageSectionScalarFieldEnum[]
+  }
+
+  /**
    * Page without action
    */
   export type PageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -42842,6 +44258,11248 @@ export namespace Prisma {
      * Select specific fields to fetch from the Page
      */
     select?: PageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PageSection
+   */
+
+  export type AggregatePageSection = {
+    _count: PageSectionCountAggregateOutputType | null
+    _avg: PageSectionAvgAggregateOutputType | null
+    _sum: PageSectionSumAggregateOutputType | null
+    _min: PageSectionMinAggregateOutputType | null
+    _max: PageSectionMaxAggregateOutputType | null
+  }
+
+  export type PageSectionAvgAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type PageSectionSumAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type PageSectionMinAggregateOutputType = {
+    id: string | null
+    pageId: string | null
+    key: string | null
+    type: string | null
+    title: string | null
+    description: string | null
+    isVisible: boolean | null
+    sortOrder: number | null
+    startsAt: Date | null
+    endsAt: Date | null
+    updatedBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PageSectionMaxAggregateOutputType = {
+    id: string | null
+    pageId: string | null
+    key: string | null
+    type: string | null
+    title: string | null
+    description: string | null
+    isVisible: boolean | null
+    sortOrder: number | null
+    startsAt: Date | null
+    endsAt: Date | null
+    updatedBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PageSectionCountAggregateOutputType = {
+    id: number
+    pageId: number
+    key: number
+    type: number
+    title: number
+    description: number
+    isVisible: number
+    sortOrder: number
+    startsAt: number
+    endsAt: number
+    draftData: number
+    publishedData: number
+    updatedBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PageSectionAvgAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type PageSectionSumAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type PageSectionMinAggregateInputType = {
+    id?: true
+    pageId?: true
+    key?: true
+    type?: true
+    title?: true
+    description?: true
+    isVisible?: true
+    sortOrder?: true
+    startsAt?: true
+    endsAt?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PageSectionMaxAggregateInputType = {
+    id?: true
+    pageId?: true
+    key?: true
+    type?: true
+    title?: true
+    description?: true
+    isVisible?: true
+    sortOrder?: true
+    startsAt?: true
+    endsAt?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PageSectionCountAggregateInputType = {
+    id?: true
+    pageId?: true
+    key?: true
+    type?: true
+    title?: true
+    description?: true
+    isVisible?: true
+    sortOrder?: true
+    startsAt?: true
+    endsAt?: true
+    draftData?: true
+    publishedData?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PageSectionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PageSection to aggregate.
+     */
+    where?: PageSectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PageSections to fetch.
+     */
+    orderBy?: PageSectionOrderByWithRelationInput | PageSectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PageSectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PageSections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PageSections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PageSections
+    **/
+    _count?: true | PageSectionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PageSectionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PageSectionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PageSectionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PageSectionMaxAggregateInputType
+  }
+
+  export type GetPageSectionAggregateType<T extends PageSectionAggregateArgs> = {
+        [P in keyof T & keyof AggregatePageSection]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePageSection[P]>
+      : GetScalarType<T[P], AggregatePageSection[P]>
+  }
+
+
+
+
+  export type PageSectionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PageSectionWhereInput
+    orderBy?: PageSectionOrderByWithAggregationInput | PageSectionOrderByWithAggregationInput[]
+    by: PageSectionScalarFieldEnum[] | PageSectionScalarFieldEnum
+    having?: PageSectionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PageSectionCountAggregateInputType | true
+    _avg?: PageSectionAvgAggregateInputType
+    _sum?: PageSectionSumAggregateInputType
+    _min?: PageSectionMinAggregateInputType
+    _max?: PageSectionMaxAggregateInputType
+  }
+
+  export type PageSectionGroupByOutputType = {
+    id: string
+    pageId: string
+    key: string
+    type: string
+    title: string
+    description: string | null
+    isVisible: boolean
+    sortOrder: number
+    startsAt: Date | null
+    endsAt: Date | null
+    draftData: JsonValue
+    publishedData: JsonValue
+    updatedBy: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PageSectionCountAggregateOutputType | null
+    _avg: PageSectionAvgAggregateOutputType | null
+    _sum: PageSectionSumAggregateOutputType | null
+    _min: PageSectionMinAggregateOutputType | null
+    _max: PageSectionMaxAggregateOutputType | null
+  }
+
+  type GetPageSectionGroupByPayload<T extends PageSectionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PageSectionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PageSectionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PageSectionGroupByOutputType[P]>
+            : GetScalarType<T[P], PageSectionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PageSectionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    pageId?: boolean
+    key?: boolean
+    type?: boolean
+    title?: boolean
+    description?: boolean
+    isVisible?: boolean
+    sortOrder?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    draftData?: boolean
+    publishedData?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    page?: boolean | PageDefaultArgs<ExtArgs>
+    versions?: boolean | PageSection$versionsArgs<ExtArgs>
+    _count?: boolean | PageSectionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pageSection"]>
+
+  export type PageSectionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    pageId?: boolean
+    key?: boolean
+    type?: boolean
+    title?: boolean
+    description?: boolean
+    isVisible?: boolean
+    sortOrder?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    draftData?: boolean
+    publishedData?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    page?: boolean | PageDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pageSection"]>
+
+  export type PageSectionSelectScalar = {
+    id?: boolean
+    pageId?: boolean
+    key?: boolean
+    type?: boolean
+    title?: boolean
+    description?: boolean
+    isVisible?: boolean
+    sortOrder?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    draftData?: boolean
+    publishedData?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PageSectionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    page?: boolean | PageDefaultArgs<ExtArgs>
+    versions?: boolean | PageSection$versionsArgs<ExtArgs>
+    _count?: boolean | PageSectionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PageSectionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    page?: boolean | PageDefaultArgs<ExtArgs>
+  }
+
+  export type $PageSectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PageSection"
+    objects: {
+      page: Prisma.$PagePayload<ExtArgs>
+      versions: Prisma.$PageSectionVersionPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      pageId: string
+      key: string
+      type: string
+      title: string
+      description: string | null
+      isVisible: boolean
+      sortOrder: number
+      startsAt: Date | null
+      endsAt: Date | null
+      draftData: Prisma.JsonValue
+      publishedData: Prisma.JsonValue
+      updatedBy: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["pageSection"]>
+    composites: {}
+  }
+
+  type PageSectionGetPayload<S extends boolean | null | undefined | PageSectionDefaultArgs> = $Result.GetResult<Prisma.$PageSectionPayload, S>
+
+  type PageSectionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PageSectionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PageSectionCountAggregateInputType | true
+    }
+
+  export interface PageSectionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PageSection'], meta: { name: 'PageSection' } }
+    /**
+     * Find zero or one PageSection that matches the filter.
+     * @param {PageSectionFindUniqueArgs} args - Arguments to find a PageSection
+     * @example
+     * // Get one PageSection
+     * const pageSection = await prisma.pageSection.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PageSectionFindUniqueArgs>(args: SelectSubset<T, PageSectionFindUniqueArgs<ExtArgs>>): Prisma__PageSectionClient<$Result.GetResult<Prisma.$PageSectionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PageSection that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PageSectionFindUniqueOrThrowArgs} args - Arguments to find a PageSection
+     * @example
+     * // Get one PageSection
+     * const pageSection = await prisma.pageSection.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PageSectionFindUniqueOrThrowArgs>(args: SelectSubset<T, PageSectionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PageSectionClient<$Result.GetResult<Prisma.$PageSectionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PageSection that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionFindFirstArgs} args - Arguments to find a PageSection
+     * @example
+     * // Get one PageSection
+     * const pageSection = await prisma.pageSection.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PageSectionFindFirstArgs>(args?: SelectSubset<T, PageSectionFindFirstArgs<ExtArgs>>): Prisma__PageSectionClient<$Result.GetResult<Prisma.$PageSectionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PageSection that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionFindFirstOrThrowArgs} args - Arguments to find a PageSection
+     * @example
+     * // Get one PageSection
+     * const pageSection = await prisma.pageSection.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PageSectionFindFirstOrThrowArgs>(args?: SelectSubset<T, PageSectionFindFirstOrThrowArgs<ExtArgs>>): Prisma__PageSectionClient<$Result.GetResult<Prisma.$PageSectionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PageSections that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PageSections
+     * const pageSections = await prisma.pageSection.findMany()
+     * 
+     * // Get first 10 PageSections
+     * const pageSections = await prisma.pageSection.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const pageSectionWithIdOnly = await prisma.pageSection.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PageSectionFindManyArgs>(args?: SelectSubset<T, PageSectionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PageSectionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PageSection.
+     * @param {PageSectionCreateArgs} args - Arguments to create a PageSection.
+     * @example
+     * // Create one PageSection
+     * const PageSection = await prisma.pageSection.create({
+     *   data: {
+     *     // ... data to create a PageSection
+     *   }
+     * })
+     * 
+     */
+    create<T extends PageSectionCreateArgs>(args: SelectSubset<T, PageSectionCreateArgs<ExtArgs>>): Prisma__PageSectionClient<$Result.GetResult<Prisma.$PageSectionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PageSections.
+     * @param {PageSectionCreateManyArgs} args - Arguments to create many PageSections.
+     * @example
+     * // Create many PageSections
+     * const pageSection = await prisma.pageSection.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PageSectionCreateManyArgs>(args?: SelectSubset<T, PageSectionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PageSections and returns the data saved in the database.
+     * @param {PageSectionCreateManyAndReturnArgs} args - Arguments to create many PageSections.
+     * @example
+     * // Create many PageSections
+     * const pageSection = await prisma.pageSection.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PageSections and only return the `id`
+     * const pageSectionWithIdOnly = await prisma.pageSection.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PageSectionCreateManyAndReturnArgs>(args?: SelectSubset<T, PageSectionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PageSectionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PageSection.
+     * @param {PageSectionDeleteArgs} args - Arguments to delete one PageSection.
+     * @example
+     * // Delete one PageSection
+     * const PageSection = await prisma.pageSection.delete({
+     *   where: {
+     *     // ... filter to delete one PageSection
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PageSectionDeleteArgs>(args: SelectSubset<T, PageSectionDeleteArgs<ExtArgs>>): Prisma__PageSectionClient<$Result.GetResult<Prisma.$PageSectionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PageSection.
+     * @param {PageSectionUpdateArgs} args - Arguments to update one PageSection.
+     * @example
+     * // Update one PageSection
+     * const pageSection = await prisma.pageSection.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PageSectionUpdateArgs>(args: SelectSubset<T, PageSectionUpdateArgs<ExtArgs>>): Prisma__PageSectionClient<$Result.GetResult<Prisma.$PageSectionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PageSections.
+     * @param {PageSectionDeleteManyArgs} args - Arguments to filter PageSections to delete.
+     * @example
+     * // Delete a few PageSections
+     * const { count } = await prisma.pageSection.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PageSectionDeleteManyArgs>(args?: SelectSubset<T, PageSectionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PageSections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PageSections
+     * const pageSection = await prisma.pageSection.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PageSectionUpdateManyArgs>(args: SelectSubset<T, PageSectionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PageSection.
+     * @param {PageSectionUpsertArgs} args - Arguments to update or create a PageSection.
+     * @example
+     * // Update or create a PageSection
+     * const pageSection = await prisma.pageSection.upsert({
+     *   create: {
+     *     // ... data to create a PageSection
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PageSection we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PageSectionUpsertArgs>(args: SelectSubset<T, PageSectionUpsertArgs<ExtArgs>>): Prisma__PageSectionClient<$Result.GetResult<Prisma.$PageSectionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PageSections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionCountArgs} args - Arguments to filter PageSections to count.
+     * @example
+     * // Count the number of PageSections
+     * const count = await prisma.pageSection.count({
+     *   where: {
+     *     // ... the filter for the PageSections we want to count
+     *   }
+     * })
+    **/
+    count<T extends PageSectionCountArgs>(
+      args?: Subset<T, PageSectionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PageSectionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PageSection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PageSectionAggregateArgs>(args: Subset<T, PageSectionAggregateArgs>): Prisma.PrismaPromise<GetPageSectionAggregateType<T>>
+
+    /**
+     * Group by PageSection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PageSectionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PageSectionGroupByArgs['orderBy'] }
+        : { orderBy?: PageSectionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PageSectionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPageSectionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PageSection model
+   */
+  readonly fields: PageSectionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PageSection.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PageSectionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    page<T extends PageDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PageDefaultArgs<ExtArgs>>): Prisma__PageClient<$Result.GetResult<Prisma.$PagePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    versions<T extends PageSection$versionsArgs<ExtArgs> = {}>(args?: Subset<T, PageSection$versionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PageSectionVersionPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PageSection model
+   */ 
+  interface PageSectionFieldRefs {
+    readonly id: FieldRef<"PageSection", 'String'>
+    readonly pageId: FieldRef<"PageSection", 'String'>
+    readonly key: FieldRef<"PageSection", 'String'>
+    readonly type: FieldRef<"PageSection", 'String'>
+    readonly title: FieldRef<"PageSection", 'String'>
+    readonly description: FieldRef<"PageSection", 'String'>
+    readonly isVisible: FieldRef<"PageSection", 'Boolean'>
+    readonly sortOrder: FieldRef<"PageSection", 'Int'>
+    readonly startsAt: FieldRef<"PageSection", 'DateTime'>
+    readonly endsAt: FieldRef<"PageSection", 'DateTime'>
+    readonly draftData: FieldRef<"PageSection", 'Json'>
+    readonly publishedData: FieldRef<"PageSection", 'Json'>
+    readonly updatedBy: FieldRef<"PageSection", 'String'>
+    readonly createdAt: FieldRef<"PageSection", 'DateTime'>
+    readonly updatedAt: FieldRef<"PageSection", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PageSection findUnique
+   */
+  export type PageSectionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSection
+     */
+    select?: PageSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionInclude<ExtArgs> | null
+    /**
+     * Filter, which PageSection to fetch.
+     */
+    where: PageSectionWhereUniqueInput
+  }
+
+  /**
+   * PageSection findUniqueOrThrow
+   */
+  export type PageSectionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSection
+     */
+    select?: PageSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionInclude<ExtArgs> | null
+    /**
+     * Filter, which PageSection to fetch.
+     */
+    where: PageSectionWhereUniqueInput
+  }
+
+  /**
+   * PageSection findFirst
+   */
+  export type PageSectionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSection
+     */
+    select?: PageSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionInclude<ExtArgs> | null
+    /**
+     * Filter, which PageSection to fetch.
+     */
+    where?: PageSectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PageSections to fetch.
+     */
+    orderBy?: PageSectionOrderByWithRelationInput | PageSectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PageSections.
+     */
+    cursor?: PageSectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PageSections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PageSections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PageSections.
+     */
+    distinct?: PageSectionScalarFieldEnum | PageSectionScalarFieldEnum[]
+  }
+
+  /**
+   * PageSection findFirstOrThrow
+   */
+  export type PageSectionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSection
+     */
+    select?: PageSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionInclude<ExtArgs> | null
+    /**
+     * Filter, which PageSection to fetch.
+     */
+    where?: PageSectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PageSections to fetch.
+     */
+    orderBy?: PageSectionOrderByWithRelationInput | PageSectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PageSections.
+     */
+    cursor?: PageSectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PageSections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PageSections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PageSections.
+     */
+    distinct?: PageSectionScalarFieldEnum | PageSectionScalarFieldEnum[]
+  }
+
+  /**
+   * PageSection findMany
+   */
+  export type PageSectionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSection
+     */
+    select?: PageSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionInclude<ExtArgs> | null
+    /**
+     * Filter, which PageSections to fetch.
+     */
+    where?: PageSectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PageSections to fetch.
+     */
+    orderBy?: PageSectionOrderByWithRelationInput | PageSectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PageSections.
+     */
+    cursor?: PageSectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PageSections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PageSections.
+     */
+    skip?: number
+    distinct?: PageSectionScalarFieldEnum | PageSectionScalarFieldEnum[]
+  }
+
+  /**
+   * PageSection create
+   */
+  export type PageSectionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSection
+     */
+    select?: PageSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PageSection.
+     */
+    data: XOR<PageSectionCreateInput, PageSectionUncheckedCreateInput>
+  }
+
+  /**
+   * PageSection createMany
+   */
+  export type PageSectionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PageSections.
+     */
+    data: PageSectionCreateManyInput | PageSectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PageSection createManyAndReturn
+   */
+  export type PageSectionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSection
+     */
+    select?: PageSectionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PageSections.
+     */
+    data: PageSectionCreateManyInput | PageSectionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PageSection update
+   */
+  export type PageSectionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSection
+     */
+    select?: PageSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PageSection.
+     */
+    data: XOR<PageSectionUpdateInput, PageSectionUncheckedUpdateInput>
+    /**
+     * Choose, which PageSection to update.
+     */
+    where: PageSectionWhereUniqueInput
+  }
+
+  /**
+   * PageSection updateMany
+   */
+  export type PageSectionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PageSections.
+     */
+    data: XOR<PageSectionUpdateManyMutationInput, PageSectionUncheckedUpdateManyInput>
+    /**
+     * Filter which PageSections to update
+     */
+    where?: PageSectionWhereInput
+  }
+
+  /**
+   * PageSection upsert
+   */
+  export type PageSectionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSection
+     */
+    select?: PageSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PageSection to update in case it exists.
+     */
+    where: PageSectionWhereUniqueInput
+    /**
+     * In case the PageSection found by the `where` argument doesn't exist, create a new PageSection with this data.
+     */
+    create: XOR<PageSectionCreateInput, PageSectionUncheckedCreateInput>
+    /**
+     * In case the PageSection was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PageSectionUpdateInput, PageSectionUncheckedUpdateInput>
+  }
+
+  /**
+   * PageSection delete
+   */
+  export type PageSectionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSection
+     */
+    select?: PageSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionInclude<ExtArgs> | null
+    /**
+     * Filter which PageSection to delete.
+     */
+    where: PageSectionWhereUniqueInput
+  }
+
+  /**
+   * PageSection deleteMany
+   */
+  export type PageSectionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PageSections to delete
+     */
+    where?: PageSectionWhereInput
+  }
+
+  /**
+   * PageSection.versions
+   */
+  export type PageSection$versionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionVersion
+     */
+    select?: PageSectionVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionVersionInclude<ExtArgs> | null
+    where?: PageSectionVersionWhereInput
+    orderBy?: PageSectionVersionOrderByWithRelationInput | PageSectionVersionOrderByWithRelationInput[]
+    cursor?: PageSectionVersionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PageSectionVersionScalarFieldEnum | PageSectionVersionScalarFieldEnum[]
+  }
+
+  /**
+   * PageSection without action
+   */
+  export type PageSectionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSection
+     */
+    select?: PageSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PageSectionVersion
+   */
+
+  export type AggregatePageSectionVersion = {
+    _count: PageSectionVersionCountAggregateOutputType | null
+    _min: PageSectionVersionMinAggregateOutputType | null
+    _max: PageSectionVersionMaxAggregateOutputType | null
+  }
+
+  export type PageSectionVersionMinAggregateOutputType = {
+    id: string | null
+    sectionId: string | null
+    createdBy: string | null
+    createdAt: Date | null
+  }
+
+  export type PageSectionVersionMaxAggregateOutputType = {
+    id: string | null
+    sectionId: string | null
+    createdBy: string | null
+    createdAt: Date | null
+  }
+
+  export type PageSectionVersionCountAggregateOutputType = {
+    id: number
+    sectionId: number
+    data: number
+    createdBy: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type PageSectionVersionMinAggregateInputType = {
+    id?: true
+    sectionId?: true
+    createdBy?: true
+    createdAt?: true
+  }
+
+  export type PageSectionVersionMaxAggregateInputType = {
+    id?: true
+    sectionId?: true
+    createdBy?: true
+    createdAt?: true
+  }
+
+  export type PageSectionVersionCountAggregateInputType = {
+    id?: true
+    sectionId?: true
+    data?: true
+    createdBy?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type PageSectionVersionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PageSectionVersion to aggregate.
+     */
+    where?: PageSectionVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PageSectionVersions to fetch.
+     */
+    orderBy?: PageSectionVersionOrderByWithRelationInput | PageSectionVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PageSectionVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PageSectionVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PageSectionVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PageSectionVersions
+    **/
+    _count?: true | PageSectionVersionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PageSectionVersionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PageSectionVersionMaxAggregateInputType
+  }
+
+  export type GetPageSectionVersionAggregateType<T extends PageSectionVersionAggregateArgs> = {
+        [P in keyof T & keyof AggregatePageSectionVersion]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePageSectionVersion[P]>
+      : GetScalarType<T[P], AggregatePageSectionVersion[P]>
+  }
+
+
+
+
+  export type PageSectionVersionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PageSectionVersionWhereInput
+    orderBy?: PageSectionVersionOrderByWithAggregationInput | PageSectionVersionOrderByWithAggregationInput[]
+    by: PageSectionVersionScalarFieldEnum[] | PageSectionVersionScalarFieldEnum
+    having?: PageSectionVersionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PageSectionVersionCountAggregateInputType | true
+    _min?: PageSectionVersionMinAggregateInputType
+    _max?: PageSectionVersionMaxAggregateInputType
+  }
+
+  export type PageSectionVersionGroupByOutputType = {
+    id: string
+    sectionId: string
+    data: JsonValue
+    createdBy: string | null
+    createdAt: Date
+    _count: PageSectionVersionCountAggregateOutputType | null
+    _min: PageSectionVersionMinAggregateOutputType | null
+    _max: PageSectionVersionMaxAggregateOutputType | null
+  }
+
+  type GetPageSectionVersionGroupByPayload<T extends PageSectionVersionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PageSectionVersionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PageSectionVersionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PageSectionVersionGroupByOutputType[P]>
+            : GetScalarType<T[P], PageSectionVersionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PageSectionVersionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sectionId?: boolean
+    data?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    section?: boolean | PageSectionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pageSectionVersion"]>
+
+  export type PageSectionVersionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sectionId?: boolean
+    data?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    section?: boolean | PageSectionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pageSectionVersion"]>
+
+  export type PageSectionVersionSelectScalar = {
+    id?: boolean
+    sectionId?: boolean
+    data?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+  }
+
+  export type PageSectionVersionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    section?: boolean | PageSectionDefaultArgs<ExtArgs>
+  }
+  export type PageSectionVersionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    section?: boolean | PageSectionDefaultArgs<ExtArgs>
+  }
+
+  export type $PageSectionVersionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PageSectionVersion"
+    objects: {
+      section: Prisma.$PageSectionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      sectionId: string
+      data: Prisma.JsonValue
+      createdBy: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["pageSectionVersion"]>
+    composites: {}
+  }
+
+  type PageSectionVersionGetPayload<S extends boolean | null | undefined | PageSectionVersionDefaultArgs> = $Result.GetResult<Prisma.$PageSectionVersionPayload, S>
+
+  type PageSectionVersionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PageSectionVersionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PageSectionVersionCountAggregateInputType | true
+    }
+
+  export interface PageSectionVersionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PageSectionVersion'], meta: { name: 'PageSectionVersion' } }
+    /**
+     * Find zero or one PageSectionVersion that matches the filter.
+     * @param {PageSectionVersionFindUniqueArgs} args - Arguments to find a PageSectionVersion
+     * @example
+     * // Get one PageSectionVersion
+     * const pageSectionVersion = await prisma.pageSectionVersion.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PageSectionVersionFindUniqueArgs>(args: SelectSubset<T, PageSectionVersionFindUniqueArgs<ExtArgs>>): Prisma__PageSectionVersionClient<$Result.GetResult<Prisma.$PageSectionVersionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PageSectionVersion that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PageSectionVersionFindUniqueOrThrowArgs} args - Arguments to find a PageSectionVersion
+     * @example
+     * // Get one PageSectionVersion
+     * const pageSectionVersion = await prisma.pageSectionVersion.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PageSectionVersionFindUniqueOrThrowArgs>(args: SelectSubset<T, PageSectionVersionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PageSectionVersionClient<$Result.GetResult<Prisma.$PageSectionVersionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PageSectionVersion that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionVersionFindFirstArgs} args - Arguments to find a PageSectionVersion
+     * @example
+     * // Get one PageSectionVersion
+     * const pageSectionVersion = await prisma.pageSectionVersion.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PageSectionVersionFindFirstArgs>(args?: SelectSubset<T, PageSectionVersionFindFirstArgs<ExtArgs>>): Prisma__PageSectionVersionClient<$Result.GetResult<Prisma.$PageSectionVersionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PageSectionVersion that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionVersionFindFirstOrThrowArgs} args - Arguments to find a PageSectionVersion
+     * @example
+     * // Get one PageSectionVersion
+     * const pageSectionVersion = await prisma.pageSectionVersion.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PageSectionVersionFindFirstOrThrowArgs>(args?: SelectSubset<T, PageSectionVersionFindFirstOrThrowArgs<ExtArgs>>): Prisma__PageSectionVersionClient<$Result.GetResult<Prisma.$PageSectionVersionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PageSectionVersions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionVersionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PageSectionVersions
+     * const pageSectionVersions = await prisma.pageSectionVersion.findMany()
+     * 
+     * // Get first 10 PageSectionVersions
+     * const pageSectionVersions = await prisma.pageSectionVersion.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const pageSectionVersionWithIdOnly = await prisma.pageSectionVersion.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PageSectionVersionFindManyArgs>(args?: SelectSubset<T, PageSectionVersionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PageSectionVersionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PageSectionVersion.
+     * @param {PageSectionVersionCreateArgs} args - Arguments to create a PageSectionVersion.
+     * @example
+     * // Create one PageSectionVersion
+     * const PageSectionVersion = await prisma.pageSectionVersion.create({
+     *   data: {
+     *     // ... data to create a PageSectionVersion
+     *   }
+     * })
+     * 
+     */
+    create<T extends PageSectionVersionCreateArgs>(args: SelectSubset<T, PageSectionVersionCreateArgs<ExtArgs>>): Prisma__PageSectionVersionClient<$Result.GetResult<Prisma.$PageSectionVersionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PageSectionVersions.
+     * @param {PageSectionVersionCreateManyArgs} args - Arguments to create many PageSectionVersions.
+     * @example
+     * // Create many PageSectionVersions
+     * const pageSectionVersion = await prisma.pageSectionVersion.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PageSectionVersionCreateManyArgs>(args?: SelectSubset<T, PageSectionVersionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PageSectionVersions and returns the data saved in the database.
+     * @param {PageSectionVersionCreateManyAndReturnArgs} args - Arguments to create many PageSectionVersions.
+     * @example
+     * // Create many PageSectionVersions
+     * const pageSectionVersion = await prisma.pageSectionVersion.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PageSectionVersions and only return the `id`
+     * const pageSectionVersionWithIdOnly = await prisma.pageSectionVersion.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PageSectionVersionCreateManyAndReturnArgs>(args?: SelectSubset<T, PageSectionVersionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PageSectionVersionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PageSectionVersion.
+     * @param {PageSectionVersionDeleteArgs} args - Arguments to delete one PageSectionVersion.
+     * @example
+     * // Delete one PageSectionVersion
+     * const PageSectionVersion = await prisma.pageSectionVersion.delete({
+     *   where: {
+     *     // ... filter to delete one PageSectionVersion
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PageSectionVersionDeleteArgs>(args: SelectSubset<T, PageSectionVersionDeleteArgs<ExtArgs>>): Prisma__PageSectionVersionClient<$Result.GetResult<Prisma.$PageSectionVersionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PageSectionVersion.
+     * @param {PageSectionVersionUpdateArgs} args - Arguments to update one PageSectionVersion.
+     * @example
+     * // Update one PageSectionVersion
+     * const pageSectionVersion = await prisma.pageSectionVersion.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PageSectionVersionUpdateArgs>(args: SelectSubset<T, PageSectionVersionUpdateArgs<ExtArgs>>): Prisma__PageSectionVersionClient<$Result.GetResult<Prisma.$PageSectionVersionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PageSectionVersions.
+     * @param {PageSectionVersionDeleteManyArgs} args - Arguments to filter PageSectionVersions to delete.
+     * @example
+     * // Delete a few PageSectionVersions
+     * const { count } = await prisma.pageSectionVersion.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PageSectionVersionDeleteManyArgs>(args?: SelectSubset<T, PageSectionVersionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PageSectionVersions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionVersionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PageSectionVersions
+     * const pageSectionVersion = await prisma.pageSectionVersion.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PageSectionVersionUpdateManyArgs>(args: SelectSubset<T, PageSectionVersionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PageSectionVersion.
+     * @param {PageSectionVersionUpsertArgs} args - Arguments to update or create a PageSectionVersion.
+     * @example
+     * // Update or create a PageSectionVersion
+     * const pageSectionVersion = await prisma.pageSectionVersion.upsert({
+     *   create: {
+     *     // ... data to create a PageSectionVersion
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PageSectionVersion we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PageSectionVersionUpsertArgs>(args: SelectSubset<T, PageSectionVersionUpsertArgs<ExtArgs>>): Prisma__PageSectionVersionClient<$Result.GetResult<Prisma.$PageSectionVersionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PageSectionVersions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionVersionCountArgs} args - Arguments to filter PageSectionVersions to count.
+     * @example
+     * // Count the number of PageSectionVersions
+     * const count = await prisma.pageSectionVersion.count({
+     *   where: {
+     *     // ... the filter for the PageSectionVersions we want to count
+     *   }
+     * })
+    **/
+    count<T extends PageSectionVersionCountArgs>(
+      args?: Subset<T, PageSectionVersionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PageSectionVersionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PageSectionVersion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionVersionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PageSectionVersionAggregateArgs>(args: Subset<T, PageSectionVersionAggregateArgs>): Prisma.PrismaPromise<GetPageSectionVersionAggregateType<T>>
+
+    /**
+     * Group by PageSectionVersion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PageSectionVersionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PageSectionVersionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PageSectionVersionGroupByArgs['orderBy'] }
+        : { orderBy?: PageSectionVersionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PageSectionVersionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPageSectionVersionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PageSectionVersion model
+   */
+  readonly fields: PageSectionVersionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PageSectionVersion.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PageSectionVersionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    section<T extends PageSectionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PageSectionDefaultArgs<ExtArgs>>): Prisma__PageSectionClient<$Result.GetResult<Prisma.$PageSectionPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PageSectionVersion model
+   */ 
+  interface PageSectionVersionFieldRefs {
+    readonly id: FieldRef<"PageSectionVersion", 'String'>
+    readonly sectionId: FieldRef<"PageSectionVersion", 'String'>
+    readonly data: FieldRef<"PageSectionVersion", 'Json'>
+    readonly createdBy: FieldRef<"PageSectionVersion", 'String'>
+    readonly createdAt: FieldRef<"PageSectionVersion", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PageSectionVersion findUnique
+   */
+  export type PageSectionVersionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionVersion
+     */
+    select?: PageSectionVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which PageSectionVersion to fetch.
+     */
+    where: PageSectionVersionWhereUniqueInput
+  }
+
+  /**
+   * PageSectionVersion findUniqueOrThrow
+   */
+  export type PageSectionVersionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionVersion
+     */
+    select?: PageSectionVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which PageSectionVersion to fetch.
+     */
+    where: PageSectionVersionWhereUniqueInput
+  }
+
+  /**
+   * PageSectionVersion findFirst
+   */
+  export type PageSectionVersionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionVersion
+     */
+    select?: PageSectionVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which PageSectionVersion to fetch.
+     */
+    where?: PageSectionVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PageSectionVersions to fetch.
+     */
+    orderBy?: PageSectionVersionOrderByWithRelationInput | PageSectionVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PageSectionVersions.
+     */
+    cursor?: PageSectionVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PageSectionVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PageSectionVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PageSectionVersions.
+     */
+    distinct?: PageSectionVersionScalarFieldEnum | PageSectionVersionScalarFieldEnum[]
+  }
+
+  /**
+   * PageSectionVersion findFirstOrThrow
+   */
+  export type PageSectionVersionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionVersion
+     */
+    select?: PageSectionVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which PageSectionVersion to fetch.
+     */
+    where?: PageSectionVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PageSectionVersions to fetch.
+     */
+    orderBy?: PageSectionVersionOrderByWithRelationInput | PageSectionVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PageSectionVersions.
+     */
+    cursor?: PageSectionVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PageSectionVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PageSectionVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PageSectionVersions.
+     */
+    distinct?: PageSectionVersionScalarFieldEnum | PageSectionVersionScalarFieldEnum[]
+  }
+
+  /**
+   * PageSectionVersion findMany
+   */
+  export type PageSectionVersionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionVersion
+     */
+    select?: PageSectionVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which PageSectionVersions to fetch.
+     */
+    where?: PageSectionVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PageSectionVersions to fetch.
+     */
+    orderBy?: PageSectionVersionOrderByWithRelationInput | PageSectionVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PageSectionVersions.
+     */
+    cursor?: PageSectionVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PageSectionVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PageSectionVersions.
+     */
+    skip?: number
+    distinct?: PageSectionVersionScalarFieldEnum | PageSectionVersionScalarFieldEnum[]
+  }
+
+  /**
+   * PageSectionVersion create
+   */
+  export type PageSectionVersionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionVersion
+     */
+    select?: PageSectionVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionVersionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PageSectionVersion.
+     */
+    data: XOR<PageSectionVersionCreateInput, PageSectionVersionUncheckedCreateInput>
+  }
+
+  /**
+   * PageSectionVersion createMany
+   */
+  export type PageSectionVersionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PageSectionVersions.
+     */
+    data: PageSectionVersionCreateManyInput | PageSectionVersionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PageSectionVersion createManyAndReturn
+   */
+  export type PageSectionVersionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionVersion
+     */
+    select?: PageSectionVersionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PageSectionVersions.
+     */
+    data: PageSectionVersionCreateManyInput | PageSectionVersionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionVersionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PageSectionVersion update
+   */
+  export type PageSectionVersionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionVersion
+     */
+    select?: PageSectionVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionVersionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PageSectionVersion.
+     */
+    data: XOR<PageSectionVersionUpdateInput, PageSectionVersionUncheckedUpdateInput>
+    /**
+     * Choose, which PageSectionVersion to update.
+     */
+    where: PageSectionVersionWhereUniqueInput
+  }
+
+  /**
+   * PageSectionVersion updateMany
+   */
+  export type PageSectionVersionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PageSectionVersions.
+     */
+    data: XOR<PageSectionVersionUpdateManyMutationInput, PageSectionVersionUncheckedUpdateManyInput>
+    /**
+     * Filter which PageSectionVersions to update
+     */
+    where?: PageSectionVersionWhereInput
+  }
+
+  /**
+   * PageSectionVersion upsert
+   */
+  export type PageSectionVersionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionVersion
+     */
+    select?: PageSectionVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionVersionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PageSectionVersion to update in case it exists.
+     */
+    where: PageSectionVersionWhereUniqueInput
+    /**
+     * In case the PageSectionVersion found by the `where` argument doesn't exist, create a new PageSectionVersion with this data.
+     */
+    create: XOR<PageSectionVersionCreateInput, PageSectionVersionUncheckedCreateInput>
+    /**
+     * In case the PageSectionVersion was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PageSectionVersionUpdateInput, PageSectionVersionUncheckedUpdateInput>
+  }
+
+  /**
+   * PageSectionVersion delete
+   */
+  export type PageSectionVersionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionVersion
+     */
+    select?: PageSectionVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionVersionInclude<ExtArgs> | null
+    /**
+     * Filter which PageSectionVersion to delete.
+     */
+    where: PageSectionVersionWhereUniqueInput
+  }
+
+  /**
+   * PageSectionVersion deleteMany
+   */
+  export type PageSectionVersionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PageSectionVersions to delete
+     */
+    where?: PageSectionVersionWhereInput
+  }
+
+  /**
+   * PageSectionVersion without action
+   */
+  export type PageSectionVersionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PageSectionVersion
+     */
+    select?: PageSectionVersionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageSectionVersionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SiteSettings
+   */
+
+  export type AggregateSiteSettings = {
+    _count: SiteSettingsCountAggregateOutputType | null
+    _avg: SiteSettingsAvgAggregateOutputType | null
+    _sum: SiteSettingsSumAggregateOutputType | null
+    _min: SiteSettingsMinAggregateOutputType | null
+    _max: SiteSettingsMaxAggregateOutputType | null
+  }
+
+  export type SiteSettingsAvgAggregateOutputType = {
+    freeDeliveryLimit: number | null
+    codFee: number | null
+    prepaidDiscountPercent: number | null
+    commissionReturnDays: number | null
+  }
+
+  export type SiteSettingsSumAggregateOutputType = {
+    freeDeliveryLimit: number | null
+    codFee: number | null
+    prepaidDiscountPercent: number | null
+    commissionReturnDays: number | null
+  }
+
+  export type SiteSettingsMinAggregateOutputType = {
+    id: string | null
+    brandName: string | null
+    logo: string | null
+    favicon: string | null
+    supportEmail: string | null
+    helplinePhone: string | null
+    whatsapp: string | null
+    supportHours: string | null
+    address: string | null
+    welcomeCouponCode: string | null
+    freeDeliveryLimit: number | null
+    codFee: number | null
+    prepaidDiscountPercent: number | null
+    commissionReturnDays: number | null
+    updatedAt: Date | null
+  }
+
+  export type SiteSettingsMaxAggregateOutputType = {
+    id: string | null
+    brandName: string | null
+    logo: string | null
+    favicon: string | null
+    supportEmail: string | null
+    helplinePhone: string | null
+    whatsapp: string | null
+    supportHours: string | null
+    address: string | null
+    welcomeCouponCode: string | null
+    freeDeliveryLimit: number | null
+    codFee: number | null
+    prepaidDiscountPercent: number | null
+    commissionReturnDays: number | null
+    updatedAt: Date | null
+  }
+
+  export type SiteSettingsCountAggregateOutputType = {
+    id: number
+    brandName: number
+    logo: number
+    favicon: number
+    supportEmail: number
+    helplinePhone: number
+    whatsapp: number
+    supportHours: number
+    address: number
+    socialLinks: number
+    announcementMessages: number
+    welcomeCouponCode: number
+    freeDeliveryLimit: number
+    codFee: number
+    prepaidDiscountPercent: number
+    commissionReturnDays: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SiteSettingsAvgAggregateInputType = {
+    freeDeliveryLimit?: true
+    codFee?: true
+    prepaidDiscountPercent?: true
+    commissionReturnDays?: true
+  }
+
+  export type SiteSettingsSumAggregateInputType = {
+    freeDeliveryLimit?: true
+    codFee?: true
+    prepaidDiscountPercent?: true
+    commissionReturnDays?: true
+  }
+
+  export type SiteSettingsMinAggregateInputType = {
+    id?: true
+    brandName?: true
+    logo?: true
+    favicon?: true
+    supportEmail?: true
+    helplinePhone?: true
+    whatsapp?: true
+    supportHours?: true
+    address?: true
+    welcomeCouponCode?: true
+    freeDeliveryLimit?: true
+    codFee?: true
+    prepaidDiscountPercent?: true
+    commissionReturnDays?: true
+    updatedAt?: true
+  }
+
+  export type SiteSettingsMaxAggregateInputType = {
+    id?: true
+    brandName?: true
+    logo?: true
+    favicon?: true
+    supportEmail?: true
+    helplinePhone?: true
+    whatsapp?: true
+    supportHours?: true
+    address?: true
+    welcomeCouponCode?: true
+    freeDeliveryLimit?: true
+    codFee?: true
+    prepaidDiscountPercent?: true
+    commissionReturnDays?: true
+    updatedAt?: true
+  }
+
+  export type SiteSettingsCountAggregateInputType = {
+    id?: true
+    brandName?: true
+    logo?: true
+    favicon?: true
+    supportEmail?: true
+    helplinePhone?: true
+    whatsapp?: true
+    supportHours?: true
+    address?: true
+    socialLinks?: true
+    announcementMessages?: true
+    welcomeCouponCode?: true
+    freeDeliveryLimit?: true
+    codFee?: true
+    prepaidDiscountPercent?: true
+    commissionReturnDays?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SiteSettingsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SiteSettings to aggregate.
+     */
+    where?: SiteSettingsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SiteSettings to fetch.
+     */
+    orderBy?: SiteSettingsOrderByWithRelationInput | SiteSettingsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SiteSettingsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SiteSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SiteSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SiteSettings
+    **/
+    _count?: true | SiteSettingsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SiteSettingsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SiteSettingsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SiteSettingsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SiteSettingsMaxAggregateInputType
+  }
+
+  export type GetSiteSettingsAggregateType<T extends SiteSettingsAggregateArgs> = {
+        [P in keyof T & keyof AggregateSiteSettings]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSiteSettings[P]>
+      : GetScalarType<T[P], AggregateSiteSettings[P]>
+  }
+
+
+
+
+  export type SiteSettingsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SiteSettingsWhereInput
+    orderBy?: SiteSettingsOrderByWithAggregationInput | SiteSettingsOrderByWithAggregationInput[]
+    by: SiteSettingsScalarFieldEnum[] | SiteSettingsScalarFieldEnum
+    having?: SiteSettingsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SiteSettingsCountAggregateInputType | true
+    _avg?: SiteSettingsAvgAggregateInputType
+    _sum?: SiteSettingsSumAggregateInputType
+    _min?: SiteSettingsMinAggregateInputType
+    _max?: SiteSettingsMaxAggregateInputType
+  }
+
+  export type SiteSettingsGroupByOutputType = {
+    id: string
+    brandName: string
+    logo: string
+    favicon: string
+    supportEmail: string
+    helplinePhone: string
+    whatsapp: string
+    supportHours: string
+    address: string
+    socialLinks: JsonValue
+    announcementMessages: JsonValue
+    welcomeCouponCode: string
+    freeDeliveryLimit: number
+    codFee: number
+    prepaidDiscountPercent: number
+    commissionReturnDays: number
+    updatedAt: Date
+    _count: SiteSettingsCountAggregateOutputType | null
+    _avg: SiteSettingsAvgAggregateOutputType | null
+    _sum: SiteSettingsSumAggregateOutputType | null
+    _min: SiteSettingsMinAggregateOutputType | null
+    _max: SiteSettingsMaxAggregateOutputType | null
+  }
+
+  type GetSiteSettingsGroupByPayload<T extends SiteSettingsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SiteSettingsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SiteSettingsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SiteSettingsGroupByOutputType[P]>
+            : GetScalarType<T[P], SiteSettingsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SiteSettingsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    brandName?: boolean
+    logo?: boolean
+    favicon?: boolean
+    supportEmail?: boolean
+    helplinePhone?: boolean
+    whatsapp?: boolean
+    supportHours?: boolean
+    address?: boolean
+    socialLinks?: boolean
+    announcementMessages?: boolean
+    welcomeCouponCode?: boolean
+    freeDeliveryLimit?: boolean
+    codFee?: boolean
+    prepaidDiscountPercent?: boolean
+    commissionReturnDays?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["siteSettings"]>
+
+  export type SiteSettingsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    brandName?: boolean
+    logo?: boolean
+    favicon?: boolean
+    supportEmail?: boolean
+    helplinePhone?: boolean
+    whatsapp?: boolean
+    supportHours?: boolean
+    address?: boolean
+    socialLinks?: boolean
+    announcementMessages?: boolean
+    welcomeCouponCode?: boolean
+    freeDeliveryLimit?: boolean
+    codFee?: boolean
+    prepaidDiscountPercent?: boolean
+    commissionReturnDays?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["siteSettings"]>
+
+  export type SiteSettingsSelectScalar = {
+    id?: boolean
+    brandName?: boolean
+    logo?: boolean
+    favicon?: boolean
+    supportEmail?: boolean
+    helplinePhone?: boolean
+    whatsapp?: boolean
+    supportHours?: boolean
+    address?: boolean
+    socialLinks?: boolean
+    announcementMessages?: boolean
+    welcomeCouponCode?: boolean
+    freeDeliveryLimit?: boolean
+    codFee?: boolean
+    prepaidDiscountPercent?: boolean
+    commissionReturnDays?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $SiteSettingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SiteSettings"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      brandName: string
+      logo: string
+      favicon: string
+      supportEmail: string
+      helplinePhone: string
+      whatsapp: string
+      supportHours: string
+      address: string
+      socialLinks: Prisma.JsonValue
+      announcementMessages: Prisma.JsonValue
+      welcomeCouponCode: string
+      freeDeliveryLimit: number
+      codFee: number
+      prepaidDiscountPercent: number
+      commissionReturnDays: number
+      updatedAt: Date
+    }, ExtArgs["result"]["siteSettings"]>
+    composites: {}
+  }
+
+  type SiteSettingsGetPayload<S extends boolean | null | undefined | SiteSettingsDefaultArgs> = $Result.GetResult<Prisma.$SiteSettingsPayload, S>
+
+  type SiteSettingsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SiteSettingsFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SiteSettingsCountAggregateInputType | true
+    }
+
+  export interface SiteSettingsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SiteSettings'], meta: { name: 'SiteSettings' } }
+    /**
+     * Find zero or one SiteSettings that matches the filter.
+     * @param {SiteSettingsFindUniqueArgs} args - Arguments to find a SiteSettings
+     * @example
+     * // Get one SiteSettings
+     * const siteSettings = await prisma.siteSettings.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SiteSettingsFindUniqueArgs>(args: SelectSubset<T, SiteSettingsFindUniqueArgs<ExtArgs>>): Prisma__SiteSettingsClient<$Result.GetResult<Prisma.$SiteSettingsPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SiteSettings that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SiteSettingsFindUniqueOrThrowArgs} args - Arguments to find a SiteSettings
+     * @example
+     * // Get one SiteSettings
+     * const siteSettings = await prisma.siteSettings.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SiteSettingsFindUniqueOrThrowArgs>(args: SelectSubset<T, SiteSettingsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SiteSettingsClient<$Result.GetResult<Prisma.$SiteSettingsPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SiteSettings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SiteSettingsFindFirstArgs} args - Arguments to find a SiteSettings
+     * @example
+     * // Get one SiteSettings
+     * const siteSettings = await prisma.siteSettings.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SiteSettingsFindFirstArgs>(args?: SelectSubset<T, SiteSettingsFindFirstArgs<ExtArgs>>): Prisma__SiteSettingsClient<$Result.GetResult<Prisma.$SiteSettingsPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SiteSettings that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SiteSettingsFindFirstOrThrowArgs} args - Arguments to find a SiteSettings
+     * @example
+     * // Get one SiteSettings
+     * const siteSettings = await prisma.siteSettings.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SiteSettingsFindFirstOrThrowArgs>(args?: SelectSubset<T, SiteSettingsFindFirstOrThrowArgs<ExtArgs>>): Prisma__SiteSettingsClient<$Result.GetResult<Prisma.$SiteSettingsPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SiteSettings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SiteSettingsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SiteSettings
+     * const siteSettings = await prisma.siteSettings.findMany()
+     * 
+     * // Get first 10 SiteSettings
+     * const siteSettings = await prisma.siteSettings.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const siteSettingsWithIdOnly = await prisma.siteSettings.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SiteSettingsFindManyArgs>(args?: SelectSubset<T, SiteSettingsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SiteSettingsPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SiteSettings.
+     * @param {SiteSettingsCreateArgs} args - Arguments to create a SiteSettings.
+     * @example
+     * // Create one SiteSettings
+     * const SiteSettings = await prisma.siteSettings.create({
+     *   data: {
+     *     // ... data to create a SiteSettings
+     *   }
+     * })
+     * 
+     */
+    create<T extends SiteSettingsCreateArgs>(args: SelectSubset<T, SiteSettingsCreateArgs<ExtArgs>>): Prisma__SiteSettingsClient<$Result.GetResult<Prisma.$SiteSettingsPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SiteSettings.
+     * @param {SiteSettingsCreateManyArgs} args - Arguments to create many SiteSettings.
+     * @example
+     * // Create many SiteSettings
+     * const siteSettings = await prisma.siteSettings.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SiteSettingsCreateManyArgs>(args?: SelectSubset<T, SiteSettingsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SiteSettings and returns the data saved in the database.
+     * @param {SiteSettingsCreateManyAndReturnArgs} args - Arguments to create many SiteSettings.
+     * @example
+     * // Create many SiteSettings
+     * const siteSettings = await prisma.siteSettings.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SiteSettings and only return the `id`
+     * const siteSettingsWithIdOnly = await prisma.siteSettings.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SiteSettingsCreateManyAndReturnArgs>(args?: SelectSubset<T, SiteSettingsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SiteSettingsPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SiteSettings.
+     * @param {SiteSettingsDeleteArgs} args - Arguments to delete one SiteSettings.
+     * @example
+     * // Delete one SiteSettings
+     * const SiteSettings = await prisma.siteSettings.delete({
+     *   where: {
+     *     // ... filter to delete one SiteSettings
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SiteSettingsDeleteArgs>(args: SelectSubset<T, SiteSettingsDeleteArgs<ExtArgs>>): Prisma__SiteSettingsClient<$Result.GetResult<Prisma.$SiteSettingsPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SiteSettings.
+     * @param {SiteSettingsUpdateArgs} args - Arguments to update one SiteSettings.
+     * @example
+     * // Update one SiteSettings
+     * const siteSettings = await prisma.siteSettings.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SiteSettingsUpdateArgs>(args: SelectSubset<T, SiteSettingsUpdateArgs<ExtArgs>>): Prisma__SiteSettingsClient<$Result.GetResult<Prisma.$SiteSettingsPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SiteSettings.
+     * @param {SiteSettingsDeleteManyArgs} args - Arguments to filter SiteSettings to delete.
+     * @example
+     * // Delete a few SiteSettings
+     * const { count } = await prisma.siteSettings.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SiteSettingsDeleteManyArgs>(args?: SelectSubset<T, SiteSettingsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SiteSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SiteSettingsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SiteSettings
+     * const siteSettings = await prisma.siteSettings.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SiteSettingsUpdateManyArgs>(args: SelectSubset<T, SiteSettingsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SiteSettings.
+     * @param {SiteSettingsUpsertArgs} args - Arguments to update or create a SiteSettings.
+     * @example
+     * // Update or create a SiteSettings
+     * const siteSettings = await prisma.siteSettings.upsert({
+     *   create: {
+     *     // ... data to create a SiteSettings
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SiteSettings we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SiteSettingsUpsertArgs>(args: SelectSubset<T, SiteSettingsUpsertArgs<ExtArgs>>): Prisma__SiteSettingsClient<$Result.GetResult<Prisma.$SiteSettingsPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SiteSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SiteSettingsCountArgs} args - Arguments to filter SiteSettings to count.
+     * @example
+     * // Count the number of SiteSettings
+     * const count = await prisma.siteSettings.count({
+     *   where: {
+     *     // ... the filter for the SiteSettings we want to count
+     *   }
+     * })
+    **/
+    count<T extends SiteSettingsCountArgs>(
+      args?: Subset<T, SiteSettingsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SiteSettingsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SiteSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SiteSettingsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SiteSettingsAggregateArgs>(args: Subset<T, SiteSettingsAggregateArgs>): Prisma.PrismaPromise<GetSiteSettingsAggregateType<T>>
+
+    /**
+     * Group by SiteSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SiteSettingsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SiteSettingsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SiteSettingsGroupByArgs['orderBy'] }
+        : { orderBy?: SiteSettingsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SiteSettingsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSiteSettingsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SiteSettings model
+   */
+  readonly fields: SiteSettingsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SiteSettings.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SiteSettingsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SiteSettings model
+   */ 
+  interface SiteSettingsFieldRefs {
+    readonly id: FieldRef<"SiteSettings", 'String'>
+    readonly brandName: FieldRef<"SiteSettings", 'String'>
+    readonly logo: FieldRef<"SiteSettings", 'String'>
+    readonly favicon: FieldRef<"SiteSettings", 'String'>
+    readonly supportEmail: FieldRef<"SiteSettings", 'String'>
+    readonly helplinePhone: FieldRef<"SiteSettings", 'String'>
+    readonly whatsapp: FieldRef<"SiteSettings", 'String'>
+    readonly supportHours: FieldRef<"SiteSettings", 'String'>
+    readonly address: FieldRef<"SiteSettings", 'String'>
+    readonly socialLinks: FieldRef<"SiteSettings", 'Json'>
+    readonly announcementMessages: FieldRef<"SiteSettings", 'Json'>
+    readonly welcomeCouponCode: FieldRef<"SiteSettings", 'String'>
+    readonly freeDeliveryLimit: FieldRef<"SiteSettings", 'Float'>
+    readonly codFee: FieldRef<"SiteSettings", 'Float'>
+    readonly prepaidDiscountPercent: FieldRef<"SiteSettings", 'Float'>
+    readonly commissionReturnDays: FieldRef<"SiteSettings", 'Int'>
+    readonly updatedAt: FieldRef<"SiteSettings", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SiteSettings findUnique
+   */
+  export type SiteSettingsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SiteSettings
+     */
+    select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * Filter, which SiteSettings to fetch.
+     */
+    where: SiteSettingsWhereUniqueInput
+  }
+
+  /**
+   * SiteSettings findUniqueOrThrow
+   */
+  export type SiteSettingsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SiteSettings
+     */
+    select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * Filter, which SiteSettings to fetch.
+     */
+    where: SiteSettingsWhereUniqueInput
+  }
+
+  /**
+   * SiteSettings findFirst
+   */
+  export type SiteSettingsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SiteSettings
+     */
+    select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * Filter, which SiteSettings to fetch.
+     */
+    where?: SiteSettingsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SiteSettings to fetch.
+     */
+    orderBy?: SiteSettingsOrderByWithRelationInput | SiteSettingsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SiteSettings.
+     */
+    cursor?: SiteSettingsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SiteSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SiteSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SiteSettings.
+     */
+    distinct?: SiteSettingsScalarFieldEnum | SiteSettingsScalarFieldEnum[]
+  }
+
+  /**
+   * SiteSettings findFirstOrThrow
+   */
+  export type SiteSettingsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SiteSettings
+     */
+    select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * Filter, which SiteSettings to fetch.
+     */
+    where?: SiteSettingsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SiteSettings to fetch.
+     */
+    orderBy?: SiteSettingsOrderByWithRelationInput | SiteSettingsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SiteSettings.
+     */
+    cursor?: SiteSettingsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SiteSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SiteSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SiteSettings.
+     */
+    distinct?: SiteSettingsScalarFieldEnum | SiteSettingsScalarFieldEnum[]
+  }
+
+  /**
+   * SiteSettings findMany
+   */
+  export type SiteSettingsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SiteSettings
+     */
+    select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * Filter, which SiteSettings to fetch.
+     */
+    where?: SiteSettingsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SiteSettings to fetch.
+     */
+    orderBy?: SiteSettingsOrderByWithRelationInput | SiteSettingsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SiteSettings.
+     */
+    cursor?: SiteSettingsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SiteSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SiteSettings.
+     */
+    skip?: number
+    distinct?: SiteSettingsScalarFieldEnum | SiteSettingsScalarFieldEnum[]
+  }
+
+  /**
+   * SiteSettings create
+   */
+  export type SiteSettingsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SiteSettings
+     */
+    select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * The data needed to create a SiteSettings.
+     */
+    data: XOR<SiteSettingsCreateInput, SiteSettingsUncheckedCreateInput>
+  }
+
+  /**
+   * SiteSettings createMany
+   */
+  export type SiteSettingsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SiteSettings.
+     */
+    data: SiteSettingsCreateManyInput | SiteSettingsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SiteSettings createManyAndReturn
+   */
+  export type SiteSettingsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SiteSettings
+     */
+    select?: SiteSettingsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SiteSettings.
+     */
+    data: SiteSettingsCreateManyInput | SiteSettingsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SiteSettings update
+   */
+  export type SiteSettingsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SiteSettings
+     */
+    select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * The data needed to update a SiteSettings.
+     */
+    data: XOR<SiteSettingsUpdateInput, SiteSettingsUncheckedUpdateInput>
+    /**
+     * Choose, which SiteSettings to update.
+     */
+    where: SiteSettingsWhereUniqueInput
+  }
+
+  /**
+   * SiteSettings updateMany
+   */
+  export type SiteSettingsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SiteSettings.
+     */
+    data: XOR<SiteSettingsUpdateManyMutationInput, SiteSettingsUncheckedUpdateManyInput>
+    /**
+     * Filter which SiteSettings to update
+     */
+    where?: SiteSettingsWhereInput
+  }
+
+  /**
+   * SiteSettings upsert
+   */
+  export type SiteSettingsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SiteSettings
+     */
+    select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * The filter to search for the SiteSettings to update in case it exists.
+     */
+    where: SiteSettingsWhereUniqueInput
+    /**
+     * In case the SiteSettings found by the `where` argument doesn't exist, create a new SiteSettings with this data.
+     */
+    create: XOR<SiteSettingsCreateInput, SiteSettingsUncheckedCreateInput>
+    /**
+     * In case the SiteSettings was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SiteSettingsUpdateInput, SiteSettingsUncheckedUpdateInput>
+  }
+
+  /**
+   * SiteSettings delete
+   */
+  export type SiteSettingsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SiteSettings
+     */
+    select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * Filter which SiteSettings to delete.
+     */
+    where: SiteSettingsWhereUniqueInput
+  }
+
+  /**
+   * SiteSettings deleteMany
+   */
+  export type SiteSettingsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SiteSettings to delete
+     */
+    where?: SiteSettingsWhereInput
+  }
+
+  /**
+   * SiteSettings without action
+   */
+  export type SiteSettingsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SiteSettings
+     */
+    select?: SiteSettingsSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Influencer
+   */
+
+  export type AggregateInfluencer = {
+    _count: InfluencerCountAggregateOutputType | null
+    _min: InfluencerMinAggregateOutputType | null
+    _max: InfluencerMaxAggregateOutputType | null
+  }
+
+  export type InfluencerMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    isActive: boolean | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InfluencerMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    isActive: boolean | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InfluencerCountAggregateOutputType = {
+    id: number
+    userId: number
+    isActive: number
+    notes: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type InfluencerMinAggregateInputType = {
+    id?: true
+    userId?: true
+    isActive?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InfluencerMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    isActive?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InfluencerCountAggregateInputType = {
+    id?: true
+    userId?: true
+    isActive?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type InfluencerAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Influencer to aggregate.
+     */
+    where?: InfluencerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Influencers to fetch.
+     */
+    orderBy?: InfluencerOrderByWithRelationInput | InfluencerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InfluencerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Influencers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Influencers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Influencers
+    **/
+    _count?: true | InfluencerCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InfluencerMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InfluencerMaxAggregateInputType
+  }
+
+  export type GetInfluencerAggregateType<T extends InfluencerAggregateArgs> = {
+        [P in keyof T & keyof AggregateInfluencer]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInfluencer[P]>
+      : GetScalarType<T[P], AggregateInfluencer[P]>
+  }
+
+
+
+
+  export type InfluencerGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InfluencerWhereInput
+    orderBy?: InfluencerOrderByWithAggregationInput | InfluencerOrderByWithAggregationInput[]
+    by: InfluencerScalarFieldEnum[] | InfluencerScalarFieldEnum
+    having?: InfluencerScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InfluencerCountAggregateInputType | true
+    _min?: InfluencerMinAggregateInputType
+    _max?: InfluencerMaxAggregateInputType
+  }
+
+  export type InfluencerGroupByOutputType = {
+    id: string
+    userId: string
+    isActive: boolean
+    notes: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: InfluencerCountAggregateOutputType | null
+    _min: InfluencerMinAggregateOutputType | null
+    _max: InfluencerMaxAggregateOutputType | null
+  }
+
+  type GetInfluencerGroupByPayload<T extends InfluencerGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InfluencerGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InfluencerGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InfluencerGroupByOutputType[P]>
+            : GetScalarType<T[P], InfluencerGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InfluencerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    isActive?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    codes?: boolean | Influencer$codesArgs<ExtArgs>
+    clicks?: boolean | Influencer$clicksArgs<ExtArgs>
+    orders?: boolean | Influencer$ordersArgs<ExtArgs>
+    payouts?: boolean | Influencer$payoutsArgs<ExtArgs>
+    _count?: boolean | InfluencerCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["influencer"]>
+
+  export type InfluencerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    isActive?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["influencer"]>
+
+  export type InfluencerSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    isActive?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type InfluencerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    codes?: boolean | Influencer$codesArgs<ExtArgs>
+    clicks?: boolean | Influencer$clicksArgs<ExtArgs>
+    orders?: boolean | Influencer$ordersArgs<ExtArgs>
+    payouts?: boolean | Influencer$payoutsArgs<ExtArgs>
+    _count?: boolean | InfluencerCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type InfluencerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $InfluencerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Influencer"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      codes: Prisma.$InfluencerCodePayload<ExtArgs>[]
+      clicks: Prisma.$InfluencerClickPayload<ExtArgs>[]
+      orders: Prisma.$InfluencerOrderPayload<ExtArgs>[]
+      payouts: Prisma.$InfluencerPayoutPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      isActive: boolean
+      notes: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["influencer"]>
+    composites: {}
+  }
+
+  type InfluencerGetPayload<S extends boolean | null | undefined | InfluencerDefaultArgs> = $Result.GetResult<Prisma.$InfluencerPayload, S>
+
+  type InfluencerCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<InfluencerFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: InfluencerCountAggregateInputType | true
+    }
+
+  export interface InfluencerDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Influencer'], meta: { name: 'Influencer' } }
+    /**
+     * Find zero or one Influencer that matches the filter.
+     * @param {InfluencerFindUniqueArgs} args - Arguments to find a Influencer
+     * @example
+     * // Get one Influencer
+     * const influencer = await prisma.influencer.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InfluencerFindUniqueArgs>(args: SelectSubset<T, InfluencerFindUniqueArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Influencer that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {InfluencerFindUniqueOrThrowArgs} args - Arguments to find a Influencer
+     * @example
+     * // Get one Influencer
+     * const influencer = await prisma.influencer.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InfluencerFindUniqueOrThrowArgs>(args: SelectSubset<T, InfluencerFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Influencer that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerFindFirstArgs} args - Arguments to find a Influencer
+     * @example
+     * // Get one Influencer
+     * const influencer = await prisma.influencer.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InfluencerFindFirstArgs>(args?: SelectSubset<T, InfluencerFindFirstArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Influencer that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerFindFirstOrThrowArgs} args - Arguments to find a Influencer
+     * @example
+     * // Get one Influencer
+     * const influencer = await prisma.influencer.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InfluencerFindFirstOrThrowArgs>(args?: SelectSubset<T, InfluencerFindFirstOrThrowArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Influencers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Influencers
+     * const influencers = await prisma.influencer.findMany()
+     * 
+     * // Get first 10 Influencers
+     * const influencers = await prisma.influencer.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const influencerWithIdOnly = await prisma.influencer.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InfluencerFindManyArgs>(args?: SelectSubset<T, InfluencerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Influencer.
+     * @param {InfluencerCreateArgs} args - Arguments to create a Influencer.
+     * @example
+     * // Create one Influencer
+     * const Influencer = await prisma.influencer.create({
+     *   data: {
+     *     // ... data to create a Influencer
+     *   }
+     * })
+     * 
+     */
+    create<T extends InfluencerCreateArgs>(args: SelectSubset<T, InfluencerCreateArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Influencers.
+     * @param {InfluencerCreateManyArgs} args - Arguments to create many Influencers.
+     * @example
+     * // Create many Influencers
+     * const influencer = await prisma.influencer.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InfluencerCreateManyArgs>(args?: SelectSubset<T, InfluencerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Influencers and returns the data saved in the database.
+     * @param {InfluencerCreateManyAndReturnArgs} args - Arguments to create many Influencers.
+     * @example
+     * // Create many Influencers
+     * const influencer = await prisma.influencer.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Influencers and only return the `id`
+     * const influencerWithIdOnly = await prisma.influencer.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InfluencerCreateManyAndReturnArgs>(args?: SelectSubset<T, InfluencerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Influencer.
+     * @param {InfluencerDeleteArgs} args - Arguments to delete one Influencer.
+     * @example
+     * // Delete one Influencer
+     * const Influencer = await prisma.influencer.delete({
+     *   where: {
+     *     // ... filter to delete one Influencer
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InfluencerDeleteArgs>(args: SelectSubset<T, InfluencerDeleteArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Influencer.
+     * @param {InfluencerUpdateArgs} args - Arguments to update one Influencer.
+     * @example
+     * // Update one Influencer
+     * const influencer = await prisma.influencer.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InfluencerUpdateArgs>(args: SelectSubset<T, InfluencerUpdateArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Influencers.
+     * @param {InfluencerDeleteManyArgs} args - Arguments to filter Influencers to delete.
+     * @example
+     * // Delete a few Influencers
+     * const { count } = await prisma.influencer.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InfluencerDeleteManyArgs>(args?: SelectSubset<T, InfluencerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Influencers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Influencers
+     * const influencer = await prisma.influencer.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InfluencerUpdateManyArgs>(args: SelectSubset<T, InfluencerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Influencer.
+     * @param {InfluencerUpsertArgs} args - Arguments to update or create a Influencer.
+     * @example
+     * // Update or create a Influencer
+     * const influencer = await prisma.influencer.upsert({
+     *   create: {
+     *     // ... data to create a Influencer
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Influencer we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InfluencerUpsertArgs>(args: SelectSubset<T, InfluencerUpsertArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Influencers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerCountArgs} args - Arguments to filter Influencers to count.
+     * @example
+     * // Count the number of Influencers
+     * const count = await prisma.influencer.count({
+     *   where: {
+     *     // ... the filter for the Influencers we want to count
+     *   }
+     * })
+    **/
+    count<T extends InfluencerCountArgs>(
+      args?: Subset<T, InfluencerCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InfluencerCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Influencer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InfluencerAggregateArgs>(args: Subset<T, InfluencerAggregateArgs>): Prisma.PrismaPromise<GetInfluencerAggregateType<T>>
+
+    /**
+     * Group by Influencer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InfluencerGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InfluencerGroupByArgs['orderBy'] }
+        : { orderBy?: InfluencerGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InfluencerGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInfluencerGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Influencer model
+   */
+  readonly fields: InfluencerFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Influencer.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InfluencerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    codes<T extends Influencer$codesArgs<ExtArgs> = {}>(args?: Subset<T, Influencer$codesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "findMany"> | Null>
+    clicks<T extends Influencer$clicksArgs<ExtArgs> = {}>(args?: Subset<T, Influencer$clicksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerClickPayload<ExtArgs>, T, "findMany"> | Null>
+    orders<T extends Influencer$ordersArgs<ExtArgs> = {}>(args?: Subset<T, Influencer$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "findMany"> | Null>
+    payouts<T extends Influencer$payoutsArgs<ExtArgs> = {}>(args?: Subset<T, Influencer$payoutsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerPayoutPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Influencer model
+   */ 
+  interface InfluencerFieldRefs {
+    readonly id: FieldRef<"Influencer", 'String'>
+    readonly userId: FieldRef<"Influencer", 'String'>
+    readonly isActive: FieldRef<"Influencer", 'Boolean'>
+    readonly notes: FieldRef<"Influencer", 'String'>
+    readonly createdAt: FieldRef<"Influencer", 'DateTime'>
+    readonly updatedAt: FieldRef<"Influencer", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Influencer findUnique
+   */
+  export type InfluencerFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Influencer
+     */
+    select?: InfluencerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerInclude<ExtArgs> | null
+    /**
+     * Filter, which Influencer to fetch.
+     */
+    where: InfluencerWhereUniqueInput
+  }
+
+  /**
+   * Influencer findUniqueOrThrow
+   */
+  export type InfluencerFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Influencer
+     */
+    select?: InfluencerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerInclude<ExtArgs> | null
+    /**
+     * Filter, which Influencer to fetch.
+     */
+    where: InfluencerWhereUniqueInput
+  }
+
+  /**
+   * Influencer findFirst
+   */
+  export type InfluencerFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Influencer
+     */
+    select?: InfluencerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerInclude<ExtArgs> | null
+    /**
+     * Filter, which Influencer to fetch.
+     */
+    where?: InfluencerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Influencers to fetch.
+     */
+    orderBy?: InfluencerOrderByWithRelationInput | InfluencerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Influencers.
+     */
+    cursor?: InfluencerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Influencers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Influencers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Influencers.
+     */
+    distinct?: InfluencerScalarFieldEnum | InfluencerScalarFieldEnum[]
+  }
+
+  /**
+   * Influencer findFirstOrThrow
+   */
+  export type InfluencerFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Influencer
+     */
+    select?: InfluencerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerInclude<ExtArgs> | null
+    /**
+     * Filter, which Influencer to fetch.
+     */
+    where?: InfluencerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Influencers to fetch.
+     */
+    orderBy?: InfluencerOrderByWithRelationInput | InfluencerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Influencers.
+     */
+    cursor?: InfluencerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Influencers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Influencers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Influencers.
+     */
+    distinct?: InfluencerScalarFieldEnum | InfluencerScalarFieldEnum[]
+  }
+
+  /**
+   * Influencer findMany
+   */
+  export type InfluencerFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Influencer
+     */
+    select?: InfluencerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerInclude<ExtArgs> | null
+    /**
+     * Filter, which Influencers to fetch.
+     */
+    where?: InfluencerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Influencers to fetch.
+     */
+    orderBy?: InfluencerOrderByWithRelationInput | InfluencerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Influencers.
+     */
+    cursor?: InfluencerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Influencers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Influencers.
+     */
+    skip?: number
+    distinct?: InfluencerScalarFieldEnum | InfluencerScalarFieldEnum[]
+  }
+
+  /**
+   * Influencer create
+   */
+  export type InfluencerCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Influencer
+     */
+    select?: InfluencerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Influencer.
+     */
+    data: XOR<InfluencerCreateInput, InfluencerUncheckedCreateInput>
+  }
+
+  /**
+   * Influencer createMany
+   */
+  export type InfluencerCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Influencers.
+     */
+    data: InfluencerCreateManyInput | InfluencerCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Influencer createManyAndReturn
+   */
+  export type InfluencerCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Influencer
+     */
+    select?: InfluencerSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many Influencers.
+     */
+    data: InfluencerCreateManyInput | InfluencerCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Influencer update
+   */
+  export type InfluencerUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Influencer
+     */
+    select?: InfluencerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Influencer.
+     */
+    data: XOR<InfluencerUpdateInput, InfluencerUncheckedUpdateInput>
+    /**
+     * Choose, which Influencer to update.
+     */
+    where: InfluencerWhereUniqueInput
+  }
+
+  /**
+   * Influencer updateMany
+   */
+  export type InfluencerUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Influencers.
+     */
+    data: XOR<InfluencerUpdateManyMutationInput, InfluencerUncheckedUpdateManyInput>
+    /**
+     * Filter which Influencers to update
+     */
+    where?: InfluencerWhereInput
+  }
+
+  /**
+   * Influencer upsert
+   */
+  export type InfluencerUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Influencer
+     */
+    select?: InfluencerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Influencer to update in case it exists.
+     */
+    where: InfluencerWhereUniqueInput
+    /**
+     * In case the Influencer found by the `where` argument doesn't exist, create a new Influencer with this data.
+     */
+    create: XOR<InfluencerCreateInput, InfluencerUncheckedCreateInput>
+    /**
+     * In case the Influencer was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InfluencerUpdateInput, InfluencerUncheckedUpdateInput>
+  }
+
+  /**
+   * Influencer delete
+   */
+  export type InfluencerDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Influencer
+     */
+    select?: InfluencerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerInclude<ExtArgs> | null
+    /**
+     * Filter which Influencer to delete.
+     */
+    where: InfluencerWhereUniqueInput
+  }
+
+  /**
+   * Influencer deleteMany
+   */
+  export type InfluencerDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Influencers to delete
+     */
+    where?: InfluencerWhereInput
+  }
+
+  /**
+   * Influencer.codes
+   */
+  export type Influencer$codesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeInclude<ExtArgs> | null
+    where?: InfluencerCodeWhereInput
+    orderBy?: InfluencerCodeOrderByWithRelationInput | InfluencerCodeOrderByWithRelationInput[]
+    cursor?: InfluencerCodeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InfluencerCodeScalarFieldEnum | InfluencerCodeScalarFieldEnum[]
+  }
+
+  /**
+   * Influencer.clicks
+   */
+  export type Influencer$clicksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickInclude<ExtArgs> | null
+    where?: InfluencerClickWhereInput
+    orderBy?: InfluencerClickOrderByWithRelationInput | InfluencerClickOrderByWithRelationInput[]
+    cursor?: InfluencerClickWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InfluencerClickScalarFieldEnum | InfluencerClickScalarFieldEnum[]
+  }
+
+  /**
+   * Influencer.orders
+   */
+  export type Influencer$ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    where?: InfluencerOrderWhereInput
+    orderBy?: InfluencerOrderOrderByWithRelationInput | InfluencerOrderOrderByWithRelationInput[]
+    cursor?: InfluencerOrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InfluencerOrderScalarFieldEnum | InfluencerOrderScalarFieldEnum[]
+  }
+
+  /**
+   * Influencer.payouts
+   */
+  export type Influencer$payoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutInclude<ExtArgs> | null
+    where?: InfluencerPayoutWhereInput
+    orderBy?: InfluencerPayoutOrderByWithRelationInput | InfluencerPayoutOrderByWithRelationInput[]
+    cursor?: InfluencerPayoutWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InfluencerPayoutScalarFieldEnum | InfluencerPayoutScalarFieldEnum[]
+  }
+
+  /**
+   * Influencer without action
+   */
+  export type InfluencerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Influencer
+     */
+    select?: InfluencerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model InfluencerCode
+   */
+
+  export type AggregateInfluencerCode = {
+    _count: InfluencerCodeCountAggregateOutputType | null
+    _avg: InfluencerCodeAvgAggregateOutputType | null
+    _sum: InfluencerCodeSumAggregateOutputType | null
+    _min: InfluencerCodeMinAggregateOutputType | null
+    _max: InfluencerCodeMaxAggregateOutputType | null
+  }
+
+  export type InfluencerCodeAvgAggregateOutputType = {
+    customerDiscountValue: number | null
+    commissionValue: number | null
+    minOrder: number | null
+    usageLimit: number | null
+    usedCount: number | null
+  }
+
+  export type InfluencerCodeSumAggregateOutputType = {
+    customerDiscountValue: number | null
+    commissionValue: number | null
+    minOrder: number | null
+    usageLimit: number | null
+    usedCount: number | null
+  }
+
+  export type InfluencerCodeMinAggregateOutputType = {
+    id: string | null
+    influencerId: string | null
+    name: string | null
+    code: string | null
+    slug: string | null
+    couponId: string | null
+    customerDiscountType: $Enums.CommissionType | null
+    customerDiscountValue: number | null
+    commissionType: $Enums.CommissionType | null
+    commissionValue: number | null
+    startsAt: Date | null
+    endsAt: Date | null
+    isPaused: boolean | null
+    minOrder: number | null
+    usageLimit: number | null
+    usedCount: number | null
+    reminderSentAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InfluencerCodeMaxAggregateOutputType = {
+    id: string | null
+    influencerId: string | null
+    name: string | null
+    code: string | null
+    slug: string | null
+    couponId: string | null
+    customerDiscountType: $Enums.CommissionType | null
+    customerDiscountValue: number | null
+    commissionType: $Enums.CommissionType | null
+    commissionValue: number | null
+    startsAt: Date | null
+    endsAt: Date | null
+    isPaused: boolean | null
+    minOrder: number | null
+    usageLimit: number | null
+    usedCount: number | null
+    reminderSentAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InfluencerCodeCountAggregateOutputType = {
+    id: number
+    influencerId: number
+    name: number
+    code: number
+    slug: number
+    couponId: number
+    customerDiscountType: number
+    customerDiscountValue: number
+    commissionType: number
+    commissionValue: number
+    startsAt: number
+    endsAt: number
+    isPaused: number
+    minOrder: number
+    usageLimit: number
+    usedCount: number
+    reminderSentAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type InfluencerCodeAvgAggregateInputType = {
+    customerDiscountValue?: true
+    commissionValue?: true
+    minOrder?: true
+    usageLimit?: true
+    usedCount?: true
+  }
+
+  export type InfluencerCodeSumAggregateInputType = {
+    customerDiscountValue?: true
+    commissionValue?: true
+    minOrder?: true
+    usageLimit?: true
+    usedCount?: true
+  }
+
+  export type InfluencerCodeMinAggregateInputType = {
+    id?: true
+    influencerId?: true
+    name?: true
+    code?: true
+    slug?: true
+    couponId?: true
+    customerDiscountType?: true
+    customerDiscountValue?: true
+    commissionType?: true
+    commissionValue?: true
+    startsAt?: true
+    endsAt?: true
+    isPaused?: true
+    minOrder?: true
+    usageLimit?: true
+    usedCount?: true
+    reminderSentAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InfluencerCodeMaxAggregateInputType = {
+    id?: true
+    influencerId?: true
+    name?: true
+    code?: true
+    slug?: true
+    couponId?: true
+    customerDiscountType?: true
+    customerDiscountValue?: true
+    commissionType?: true
+    commissionValue?: true
+    startsAt?: true
+    endsAt?: true
+    isPaused?: true
+    minOrder?: true
+    usageLimit?: true
+    usedCount?: true
+    reminderSentAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InfluencerCodeCountAggregateInputType = {
+    id?: true
+    influencerId?: true
+    name?: true
+    code?: true
+    slug?: true
+    couponId?: true
+    customerDiscountType?: true
+    customerDiscountValue?: true
+    commissionType?: true
+    commissionValue?: true
+    startsAt?: true
+    endsAt?: true
+    isPaused?: true
+    minOrder?: true
+    usageLimit?: true
+    usedCount?: true
+    reminderSentAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type InfluencerCodeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InfluencerCode to aggregate.
+     */
+    where?: InfluencerCodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerCodes to fetch.
+     */
+    orderBy?: InfluencerCodeOrderByWithRelationInput | InfluencerCodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InfluencerCodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerCodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerCodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned InfluencerCodes
+    **/
+    _count?: true | InfluencerCodeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: InfluencerCodeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: InfluencerCodeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InfluencerCodeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InfluencerCodeMaxAggregateInputType
+  }
+
+  export type GetInfluencerCodeAggregateType<T extends InfluencerCodeAggregateArgs> = {
+        [P in keyof T & keyof AggregateInfluencerCode]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInfluencerCode[P]>
+      : GetScalarType<T[P], AggregateInfluencerCode[P]>
+  }
+
+
+
+
+  export type InfluencerCodeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InfluencerCodeWhereInput
+    orderBy?: InfluencerCodeOrderByWithAggregationInput | InfluencerCodeOrderByWithAggregationInput[]
+    by: InfluencerCodeScalarFieldEnum[] | InfluencerCodeScalarFieldEnum
+    having?: InfluencerCodeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InfluencerCodeCountAggregateInputType | true
+    _avg?: InfluencerCodeAvgAggregateInputType
+    _sum?: InfluencerCodeSumAggregateInputType
+    _min?: InfluencerCodeMinAggregateInputType
+    _max?: InfluencerCodeMaxAggregateInputType
+  }
+
+  export type InfluencerCodeGroupByOutputType = {
+    id: string
+    influencerId: string
+    name: string
+    code: string
+    slug: string
+    couponId: string
+    customerDiscountType: $Enums.CommissionType
+    customerDiscountValue: number
+    commissionType: $Enums.CommissionType
+    commissionValue: number
+    startsAt: Date
+    endsAt: Date
+    isPaused: boolean
+    minOrder: number | null
+    usageLimit: number | null
+    usedCount: number
+    reminderSentAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: InfluencerCodeCountAggregateOutputType | null
+    _avg: InfluencerCodeAvgAggregateOutputType | null
+    _sum: InfluencerCodeSumAggregateOutputType | null
+    _min: InfluencerCodeMinAggregateOutputType | null
+    _max: InfluencerCodeMaxAggregateOutputType | null
+  }
+
+  type GetInfluencerCodeGroupByPayload<T extends InfluencerCodeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InfluencerCodeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InfluencerCodeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InfluencerCodeGroupByOutputType[P]>
+            : GetScalarType<T[P], InfluencerCodeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InfluencerCodeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    influencerId?: boolean
+    name?: boolean
+    code?: boolean
+    slug?: boolean
+    couponId?: boolean
+    customerDiscountType?: boolean
+    customerDiscountValue?: boolean
+    commissionType?: boolean
+    commissionValue?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    isPaused?: boolean
+    minOrder?: boolean
+    usageLimit?: boolean
+    usedCount?: boolean
+    reminderSentAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    coupon?: boolean | CouponDefaultArgs<ExtArgs>
+    clicks?: boolean | InfluencerCode$clicksArgs<ExtArgs>
+    orders?: boolean | InfluencerCode$ordersArgs<ExtArgs>
+    _count?: boolean | InfluencerCodeCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["influencerCode"]>
+
+  export type InfluencerCodeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    influencerId?: boolean
+    name?: boolean
+    code?: boolean
+    slug?: boolean
+    couponId?: boolean
+    customerDiscountType?: boolean
+    customerDiscountValue?: boolean
+    commissionType?: boolean
+    commissionValue?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    isPaused?: boolean
+    minOrder?: boolean
+    usageLimit?: boolean
+    usedCount?: boolean
+    reminderSentAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    coupon?: boolean | CouponDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["influencerCode"]>
+
+  export type InfluencerCodeSelectScalar = {
+    id?: boolean
+    influencerId?: boolean
+    name?: boolean
+    code?: boolean
+    slug?: boolean
+    couponId?: boolean
+    customerDiscountType?: boolean
+    customerDiscountValue?: boolean
+    commissionType?: boolean
+    commissionValue?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    isPaused?: boolean
+    minOrder?: boolean
+    usageLimit?: boolean
+    usedCount?: boolean
+    reminderSentAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type InfluencerCodeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    coupon?: boolean | CouponDefaultArgs<ExtArgs>
+    clicks?: boolean | InfluencerCode$clicksArgs<ExtArgs>
+    orders?: boolean | InfluencerCode$ordersArgs<ExtArgs>
+    _count?: boolean | InfluencerCodeCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type InfluencerCodeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    coupon?: boolean | CouponDefaultArgs<ExtArgs>
+  }
+
+  export type $InfluencerCodePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "InfluencerCode"
+    objects: {
+      influencer: Prisma.$InfluencerPayload<ExtArgs>
+      coupon: Prisma.$CouponPayload<ExtArgs>
+      clicks: Prisma.$InfluencerClickPayload<ExtArgs>[]
+      orders: Prisma.$InfluencerOrderPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      influencerId: string
+      name: string
+      code: string
+      slug: string
+      couponId: string
+      customerDiscountType: $Enums.CommissionType
+      customerDiscountValue: number
+      commissionType: $Enums.CommissionType
+      commissionValue: number
+      startsAt: Date
+      endsAt: Date
+      isPaused: boolean
+      minOrder: number | null
+      usageLimit: number | null
+      usedCount: number
+      reminderSentAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["influencerCode"]>
+    composites: {}
+  }
+
+  type InfluencerCodeGetPayload<S extends boolean | null | undefined | InfluencerCodeDefaultArgs> = $Result.GetResult<Prisma.$InfluencerCodePayload, S>
+
+  type InfluencerCodeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<InfluencerCodeFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: InfluencerCodeCountAggregateInputType | true
+    }
+
+  export interface InfluencerCodeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['InfluencerCode'], meta: { name: 'InfluencerCode' } }
+    /**
+     * Find zero or one InfluencerCode that matches the filter.
+     * @param {InfluencerCodeFindUniqueArgs} args - Arguments to find a InfluencerCode
+     * @example
+     * // Get one InfluencerCode
+     * const influencerCode = await prisma.influencerCode.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InfluencerCodeFindUniqueArgs>(args: SelectSubset<T, InfluencerCodeFindUniqueArgs<ExtArgs>>): Prisma__InfluencerCodeClient<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one InfluencerCode that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {InfluencerCodeFindUniqueOrThrowArgs} args - Arguments to find a InfluencerCode
+     * @example
+     * // Get one InfluencerCode
+     * const influencerCode = await prisma.influencerCode.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InfluencerCodeFindUniqueOrThrowArgs>(args: SelectSubset<T, InfluencerCodeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InfluencerCodeClient<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first InfluencerCode that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerCodeFindFirstArgs} args - Arguments to find a InfluencerCode
+     * @example
+     * // Get one InfluencerCode
+     * const influencerCode = await prisma.influencerCode.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InfluencerCodeFindFirstArgs>(args?: SelectSubset<T, InfluencerCodeFindFirstArgs<ExtArgs>>): Prisma__InfluencerCodeClient<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first InfluencerCode that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerCodeFindFirstOrThrowArgs} args - Arguments to find a InfluencerCode
+     * @example
+     * // Get one InfluencerCode
+     * const influencerCode = await prisma.influencerCode.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InfluencerCodeFindFirstOrThrowArgs>(args?: SelectSubset<T, InfluencerCodeFindFirstOrThrowArgs<ExtArgs>>): Prisma__InfluencerCodeClient<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more InfluencerCodes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerCodeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all InfluencerCodes
+     * const influencerCodes = await prisma.influencerCode.findMany()
+     * 
+     * // Get first 10 InfluencerCodes
+     * const influencerCodes = await prisma.influencerCode.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const influencerCodeWithIdOnly = await prisma.influencerCode.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InfluencerCodeFindManyArgs>(args?: SelectSubset<T, InfluencerCodeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a InfluencerCode.
+     * @param {InfluencerCodeCreateArgs} args - Arguments to create a InfluencerCode.
+     * @example
+     * // Create one InfluencerCode
+     * const InfluencerCode = await prisma.influencerCode.create({
+     *   data: {
+     *     // ... data to create a InfluencerCode
+     *   }
+     * })
+     * 
+     */
+    create<T extends InfluencerCodeCreateArgs>(args: SelectSubset<T, InfluencerCodeCreateArgs<ExtArgs>>): Prisma__InfluencerCodeClient<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many InfluencerCodes.
+     * @param {InfluencerCodeCreateManyArgs} args - Arguments to create many InfluencerCodes.
+     * @example
+     * // Create many InfluencerCodes
+     * const influencerCode = await prisma.influencerCode.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InfluencerCodeCreateManyArgs>(args?: SelectSubset<T, InfluencerCodeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many InfluencerCodes and returns the data saved in the database.
+     * @param {InfluencerCodeCreateManyAndReturnArgs} args - Arguments to create many InfluencerCodes.
+     * @example
+     * // Create many InfluencerCodes
+     * const influencerCode = await prisma.influencerCode.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many InfluencerCodes and only return the `id`
+     * const influencerCodeWithIdOnly = await prisma.influencerCode.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InfluencerCodeCreateManyAndReturnArgs>(args?: SelectSubset<T, InfluencerCodeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a InfluencerCode.
+     * @param {InfluencerCodeDeleteArgs} args - Arguments to delete one InfluencerCode.
+     * @example
+     * // Delete one InfluencerCode
+     * const InfluencerCode = await prisma.influencerCode.delete({
+     *   where: {
+     *     // ... filter to delete one InfluencerCode
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InfluencerCodeDeleteArgs>(args: SelectSubset<T, InfluencerCodeDeleteArgs<ExtArgs>>): Prisma__InfluencerCodeClient<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one InfluencerCode.
+     * @param {InfluencerCodeUpdateArgs} args - Arguments to update one InfluencerCode.
+     * @example
+     * // Update one InfluencerCode
+     * const influencerCode = await prisma.influencerCode.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InfluencerCodeUpdateArgs>(args: SelectSubset<T, InfluencerCodeUpdateArgs<ExtArgs>>): Prisma__InfluencerCodeClient<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more InfluencerCodes.
+     * @param {InfluencerCodeDeleteManyArgs} args - Arguments to filter InfluencerCodes to delete.
+     * @example
+     * // Delete a few InfluencerCodes
+     * const { count } = await prisma.influencerCode.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InfluencerCodeDeleteManyArgs>(args?: SelectSubset<T, InfluencerCodeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InfluencerCodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerCodeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many InfluencerCodes
+     * const influencerCode = await prisma.influencerCode.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InfluencerCodeUpdateManyArgs>(args: SelectSubset<T, InfluencerCodeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one InfluencerCode.
+     * @param {InfluencerCodeUpsertArgs} args - Arguments to update or create a InfluencerCode.
+     * @example
+     * // Update or create a InfluencerCode
+     * const influencerCode = await prisma.influencerCode.upsert({
+     *   create: {
+     *     // ... data to create a InfluencerCode
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the InfluencerCode we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InfluencerCodeUpsertArgs>(args: SelectSubset<T, InfluencerCodeUpsertArgs<ExtArgs>>): Prisma__InfluencerCodeClient<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of InfluencerCodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerCodeCountArgs} args - Arguments to filter InfluencerCodes to count.
+     * @example
+     * // Count the number of InfluencerCodes
+     * const count = await prisma.influencerCode.count({
+     *   where: {
+     *     // ... the filter for the InfluencerCodes we want to count
+     *   }
+     * })
+    **/
+    count<T extends InfluencerCodeCountArgs>(
+      args?: Subset<T, InfluencerCodeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InfluencerCodeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a InfluencerCode.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerCodeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InfluencerCodeAggregateArgs>(args: Subset<T, InfluencerCodeAggregateArgs>): Prisma.PrismaPromise<GetInfluencerCodeAggregateType<T>>
+
+    /**
+     * Group by InfluencerCode.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerCodeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InfluencerCodeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InfluencerCodeGroupByArgs['orderBy'] }
+        : { orderBy?: InfluencerCodeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InfluencerCodeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInfluencerCodeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the InfluencerCode model
+   */
+  readonly fields: InfluencerCodeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for InfluencerCode.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InfluencerCodeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    influencer<T extends InfluencerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, InfluencerDefaultArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    coupon<T extends CouponDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CouponDefaultArgs<ExtArgs>>): Prisma__CouponClient<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    clicks<T extends InfluencerCode$clicksArgs<ExtArgs> = {}>(args?: Subset<T, InfluencerCode$clicksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerClickPayload<ExtArgs>, T, "findMany"> | Null>
+    orders<T extends InfluencerCode$ordersArgs<ExtArgs> = {}>(args?: Subset<T, InfluencerCode$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the InfluencerCode model
+   */ 
+  interface InfluencerCodeFieldRefs {
+    readonly id: FieldRef<"InfluencerCode", 'String'>
+    readonly influencerId: FieldRef<"InfluencerCode", 'String'>
+    readonly name: FieldRef<"InfluencerCode", 'String'>
+    readonly code: FieldRef<"InfluencerCode", 'String'>
+    readonly slug: FieldRef<"InfluencerCode", 'String'>
+    readonly couponId: FieldRef<"InfluencerCode", 'String'>
+    readonly customerDiscountType: FieldRef<"InfluencerCode", 'CommissionType'>
+    readonly customerDiscountValue: FieldRef<"InfluencerCode", 'Float'>
+    readonly commissionType: FieldRef<"InfluencerCode", 'CommissionType'>
+    readonly commissionValue: FieldRef<"InfluencerCode", 'Float'>
+    readonly startsAt: FieldRef<"InfluencerCode", 'DateTime'>
+    readonly endsAt: FieldRef<"InfluencerCode", 'DateTime'>
+    readonly isPaused: FieldRef<"InfluencerCode", 'Boolean'>
+    readonly minOrder: FieldRef<"InfluencerCode", 'Float'>
+    readonly usageLimit: FieldRef<"InfluencerCode", 'Int'>
+    readonly usedCount: FieldRef<"InfluencerCode", 'Int'>
+    readonly reminderSentAt: FieldRef<"InfluencerCode", 'DateTime'>
+    readonly createdAt: FieldRef<"InfluencerCode", 'DateTime'>
+    readonly updatedAt: FieldRef<"InfluencerCode", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * InfluencerCode findUnique
+   */
+  export type InfluencerCodeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerCode to fetch.
+     */
+    where: InfluencerCodeWhereUniqueInput
+  }
+
+  /**
+   * InfluencerCode findUniqueOrThrow
+   */
+  export type InfluencerCodeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerCode to fetch.
+     */
+    where: InfluencerCodeWhereUniqueInput
+  }
+
+  /**
+   * InfluencerCode findFirst
+   */
+  export type InfluencerCodeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerCode to fetch.
+     */
+    where?: InfluencerCodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerCodes to fetch.
+     */
+    orderBy?: InfluencerCodeOrderByWithRelationInput | InfluencerCodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InfluencerCodes.
+     */
+    cursor?: InfluencerCodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerCodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerCodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InfluencerCodes.
+     */
+    distinct?: InfluencerCodeScalarFieldEnum | InfluencerCodeScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerCode findFirstOrThrow
+   */
+  export type InfluencerCodeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerCode to fetch.
+     */
+    where?: InfluencerCodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerCodes to fetch.
+     */
+    orderBy?: InfluencerCodeOrderByWithRelationInput | InfluencerCodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InfluencerCodes.
+     */
+    cursor?: InfluencerCodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerCodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerCodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InfluencerCodes.
+     */
+    distinct?: InfluencerCodeScalarFieldEnum | InfluencerCodeScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerCode findMany
+   */
+  export type InfluencerCodeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerCodes to fetch.
+     */
+    where?: InfluencerCodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerCodes to fetch.
+     */
+    orderBy?: InfluencerCodeOrderByWithRelationInput | InfluencerCodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing InfluencerCodes.
+     */
+    cursor?: InfluencerCodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerCodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerCodes.
+     */
+    skip?: number
+    distinct?: InfluencerCodeScalarFieldEnum | InfluencerCodeScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerCode create
+   */
+  export type InfluencerCodeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a InfluencerCode.
+     */
+    data: XOR<InfluencerCodeCreateInput, InfluencerCodeUncheckedCreateInput>
+  }
+
+  /**
+   * InfluencerCode createMany
+   */
+  export type InfluencerCodeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many InfluencerCodes.
+     */
+    data: InfluencerCodeCreateManyInput | InfluencerCodeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * InfluencerCode createManyAndReturn
+   */
+  export type InfluencerCodeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many InfluencerCodes.
+     */
+    data: InfluencerCodeCreateManyInput | InfluencerCodeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InfluencerCode update
+   */
+  export type InfluencerCodeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a InfluencerCode.
+     */
+    data: XOR<InfluencerCodeUpdateInput, InfluencerCodeUncheckedUpdateInput>
+    /**
+     * Choose, which InfluencerCode to update.
+     */
+    where: InfluencerCodeWhereUniqueInput
+  }
+
+  /**
+   * InfluencerCode updateMany
+   */
+  export type InfluencerCodeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update InfluencerCodes.
+     */
+    data: XOR<InfluencerCodeUpdateManyMutationInput, InfluencerCodeUncheckedUpdateManyInput>
+    /**
+     * Filter which InfluencerCodes to update
+     */
+    where?: InfluencerCodeWhereInput
+  }
+
+  /**
+   * InfluencerCode upsert
+   */
+  export type InfluencerCodeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the InfluencerCode to update in case it exists.
+     */
+    where: InfluencerCodeWhereUniqueInput
+    /**
+     * In case the InfluencerCode found by the `where` argument doesn't exist, create a new InfluencerCode with this data.
+     */
+    create: XOR<InfluencerCodeCreateInput, InfluencerCodeUncheckedCreateInput>
+    /**
+     * In case the InfluencerCode was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InfluencerCodeUpdateInput, InfluencerCodeUncheckedUpdateInput>
+  }
+
+  /**
+   * InfluencerCode delete
+   */
+  export type InfluencerCodeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeInclude<ExtArgs> | null
+    /**
+     * Filter which InfluencerCode to delete.
+     */
+    where: InfluencerCodeWhereUniqueInput
+  }
+
+  /**
+   * InfluencerCode deleteMany
+   */
+  export type InfluencerCodeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InfluencerCodes to delete
+     */
+    where?: InfluencerCodeWhereInput
+  }
+
+  /**
+   * InfluencerCode.clicks
+   */
+  export type InfluencerCode$clicksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickInclude<ExtArgs> | null
+    where?: InfluencerClickWhereInput
+    orderBy?: InfluencerClickOrderByWithRelationInput | InfluencerClickOrderByWithRelationInput[]
+    cursor?: InfluencerClickWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InfluencerClickScalarFieldEnum | InfluencerClickScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerCode.orders
+   */
+  export type InfluencerCode$ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    where?: InfluencerOrderWhereInput
+    orderBy?: InfluencerOrderOrderByWithRelationInput | InfluencerOrderOrderByWithRelationInput[]
+    cursor?: InfluencerOrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InfluencerOrderScalarFieldEnum | InfluencerOrderScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerCode without action
+   */
+  export type InfluencerCodeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerCode
+     */
+    select?: InfluencerCodeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerCodeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model InfluencerClick
+   */
+
+  export type AggregateInfluencerClick = {
+    _count: InfluencerClickCountAggregateOutputType | null
+    _min: InfluencerClickMinAggregateOutputType | null
+    _max: InfluencerClickMaxAggregateOutputType | null
+  }
+
+  export type InfluencerClickMinAggregateOutputType = {
+    id: string | null
+    influencerId: string | null
+    influencerCodeId: string | null
+    ipHash: string | null
+    userAgent: string | null
+    createdAt: Date | null
+  }
+
+  export type InfluencerClickMaxAggregateOutputType = {
+    id: string | null
+    influencerId: string | null
+    influencerCodeId: string | null
+    ipHash: string | null
+    userAgent: string | null
+    createdAt: Date | null
+  }
+
+  export type InfluencerClickCountAggregateOutputType = {
+    id: number
+    influencerId: number
+    influencerCodeId: number
+    ipHash: number
+    userAgent: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type InfluencerClickMinAggregateInputType = {
+    id?: true
+    influencerId?: true
+    influencerCodeId?: true
+    ipHash?: true
+    userAgent?: true
+    createdAt?: true
+  }
+
+  export type InfluencerClickMaxAggregateInputType = {
+    id?: true
+    influencerId?: true
+    influencerCodeId?: true
+    ipHash?: true
+    userAgent?: true
+    createdAt?: true
+  }
+
+  export type InfluencerClickCountAggregateInputType = {
+    id?: true
+    influencerId?: true
+    influencerCodeId?: true
+    ipHash?: true
+    userAgent?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type InfluencerClickAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InfluencerClick to aggregate.
+     */
+    where?: InfluencerClickWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerClicks to fetch.
+     */
+    orderBy?: InfluencerClickOrderByWithRelationInput | InfluencerClickOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InfluencerClickWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerClicks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerClicks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned InfluencerClicks
+    **/
+    _count?: true | InfluencerClickCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InfluencerClickMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InfluencerClickMaxAggregateInputType
+  }
+
+  export type GetInfluencerClickAggregateType<T extends InfluencerClickAggregateArgs> = {
+        [P in keyof T & keyof AggregateInfluencerClick]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInfluencerClick[P]>
+      : GetScalarType<T[P], AggregateInfluencerClick[P]>
+  }
+
+
+
+
+  export type InfluencerClickGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InfluencerClickWhereInput
+    orderBy?: InfluencerClickOrderByWithAggregationInput | InfluencerClickOrderByWithAggregationInput[]
+    by: InfluencerClickScalarFieldEnum[] | InfluencerClickScalarFieldEnum
+    having?: InfluencerClickScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InfluencerClickCountAggregateInputType | true
+    _min?: InfluencerClickMinAggregateInputType
+    _max?: InfluencerClickMaxAggregateInputType
+  }
+
+  export type InfluencerClickGroupByOutputType = {
+    id: string
+    influencerId: string
+    influencerCodeId: string
+    ipHash: string | null
+    userAgent: string | null
+    createdAt: Date
+    _count: InfluencerClickCountAggregateOutputType | null
+    _min: InfluencerClickMinAggregateOutputType | null
+    _max: InfluencerClickMaxAggregateOutputType | null
+  }
+
+  type GetInfluencerClickGroupByPayload<T extends InfluencerClickGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InfluencerClickGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InfluencerClickGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InfluencerClickGroupByOutputType[P]>
+            : GetScalarType<T[P], InfluencerClickGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InfluencerClickSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    influencerId?: boolean
+    influencerCodeId?: boolean
+    ipHash?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    influencerCode?: boolean | InfluencerCodeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["influencerClick"]>
+
+  export type InfluencerClickSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    influencerId?: boolean
+    influencerCodeId?: boolean
+    ipHash?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    influencerCode?: boolean | InfluencerCodeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["influencerClick"]>
+
+  export type InfluencerClickSelectScalar = {
+    id?: boolean
+    influencerId?: boolean
+    influencerCodeId?: boolean
+    ipHash?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+  }
+
+  export type InfluencerClickInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    influencerCode?: boolean | InfluencerCodeDefaultArgs<ExtArgs>
+  }
+  export type InfluencerClickIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    influencerCode?: boolean | InfluencerCodeDefaultArgs<ExtArgs>
+  }
+
+  export type $InfluencerClickPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "InfluencerClick"
+    objects: {
+      influencer: Prisma.$InfluencerPayload<ExtArgs>
+      influencerCode: Prisma.$InfluencerCodePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      influencerId: string
+      influencerCodeId: string
+      ipHash: string | null
+      userAgent: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["influencerClick"]>
+    composites: {}
+  }
+
+  type InfluencerClickGetPayload<S extends boolean | null | undefined | InfluencerClickDefaultArgs> = $Result.GetResult<Prisma.$InfluencerClickPayload, S>
+
+  type InfluencerClickCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<InfluencerClickFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: InfluencerClickCountAggregateInputType | true
+    }
+
+  export interface InfluencerClickDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['InfluencerClick'], meta: { name: 'InfluencerClick' } }
+    /**
+     * Find zero or one InfluencerClick that matches the filter.
+     * @param {InfluencerClickFindUniqueArgs} args - Arguments to find a InfluencerClick
+     * @example
+     * // Get one InfluencerClick
+     * const influencerClick = await prisma.influencerClick.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InfluencerClickFindUniqueArgs>(args: SelectSubset<T, InfluencerClickFindUniqueArgs<ExtArgs>>): Prisma__InfluencerClickClient<$Result.GetResult<Prisma.$InfluencerClickPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one InfluencerClick that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {InfluencerClickFindUniqueOrThrowArgs} args - Arguments to find a InfluencerClick
+     * @example
+     * // Get one InfluencerClick
+     * const influencerClick = await prisma.influencerClick.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InfluencerClickFindUniqueOrThrowArgs>(args: SelectSubset<T, InfluencerClickFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InfluencerClickClient<$Result.GetResult<Prisma.$InfluencerClickPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first InfluencerClick that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerClickFindFirstArgs} args - Arguments to find a InfluencerClick
+     * @example
+     * // Get one InfluencerClick
+     * const influencerClick = await prisma.influencerClick.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InfluencerClickFindFirstArgs>(args?: SelectSubset<T, InfluencerClickFindFirstArgs<ExtArgs>>): Prisma__InfluencerClickClient<$Result.GetResult<Prisma.$InfluencerClickPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first InfluencerClick that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerClickFindFirstOrThrowArgs} args - Arguments to find a InfluencerClick
+     * @example
+     * // Get one InfluencerClick
+     * const influencerClick = await prisma.influencerClick.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InfluencerClickFindFirstOrThrowArgs>(args?: SelectSubset<T, InfluencerClickFindFirstOrThrowArgs<ExtArgs>>): Prisma__InfluencerClickClient<$Result.GetResult<Prisma.$InfluencerClickPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more InfluencerClicks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerClickFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all InfluencerClicks
+     * const influencerClicks = await prisma.influencerClick.findMany()
+     * 
+     * // Get first 10 InfluencerClicks
+     * const influencerClicks = await prisma.influencerClick.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const influencerClickWithIdOnly = await prisma.influencerClick.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InfluencerClickFindManyArgs>(args?: SelectSubset<T, InfluencerClickFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerClickPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a InfluencerClick.
+     * @param {InfluencerClickCreateArgs} args - Arguments to create a InfluencerClick.
+     * @example
+     * // Create one InfluencerClick
+     * const InfluencerClick = await prisma.influencerClick.create({
+     *   data: {
+     *     // ... data to create a InfluencerClick
+     *   }
+     * })
+     * 
+     */
+    create<T extends InfluencerClickCreateArgs>(args: SelectSubset<T, InfluencerClickCreateArgs<ExtArgs>>): Prisma__InfluencerClickClient<$Result.GetResult<Prisma.$InfluencerClickPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many InfluencerClicks.
+     * @param {InfluencerClickCreateManyArgs} args - Arguments to create many InfluencerClicks.
+     * @example
+     * // Create many InfluencerClicks
+     * const influencerClick = await prisma.influencerClick.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InfluencerClickCreateManyArgs>(args?: SelectSubset<T, InfluencerClickCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many InfluencerClicks and returns the data saved in the database.
+     * @param {InfluencerClickCreateManyAndReturnArgs} args - Arguments to create many InfluencerClicks.
+     * @example
+     * // Create many InfluencerClicks
+     * const influencerClick = await prisma.influencerClick.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many InfluencerClicks and only return the `id`
+     * const influencerClickWithIdOnly = await prisma.influencerClick.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InfluencerClickCreateManyAndReturnArgs>(args?: SelectSubset<T, InfluencerClickCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerClickPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a InfluencerClick.
+     * @param {InfluencerClickDeleteArgs} args - Arguments to delete one InfluencerClick.
+     * @example
+     * // Delete one InfluencerClick
+     * const InfluencerClick = await prisma.influencerClick.delete({
+     *   where: {
+     *     // ... filter to delete one InfluencerClick
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InfluencerClickDeleteArgs>(args: SelectSubset<T, InfluencerClickDeleteArgs<ExtArgs>>): Prisma__InfluencerClickClient<$Result.GetResult<Prisma.$InfluencerClickPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one InfluencerClick.
+     * @param {InfluencerClickUpdateArgs} args - Arguments to update one InfluencerClick.
+     * @example
+     * // Update one InfluencerClick
+     * const influencerClick = await prisma.influencerClick.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InfluencerClickUpdateArgs>(args: SelectSubset<T, InfluencerClickUpdateArgs<ExtArgs>>): Prisma__InfluencerClickClient<$Result.GetResult<Prisma.$InfluencerClickPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more InfluencerClicks.
+     * @param {InfluencerClickDeleteManyArgs} args - Arguments to filter InfluencerClicks to delete.
+     * @example
+     * // Delete a few InfluencerClicks
+     * const { count } = await prisma.influencerClick.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InfluencerClickDeleteManyArgs>(args?: SelectSubset<T, InfluencerClickDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InfluencerClicks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerClickUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many InfluencerClicks
+     * const influencerClick = await prisma.influencerClick.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InfluencerClickUpdateManyArgs>(args: SelectSubset<T, InfluencerClickUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one InfluencerClick.
+     * @param {InfluencerClickUpsertArgs} args - Arguments to update or create a InfluencerClick.
+     * @example
+     * // Update or create a InfluencerClick
+     * const influencerClick = await prisma.influencerClick.upsert({
+     *   create: {
+     *     // ... data to create a InfluencerClick
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the InfluencerClick we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InfluencerClickUpsertArgs>(args: SelectSubset<T, InfluencerClickUpsertArgs<ExtArgs>>): Prisma__InfluencerClickClient<$Result.GetResult<Prisma.$InfluencerClickPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of InfluencerClicks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerClickCountArgs} args - Arguments to filter InfluencerClicks to count.
+     * @example
+     * // Count the number of InfluencerClicks
+     * const count = await prisma.influencerClick.count({
+     *   where: {
+     *     // ... the filter for the InfluencerClicks we want to count
+     *   }
+     * })
+    **/
+    count<T extends InfluencerClickCountArgs>(
+      args?: Subset<T, InfluencerClickCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InfluencerClickCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a InfluencerClick.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerClickAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InfluencerClickAggregateArgs>(args: Subset<T, InfluencerClickAggregateArgs>): Prisma.PrismaPromise<GetInfluencerClickAggregateType<T>>
+
+    /**
+     * Group by InfluencerClick.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerClickGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InfluencerClickGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InfluencerClickGroupByArgs['orderBy'] }
+        : { orderBy?: InfluencerClickGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InfluencerClickGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInfluencerClickGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the InfluencerClick model
+   */
+  readonly fields: InfluencerClickFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for InfluencerClick.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InfluencerClickClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    influencer<T extends InfluencerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, InfluencerDefaultArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    influencerCode<T extends InfluencerCodeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, InfluencerCodeDefaultArgs<ExtArgs>>): Prisma__InfluencerCodeClient<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the InfluencerClick model
+   */ 
+  interface InfluencerClickFieldRefs {
+    readonly id: FieldRef<"InfluencerClick", 'String'>
+    readonly influencerId: FieldRef<"InfluencerClick", 'String'>
+    readonly influencerCodeId: FieldRef<"InfluencerClick", 'String'>
+    readonly ipHash: FieldRef<"InfluencerClick", 'String'>
+    readonly userAgent: FieldRef<"InfluencerClick", 'String'>
+    readonly createdAt: FieldRef<"InfluencerClick", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * InfluencerClick findUnique
+   */
+  export type InfluencerClickFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerClick to fetch.
+     */
+    where: InfluencerClickWhereUniqueInput
+  }
+
+  /**
+   * InfluencerClick findUniqueOrThrow
+   */
+  export type InfluencerClickFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerClick to fetch.
+     */
+    where: InfluencerClickWhereUniqueInput
+  }
+
+  /**
+   * InfluencerClick findFirst
+   */
+  export type InfluencerClickFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerClick to fetch.
+     */
+    where?: InfluencerClickWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerClicks to fetch.
+     */
+    orderBy?: InfluencerClickOrderByWithRelationInput | InfluencerClickOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InfluencerClicks.
+     */
+    cursor?: InfluencerClickWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerClicks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerClicks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InfluencerClicks.
+     */
+    distinct?: InfluencerClickScalarFieldEnum | InfluencerClickScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerClick findFirstOrThrow
+   */
+  export type InfluencerClickFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerClick to fetch.
+     */
+    where?: InfluencerClickWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerClicks to fetch.
+     */
+    orderBy?: InfluencerClickOrderByWithRelationInput | InfluencerClickOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InfluencerClicks.
+     */
+    cursor?: InfluencerClickWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerClicks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerClicks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InfluencerClicks.
+     */
+    distinct?: InfluencerClickScalarFieldEnum | InfluencerClickScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerClick findMany
+   */
+  export type InfluencerClickFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerClicks to fetch.
+     */
+    where?: InfluencerClickWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerClicks to fetch.
+     */
+    orderBy?: InfluencerClickOrderByWithRelationInput | InfluencerClickOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing InfluencerClicks.
+     */
+    cursor?: InfluencerClickWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerClicks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerClicks.
+     */
+    skip?: number
+    distinct?: InfluencerClickScalarFieldEnum | InfluencerClickScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerClick create
+   */
+  export type InfluencerClickCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickInclude<ExtArgs> | null
+    /**
+     * The data needed to create a InfluencerClick.
+     */
+    data: XOR<InfluencerClickCreateInput, InfluencerClickUncheckedCreateInput>
+  }
+
+  /**
+   * InfluencerClick createMany
+   */
+  export type InfluencerClickCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many InfluencerClicks.
+     */
+    data: InfluencerClickCreateManyInput | InfluencerClickCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * InfluencerClick createManyAndReturn
+   */
+  export type InfluencerClickCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many InfluencerClicks.
+     */
+    data: InfluencerClickCreateManyInput | InfluencerClickCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InfluencerClick update
+   */
+  export type InfluencerClickUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickInclude<ExtArgs> | null
+    /**
+     * The data needed to update a InfluencerClick.
+     */
+    data: XOR<InfluencerClickUpdateInput, InfluencerClickUncheckedUpdateInput>
+    /**
+     * Choose, which InfluencerClick to update.
+     */
+    where: InfluencerClickWhereUniqueInput
+  }
+
+  /**
+   * InfluencerClick updateMany
+   */
+  export type InfluencerClickUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update InfluencerClicks.
+     */
+    data: XOR<InfluencerClickUpdateManyMutationInput, InfluencerClickUncheckedUpdateManyInput>
+    /**
+     * Filter which InfluencerClicks to update
+     */
+    where?: InfluencerClickWhereInput
+  }
+
+  /**
+   * InfluencerClick upsert
+   */
+  export type InfluencerClickUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickInclude<ExtArgs> | null
+    /**
+     * The filter to search for the InfluencerClick to update in case it exists.
+     */
+    where: InfluencerClickWhereUniqueInput
+    /**
+     * In case the InfluencerClick found by the `where` argument doesn't exist, create a new InfluencerClick with this data.
+     */
+    create: XOR<InfluencerClickCreateInput, InfluencerClickUncheckedCreateInput>
+    /**
+     * In case the InfluencerClick was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InfluencerClickUpdateInput, InfluencerClickUncheckedUpdateInput>
+  }
+
+  /**
+   * InfluencerClick delete
+   */
+  export type InfluencerClickDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickInclude<ExtArgs> | null
+    /**
+     * Filter which InfluencerClick to delete.
+     */
+    where: InfluencerClickWhereUniqueInput
+  }
+
+  /**
+   * InfluencerClick deleteMany
+   */
+  export type InfluencerClickDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InfluencerClicks to delete
+     */
+    where?: InfluencerClickWhereInput
+  }
+
+  /**
+   * InfluencerClick without action
+   */
+  export type InfluencerClickDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerClick
+     */
+    select?: InfluencerClickSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerClickInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model InfluencerOrder
+   */
+
+  export type AggregateInfluencerOrder = {
+    _count: InfluencerOrderCountAggregateOutputType | null
+    _avg: InfluencerOrderAvgAggregateOutputType | null
+    _sum: InfluencerOrderSumAggregateOutputType | null
+    _min: InfluencerOrderMinAggregateOutputType | null
+    _max: InfluencerOrderMaxAggregateOutputType | null
+  }
+
+  export type InfluencerOrderAvgAggregateOutputType = {
+    orderAmount: number | null
+    commissionBaseAmount: number | null
+    commissionAmount: number | null
+  }
+
+  export type InfluencerOrderSumAggregateOutputType = {
+    orderAmount: number | null
+    commissionBaseAmount: number | null
+    commissionAmount: number | null
+  }
+
+  export type InfluencerOrderMinAggregateOutputType = {
+    id: string | null
+    influencerId: string | null
+    influencerCodeId: string | null
+    orderId: string | null
+    orderAmount: number | null
+    commissionBaseAmount: number | null
+    commissionAmount: number | null
+    status: $Enums.InfluencerOrderStatus | null
+    approvedAt: Date | null
+    paidAt: Date | null
+    payoutId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InfluencerOrderMaxAggregateOutputType = {
+    id: string | null
+    influencerId: string | null
+    influencerCodeId: string | null
+    orderId: string | null
+    orderAmount: number | null
+    commissionBaseAmount: number | null
+    commissionAmount: number | null
+    status: $Enums.InfluencerOrderStatus | null
+    approvedAt: Date | null
+    paidAt: Date | null
+    payoutId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InfluencerOrderCountAggregateOutputType = {
+    id: number
+    influencerId: number
+    influencerCodeId: number
+    orderId: number
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status: number
+    approvedAt: number
+    paidAt: number
+    payoutId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type InfluencerOrderAvgAggregateInputType = {
+    orderAmount?: true
+    commissionBaseAmount?: true
+    commissionAmount?: true
+  }
+
+  export type InfluencerOrderSumAggregateInputType = {
+    orderAmount?: true
+    commissionBaseAmount?: true
+    commissionAmount?: true
+  }
+
+  export type InfluencerOrderMinAggregateInputType = {
+    id?: true
+    influencerId?: true
+    influencerCodeId?: true
+    orderId?: true
+    orderAmount?: true
+    commissionBaseAmount?: true
+    commissionAmount?: true
+    status?: true
+    approvedAt?: true
+    paidAt?: true
+    payoutId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InfluencerOrderMaxAggregateInputType = {
+    id?: true
+    influencerId?: true
+    influencerCodeId?: true
+    orderId?: true
+    orderAmount?: true
+    commissionBaseAmount?: true
+    commissionAmount?: true
+    status?: true
+    approvedAt?: true
+    paidAt?: true
+    payoutId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InfluencerOrderCountAggregateInputType = {
+    id?: true
+    influencerId?: true
+    influencerCodeId?: true
+    orderId?: true
+    orderAmount?: true
+    commissionBaseAmount?: true
+    commissionAmount?: true
+    status?: true
+    approvedAt?: true
+    paidAt?: true
+    payoutId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type InfluencerOrderAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InfluencerOrder to aggregate.
+     */
+    where?: InfluencerOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerOrders to fetch.
+     */
+    orderBy?: InfluencerOrderOrderByWithRelationInput | InfluencerOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InfluencerOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned InfluencerOrders
+    **/
+    _count?: true | InfluencerOrderCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: InfluencerOrderAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: InfluencerOrderSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InfluencerOrderMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InfluencerOrderMaxAggregateInputType
+  }
+
+  export type GetInfluencerOrderAggregateType<T extends InfluencerOrderAggregateArgs> = {
+        [P in keyof T & keyof AggregateInfluencerOrder]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInfluencerOrder[P]>
+      : GetScalarType<T[P], AggregateInfluencerOrder[P]>
+  }
+
+
+
+
+  export type InfluencerOrderGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InfluencerOrderWhereInput
+    orderBy?: InfluencerOrderOrderByWithAggregationInput | InfluencerOrderOrderByWithAggregationInput[]
+    by: InfluencerOrderScalarFieldEnum[] | InfluencerOrderScalarFieldEnum
+    having?: InfluencerOrderScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InfluencerOrderCountAggregateInputType | true
+    _avg?: InfluencerOrderAvgAggregateInputType
+    _sum?: InfluencerOrderSumAggregateInputType
+    _min?: InfluencerOrderMinAggregateInputType
+    _max?: InfluencerOrderMaxAggregateInputType
+  }
+
+  export type InfluencerOrderGroupByOutputType = {
+    id: string
+    influencerId: string
+    influencerCodeId: string
+    orderId: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status: $Enums.InfluencerOrderStatus
+    approvedAt: Date | null
+    paidAt: Date | null
+    payoutId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: InfluencerOrderCountAggregateOutputType | null
+    _avg: InfluencerOrderAvgAggregateOutputType | null
+    _sum: InfluencerOrderSumAggregateOutputType | null
+    _min: InfluencerOrderMinAggregateOutputType | null
+    _max: InfluencerOrderMaxAggregateOutputType | null
+  }
+
+  type GetInfluencerOrderGroupByPayload<T extends InfluencerOrderGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InfluencerOrderGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InfluencerOrderGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InfluencerOrderGroupByOutputType[P]>
+            : GetScalarType<T[P], InfluencerOrderGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InfluencerOrderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    influencerId?: boolean
+    influencerCodeId?: boolean
+    orderId?: boolean
+    orderAmount?: boolean
+    commissionBaseAmount?: boolean
+    commissionAmount?: boolean
+    status?: boolean
+    approvedAt?: boolean
+    paidAt?: boolean
+    payoutId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    influencerCode?: boolean | InfluencerCodeDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    payout?: boolean | InfluencerOrder$payoutArgs<ExtArgs>
+  }, ExtArgs["result"]["influencerOrder"]>
+
+  export type InfluencerOrderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    influencerId?: boolean
+    influencerCodeId?: boolean
+    orderId?: boolean
+    orderAmount?: boolean
+    commissionBaseAmount?: boolean
+    commissionAmount?: boolean
+    status?: boolean
+    approvedAt?: boolean
+    paidAt?: boolean
+    payoutId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    influencerCode?: boolean | InfluencerCodeDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    payout?: boolean | InfluencerOrder$payoutArgs<ExtArgs>
+  }, ExtArgs["result"]["influencerOrder"]>
+
+  export type InfluencerOrderSelectScalar = {
+    id?: boolean
+    influencerId?: boolean
+    influencerCodeId?: boolean
+    orderId?: boolean
+    orderAmount?: boolean
+    commissionBaseAmount?: boolean
+    commissionAmount?: boolean
+    status?: boolean
+    approvedAt?: boolean
+    paidAt?: boolean
+    payoutId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type InfluencerOrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    influencerCode?: boolean | InfluencerCodeDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    payout?: boolean | InfluencerOrder$payoutArgs<ExtArgs>
+  }
+  export type InfluencerOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    influencerCode?: boolean | InfluencerCodeDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    payout?: boolean | InfluencerOrder$payoutArgs<ExtArgs>
+  }
+
+  export type $InfluencerOrderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "InfluencerOrder"
+    objects: {
+      influencer: Prisma.$InfluencerPayload<ExtArgs>
+      influencerCode: Prisma.$InfluencerCodePayload<ExtArgs>
+      order: Prisma.$OrderPayload<ExtArgs>
+      payout: Prisma.$InfluencerPayoutPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      influencerId: string
+      influencerCodeId: string
+      orderId: string
+      orderAmount: number
+      commissionBaseAmount: number
+      commissionAmount: number
+      status: $Enums.InfluencerOrderStatus
+      approvedAt: Date | null
+      paidAt: Date | null
+      payoutId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["influencerOrder"]>
+    composites: {}
+  }
+
+  type InfluencerOrderGetPayload<S extends boolean | null | undefined | InfluencerOrderDefaultArgs> = $Result.GetResult<Prisma.$InfluencerOrderPayload, S>
+
+  type InfluencerOrderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<InfluencerOrderFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: InfluencerOrderCountAggregateInputType | true
+    }
+
+  export interface InfluencerOrderDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['InfluencerOrder'], meta: { name: 'InfluencerOrder' } }
+    /**
+     * Find zero or one InfluencerOrder that matches the filter.
+     * @param {InfluencerOrderFindUniqueArgs} args - Arguments to find a InfluencerOrder
+     * @example
+     * // Get one InfluencerOrder
+     * const influencerOrder = await prisma.influencerOrder.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InfluencerOrderFindUniqueArgs>(args: SelectSubset<T, InfluencerOrderFindUniqueArgs<ExtArgs>>): Prisma__InfluencerOrderClient<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one InfluencerOrder that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {InfluencerOrderFindUniqueOrThrowArgs} args - Arguments to find a InfluencerOrder
+     * @example
+     * // Get one InfluencerOrder
+     * const influencerOrder = await prisma.influencerOrder.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InfluencerOrderFindUniqueOrThrowArgs>(args: SelectSubset<T, InfluencerOrderFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InfluencerOrderClient<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first InfluencerOrder that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerOrderFindFirstArgs} args - Arguments to find a InfluencerOrder
+     * @example
+     * // Get one InfluencerOrder
+     * const influencerOrder = await prisma.influencerOrder.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InfluencerOrderFindFirstArgs>(args?: SelectSubset<T, InfluencerOrderFindFirstArgs<ExtArgs>>): Prisma__InfluencerOrderClient<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first InfluencerOrder that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerOrderFindFirstOrThrowArgs} args - Arguments to find a InfluencerOrder
+     * @example
+     * // Get one InfluencerOrder
+     * const influencerOrder = await prisma.influencerOrder.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InfluencerOrderFindFirstOrThrowArgs>(args?: SelectSubset<T, InfluencerOrderFindFirstOrThrowArgs<ExtArgs>>): Prisma__InfluencerOrderClient<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more InfluencerOrders that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerOrderFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all InfluencerOrders
+     * const influencerOrders = await prisma.influencerOrder.findMany()
+     * 
+     * // Get first 10 InfluencerOrders
+     * const influencerOrders = await prisma.influencerOrder.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const influencerOrderWithIdOnly = await prisma.influencerOrder.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InfluencerOrderFindManyArgs>(args?: SelectSubset<T, InfluencerOrderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a InfluencerOrder.
+     * @param {InfluencerOrderCreateArgs} args - Arguments to create a InfluencerOrder.
+     * @example
+     * // Create one InfluencerOrder
+     * const InfluencerOrder = await prisma.influencerOrder.create({
+     *   data: {
+     *     // ... data to create a InfluencerOrder
+     *   }
+     * })
+     * 
+     */
+    create<T extends InfluencerOrderCreateArgs>(args: SelectSubset<T, InfluencerOrderCreateArgs<ExtArgs>>): Prisma__InfluencerOrderClient<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many InfluencerOrders.
+     * @param {InfluencerOrderCreateManyArgs} args - Arguments to create many InfluencerOrders.
+     * @example
+     * // Create many InfluencerOrders
+     * const influencerOrder = await prisma.influencerOrder.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InfluencerOrderCreateManyArgs>(args?: SelectSubset<T, InfluencerOrderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many InfluencerOrders and returns the data saved in the database.
+     * @param {InfluencerOrderCreateManyAndReturnArgs} args - Arguments to create many InfluencerOrders.
+     * @example
+     * // Create many InfluencerOrders
+     * const influencerOrder = await prisma.influencerOrder.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many InfluencerOrders and only return the `id`
+     * const influencerOrderWithIdOnly = await prisma.influencerOrder.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InfluencerOrderCreateManyAndReturnArgs>(args?: SelectSubset<T, InfluencerOrderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a InfluencerOrder.
+     * @param {InfluencerOrderDeleteArgs} args - Arguments to delete one InfluencerOrder.
+     * @example
+     * // Delete one InfluencerOrder
+     * const InfluencerOrder = await prisma.influencerOrder.delete({
+     *   where: {
+     *     // ... filter to delete one InfluencerOrder
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InfluencerOrderDeleteArgs>(args: SelectSubset<T, InfluencerOrderDeleteArgs<ExtArgs>>): Prisma__InfluencerOrderClient<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one InfluencerOrder.
+     * @param {InfluencerOrderUpdateArgs} args - Arguments to update one InfluencerOrder.
+     * @example
+     * // Update one InfluencerOrder
+     * const influencerOrder = await prisma.influencerOrder.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InfluencerOrderUpdateArgs>(args: SelectSubset<T, InfluencerOrderUpdateArgs<ExtArgs>>): Prisma__InfluencerOrderClient<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more InfluencerOrders.
+     * @param {InfluencerOrderDeleteManyArgs} args - Arguments to filter InfluencerOrders to delete.
+     * @example
+     * // Delete a few InfluencerOrders
+     * const { count } = await prisma.influencerOrder.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InfluencerOrderDeleteManyArgs>(args?: SelectSubset<T, InfluencerOrderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InfluencerOrders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerOrderUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many InfluencerOrders
+     * const influencerOrder = await prisma.influencerOrder.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InfluencerOrderUpdateManyArgs>(args: SelectSubset<T, InfluencerOrderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one InfluencerOrder.
+     * @param {InfluencerOrderUpsertArgs} args - Arguments to update or create a InfluencerOrder.
+     * @example
+     * // Update or create a InfluencerOrder
+     * const influencerOrder = await prisma.influencerOrder.upsert({
+     *   create: {
+     *     // ... data to create a InfluencerOrder
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the InfluencerOrder we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InfluencerOrderUpsertArgs>(args: SelectSubset<T, InfluencerOrderUpsertArgs<ExtArgs>>): Prisma__InfluencerOrderClient<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of InfluencerOrders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerOrderCountArgs} args - Arguments to filter InfluencerOrders to count.
+     * @example
+     * // Count the number of InfluencerOrders
+     * const count = await prisma.influencerOrder.count({
+     *   where: {
+     *     // ... the filter for the InfluencerOrders we want to count
+     *   }
+     * })
+    **/
+    count<T extends InfluencerOrderCountArgs>(
+      args?: Subset<T, InfluencerOrderCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InfluencerOrderCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a InfluencerOrder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerOrderAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InfluencerOrderAggregateArgs>(args: Subset<T, InfluencerOrderAggregateArgs>): Prisma.PrismaPromise<GetInfluencerOrderAggregateType<T>>
+
+    /**
+     * Group by InfluencerOrder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerOrderGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InfluencerOrderGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InfluencerOrderGroupByArgs['orderBy'] }
+        : { orderBy?: InfluencerOrderGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InfluencerOrderGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInfluencerOrderGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the InfluencerOrder model
+   */
+  readonly fields: InfluencerOrderFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for InfluencerOrder.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InfluencerOrderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    influencer<T extends InfluencerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, InfluencerDefaultArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    influencerCode<T extends InfluencerCodeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, InfluencerCodeDefaultArgs<ExtArgs>>): Prisma__InfluencerCodeClient<$Result.GetResult<Prisma.$InfluencerCodePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    order<T extends OrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrderDefaultArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    payout<T extends InfluencerOrder$payoutArgs<ExtArgs> = {}>(args?: Subset<T, InfluencerOrder$payoutArgs<ExtArgs>>): Prisma__InfluencerPayoutClient<$Result.GetResult<Prisma.$InfluencerPayoutPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the InfluencerOrder model
+   */ 
+  interface InfluencerOrderFieldRefs {
+    readonly id: FieldRef<"InfluencerOrder", 'String'>
+    readonly influencerId: FieldRef<"InfluencerOrder", 'String'>
+    readonly influencerCodeId: FieldRef<"InfluencerOrder", 'String'>
+    readonly orderId: FieldRef<"InfluencerOrder", 'String'>
+    readonly orderAmount: FieldRef<"InfluencerOrder", 'Float'>
+    readonly commissionBaseAmount: FieldRef<"InfluencerOrder", 'Float'>
+    readonly commissionAmount: FieldRef<"InfluencerOrder", 'Float'>
+    readonly status: FieldRef<"InfluencerOrder", 'InfluencerOrderStatus'>
+    readonly approvedAt: FieldRef<"InfluencerOrder", 'DateTime'>
+    readonly paidAt: FieldRef<"InfluencerOrder", 'DateTime'>
+    readonly payoutId: FieldRef<"InfluencerOrder", 'String'>
+    readonly createdAt: FieldRef<"InfluencerOrder", 'DateTime'>
+    readonly updatedAt: FieldRef<"InfluencerOrder", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * InfluencerOrder findUnique
+   */
+  export type InfluencerOrderFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerOrder to fetch.
+     */
+    where: InfluencerOrderWhereUniqueInput
+  }
+
+  /**
+   * InfluencerOrder findUniqueOrThrow
+   */
+  export type InfluencerOrderFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerOrder to fetch.
+     */
+    where: InfluencerOrderWhereUniqueInput
+  }
+
+  /**
+   * InfluencerOrder findFirst
+   */
+  export type InfluencerOrderFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerOrder to fetch.
+     */
+    where?: InfluencerOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerOrders to fetch.
+     */
+    orderBy?: InfluencerOrderOrderByWithRelationInput | InfluencerOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InfluencerOrders.
+     */
+    cursor?: InfluencerOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InfluencerOrders.
+     */
+    distinct?: InfluencerOrderScalarFieldEnum | InfluencerOrderScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerOrder findFirstOrThrow
+   */
+  export type InfluencerOrderFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerOrder to fetch.
+     */
+    where?: InfluencerOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerOrders to fetch.
+     */
+    orderBy?: InfluencerOrderOrderByWithRelationInput | InfluencerOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InfluencerOrders.
+     */
+    cursor?: InfluencerOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InfluencerOrders.
+     */
+    distinct?: InfluencerOrderScalarFieldEnum | InfluencerOrderScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerOrder findMany
+   */
+  export type InfluencerOrderFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerOrders to fetch.
+     */
+    where?: InfluencerOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerOrders to fetch.
+     */
+    orderBy?: InfluencerOrderOrderByWithRelationInput | InfluencerOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing InfluencerOrders.
+     */
+    cursor?: InfluencerOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerOrders.
+     */
+    skip?: number
+    distinct?: InfluencerOrderScalarFieldEnum | InfluencerOrderScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerOrder create
+   */
+  export type InfluencerOrderCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    /**
+     * The data needed to create a InfluencerOrder.
+     */
+    data: XOR<InfluencerOrderCreateInput, InfluencerOrderUncheckedCreateInput>
+  }
+
+  /**
+   * InfluencerOrder createMany
+   */
+  export type InfluencerOrderCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many InfluencerOrders.
+     */
+    data: InfluencerOrderCreateManyInput | InfluencerOrderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * InfluencerOrder createManyAndReturn
+   */
+  export type InfluencerOrderCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many InfluencerOrders.
+     */
+    data: InfluencerOrderCreateManyInput | InfluencerOrderCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InfluencerOrder update
+   */
+  export type InfluencerOrderUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    /**
+     * The data needed to update a InfluencerOrder.
+     */
+    data: XOR<InfluencerOrderUpdateInput, InfluencerOrderUncheckedUpdateInput>
+    /**
+     * Choose, which InfluencerOrder to update.
+     */
+    where: InfluencerOrderWhereUniqueInput
+  }
+
+  /**
+   * InfluencerOrder updateMany
+   */
+  export type InfluencerOrderUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update InfluencerOrders.
+     */
+    data: XOR<InfluencerOrderUpdateManyMutationInput, InfluencerOrderUncheckedUpdateManyInput>
+    /**
+     * Filter which InfluencerOrders to update
+     */
+    where?: InfluencerOrderWhereInput
+  }
+
+  /**
+   * InfluencerOrder upsert
+   */
+  export type InfluencerOrderUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    /**
+     * The filter to search for the InfluencerOrder to update in case it exists.
+     */
+    where: InfluencerOrderWhereUniqueInput
+    /**
+     * In case the InfluencerOrder found by the `where` argument doesn't exist, create a new InfluencerOrder with this data.
+     */
+    create: XOR<InfluencerOrderCreateInput, InfluencerOrderUncheckedCreateInput>
+    /**
+     * In case the InfluencerOrder was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InfluencerOrderUpdateInput, InfluencerOrderUncheckedUpdateInput>
+  }
+
+  /**
+   * InfluencerOrder delete
+   */
+  export type InfluencerOrderDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    /**
+     * Filter which InfluencerOrder to delete.
+     */
+    where: InfluencerOrderWhereUniqueInput
+  }
+
+  /**
+   * InfluencerOrder deleteMany
+   */
+  export type InfluencerOrderDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InfluencerOrders to delete
+     */
+    where?: InfluencerOrderWhereInput
+  }
+
+  /**
+   * InfluencerOrder.payout
+   */
+  export type InfluencerOrder$payoutArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutInclude<ExtArgs> | null
+    where?: InfluencerPayoutWhereInput
+  }
+
+  /**
+   * InfluencerOrder without action
+   */
+  export type InfluencerOrderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model InfluencerPayout
+   */
+
+  export type AggregateInfluencerPayout = {
+    _count: InfluencerPayoutCountAggregateOutputType | null
+    _avg: InfluencerPayoutAvgAggregateOutputType | null
+    _sum: InfluencerPayoutSumAggregateOutputType | null
+    _min: InfluencerPayoutMinAggregateOutputType | null
+    _max: InfluencerPayoutMaxAggregateOutputType | null
+  }
+
+  export type InfluencerPayoutAvgAggregateOutputType = {
+    amount: number | null
+    ordersCount: number | null
+  }
+
+  export type InfluencerPayoutSumAggregateOutputType = {
+    amount: number | null
+    ordersCount: number | null
+  }
+
+  export type InfluencerPayoutMinAggregateOutputType = {
+    id: string | null
+    influencerId: string | null
+    amount: number | null
+    referenceNumber: string | null
+    note: string | null
+    paidBy: string | null
+    ordersCount: number | null
+    createdAt: Date | null
+  }
+
+  export type InfluencerPayoutMaxAggregateOutputType = {
+    id: string | null
+    influencerId: string | null
+    amount: number | null
+    referenceNumber: string | null
+    note: string | null
+    paidBy: string | null
+    ordersCount: number | null
+    createdAt: Date | null
+  }
+
+  export type InfluencerPayoutCountAggregateOutputType = {
+    id: number
+    influencerId: number
+    amount: number
+    referenceNumber: number
+    note: number
+    paidBy: number
+    ordersCount: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type InfluencerPayoutAvgAggregateInputType = {
+    amount?: true
+    ordersCount?: true
+  }
+
+  export type InfluencerPayoutSumAggregateInputType = {
+    amount?: true
+    ordersCount?: true
+  }
+
+  export type InfluencerPayoutMinAggregateInputType = {
+    id?: true
+    influencerId?: true
+    amount?: true
+    referenceNumber?: true
+    note?: true
+    paidBy?: true
+    ordersCount?: true
+    createdAt?: true
+  }
+
+  export type InfluencerPayoutMaxAggregateInputType = {
+    id?: true
+    influencerId?: true
+    amount?: true
+    referenceNumber?: true
+    note?: true
+    paidBy?: true
+    ordersCount?: true
+    createdAt?: true
+  }
+
+  export type InfluencerPayoutCountAggregateInputType = {
+    id?: true
+    influencerId?: true
+    amount?: true
+    referenceNumber?: true
+    note?: true
+    paidBy?: true
+    ordersCount?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type InfluencerPayoutAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InfluencerPayout to aggregate.
+     */
+    where?: InfluencerPayoutWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerPayouts to fetch.
+     */
+    orderBy?: InfluencerPayoutOrderByWithRelationInput | InfluencerPayoutOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InfluencerPayoutWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerPayouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerPayouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned InfluencerPayouts
+    **/
+    _count?: true | InfluencerPayoutCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: InfluencerPayoutAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: InfluencerPayoutSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InfluencerPayoutMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InfluencerPayoutMaxAggregateInputType
+  }
+
+  export type GetInfluencerPayoutAggregateType<T extends InfluencerPayoutAggregateArgs> = {
+        [P in keyof T & keyof AggregateInfluencerPayout]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInfluencerPayout[P]>
+      : GetScalarType<T[P], AggregateInfluencerPayout[P]>
+  }
+
+
+
+
+  export type InfluencerPayoutGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InfluencerPayoutWhereInput
+    orderBy?: InfluencerPayoutOrderByWithAggregationInput | InfluencerPayoutOrderByWithAggregationInput[]
+    by: InfluencerPayoutScalarFieldEnum[] | InfluencerPayoutScalarFieldEnum
+    having?: InfluencerPayoutScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InfluencerPayoutCountAggregateInputType | true
+    _avg?: InfluencerPayoutAvgAggregateInputType
+    _sum?: InfluencerPayoutSumAggregateInputType
+    _min?: InfluencerPayoutMinAggregateInputType
+    _max?: InfluencerPayoutMaxAggregateInputType
+  }
+
+  export type InfluencerPayoutGroupByOutputType = {
+    id: string
+    influencerId: string
+    amount: number
+    referenceNumber: string
+    note: string | null
+    paidBy: string | null
+    ordersCount: number
+    createdAt: Date
+    _count: InfluencerPayoutCountAggregateOutputType | null
+    _avg: InfluencerPayoutAvgAggregateOutputType | null
+    _sum: InfluencerPayoutSumAggregateOutputType | null
+    _min: InfluencerPayoutMinAggregateOutputType | null
+    _max: InfluencerPayoutMaxAggregateOutputType | null
+  }
+
+  type GetInfluencerPayoutGroupByPayload<T extends InfluencerPayoutGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InfluencerPayoutGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InfluencerPayoutGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InfluencerPayoutGroupByOutputType[P]>
+            : GetScalarType<T[P], InfluencerPayoutGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InfluencerPayoutSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    influencerId?: boolean
+    amount?: boolean
+    referenceNumber?: boolean
+    note?: boolean
+    paidBy?: boolean
+    ordersCount?: boolean
+    createdAt?: boolean
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    orders?: boolean | InfluencerPayout$ordersArgs<ExtArgs>
+    _count?: boolean | InfluencerPayoutCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["influencerPayout"]>
+
+  export type InfluencerPayoutSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    influencerId?: boolean
+    amount?: boolean
+    referenceNumber?: boolean
+    note?: boolean
+    paidBy?: boolean
+    ordersCount?: boolean
+    createdAt?: boolean
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["influencerPayout"]>
+
+  export type InfluencerPayoutSelectScalar = {
+    id?: boolean
+    influencerId?: boolean
+    amount?: boolean
+    referenceNumber?: boolean
+    note?: boolean
+    paidBy?: boolean
+    ordersCount?: boolean
+    createdAt?: boolean
+  }
+
+  export type InfluencerPayoutInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+    orders?: boolean | InfluencerPayout$ordersArgs<ExtArgs>
+    _count?: boolean | InfluencerPayoutCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type InfluencerPayoutIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    influencer?: boolean | InfluencerDefaultArgs<ExtArgs>
+  }
+
+  export type $InfluencerPayoutPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "InfluencerPayout"
+    objects: {
+      influencer: Prisma.$InfluencerPayload<ExtArgs>
+      orders: Prisma.$InfluencerOrderPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      influencerId: string
+      amount: number
+      referenceNumber: string
+      note: string | null
+      paidBy: string | null
+      ordersCount: number
+      createdAt: Date
+    }, ExtArgs["result"]["influencerPayout"]>
+    composites: {}
+  }
+
+  type InfluencerPayoutGetPayload<S extends boolean | null | undefined | InfluencerPayoutDefaultArgs> = $Result.GetResult<Prisma.$InfluencerPayoutPayload, S>
+
+  type InfluencerPayoutCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<InfluencerPayoutFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: InfluencerPayoutCountAggregateInputType | true
+    }
+
+  export interface InfluencerPayoutDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['InfluencerPayout'], meta: { name: 'InfluencerPayout' } }
+    /**
+     * Find zero or one InfluencerPayout that matches the filter.
+     * @param {InfluencerPayoutFindUniqueArgs} args - Arguments to find a InfluencerPayout
+     * @example
+     * // Get one InfluencerPayout
+     * const influencerPayout = await prisma.influencerPayout.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InfluencerPayoutFindUniqueArgs>(args: SelectSubset<T, InfluencerPayoutFindUniqueArgs<ExtArgs>>): Prisma__InfluencerPayoutClient<$Result.GetResult<Prisma.$InfluencerPayoutPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one InfluencerPayout that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {InfluencerPayoutFindUniqueOrThrowArgs} args - Arguments to find a InfluencerPayout
+     * @example
+     * // Get one InfluencerPayout
+     * const influencerPayout = await prisma.influencerPayout.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InfluencerPayoutFindUniqueOrThrowArgs>(args: SelectSubset<T, InfluencerPayoutFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InfluencerPayoutClient<$Result.GetResult<Prisma.$InfluencerPayoutPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first InfluencerPayout that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerPayoutFindFirstArgs} args - Arguments to find a InfluencerPayout
+     * @example
+     * // Get one InfluencerPayout
+     * const influencerPayout = await prisma.influencerPayout.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InfluencerPayoutFindFirstArgs>(args?: SelectSubset<T, InfluencerPayoutFindFirstArgs<ExtArgs>>): Prisma__InfluencerPayoutClient<$Result.GetResult<Prisma.$InfluencerPayoutPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first InfluencerPayout that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerPayoutFindFirstOrThrowArgs} args - Arguments to find a InfluencerPayout
+     * @example
+     * // Get one InfluencerPayout
+     * const influencerPayout = await prisma.influencerPayout.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InfluencerPayoutFindFirstOrThrowArgs>(args?: SelectSubset<T, InfluencerPayoutFindFirstOrThrowArgs<ExtArgs>>): Prisma__InfluencerPayoutClient<$Result.GetResult<Prisma.$InfluencerPayoutPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more InfluencerPayouts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerPayoutFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all InfluencerPayouts
+     * const influencerPayouts = await prisma.influencerPayout.findMany()
+     * 
+     * // Get first 10 InfluencerPayouts
+     * const influencerPayouts = await prisma.influencerPayout.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const influencerPayoutWithIdOnly = await prisma.influencerPayout.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InfluencerPayoutFindManyArgs>(args?: SelectSubset<T, InfluencerPayoutFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerPayoutPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a InfluencerPayout.
+     * @param {InfluencerPayoutCreateArgs} args - Arguments to create a InfluencerPayout.
+     * @example
+     * // Create one InfluencerPayout
+     * const InfluencerPayout = await prisma.influencerPayout.create({
+     *   data: {
+     *     // ... data to create a InfluencerPayout
+     *   }
+     * })
+     * 
+     */
+    create<T extends InfluencerPayoutCreateArgs>(args: SelectSubset<T, InfluencerPayoutCreateArgs<ExtArgs>>): Prisma__InfluencerPayoutClient<$Result.GetResult<Prisma.$InfluencerPayoutPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many InfluencerPayouts.
+     * @param {InfluencerPayoutCreateManyArgs} args - Arguments to create many InfluencerPayouts.
+     * @example
+     * // Create many InfluencerPayouts
+     * const influencerPayout = await prisma.influencerPayout.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InfluencerPayoutCreateManyArgs>(args?: SelectSubset<T, InfluencerPayoutCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many InfluencerPayouts and returns the data saved in the database.
+     * @param {InfluencerPayoutCreateManyAndReturnArgs} args - Arguments to create many InfluencerPayouts.
+     * @example
+     * // Create many InfluencerPayouts
+     * const influencerPayout = await prisma.influencerPayout.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many InfluencerPayouts and only return the `id`
+     * const influencerPayoutWithIdOnly = await prisma.influencerPayout.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InfluencerPayoutCreateManyAndReturnArgs>(args?: SelectSubset<T, InfluencerPayoutCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerPayoutPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a InfluencerPayout.
+     * @param {InfluencerPayoutDeleteArgs} args - Arguments to delete one InfluencerPayout.
+     * @example
+     * // Delete one InfluencerPayout
+     * const InfluencerPayout = await prisma.influencerPayout.delete({
+     *   where: {
+     *     // ... filter to delete one InfluencerPayout
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InfluencerPayoutDeleteArgs>(args: SelectSubset<T, InfluencerPayoutDeleteArgs<ExtArgs>>): Prisma__InfluencerPayoutClient<$Result.GetResult<Prisma.$InfluencerPayoutPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one InfluencerPayout.
+     * @param {InfluencerPayoutUpdateArgs} args - Arguments to update one InfluencerPayout.
+     * @example
+     * // Update one InfluencerPayout
+     * const influencerPayout = await prisma.influencerPayout.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InfluencerPayoutUpdateArgs>(args: SelectSubset<T, InfluencerPayoutUpdateArgs<ExtArgs>>): Prisma__InfluencerPayoutClient<$Result.GetResult<Prisma.$InfluencerPayoutPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more InfluencerPayouts.
+     * @param {InfluencerPayoutDeleteManyArgs} args - Arguments to filter InfluencerPayouts to delete.
+     * @example
+     * // Delete a few InfluencerPayouts
+     * const { count } = await prisma.influencerPayout.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InfluencerPayoutDeleteManyArgs>(args?: SelectSubset<T, InfluencerPayoutDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InfluencerPayouts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerPayoutUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many InfluencerPayouts
+     * const influencerPayout = await prisma.influencerPayout.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InfluencerPayoutUpdateManyArgs>(args: SelectSubset<T, InfluencerPayoutUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one InfluencerPayout.
+     * @param {InfluencerPayoutUpsertArgs} args - Arguments to update or create a InfluencerPayout.
+     * @example
+     * // Update or create a InfluencerPayout
+     * const influencerPayout = await prisma.influencerPayout.upsert({
+     *   create: {
+     *     // ... data to create a InfluencerPayout
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the InfluencerPayout we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InfluencerPayoutUpsertArgs>(args: SelectSubset<T, InfluencerPayoutUpsertArgs<ExtArgs>>): Prisma__InfluencerPayoutClient<$Result.GetResult<Prisma.$InfluencerPayoutPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of InfluencerPayouts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerPayoutCountArgs} args - Arguments to filter InfluencerPayouts to count.
+     * @example
+     * // Count the number of InfluencerPayouts
+     * const count = await prisma.influencerPayout.count({
+     *   where: {
+     *     // ... the filter for the InfluencerPayouts we want to count
+     *   }
+     * })
+    **/
+    count<T extends InfluencerPayoutCountArgs>(
+      args?: Subset<T, InfluencerPayoutCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InfluencerPayoutCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a InfluencerPayout.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerPayoutAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InfluencerPayoutAggregateArgs>(args: Subset<T, InfluencerPayoutAggregateArgs>): Prisma.PrismaPromise<GetInfluencerPayoutAggregateType<T>>
+
+    /**
+     * Group by InfluencerPayout.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InfluencerPayoutGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InfluencerPayoutGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InfluencerPayoutGroupByArgs['orderBy'] }
+        : { orderBy?: InfluencerPayoutGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InfluencerPayoutGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInfluencerPayoutGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the InfluencerPayout model
+   */
+  readonly fields: InfluencerPayoutFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for InfluencerPayout.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InfluencerPayoutClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    influencer<T extends InfluencerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, InfluencerDefaultArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    orders<T extends InfluencerPayout$ordersArgs<ExtArgs> = {}>(args?: Subset<T, InfluencerPayout$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InfluencerOrderPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the InfluencerPayout model
+   */ 
+  interface InfluencerPayoutFieldRefs {
+    readonly id: FieldRef<"InfluencerPayout", 'String'>
+    readonly influencerId: FieldRef<"InfluencerPayout", 'String'>
+    readonly amount: FieldRef<"InfluencerPayout", 'Float'>
+    readonly referenceNumber: FieldRef<"InfluencerPayout", 'String'>
+    readonly note: FieldRef<"InfluencerPayout", 'String'>
+    readonly paidBy: FieldRef<"InfluencerPayout", 'String'>
+    readonly ordersCount: FieldRef<"InfluencerPayout", 'Int'>
+    readonly createdAt: FieldRef<"InfluencerPayout", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * InfluencerPayout findUnique
+   */
+  export type InfluencerPayoutFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerPayout to fetch.
+     */
+    where: InfluencerPayoutWhereUniqueInput
+  }
+
+  /**
+   * InfluencerPayout findUniqueOrThrow
+   */
+  export type InfluencerPayoutFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerPayout to fetch.
+     */
+    where: InfluencerPayoutWhereUniqueInput
+  }
+
+  /**
+   * InfluencerPayout findFirst
+   */
+  export type InfluencerPayoutFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerPayout to fetch.
+     */
+    where?: InfluencerPayoutWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerPayouts to fetch.
+     */
+    orderBy?: InfluencerPayoutOrderByWithRelationInput | InfluencerPayoutOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InfluencerPayouts.
+     */
+    cursor?: InfluencerPayoutWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerPayouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerPayouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InfluencerPayouts.
+     */
+    distinct?: InfluencerPayoutScalarFieldEnum | InfluencerPayoutScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerPayout findFirstOrThrow
+   */
+  export type InfluencerPayoutFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerPayout to fetch.
+     */
+    where?: InfluencerPayoutWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerPayouts to fetch.
+     */
+    orderBy?: InfluencerPayoutOrderByWithRelationInput | InfluencerPayoutOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InfluencerPayouts.
+     */
+    cursor?: InfluencerPayoutWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerPayouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerPayouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InfluencerPayouts.
+     */
+    distinct?: InfluencerPayoutScalarFieldEnum | InfluencerPayoutScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerPayout findMany
+   */
+  export type InfluencerPayoutFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutInclude<ExtArgs> | null
+    /**
+     * Filter, which InfluencerPayouts to fetch.
+     */
+    where?: InfluencerPayoutWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InfluencerPayouts to fetch.
+     */
+    orderBy?: InfluencerPayoutOrderByWithRelationInput | InfluencerPayoutOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing InfluencerPayouts.
+     */
+    cursor?: InfluencerPayoutWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InfluencerPayouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InfluencerPayouts.
+     */
+    skip?: number
+    distinct?: InfluencerPayoutScalarFieldEnum | InfluencerPayoutScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerPayout create
+   */
+  export type InfluencerPayoutCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutInclude<ExtArgs> | null
+    /**
+     * The data needed to create a InfluencerPayout.
+     */
+    data: XOR<InfluencerPayoutCreateInput, InfluencerPayoutUncheckedCreateInput>
+  }
+
+  /**
+   * InfluencerPayout createMany
+   */
+  export type InfluencerPayoutCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many InfluencerPayouts.
+     */
+    data: InfluencerPayoutCreateManyInput | InfluencerPayoutCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * InfluencerPayout createManyAndReturn
+   */
+  export type InfluencerPayoutCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many InfluencerPayouts.
+     */
+    data: InfluencerPayoutCreateManyInput | InfluencerPayoutCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InfluencerPayout update
+   */
+  export type InfluencerPayoutUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutInclude<ExtArgs> | null
+    /**
+     * The data needed to update a InfluencerPayout.
+     */
+    data: XOR<InfluencerPayoutUpdateInput, InfluencerPayoutUncheckedUpdateInput>
+    /**
+     * Choose, which InfluencerPayout to update.
+     */
+    where: InfluencerPayoutWhereUniqueInput
+  }
+
+  /**
+   * InfluencerPayout updateMany
+   */
+  export type InfluencerPayoutUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update InfluencerPayouts.
+     */
+    data: XOR<InfluencerPayoutUpdateManyMutationInput, InfluencerPayoutUncheckedUpdateManyInput>
+    /**
+     * Filter which InfluencerPayouts to update
+     */
+    where?: InfluencerPayoutWhereInput
+  }
+
+  /**
+   * InfluencerPayout upsert
+   */
+  export type InfluencerPayoutUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutInclude<ExtArgs> | null
+    /**
+     * The filter to search for the InfluencerPayout to update in case it exists.
+     */
+    where: InfluencerPayoutWhereUniqueInput
+    /**
+     * In case the InfluencerPayout found by the `where` argument doesn't exist, create a new InfluencerPayout with this data.
+     */
+    create: XOR<InfluencerPayoutCreateInput, InfluencerPayoutUncheckedCreateInput>
+    /**
+     * In case the InfluencerPayout was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InfluencerPayoutUpdateInput, InfluencerPayoutUncheckedUpdateInput>
+  }
+
+  /**
+   * InfluencerPayout delete
+   */
+  export type InfluencerPayoutDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutInclude<ExtArgs> | null
+    /**
+     * Filter which InfluencerPayout to delete.
+     */
+    where: InfluencerPayoutWhereUniqueInput
+  }
+
+  /**
+   * InfluencerPayout deleteMany
+   */
+  export type InfluencerPayoutDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InfluencerPayouts to delete
+     */
+    where?: InfluencerPayoutWhereInput
+  }
+
+  /**
+   * InfluencerPayout.orders
+   */
+  export type InfluencerPayout$ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerOrder
+     */
+    select?: InfluencerOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerOrderInclude<ExtArgs> | null
+    where?: InfluencerOrderWhereInput
+    orderBy?: InfluencerOrderOrderByWithRelationInput | InfluencerOrderOrderByWithRelationInput[]
+    cursor?: InfluencerOrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InfluencerOrderScalarFieldEnum | InfluencerOrderScalarFieldEnum[]
+  }
+
+  /**
+   * InfluencerPayout without action
+   */
+  export type InfluencerPayoutDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InfluencerPayout
+     */
+    select?: InfluencerPayoutSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InfluencerPayoutInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Notification
+   */
+
+  export type AggregateNotification = {
+    _count: NotificationCountAggregateOutputType | null
+    _min: NotificationMinAggregateOutputType | null
+    _max: NotificationMaxAggregateOutputType | null
+  }
+
+  export type NotificationMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    body: string | null
+    link: string | null
+    readAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type NotificationMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    body: string | null
+    link: string | null
+    readAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type NotificationCountAggregateOutputType = {
+    id: number
+    userId: number
+    title: number
+    body: number
+    link: number
+    readAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type NotificationMinAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    body?: true
+    link?: true
+    readAt?: true
+    createdAt?: true
+  }
+
+  export type NotificationMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    body?: true
+    link?: true
+    readAt?: true
+    createdAt?: true
+  }
+
+  export type NotificationCountAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    body?: true
+    link?: true
+    readAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type NotificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Notification to aggregate.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Notifications
+    **/
+    _count?: true | NotificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NotificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NotificationMaxAggregateInputType
+  }
+
+  export type GetNotificationAggregateType<T extends NotificationAggregateArgs> = {
+        [P in keyof T & keyof AggregateNotification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNotification[P]>
+      : GetScalarType<T[P], AggregateNotification[P]>
+  }
+
+
+
+
+  export type NotificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithAggregationInput | NotificationOrderByWithAggregationInput[]
+    by: NotificationScalarFieldEnum[] | NotificationScalarFieldEnum
+    having?: NotificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NotificationCountAggregateInputType | true
+    _min?: NotificationMinAggregateInputType
+    _max?: NotificationMaxAggregateInputType
+  }
+
+  export type NotificationGroupByOutputType = {
+    id: string
+    userId: string
+    title: string
+    body: string
+    link: string | null
+    readAt: Date | null
+    createdAt: Date
+    _count: NotificationCountAggregateOutputType | null
+    _min: NotificationMinAggregateOutputType | null
+    _max: NotificationMaxAggregateOutputType | null
+  }
+
+  type GetNotificationGroupByPayload<T extends NotificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NotificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NotificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NotificationGroupByOutputType[P]>
+            : GetScalarType<T[P], NotificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NotificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type NotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type NotificationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $NotificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Notification"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      title: string
+      body: string
+      link: string | null
+      readAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["notification"]>
+    composites: {}
+  }
+
+  type NotificationGetPayload<S extends boolean | null | undefined | NotificationDefaultArgs> = $Result.GetResult<Prisma.$NotificationPayload, S>
+
+  type NotificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<NotificationFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: NotificationCountAggregateInputType | true
+    }
+
+  export interface NotificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Notification'], meta: { name: 'Notification' } }
+    /**
+     * Find zero or one Notification that matches the filter.
+     * @param {NotificationFindUniqueArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NotificationFindUniqueArgs>(args: SelectSubset<T, NotificationFindUniqueArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Notification that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {NotificationFindUniqueOrThrowArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NotificationFindUniqueOrThrowArgs>(args: SelectSubset<T, NotificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Notification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindFirstArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NotificationFindFirstArgs>(args?: SelectSubset<T, NotificationFindFirstArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Notification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindFirstOrThrowArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NotificationFindFirstOrThrowArgs>(args?: SelectSubset<T, NotificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Notifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Notifications
+     * const notifications = await prisma.notification.findMany()
+     * 
+     * // Get first 10 Notifications
+     * const notifications = await prisma.notification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const notificationWithIdOnly = await prisma.notification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NotificationFindManyArgs>(args?: SelectSubset<T, NotificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Notification.
+     * @param {NotificationCreateArgs} args - Arguments to create a Notification.
+     * @example
+     * // Create one Notification
+     * const Notification = await prisma.notification.create({
+     *   data: {
+     *     // ... data to create a Notification
+     *   }
+     * })
+     * 
+     */
+    create<T extends NotificationCreateArgs>(args: SelectSubset<T, NotificationCreateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Notifications.
+     * @param {NotificationCreateManyArgs} args - Arguments to create many Notifications.
+     * @example
+     * // Create many Notifications
+     * const notification = await prisma.notification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NotificationCreateManyArgs>(args?: SelectSubset<T, NotificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Notifications and returns the data saved in the database.
+     * @param {NotificationCreateManyAndReturnArgs} args - Arguments to create many Notifications.
+     * @example
+     * // Create many Notifications
+     * const notification = await prisma.notification.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Notifications and only return the `id`
+     * const notificationWithIdOnly = await prisma.notification.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NotificationCreateManyAndReturnArgs>(args?: SelectSubset<T, NotificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Notification.
+     * @param {NotificationDeleteArgs} args - Arguments to delete one Notification.
+     * @example
+     * // Delete one Notification
+     * const Notification = await prisma.notification.delete({
+     *   where: {
+     *     // ... filter to delete one Notification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NotificationDeleteArgs>(args: SelectSubset<T, NotificationDeleteArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Notification.
+     * @param {NotificationUpdateArgs} args - Arguments to update one Notification.
+     * @example
+     * // Update one Notification
+     * const notification = await prisma.notification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NotificationUpdateArgs>(args: SelectSubset<T, NotificationUpdateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Notifications.
+     * @param {NotificationDeleteManyArgs} args - Arguments to filter Notifications to delete.
+     * @example
+     * // Delete a few Notifications
+     * const { count } = await prisma.notification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NotificationDeleteManyArgs>(args?: SelectSubset<T, NotificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Notifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Notifications
+     * const notification = await prisma.notification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NotificationUpdateManyArgs>(args: SelectSubset<T, NotificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Notification.
+     * @param {NotificationUpsertArgs} args - Arguments to update or create a Notification.
+     * @example
+     * // Update or create a Notification
+     * const notification = await prisma.notification.upsert({
+     *   create: {
+     *     // ... data to create a Notification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Notification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NotificationUpsertArgs>(args: SelectSubset<T, NotificationUpsertArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Notifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationCountArgs} args - Arguments to filter Notifications to count.
+     * @example
+     * // Count the number of Notifications
+     * const count = await prisma.notification.count({
+     *   where: {
+     *     // ... the filter for the Notifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends NotificationCountArgs>(
+      args?: Subset<T, NotificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NotificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Notification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NotificationAggregateArgs>(args: Subset<T, NotificationAggregateArgs>): Prisma.PrismaPromise<GetNotificationAggregateType<T>>
+
+    /**
+     * Group by Notification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NotificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NotificationGroupByArgs['orderBy'] }
+        : { orderBy?: NotificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NotificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNotificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Notification model
+   */
+  readonly fields: NotificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Notification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NotificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Notification model
+   */ 
+  interface NotificationFieldRefs {
+    readonly id: FieldRef<"Notification", 'String'>
+    readonly userId: FieldRef<"Notification", 'String'>
+    readonly title: FieldRef<"Notification", 'String'>
+    readonly body: FieldRef<"Notification", 'String'>
+    readonly link: FieldRef<"Notification", 'String'>
+    readonly readAt: FieldRef<"Notification", 'DateTime'>
+    readonly createdAt: FieldRef<"Notification", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Notification findUnique
+   */
+  export type NotificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification findUniqueOrThrow
+   */
+  export type NotificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification findFirst
+   */
+  export type NotificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification findFirstOrThrow
+   */
+  export type NotificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification findMany
+   */
+  export type NotificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notifications to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification create
+   */
+  export type NotificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Notification.
+     */
+    data: XOR<NotificationCreateInput, NotificationUncheckedCreateInput>
+  }
+
+  /**
+   * Notification createMany
+   */
+  export type NotificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Notifications.
+     */
+    data: NotificationCreateManyInput | NotificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Notification createManyAndReturn
+   */
+  export type NotificationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many Notifications.
+     */
+    data: NotificationCreateManyInput | NotificationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Notification update
+   */
+  export type NotificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Notification.
+     */
+    data: XOR<NotificationUpdateInput, NotificationUncheckedUpdateInput>
+    /**
+     * Choose, which Notification to update.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification updateMany
+   */
+  export type NotificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Notifications.
+     */
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which Notifications to update
+     */
+    where?: NotificationWhereInput
+  }
+
+  /**
+   * Notification upsert
+   */
+  export type NotificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Notification to update in case it exists.
+     */
+    where: NotificationWhereUniqueInput
+    /**
+     * In case the Notification found by the `where` argument doesn't exist, create a new Notification with this data.
+     */
+    create: XOR<NotificationCreateInput, NotificationUncheckedCreateInput>
+    /**
+     * In case the Notification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NotificationUpdateInput, NotificationUncheckedUpdateInput>
+  }
+
+  /**
+   * Notification delete
+   */
+  export type NotificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter which Notification to delete.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification deleteMany
+   */
+  export type NotificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Notifications to delete
+     */
+    where?: NotificationWhereInput
+  }
+
+  /**
+   * Notification without action
+   */
+  export type NotificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Media
+   */
+
+  export type AggregateMedia = {
+    _count: MediaCountAggregateOutputType | null
+    _avg: MediaAvgAggregateOutputType | null
+    _sum: MediaSumAggregateOutputType | null
+    _min: MediaMinAggregateOutputType | null
+    _max: MediaMaxAggregateOutputType | null
+  }
+
+  export type MediaAvgAggregateOutputType = {
+    width: number | null
+    height: number | null
+  }
+
+  export type MediaSumAggregateOutputType = {
+    width: number | null
+    height: number | null
+  }
+
+  export type MediaMinAggregateOutputType = {
+    id: string | null
+    url: string | null
+    alt: string | null
+    width: number | null
+    height: number | null
+    createdAt: Date | null
+  }
+
+  export type MediaMaxAggregateOutputType = {
+    id: string | null
+    url: string | null
+    alt: string | null
+    width: number | null
+    height: number | null
+    createdAt: Date | null
+  }
+
+  export type MediaCountAggregateOutputType = {
+    id: number
+    url: number
+    alt: number
+    width: number
+    height: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type MediaAvgAggregateInputType = {
+    width?: true
+    height?: true
+  }
+
+  export type MediaSumAggregateInputType = {
+    width?: true
+    height?: true
+  }
+
+  export type MediaMinAggregateInputType = {
+    id?: true
+    url?: true
+    alt?: true
+    width?: true
+    height?: true
+    createdAt?: true
+  }
+
+  export type MediaMaxAggregateInputType = {
+    id?: true
+    url?: true
+    alt?: true
+    width?: true
+    height?: true
+    createdAt?: true
+  }
+
+  export type MediaCountAggregateInputType = {
+    id?: true
+    url?: true
+    alt?: true
+    width?: true
+    height?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type MediaAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Media to aggregate.
+     */
+    where?: MediaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Media to fetch.
+     */
+    orderBy?: MediaOrderByWithRelationInput | MediaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MediaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Media from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Media.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Media
+    **/
+    _count?: true | MediaCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MediaAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MediaSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MediaMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MediaMaxAggregateInputType
+  }
+
+  export type GetMediaAggregateType<T extends MediaAggregateArgs> = {
+        [P in keyof T & keyof AggregateMedia]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMedia[P]>
+      : GetScalarType<T[P], AggregateMedia[P]>
+  }
+
+
+
+
+  export type MediaGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MediaWhereInput
+    orderBy?: MediaOrderByWithAggregationInput | MediaOrderByWithAggregationInput[]
+    by: MediaScalarFieldEnum[] | MediaScalarFieldEnum
+    having?: MediaScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MediaCountAggregateInputType | true
+    _avg?: MediaAvgAggregateInputType
+    _sum?: MediaSumAggregateInputType
+    _min?: MediaMinAggregateInputType
+    _max?: MediaMaxAggregateInputType
+  }
+
+  export type MediaGroupByOutputType = {
+    id: string
+    url: string
+    alt: string
+    width: number | null
+    height: number | null
+    createdAt: Date
+    _count: MediaCountAggregateOutputType | null
+    _avg: MediaAvgAggregateOutputType | null
+    _sum: MediaSumAggregateOutputType | null
+    _min: MediaMinAggregateOutputType | null
+    _max: MediaMaxAggregateOutputType | null
+  }
+
+  type GetMediaGroupByPayload<T extends MediaGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MediaGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MediaGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MediaGroupByOutputType[P]>
+            : GetScalarType<T[P], MediaGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MediaSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    url?: boolean
+    alt?: boolean
+    width?: boolean
+    height?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["media"]>
+
+  export type MediaSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    url?: boolean
+    alt?: boolean
+    width?: boolean
+    height?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["media"]>
+
+  export type MediaSelectScalar = {
+    id?: boolean
+    url?: boolean
+    alt?: boolean
+    width?: boolean
+    height?: boolean
+    createdAt?: boolean
+  }
+
+
+  export type $MediaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Media"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      url: string
+      alt: string
+      width: number | null
+      height: number | null
+      createdAt: Date
+    }, ExtArgs["result"]["media"]>
+    composites: {}
+  }
+
+  type MediaGetPayload<S extends boolean | null | undefined | MediaDefaultArgs> = $Result.GetResult<Prisma.$MediaPayload, S>
+
+  type MediaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<MediaFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: MediaCountAggregateInputType | true
+    }
+
+  export interface MediaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Media'], meta: { name: 'Media' } }
+    /**
+     * Find zero or one Media that matches the filter.
+     * @param {MediaFindUniqueArgs} args - Arguments to find a Media
+     * @example
+     * // Get one Media
+     * const media = await prisma.media.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MediaFindUniqueArgs>(args: SelectSubset<T, MediaFindUniqueArgs<ExtArgs>>): Prisma__MediaClient<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Media that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {MediaFindUniqueOrThrowArgs} args - Arguments to find a Media
+     * @example
+     * // Get one Media
+     * const media = await prisma.media.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MediaFindUniqueOrThrowArgs>(args: SelectSubset<T, MediaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MediaClient<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Media that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MediaFindFirstArgs} args - Arguments to find a Media
+     * @example
+     * // Get one Media
+     * const media = await prisma.media.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MediaFindFirstArgs>(args?: SelectSubset<T, MediaFindFirstArgs<ExtArgs>>): Prisma__MediaClient<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Media that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MediaFindFirstOrThrowArgs} args - Arguments to find a Media
+     * @example
+     * // Get one Media
+     * const media = await prisma.media.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MediaFindFirstOrThrowArgs>(args?: SelectSubset<T, MediaFindFirstOrThrowArgs<ExtArgs>>): Prisma__MediaClient<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Media that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MediaFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Media
+     * const media = await prisma.media.findMany()
+     * 
+     * // Get first 10 Media
+     * const media = await prisma.media.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const mediaWithIdOnly = await prisma.media.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MediaFindManyArgs>(args?: SelectSubset<T, MediaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Media.
+     * @param {MediaCreateArgs} args - Arguments to create a Media.
+     * @example
+     * // Create one Media
+     * const Media = await prisma.media.create({
+     *   data: {
+     *     // ... data to create a Media
+     *   }
+     * })
+     * 
+     */
+    create<T extends MediaCreateArgs>(args: SelectSubset<T, MediaCreateArgs<ExtArgs>>): Prisma__MediaClient<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Media.
+     * @param {MediaCreateManyArgs} args - Arguments to create many Media.
+     * @example
+     * // Create many Media
+     * const media = await prisma.media.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MediaCreateManyArgs>(args?: SelectSubset<T, MediaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Media and returns the data saved in the database.
+     * @param {MediaCreateManyAndReturnArgs} args - Arguments to create many Media.
+     * @example
+     * // Create many Media
+     * const media = await prisma.media.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Media and only return the `id`
+     * const mediaWithIdOnly = await prisma.media.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MediaCreateManyAndReturnArgs>(args?: SelectSubset<T, MediaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Media.
+     * @param {MediaDeleteArgs} args - Arguments to delete one Media.
+     * @example
+     * // Delete one Media
+     * const Media = await prisma.media.delete({
+     *   where: {
+     *     // ... filter to delete one Media
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MediaDeleteArgs>(args: SelectSubset<T, MediaDeleteArgs<ExtArgs>>): Prisma__MediaClient<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Media.
+     * @param {MediaUpdateArgs} args - Arguments to update one Media.
+     * @example
+     * // Update one Media
+     * const media = await prisma.media.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MediaUpdateArgs>(args: SelectSubset<T, MediaUpdateArgs<ExtArgs>>): Prisma__MediaClient<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Media.
+     * @param {MediaDeleteManyArgs} args - Arguments to filter Media to delete.
+     * @example
+     * // Delete a few Media
+     * const { count } = await prisma.media.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MediaDeleteManyArgs>(args?: SelectSubset<T, MediaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Media.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MediaUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Media
+     * const media = await prisma.media.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MediaUpdateManyArgs>(args: SelectSubset<T, MediaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Media.
+     * @param {MediaUpsertArgs} args - Arguments to update or create a Media.
+     * @example
+     * // Update or create a Media
+     * const media = await prisma.media.upsert({
+     *   create: {
+     *     // ... data to create a Media
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Media we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MediaUpsertArgs>(args: SelectSubset<T, MediaUpsertArgs<ExtArgs>>): Prisma__MediaClient<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Media.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MediaCountArgs} args - Arguments to filter Media to count.
+     * @example
+     * // Count the number of Media
+     * const count = await prisma.media.count({
+     *   where: {
+     *     // ... the filter for the Media we want to count
+     *   }
+     * })
+    **/
+    count<T extends MediaCountArgs>(
+      args?: Subset<T, MediaCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MediaCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Media.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MediaAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MediaAggregateArgs>(args: Subset<T, MediaAggregateArgs>): Prisma.PrismaPromise<GetMediaAggregateType<T>>
+
+    /**
+     * Group by Media.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MediaGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MediaGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MediaGroupByArgs['orderBy'] }
+        : { orderBy?: MediaGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MediaGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMediaGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Media model
+   */
+  readonly fields: MediaFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Media.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MediaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Media model
+   */ 
+  interface MediaFieldRefs {
+    readonly id: FieldRef<"Media", 'String'>
+    readonly url: FieldRef<"Media", 'String'>
+    readonly alt: FieldRef<"Media", 'String'>
+    readonly width: FieldRef<"Media", 'Int'>
+    readonly height: FieldRef<"Media", 'Int'>
+    readonly createdAt: FieldRef<"Media", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Media findUnique
+   */
+  export type MediaFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Media
+     */
+    select?: MediaSelect<ExtArgs> | null
+    /**
+     * Filter, which Media to fetch.
+     */
+    where: MediaWhereUniqueInput
+  }
+
+  /**
+   * Media findUniqueOrThrow
+   */
+  export type MediaFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Media
+     */
+    select?: MediaSelect<ExtArgs> | null
+    /**
+     * Filter, which Media to fetch.
+     */
+    where: MediaWhereUniqueInput
+  }
+
+  /**
+   * Media findFirst
+   */
+  export type MediaFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Media
+     */
+    select?: MediaSelect<ExtArgs> | null
+    /**
+     * Filter, which Media to fetch.
+     */
+    where?: MediaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Media to fetch.
+     */
+    orderBy?: MediaOrderByWithRelationInput | MediaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Media.
+     */
+    cursor?: MediaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Media from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Media.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Media.
+     */
+    distinct?: MediaScalarFieldEnum | MediaScalarFieldEnum[]
+  }
+
+  /**
+   * Media findFirstOrThrow
+   */
+  export type MediaFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Media
+     */
+    select?: MediaSelect<ExtArgs> | null
+    /**
+     * Filter, which Media to fetch.
+     */
+    where?: MediaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Media to fetch.
+     */
+    orderBy?: MediaOrderByWithRelationInput | MediaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Media.
+     */
+    cursor?: MediaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Media from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Media.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Media.
+     */
+    distinct?: MediaScalarFieldEnum | MediaScalarFieldEnum[]
+  }
+
+  /**
+   * Media findMany
+   */
+  export type MediaFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Media
+     */
+    select?: MediaSelect<ExtArgs> | null
+    /**
+     * Filter, which Media to fetch.
+     */
+    where?: MediaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Media to fetch.
+     */
+    orderBy?: MediaOrderByWithRelationInput | MediaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Media.
+     */
+    cursor?: MediaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Media from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Media.
+     */
+    skip?: number
+    distinct?: MediaScalarFieldEnum | MediaScalarFieldEnum[]
+  }
+
+  /**
+   * Media create
+   */
+  export type MediaCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Media
+     */
+    select?: MediaSelect<ExtArgs> | null
+    /**
+     * The data needed to create a Media.
+     */
+    data: XOR<MediaCreateInput, MediaUncheckedCreateInput>
+  }
+
+  /**
+   * Media createMany
+   */
+  export type MediaCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Media.
+     */
+    data: MediaCreateManyInput | MediaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Media createManyAndReturn
+   */
+  export type MediaCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Media
+     */
+    select?: MediaSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many Media.
+     */
+    data: MediaCreateManyInput | MediaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Media update
+   */
+  export type MediaUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Media
+     */
+    select?: MediaSelect<ExtArgs> | null
+    /**
+     * The data needed to update a Media.
+     */
+    data: XOR<MediaUpdateInput, MediaUncheckedUpdateInput>
+    /**
+     * Choose, which Media to update.
+     */
+    where: MediaWhereUniqueInput
+  }
+
+  /**
+   * Media updateMany
+   */
+  export type MediaUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Media.
+     */
+    data: XOR<MediaUpdateManyMutationInput, MediaUncheckedUpdateManyInput>
+    /**
+     * Filter which Media to update
+     */
+    where?: MediaWhereInput
+  }
+
+  /**
+   * Media upsert
+   */
+  export type MediaUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Media
+     */
+    select?: MediaSelect<ExtArgs> | null
+    /**
+     * The filter to search for the Media to update in case it exists.
+     */
+    where: MediaWhereUniqueInput
+    /**
+     * In case the Media found by the `where` argument doesn't exist, create a new Media with this data.
+     */
+    create: XOR<MediaCreateInput, MediaUncheckedCreateInput>
+    /**
+     * In case the Media was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MediaUpdateInput, MediaUncheckedUpdateInput>
+  }
+
+  /**
+   * Media delete
+   */
+  export type MediaDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Media
+     */
+    select?: MediaSelect<ExtArgs> | null
+    /**
+     * Filter which Media to delete.
+     */
+    where: MediaWhereUniqueInput
+  }
+
+  /**
+   * Media deleteMany
+   */
+  export type MediaDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Media to delete
+     */
+    where?: MediaWhereInput
+  }
+
+  /**
+   * Media without action
+   */
+  export type MediaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Media
+     */
+    select?: MediaSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PagePermission
+   */
+
+  export type AggregatePagePermission = {
+    _count: PagePermissionCountAggregateOutputType | null
+    _min: PagePermissionMinAggregateOutputType | null
+    _max: PagePermissionMaxAggregateOutputType | null
+  }
+
+  export type PagePermissionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    pageKey: string | null
+    createdAt: Date | null
+  }
+
+  export type PagePermissionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    pageKey: string | null
+    createdAt: Date | null
+  }
+
+  export type PagePermissionCountAggregateOutputType = {
+    id: number
+    userId: number
+    pageKey: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type PagePermissionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    pageKey?: true
+    createdAt?: true
+  }
+
+  export type PagePermissionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    pageKey?: true
+    createdAt?: true
+  }
+
+  export type PagePermissionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    pageKey?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type PagePermissionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PagePermission to aggregate.
+     */
+    where?: PagePermissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PagePermissions to fetch.
+     */
+    orderBy?: PagePermissionOrderByWithRelationInput | PagePermissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PagePermissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PagePermissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PagePermissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PagePermissions
+    **/
+    _count?: true | PagePermissionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PagePermissionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PagePermissionMaxAggregateInputType
+  }
+
+  export type GetPagePermissionAggregateType<T extends PagePermissionAggregateArgs> = {
+        [P in keyof T & keyof AggregatePagePermission]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePagePermission[P]>
+      : GetScalarType<T[P], AggregatePagePermission[P]>
+  }
+
+
+
+
+  export type PagePermissionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PagePermissionWhereInput
+    orderBy?: PagePermissionOrderByWithAggregationInput | PagePermissionOrderByWithAggregationInput[]
+    by: PagePermissionScalarFieldEnum[] | PagePermissionScalarFieldEnum
+    having?: PagePermissionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PagePermissionCountAggregateInputType | true
+    _min?: PagePermissionMinAggregateInputType
+    _max?: PagePermissionMaxAggregateInputType
+  }
+
+  export type PagePermissionGroupByOutputType = {
+    id: string
+    userId: string
+    pageKey: string
+    createdAt: Date
+    _count: PagePermissionCountAggregateOutputType | null
+    _min: PagePermissionMinAggregateOutputType | null
+    _max: PagePermissionMaxAggregateOutputType | null
+  }
+
+  type GetPagePermissionGroupByPayload<T extends PagePermissionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PagePermissionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PagePermissionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PagePermissionGroupByOutputType[P]>
+            : GetScalarType<T[P], PagePermissionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PagePermissionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    pageKey?: boolean
+    createdAt?: boolean
+    user?: boolean | AdminUserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pagePermission"]>
+
+  export type PagePermissionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    pageKey?: boolean
+    createdAt?: boolean
+    user?: boolean | AdminUserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pagePermission"]>
+
+  export type PagePermissionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    pageKey?: boolean
+    createdAt?: boolean
+  }
+
+  export type PagePermissionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | AdminUserDefaultArgs<ExtArgs>
+  }
+  export type PagePermissionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | AdminUserDefaultArgs<ExtArgs>
+  }
+
+  export type $PagePermissionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PagePermission"
+    objects: {
+      user: Prisma.$AdminUserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      pageKey: string
+      createdAt: Date
+    }, ExtArgs["result"]["pagePermission"]>
+    composites: {}
+  }
+
+  type PagePermissionGetPayload<S extends boolean | null | undefined | PagePermissionDefaultArgs> = $Result.GetResult<Prisma.$PagePermissionPayload, S>
+
+  type PagePermissionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PagePermissionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PagePermissionCountAggregateInputType | true
+    }
+
+  export interface PagePermissionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PagePermission'], meta: { name: 'PagePermission' } }
+    /**
+     * Find zero or one PagePermission that matches the filter.
+     * @param {PagePermissionFindUniqueArgs} args - Arguments to find a PagePermission
+     * @example
+     * // Get one PagePermission
+     * const pagePermission = await prisma.pagePermission.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PagePermissionFindUniqueArgs>(args: SelectSubset<T, PagePermissionFindUniqueArgs<ExtArgs>>): Prisma__PagePermissionClient<$Result.GetResult<Prisma.$PagePermissionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PagePermission that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PagePermissionFindUniqueOrThrowArgs} args - Arguments to find a PagePermission
+     * @example
+     * // Get one PagePermission
+     * const pagePermission = await prisma.pagePermission.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PagePermissionFindUniqueOrThrowArgs>(args: SelectSubset<T, PagePermissionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PagePermissionClient<$Result.GetResult<Prisma.$PagePermissionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PagePermission that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PagePermissionFindFirstArgs} args - Arguments to find a PagePermission
+     * @example
+     * // Get one PagePermission
+     * const pagePermission = await prisma.pagePermission.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PagePermissionFindFirstArgs>(args?: SelectSubset<T, PagePermissionFindFirstArgs<ExtArgs>>): Prisma__PagePermissionClient<$Result.GetResult<Prisma.$PagePermissionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PagePermission that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PagePermissionFindFirstOrThrowArgs} args - Arguments to find a PagePermission
+     * @example
+     * // Get one PagePermission
+     * const pagePermission = await prisma.pagePermission.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PagePermissionFindFirstOrThrowArgs>(args?: SelectSubset<T, PagePermissionFindFirstOrThrowArgs<ExtArgs>>): Prisma__PagePermissionClient<$Result.GetResult<Prisma.$PagePermissionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PagePermissions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PagePermissionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PagePermissions
+     * const pagePermissions = await prisma.pagePermission.findMany()
+     * 
+     * // Get first 10 PagePermissions
+     * const pagePermissions = await prisma.pagePermission.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const pagePermissionWithIdOnly = await prisma.pagePermission.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PagePermissionFindManyArgs>(args?: SelectSubset<T, PagePermissionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PagePermissionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PagePermission.
+     * @param {PagePermissionCreateArgs} args - Arguments to create a PagePermission.
+     * @example
+     * // Create one PagePermission
+     * const PagePermission = await prisma.pagePermission.create({
+     *   data: {
+     *     // ... data to create a PagePermission
+     *   }
+     * })
+     * 
+     */
+    create<T extends PagePermissionCreateArgs>(args: SelectSubset<T, PagePermissionCreateArgs<ExtArgs>>): Prisma__PagePermissionClient<$Result.GetResult<Prisma.$PagePermissionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PagePermissions.
+     * @param {PagePermissionCreateManyArgs} args - Arguments to create many PagePermissions.
+     * @example
+     * // Create many PagePermissions
+     * const pagePermission = await prisma.pagePermission.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PagePermissionCreateManyArgs>(args?: SelectSubset<T, PagePermissionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PagePermissions and returns the data saved in the database.
+     * @param {PagePermissionCreateManyAndReturnArgs} args - Arguments to create many PagePermissions.
+     * @example
+     * // Create many PagePermissions
+     * const pagePermission = await prisma.pagePermission.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PagePermissions and only return the `id`
+     * const pagePermissionWithIdOnly = await prisma.pagePermission.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PagePermissionCreateManyAndReturnArgs>(args?: SelectSubset<T, PagePermissionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PagePermissionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PagePermission.
+     * @param {PagePermissionDeleteArgs} args - Arguments to delete one PagePermission.
+     * @example
+     * // Delete one PagePermission
+     * const PagePermission = await prisma.pagePermission.delete({
+     *   where: {
+     *     // ... filter to delete one PagePermission
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PagePermissionDeleteArgs>(args: SelectSubset<T, PagePermissionDeleteArgs<ExtArgs>>): Prisma__PagePermissionClient<$Result.GetResult<Prisma.$PagePermissionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PagePermission.
+     * @param {PagePermissionUpdateArgs} args - Arguments to update one PagePermission.
+     * @example
+     * // Update one PagePermission
+     * const pagePermission = await prisma.pagePermission.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PagePermissionUpdateArgs>(args: SelectSubset<T, PagePermissionUpdateArgs<ExtArgs>>): Prisma__PagePermissionClient<$Result.GetResult<Prisma.$PagePermissionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PagePermissions.
+     * @param {PagePermissionDeleteManyArgs} args - Arguments to filter PagePermissions to delete.
+     * @example
+     * // Delete a few PagePermissions
+     * const { count } = await prisma.pagePermission.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PagePermissionDeleteManyArgs>(args?: SelectSubset<T, PagePermissionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PagePermissions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PagePermissionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PagePermissions
+     * const pagePermission = await prisma.pagePermission.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PagePermissionUpdateManyArgs>(args: SelectSubset<T, PagePermissionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PagePermission.
+     * @param {PagePermissionUpsertArgs} args - Arguments to update or create a PagePermission.
+     * @example
+     * // Update or create a PagePermission
+     * const pagePermission = await prisma.pagePermission.upsert({
+     *   create: {
+     *     // ... data to create a PagePermission
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PagePermission we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PagePermissionUpsertArgs>(args: SelectSubset<T, PagePermissionUpsertArgs<ExtArgs>>): Prisma__PagePermissionClient<$Result.GetResult<Prisma.$PagePermissionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PagePermissions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PagePermissionCountArgs} args - Arguments to filter PagePermissions to count.
+     * @example
+     * // Count the number of PagePermissions
+     * const count = await prisma.pagePermission.count({
+     *   where: {
+     *     // ... the filter for the PagePermissions we want to count
+     *   }
+     * })
+    **/
+    count<T extends PagePermissionCountArgs>(
+      args?: Subset<T, PagePermissionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PagePermissionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PagePermission.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PagePermissionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PagePermissionAggregateArgs>(args: Subset<T, PagePermissionAggregateArgs>): Prisma.PrismaPromise<GetPagePermissionAggregateType<T>>
+
+    /**
+     * Group by PagePermission.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PagePermissionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PagePermissionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PagePermissionGroupByArgs['orderBy'] }
+        : { orderBy?: PagePermissionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PagePermissionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPagePermissionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PagePermission model
+   */
+  readonly fields: PagePermissionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PagePermission.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PagePermissionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends AdminUserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AdminUserDefaultArgs<ExtArgs>>): Prisma__AdminUserClient<$Result.GetResult<Prisma.$AdminUserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PagePermission model
+   */ 
+  interface PagePermissionFieldRefs {
+    readonly id: FieldRef<"PagePermission", 'String'>
+    readonly userId: FieldRef<"PagePermission", 'String'>
+    readonly pageKey: FieldRef<"PagePermission", 'String'>
+    readonly createdAt: FieldRef<"PagePermission", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PagePermission findUnique
+   */
+  export type PagePermissionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PagePermission
+     */
+    select?: PagePermissionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PagePermissionInclude<ExtArgs> | null
+    /**
+     * Filter, which PagePermission to fetch.
+     */
+    where: PagePermissionWhereUniqueInput
+  }
+
+  /**
+   * PagePermission findUniqueOrThrow
+   */
+  export type PagePermissionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PagePermission
+     */
+    select?: PagePermissionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PagePermissionInclude<ExtArgs> | null
+    /**
+     * Filter, which PagePermission to fetch.
+     */
+    where: PagePermissionWhereUniqueInput
+  }
+
+  /**
+   * PagePermission findFirst
+   */
+  export type PagePermissionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PagePermission
+     */
+    select?: PagePermissionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PagePermissionInclude<ExtArgs> | null
+    /**
+     * Filter, which PagePermission to fetch.
+     */
+    where?: PagePermissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PagePermissions to fetch.
+     */
+    orderBy?: PagePermissionOrderByWithRelationInput | PagePermissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PagePermissions.
+     */
+    cursor?: PagePermissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PagePermissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PagePermissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PagePermissions.
+     */
+    distinct?: PagePermissionScalarFieldEnum | PagePermissionScalarFieldEnum[]
+  }
+
+  /**
+   * PagePermission findFirstOrThrow
+   */
+  export type PagePermissionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PagePermission
+     */
+    select?: PagePermissionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PagePermissionInclude<ExtArgs> | null
+    /**
+     * Filter, which PagePermission to fetch.
+     */
+    where?: PagePermissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PagePermissions to fetch.
+     */
+    orderBy?: PagePermissionOrderByWithRelationInput | PagePermissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PagePermissions.
+     */
+    cursor?: PagePermissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PagePermissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PagePermissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PagePermissions.
+     */
+    distinct?: PagePermissionScalarFieldEnum | PagePermissionScalarFieldEnum[]
+  }
+
+  /**
+   * PagePermission findMany
+   */
+  export type PagePermissionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PagePermission
+     */
+    select?: PagePermissionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PagePermissionInclude<ExtArgs> | null
+    /**
+     * Filter, which PagePermissions to fetch.
+     */
+    where?: PagePermissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PagePermissions to fetch.
+     */
+    orderBy?: PagePermissionOrderByWithRelationInput | PagePermissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PagePermissions.
+     */
+    cursor?: PagePermissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PagePermissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PagePermissions.
+     */
+    skip?: number
+    distinct?: PagePermissionScalarFieldEnum | PagePermissionScalarFieldEnum[]
+  }
+
+  /**
+   * PagePermission create
+   */
+  export type PagePermissionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PagePermission
+     */
+    select?: PagePermissionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PagePermissionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PagePermission.
+     */
+    data: XOR<PagePermissionCreateInput, PagePermissionUncheckedCreateInput>
+  }
+
+  /**
+   * PagePermission createMany
+   */
+  export type PagePermissionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PagePermissions.
+     */
+    data: PagePermissionCreateManyInput | PagePermissionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PagePermission createManyAndReturn
+   */
+  export type PagePermissionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PagePermission
+     */
+    select?: PagePermissionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PagePermissions.
+     */
+    data: PagePermissionCreateManyInput | PagePermissionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PagePermissionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PagePermission update
+   */
+  export type PagePermissionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PagePermission
+     */
+    select?: PagePermissionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PagePermissionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PagePermission.
+     */
+    data: XOR<PagePermissionUpdateInput, PagePermissionUncheckedUpdateInput>
+    /**
+     * Choose, which PagePermission to update.
+     */
+    where: PagePermissionWhereUniqueInput
+  }
+
+  /**
+   * PagePermission updateMany
+   */
+  export type PagePermissionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PagePermissions.
+     */
+    data: XOR<PagePermissionUpdateManyMutationInput, PagePermissionUncheckedUpdateManyInput>
+    /**
+     * Filter which PagePermissions to update
+     */
+    where?: PagePermissionWhereInput
+  }
+
+  /**
+   * PagePermission upsert
+   */
+  export type PagePermissionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PagePermission
+     */
+    select?: PagePermissionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PagePermissionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PagePermission to update in case it exists.
+     */
+    where: PagePermissionWhereUniqueInput
+    /**
+     * In case the PagePermission found by the `where` argument doesn't exist, create a new PagePermission with this data.
+     */
+    create: XOR<PagePermissionCreateInput, PagePermissionUncheckedCreateInput>
+    /**
+     * In case the PagePermission was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PagePermissionUpdateInput, PagePermissionUncheckedUpdateInput>
+  }
+
+  /**
+   * PagePermission delete
+   */
+  export type PagePermissionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PagePermission
+     */
+    select?: PagePermissionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PagePermissionInclude<ExtArgs> | null
+    /**
+     * Filter which PagePermission to delete.
+     */
+    where: PagePermissionWhereUniqueInput
+  }
+
+  /**
+   * PagePermission deleteMany
+   */
+  export type PagePermissionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PagePermissions to delete
+     */
+    where?: PagePermissionWhereInput
+  }
+
+  /**
+   * PagePermission without action
+   */
+  export type PagePermissionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PagePermission
+     */
+    select?: PagePermissionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PagePermissionInclude<ExtArgs> | null
   }
 
 
@@ -43077,6 +55735,8 @@ export namespace Prisma {
     trackingUrl: 'trackingUrl',
     adminNotes: 'adminNotes',
     isTest: 'isTest',
+    deliveredAt: 'deliveredAt',
+    returnedAmount: 'returnedAmount',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -43155,6 +55815,7 @@ export namespace Prisma {
     startsAt: 'startsAt',
     expiresAt: 'expiresAt',
     active: 'active',
+    isInfluencer: 'isInfluencer',
     discountType: 'discountType',
     discountValue: 'discountValue',
     createdAt: 'createdAt',
@@ -43431,9 +56092,12 @@ export namespace Prisma {
 
   export const PageScalarFieldEnum: {
     id: 'id',
+    key: 'key',
     slug: 'slug',
     title: 'title',
     contentHtml: 'contentHtml',
+    seoTitle: 'seoTitle',
+    seoDescription: 'seoDescription',
     metaTitle: 'metaTitle',
     metaDescription: 'metaDescription',
     published: 'published',
@@ -43442,6 +56106,178 @@ export namespace Prisma {
   };
 
   export type PageScalarFieldEnum = (typeof PageScalarFieldEnum)[keyof typeof PageScalarFieldEnum]
+
+
+  export const PageSectionScalarFieldEnum: {
+    id: 'id',
+    pageId: 'pageId',
+    key: 'key',
+    type: 'type',
+    title: 'title',
+    description: 'description',
+    isVisible: 'isVisible',
+    sortOrder: 'sortOrder',
+    startsAt: 'startsAt',
+    endsAt: 'endsAt',
+    draftData: 'draftData',
+    publishedData: 'publishedData',
+    updatedBy: 'updatedBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PageSectionScalarFieldEnum = (typeof PageSectionScalarFieldEnum)[keyof typeof PageSectionScalarFieldEnum]
+
+
+  export const PageSectionVersionScalarFieldEnum: {
+    id: 'id',
+    sectionId: 'sectionId',
+    data: 'data',
+    createdBy: 'createdBy',
+    createdAt: 'createdAt'
+  };
+
+  export type PageSectionVersionScalarFieldEnum = (typeof PageSectionVersionScalarFieldEnum)[keyof typeof PageSectionVersionScalarFieldEnum]
+
+
+  export const SiteSettingsScalarFieldEnum: {
+    id: 'id',
+    brandName: 'brandName',
+    logo: 'logo',
+    favicon: 'favicon',
+    supportEmail: 'supportEmail',
+    helplinePhone: 'helplinePhone',
+    whatsapp: 'whatsapp',
+    supportHours: 'supportHours',
+    address: 'address',
+    socialLinks: 'socialLinks',
+    announcementMessages: 'announcementMessages',
+    welcomeCouponCode: 'welcomeCouponCode',
+    freeDeliveryLimit: 'freeDeliveryLimit',
+    codFee: 'codFee',
+    prepaidDiscountPercent: 'prepaidDiscountPercent',
+    commissionReturnDays: 'commissionReturnDays',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SiteSettingsScalarFieldEnum = (typeof SiteSettingsScalarFieldEnum)[keyof typeof SiteSettingsScalarFieldEnum]
+
+
+  export const InfluencerScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    isActive: 'isActive',
+    notes: 'notes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type InfluencerScalarFieldEnum = (typeof InfluencerScalarFieldEnum)[keyof typeof InfluencerScalarFieldEnum]
+
+
+  export const InfluencerCodeScalarFieldEnum: {
+    id: 'id',
+    influencerId: 'influencerId',
+    name: 'name',
+    code: 'code',
+    slug: 'slug',
+    couponId: 'couponId',
+    customerDiscountType: 'customerDiscountType',
+    customerDiscountValue: 'customerDiscountValue',
+    commissionType: 'commissionType',
+    commissionValue: 'commissionValue',
+    startsAt: 'startsAt',
+    endsAt: 'endsAt',
+    isPaused: 'isPaused',
+    minOrder: 'minOrder',
+    usageLimit: 'usageLimit',
+    usedCount: 'usedCount',
+    reminderSentAt: 'reminderSentAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type InfluencerCodeScalarFieldEnum = (typeof InfluencerCodeScalarFieldEnum)[keyof typeof InfluencerCodeScalarFieldEnum]
+
+
+  export const InfluencerClickScalarFieldEnum: {
+    id: 'id',
+    influencerId: 'influencerId',
+    influencerCodeId: 'influencerCodeId',
+    ipHash: 'ipHash',
+    userAgent: 'userAgent',
+    createdAt: 'createdAt'
+  };
+
+  export type InfluencerClickScalarFieldEnum = (typeof InfluencerClickScalarFieldEnum)[keyof typeof InfluencerClickScalarFieldEnum]
+
+
+  export const InfluencerOrderScalarFieldEnum: {
+    id: 'id',
+    influencerId: 'influencerId',
+    influencerCodeId: 'influencerCodeId',
+    orderId: 'orderId',
+    orderAmount: 'orderAmount',
+    commissionBaseAmount: 'commissionBaseAmount',
+    commissionAmount: 'commissionAmount',
+    status: 'status',
+    approvedAt: 'approvedAt',
+    paidAt: 'paidAt',
+    payoutId: 'payoutId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type InfluencerOrderScalarFieldEnum = (typeof InfluencerOrderScalarFieldEnum)[keyof typeof InfluencerOrderScalarFieldEnum]
+
+
+  export const InfluencerPayoutScalarFieldEnum: {
+    id: 'id',
+    influencerId: 'influencerId',
+    amount: 'amount',
+    referenceNumber: 'referenceNumber',
+    note: 'note',
+    paidBy: 'paidBy',
+    ordersCount: 'ordersCount',
+    createdAt: 'createdAt'
+  };
+
+  export type InfluencerPayoutScalarFieldEnum = (typeof InfluencerPayoutScalarFieldEnum)[keyof typeof InfluencerPayoutScalarFieldEnum]
+
+
+  export const NotificationScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    title: 'title',
+    body: 'body',
+    link: 'link',
+    readAt: 'readAt',
+    createdAt: 'createdAt'
+  };
+
+  export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+  export const MediaScalarFieldEnum: {
+    id: 'id',
+    url: 'url',
+    alt: 'alt',
+    width: 'width',
+    height: 'height',
+    createdAt: 'createdAt'
+  };
+
+  export type MediaScalarFieldEnum = (typeof MediaScalarFieldEnum)[keyof typeof MediaScalarFieldEnum]
+
+
+  export const PagePermissionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    pageKey: 'pageKey',
+    createdAt: 'createdAt'
+  };
+
+  export type PagePermissionScalarFieldEnum = (typeof PagePermissionScalarFieldEnum)[keyof typeof PagePermissionScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -43705,6 +56541,20 @@ export namespace Prisma {
    */
   export type ListEnumMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageStatus[]'>
     
+
+
+  /**
+   * Reference to a field of type 'InfluencerOrderStatus'
+   */
+  export type EnumInfluencerOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InfluencerOrderStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'InfluencerOrderStatus[]'
+   */
+  export type ListEnumInfluencerOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InfluencerOrderStatus[]'>
+    
   /**
    * Deep Input Types
    */
@@ -43732,6 +56582,8 @@ export namespace Prisma {
     cart?: XOR<CartNullableRelationFilter, CartWhereInput> | null
     wishlist?: WishlistListRelationFilter
     loginHistories?: LoginHistoryListRelationFilter
+    influencer?: XOR<InfluencerNullableRelationFilter, InfluencerWhereInput> | null
+    notifications?: NotificationListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -43753,6 +56605,8 @@ export namespace Prisma {
     cart?: CartOrderByWithRelationInput
     wishlist?: WishlistOrderByRelationAggregateInput
     loginHistories?: LoginHistoryOrderByRelationAggregateInput
+    influencer?: InfluencerOrderByWithRelationInput
+    notifications?: NotificationOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -43777,6 +56631,8 @@ export namespace Prisma {
     cart?: XOR<CartNullableRelationFilter, CartWhereInput> | null
     wishlist?: WishlistListRelationFilter
     loginHistories?: LoginHistoryListRelationFilter
+    influencer?: XOR<InfluencerNullableRelationFilter, InfluencerWhereInput> | null
+    notifications?: NotificationListRelationFilter
   }, "id" | "email" | "phone">
 
   export type UserOrderByWithAggregationInput = {
@@ -43832,6 +56688,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"AdminUser"> | Date | string
     loginHistories?: AdminLoginHistoryListRelationFilter
     adminActivityLogs?: AdminActivityLogListRelationFilter
+    pagePermissions?: PagePermissionListRelationFilter
   }
 
   export type AdminUserOrderByWithRelationInput = {
@@ -43846,6 +56703,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     loginHistories?: AdminLoginHistoryOrderByRelationAggregateInput
     adminActivityLogs?: AdminActivityLogOrderByRelationAggregateInput
+    pagePermissions?: PagePermissionOrderByRelationAggregateInput
   }
 
   export type AdminUserWhereUniqueInput = Prisma.AtLeast<{
@@ -43863,6 +56721,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"AdminUser"> | Date | string
     loginHistories?: AdminLoginHistoryListRelationFilter
     adminActivityLogs?: AdminActivityLogListRelationFilter
+    pagePermissions?: PagePermissionListRelationFilter
   }, "id" | "email">
 
   export type AdminUserOrderByWithAggregationInput = {
@@ -44812,6 +57671,8 @@ export namespace Prisma {
     trackingUrl?: StringNullableFilter<"Order"> | string | null
     adminNotes?: StringNullableFilter<"Order"> | string | null
     isTest?: BoolFilter<"Order"> | boolean
+    deliveredAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    returnedAmount?: FloatFilter<"Order"> | number
     createdAt?: DateTimeFilter<"Order"> | Date | string
     updatedAt?: DateTimeFilter<"Order"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
@@ -44823,6 +57684,7 @@ export namespace Prisma {
     stockMovements?: StockMovementListRelationFilter
     timeline?: OrderTimelineListRelationFilter
     statusLogs?: OrderStatusLogListRelationFilter
+    influencerOrder?: XOR<InfluencerOrderNullableRelationFilter, InfluencerOrderWhereInput> | null
   }
 
   export type OrderOrderByWithRelationInput = {
@@ -44841,6 +57703,8 @@ export namespace Prisma {
     trackingUrl?: SortOrderInput | SortOrder
     adminNotes?: SortOrderInput | SortOrder
     isTest?: SortOrder
+    deliveredAt?: SortOrderInput | SortOrder
+    returnedAmount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -44852,6 +57716,7 @@ export namespace Prisma {
     stockMovements?: StockMovementOrderByRelationAggregateInput
     timeline?: OrderTimelineOrderByRelationAggregateInput
     statusLogs?: OrderStatusLogOrderByRelationAggregateInput
+    influencerOrder?: InfluencerOrderOrderByWithRelationInput
   }
 
   export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -44873,6 +57738,8 @@ export namespace Prisma {
     trackingUrl?: StringNullableFilter<"Order"> | string | null
     adminNotes?: StringNullableFilter<"Order"> | string | null
     isTest?: BoolFilter<"Order"> | boolean
+    deliveredAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    returnedAmount?: FloatFilter<"Order"> | number
     createdAt?: DateTimeFilter<"Order"> | Date | string
     updatedAt?: DateTimeFilter<"Order"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
@@ -44884,6 +57751,7 @@ export namespace Prisma {
     stockMovements?: StockMovementListRelationFilter
     timeline?: OrderTimelineListRelationFilter
     statusLogs?: OrderStatusLogListRelationFilter
+    influencerOrder?: XOR<InfluencerOrderNullableRelationFilter, InfluencerOrderWhereInput> | null
   }, "id" | "orderNumber">
 
   export type OrderOrderByWithAggregationInput = {
@@ -44902,6 +57770,8 @@ export namespace Prisma {
     trackingUrl?: SortOrderInput | SortOrder
     adminNotes?: SortOrderInput | SortOrder
     isTest?: SortOrder
+    deliveredAt?: SortOrderInput | SortOrder
+    returnedAmount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: OrderCountOrderByAggregateInput
@@ -44930,6 +57800,8 @@ export namespace Prisma {
     trackingUrl?: StringNullableWithAggregatesFilter<"Order"> | string | null
     adminNotes?: StringNullableWithAggregatesFilter<"Order"> | string | null
     isTest?: BoolWithAggregatesFilter<"Order"> | boolean
+    deliveredAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
+    returnedAmount?: FloatWithAggregatesFilter<"Order"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Order"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Order"> | Date | string
   }
@@ -45244,11 +58116,13 @@ export namespace Prisma {
     startsAt?: DateTimeFilter<"Coupon"> | Date | string
     expiresAt?: DateTimeNullableFilter<"Coupon"> | Date | string | null
     active?: BoolFilter<"Coupon"> | boolean
+    isInfluencer?: BoolFilter<"Coupon"> | boolean
     discountType?: EnumCouponDiscountTypeFilter<"Coupon"> | $Enums.CouponDiscountType
     discountValue?: FloatFilter<"Coupon"> | number
     createdAt?: DateTimeFilter<"Coupon"> | Date | string
     updatedAt?: DateTimeFilter<"Coupon"> | Date | string
     orders?: OrderListRelationFilter
+    influencerCode?: XOR<InfluencerCodeNullableRelationFilter, InfluencerCodeWhereInput> | null
   }
 
   export type CouponOrderByWithRelationInput = {
@@ -45264,11 +58138,13 @@ export namespace Prisma {
     startsAt?: SortOrder
     expiresAt?: SortOrderInput | SortOrder
     active?: SortOrder
+    isInfluencer?: SortOrder
     discountType?: SortOrder
     discountValue?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     orders?: OrderOrderByRelationAggregateInput
+    influencerCode?: InfluencerCodeOrderByWithRelationInput
   }
 
   export type CouponWhereUniqueInput = Prisma.AtLeast<{
@@ -45287,11 +58163,13 @@ export namespace Prisma {
     startsAt?: DateTimeFilter<"Coupon"> | Date | string
     expiresAt?: DateTimeNullableFilter<"Coupon"> | Date | string | null
     active?: BoolFilter<"Coupon"> | boolean
+    isInfluencer?: BoolFilter<"Coupon"> | boolean
     discountType?: EnumCouponDiscountTypeFilter<"Coupon"> | $Enums.CouponDiscountType
     discountValue?: FloatFilter<"Coupon"> | number
     createdAt?: DateTimeFilter<"Coupon"> | Date | string
     updatedAt?: DateTimeFilter<"Coupon"> | Date | string
     orders?: OrderListRelationFilter
+    influencerCode?: XOR<InfluencerCodeNullableRelationFilter, InfluencerCodeWhereInput> | null
   }, "id" | "code">
 
   export type CouponOrderByWithAggregationInput = {
@@ -45307,6 +58185,7 @@ export namespace Prisma {
     startsAt?: SortOrder
     expiresAt?: SortOrderInput | SortOrder
     active?: SortOrder
+    isInfluencer?: SortOrder
     discountType?: SortOrder
     discountValue?: SortOrder
     createdAt?: SortOrder
@@ -45334,6 +58213,7 @@ export namespace Prisma {
     startsAt?: DateTimeWithAggregatesFilter<"Coupon"> | Date | string
     expiresAt?: DateTimeNullableWithAggregatesFilter<"Coupon"> | Date | string | null
     active?: BoolWithAggregatesFilter<"Coupon"> | boolean
+    isInfluencer?: BoolWithAggregatesFilter<"Coupon"> | boolean
     discountType?: EnumCouponDiscountTypeWithAggregatesFilter<"Coupon"> | $Enums.CouponDiscountType
     discountValue?: FloatWithAggregatesFilter<"Coupon"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Coupon"> | Date | string
@@ -46666,48 +59546,63 @@ export namespace Prisma {
     OR?: PageWhereInput[]
     NOT?: PageWhereInput | PageWhereInput[]
     id?: StringFilter<"Page"> | string
+    key?: StringFilter<"Page"> | string
     slug?: StringFilter<"Page"> | string
     title?: StringFilter<"Page"> | string
     contentHtml?: StringFilter<"Page"> | string
+    seoTitle?: StringNullableFilter<"Page"> | string | null
+    seoDescription?: StringNullableFilter<"Page"> | string | null
     metaTitle?: StringNullableFilter<"Page"> | string | null
     metaDescription?: StringNullableFilter<"Page"> | string | null
     published?: BoolFilter<"Page"> | boolean
     createdAt?: DateTimeFilter<"Page"> | Date | string
     updatedAt?: DateTimeFilter<"Page"> | Date | string
+    sections?: PageSectionListRelationFilter
   }
 
   export type PageOrderByWithRelationInput = {
     id?: SortOrder
+    key?: SortOrder
     slug?: SortOrder
     title?: SortOrder
     contentHtml?: SortOrder
+    seoTitle?: SortOrderInput | SortOrder
+    seoDescription?: SortOrderInput | SortOrder
     metaTitle?: SortOrderInput | SortOrder
     metaDescription?: SortOrderInput | SortOrder
     published?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    sections?: PageSectionOrderByRelationAggregateInput
   }
 
   export type PageWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    key?: string
     slug?: string
     AND?: PageWhereInput | PageWhereInput[]
     OR?: PageWhereInput[]
     NOT?: PageWhereInput | PageWhereInput[]
     title?: StringFilter<"Page"> | string
     contentHtml?: StringFilter<"Page"> | string
+    seoTitle?: StringNullableFilter<"Page"> | string | null
+    seoDescription?: StringNullableFilter<"Page"> | string | null
     metaTitle?: StringNullableFilter<"Page"> | string | null
     metaDescription?: StringNullableFilter<"Page"> | string | null
     published?: BoolFilter<"Page"> | boolean
     createdAt?: DateTimeFilter<"Page"> | Date | string
     updatedAt?: DateTimeFilter<"Page"> | Date | string
-  }, "id" | "slug">
+    sections?: PageSectionListRelationFilter
+  }, "id" | "key" | "slug">
 
   export type PageOrderByWithAggregationInput = {
     id?: SortOrder
+    key?: SortOrder
     slug?: SortOrder
     title?: SortOrder
     contentHtml?: SortOrder
+    seoTitle?: SortOrderInput | SortOrder
+    seoDescription?: SortOrderInput | SortOrder
     metaTitle?: SortOrderInput | SortOrder
     metaDescription?: SortOrderInput | SortOrder
     published?: SortOrder
@@ -46723,14 +59618,923 @@ export namespace Prisma {
     OR?: PageScalarWhereWithAggregatesInput[]
     NOT?: PageScalarWhereWithAggregatesInput | PageScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Page"> | string
+    key?: StringWithAggregatesFilter<"Page"> | string
     slug?: StringWithAggregatesFilter<"Page"> | string
     title?: StringWithAggregatesFilter<"Page"> | string
     contentHtml?: StringWithAggregatesFilter<"Page"> | string
+    seoTitle?: StringNullableWithAggregatesFilter<"Page"> | string | null
+    seoDescription?: StringNullableWithAggregatesFilter<"Page"> | string | null
     metaTitle?: StringNullableWithAggregatesFilter<"Page"> | string | null
     metaDescription?: StringNullableWithAggregatesFilter<"Page"> | string | null
     published?: BoolWithAggregatesFilter<"Page"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Page"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Page"> | Date | string
+  }
+
+  export type PageSectionWhereInput = {
+    AND?: PageSectionWhereInput | PageSectionWhereInput[]
+    OR?: PageSectionWhereInput[]
+    NOT?: PageSectionWhereInput | PageSectionWhereInput[]
+    id?: StringFilter<"PageSection"> | string
+    pageId?: StringFilter<"PageSection"> | string
+    key?: StringFilter<"PageSection"> | string
+    type?: StringFilter<"PageSection"> | string
+    title?: StringFilter<"PageSection"> | string
+    description?: StringNullableFilter<"PageSection"> | string | null
+    isVisible?: BoolFilter<"PageSection"> | boolean
+    sortOrder?: IntFilter<"PageSection"> | number
+    startsAt?: DateTimeNullableFilter<"PageSection"> | Date | string | null
+    endsAt?: DateTimeNullableFilter<"PageSection"> | Date | string | null
+    draftData?: JsonFilter<"PageSection">
+    publishedData?: JsonFilter<"PageSection">
+    updatedBy?: StringNullableFilter<"PageSection"> | string | null
+    createdAt?: DateTimeFilter<"PageSection"> | Date | string
+    updatedAt?: DateTimeFilter<"PageSection"> | Date | string
+    page?: XOR<PageRelationFilter, PageWhereInput>
+    versions?: PageSectionVersionListRelationFilter
+  }
+
+  export type PageSectionOrderByWithRelationInput = {
+    id?: SortOrder
+    pageId?: SortOrder
+    key?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    isVisible?: SortOrder
+    sortOrder?: SortOrder
+    startsAt?: SortOrderInput | SortOrder
+    endsAt?: SortOrderInput | SortOrder
+    draftData?: SortOrder
+    publishedData?: SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    page?: PageOrderByWithRelationInput
+    versions?: PageSectionVersionOrderByRelationAggregateInput
+  }
+
+  export type PageSectionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    key?: string
+    AND?: PageSectionWhereInput | PageSectionWhereInput[]
+    OR?: PageSectionWhereInput[]
+    NOT?: PageSectionWhereInput | PageSectionWhereInput[]
+    pageId?: StringFilter<"PageSection"> | string
+    type?: StringFilter<"PageSection"> | string
+    title?: StringFilter<"PageSection"> | string
+    description?: StringNullableFilter<"PageSection"> | string | null
+    isVisible?: BoolFilter<"PageSection"> | boolean
+    sortOrder?: IntFilter<"PageSection"> | number
+    startsAt?: DateTimeNullableFilter<"PageSection"> | Date | string | null
+    endsAt?: DateTimeNullableFilter<"PageSection"> | Date | string | null
+    draftData?: JsonFilter<"PageSection">
+    publishedData?: JsonFilter<"PageSection">
+    updatedBy?: StringNullableFilter<"PageSection"> | string | null
+    createdAt?: DateTimeFilter<"PageSection"> | Date | string
+    updatedAt?: DateTimeFilter<"PageSection"> | Date | string
+    page?: XOR<PageRelationFilter, PageWhereInput>
+    versions?: PageSectionVersionListRelationFilter
+  }, "id" | "key">
+
+  export type PageSectionOrderByWithAggregationInput = {
+    id?: SortOrder
+    pageId?: SortOrder
+    key?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    isVisible?: SortOrder
+    sortOrder?: SortOrder
+    startsAt?: SortOrderInput | SortOrder
+    endsAt?: SortOrderInput | SortOrder
+    draftData?: SortOrder
+    publishedData?: SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PageSectionCountOrderByAggregateInput
+    _avg?: PageSectionAvgOrderByAggregateInput
+    _max?: PageSectionMaxOrderByAggregateInput
+    _min?: PageSectionMinOrderByAggregateInput
+    _sum?: PageSectionSumOrderByAggregateInput
+  }
+
+  export type PageSectionScalarWhereWithAggregatesInput = {
+    AND?: PageSectionScalarWhereWithAggregatesInput | PageSectionScalarWhereWithAggregatesInput[]
+    OR?: PageSectionScalarWhereWithAggregatesInput[]
+    NOT?: PageSectionScalarWhereWithAggregatesInput | PageSectionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PageSection"> | string
+    pageId?: StringWithAggregatesFilter<"PageSection"> | string
+    key?: StringWithAggregatesFilter<"PageSection"> | string
+    type?: StringWithAggregatesFilter<"PageSection"> | string
+    title?: StringWithAggregatesFilter<"PageSection"> | string
+    description?: StringNullableWithAggregatesFilter<"PageSection"> | string | null
+    isVisible?: BoolWithAggregatesFilter<"PageSection"> | boolean
+    sortOrder?: IntWithAggregatesFilter<"PageSection"> | number
+    startsAt?: DateTimeNullableWithAggregatesFilter<"PageSection"> | Date | string | null
+    endsAt?: DateTimeNullableWithAggregatesFilter<"PageSection"> | Date | string | null
+    draftData?: JsonWithAggregatesFilter<"PageSection">
+    publishedData?: JsonWithAggregatesFilter<"PageSection">
+    updatedBy?: StringNullableWithAggregatesFilter<"PageSection"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PageSection"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PageSection"> | Date | string
+  }
+
+  export type PageSectionVersionWhereInput = {
+    AND?: PageSectionVersionWhereInput | PageSectionVersionWhereInput[]
+    OR?: PageSectionVersionWhereInput[]
+    NOT?: PageSectionVersionWhereInput | PageSectionVersionWhereInput[]
+    id?: StringFilter<"PageSectionVersion"> | string
+    sectionId?: StringFilter<"PageSectionVersion"> | string
+    data?: JsonFilter<"PageSectionVersion">
+    createdBy?: StringNullableFilter<"PageSectionVersion"> | string | null
+    createdAt?: DateTimeFilter<"PageSectionVersion"> | Date | string
+    section?: XOR<PageSectionRelationFilter, PageSectionWhereInput>
+  }
+
+  export type PageSectionVersionOrderByWithRelationInput = {
+    id?: SortOrder
+    sectionId?: SortOrder
+    data?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    section?: PageSectionOrderByWithRelationInput
+  }
+
+  export type PageSectionVersionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PageSectionVersionWhereInput | PageSectionVersionWhereInput[]
+    OR?: PageSectionVersionWhereInput[]
+    NOT?: PageSectionVersionWhereInput | PageSectionVersionWhereInput[]
+    sectionId?: StringFilter<"PageSectionVersion"> | string
+    data?: JsonFilter<"PageSectionVersion">
+    createdBy?: StringNullableFilter<"PageSectionVersion"> | string | null
+    createdAt?: DateTimeFilter<"PageSectionVersion"> | Date | string
+    section?: XOR<PageSectionRelationFilter, PageSectionWhereInput>
+  }, "id">
+
+  export type PageSectionVersionOrderByWithAggregationInput = {
+    id?: SortOrder
+    sectionId?: SortOrder
+    data?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: PageSectionVersionCountOrderByAggregateInput
+    _max?: PageSectionVersionMaxOrderByAggregateInput
+    _min?: PageSectionVersionMinOrderByAggregateInput
+  }
+
+  export type PageSectionVersionScalarWhereWithAggregatesInput = {
+    AND?: PageSectionVersionScalarWhereWithAggregatesInput | PageSectionVersionScalarWhereWithAggregatesInput[]
+    OR?: PageSectionVersionScalarWhereWithAggregatesInput[]
+    NOT?: PageSectionVersionScalarWhereWithAggregatesInput | PageSectionVersionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PageSectionVersion"> | string
+    sectionId?: StringWithAggregatesFilter<"PageSectionVersion"> | string
+    data?: JsonWithAggregatesFilter<"PageSectionVersion">
+    createdBy?: StringNullableWithAggregatesFilter<"PageSectionVersion"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PageSectionVersion"> | Date | string
+  }
+
+  export type SiteSettingsWhereInput = {
+    AND?: SiteSettingsWhereInput | SiteSettingsWhereInput[]
+    OR?: SiteSettingsWhereInput[]
+    NOT?: SiteSettingsWhereInput | SiteSettingsWhereInput[]
+    id?: StringFilter<"SiteSettings"> | string
+    brandName?: StringFilter<"SiteSettings"> | string
+    logo?: StringFilter<"SiteSettings"> | string
+    favicon?: StringFilter<"SiteSettings"> | string
+    supportEmail?: StringFilter<"SiteSettings"> | string
+    helplinePhone?: StringFilter<"SiteSettings"> | string
+    whatsapp?: StringFilter<"SiteSettings"> | string
+    supportHours?: StringFilter<"SiteSettings"> | string
+    address?: StringFilter<"SiteSettings"> | string
+    socialLinks?: JsonFilter<"SiteSettings">
+    announcementMessages?: JsonFilter<"SiteSettings">
+    welcomeCouponCode?: StringFilter<"SiteSettings"> | string
+    freeDeliveryLimit?: FloatFilter<"SiteSettings"> | number
+    codFee?: FloatFilter<"SiteSettings"> | number
+    prepaidDiscountPercent?: FloatFilter<"SiteSettings"> | number
+    commissionReturnDays?: IntFilter<"SiteSettings"> | number
+    updatedAt?: DateTimeFilter<"SiteSettings"> | Date | string
+  }
+
+  export type SiteSettingsOrderByWithRelationInput = {
+    id?: SortOrder
+    brandName?: SortOrder
+    logo?: SortOrder
+    favicon?: SortOrder
+    supportEmail?: SortOrder
+    helplinePhone?: SortOrder
+    whatsapp?: SortOrder
+    supportHours?: SortOrder
+    address?: SortOrder
+    socialLinks?: SortOrder
+    announcementMessages?: SortOrder
+    welcomeCouponCode?: SortOrder
+    freeDeliveryLimit?: SortOrder
+    codFee?: SortOrder
+    prepaidDiscountPercent?: SortOrder
+    commissionReturnDays?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SiteSettingsWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SiteSettingsWhereInput | SiteSettingsWhereInput[]
+    OR?: SiteSettingsWhereInput[]
+    NOT?: SiteSettingsWhereInput | SiteSettingsWhereInput[]
+    brandName?: StringFilter<"SiteSettings"> | string
+    logo?: StringFilter<"SiteSettings"> | string
+    favicon?: StringFilter<"SiteSettings"> | string
+    supportEmail?: StringFilter<"SiteSettings"> | string
+    helplinePhone?: StringFilter<"SiteSettings"> | string
+    whatsapp?: StringFilter<"SiteSettings"> | string
+    supportHours?: StringFilter<"SiteSettings"> | string
+    address?: StringFilter<"SiteSettings"> | string
+    socialLinks?: JsonFilter<"SiteSettings">
+    announcementMessages?: JsonFilter<"SiteSettings">
+    welcomeCouponCode?: StringFilter<"SiteSettings"> | string
+    freeDeliveryLimit?: FloatFilter<"SiteSettings"> | number
+    codFee?: FloatFilter<"SiteSettings"> | number
+    prepaidDiscountPercent?: FloatFilter<"SiteSettings"> | number
+    commissionReturnDays?: IntFilter<"SiteSettings"> | number
+    updatedAt?: DateTimeFilter<"SiteSettings"> | Date | string
+  }, "id">
+
+  export type SiteSettingsOrderByWithAggregationInput = {
+    id?: SortOrder
+    brandName?: SortOrder
+    logo?: SortOrder
+    favicon?: SortOrder
+    supportEmail?: SortOrder
+    helplinePhone?: SortOrder
+    whatsapp?: SortOrder
+    supportHours?: SortOrder
+    address?: SortOrder
+    socialLinks?: SortOrder
+    announcementMessages?: SortOrder
+    welcomeCouponCode?: SortOrder
+    freeDeliveryLimit?: SortOrder
+    codFee?: SortOrder
+    prepaidDiscountPercent?: SortOrder
+    commissionReturnDays?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SiteSettingsCountOrderByAggregateInput
+    _avg?: SiteSettingsAvgOrderByAggregateInput
+    _max?: SiteSettingsMaxOrderByAggregateInput
+    _min?: SiteSettingsMinOrderByAggregateInput
+    _sum?: SiteSettingsSumOrderByAggregateInput
+  }
+
+  export type SiteSettingsScalarWhereWithAggregatesInput = {
+    AND?: SiteSettingsScalarWhereWithAggregatesInput | SiteSettingsScalarWhereWithAggregatesInput[]
+    OR?: SiteSettingsScalarWhereWithAggregatesInput[]
+    NOT?: SiteSettingsScalarWhereWithAggregatesInput | SiteSettingsScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SiteSettings"> | string
+    brandName?: StringWithAggregatesFilter<"SiteSettings"> | string
+    logo?: StringWithAggregatesFilter<"SiteSettings"> | string
+    favicon?: StringWithAggregatesFilter<"SiteSettings"> | string
+    supportEmail?: StringWithAggregatesFilter<"SiteSettings"> | string
+    helplinePhone?: StringWithAggregatesFilter<"SiteSettings"> | string
+    whatsapp?: StringWithAggregatesFilter<"SiteSettings"> | string
+    supportHours?: StringWithAggregatesFilter<"SiteSettings"> | string
+    address?: StringWithAggregatesFilter<"SiteSettings"> | string
+    socialLinks?: JsonWithAggregatesFilter<"SiteSettings">
+    announcementMessages?: JsonWithAggregatesFilter<"SiteSettings">
+    welcomeCouponCode?: StringWithAggregatesFilter<"SiteSettings"> | string
+    freeDeliveryLimit?: FloatWithAggregatesFilter<"SiteSettings"> | number
+    codFee?: FloatWithAggregatesFilter<"SiteSettings"> | number
+    prepaidDiscountPercent?: FloatWithAggregatesFilter<"SiteSettings"> | number
+    commissionReturnDays?: IntWithAggregatesFilter<"SiteSettings"> | number
+    updatedAt?: DateTimeWithAggregatesFilter<"SiteSettings"> | Date | string
+  }
+
+  export type InfluencerWhereInput = {
+    AND?: InfluencerWhereInput | InfluencerWhereInput[]
+    OR?: InfluencerWhereInput[]
+    NOT?: InfluencerWhereInput | InfluencerWhereInput[]
+    id?: StringFilter<"Influencer"> | string
+    userId?: StringFilter<"Influencer"> | string
+    isActive?: BoolFilter<"Influencer"> | boolean
+    notes?: StringNullableFilter<"Influencer"> | string | null
+    createdAt?: DateTimeFilter<"Influencer"> | Date | string
+    updatedAt?: DateTimeFilter<"Influencer"> | Date | string
+    user?: XOR<UserRelationFilter, UserWhereInput>
+    codes?: InfluencerCodeListRelationFilter
+    clicks?: InfluencerClickListRelationFilter
+    orders?: InfluencerOrderListRelationFilter
+    payouts?: InfluencerPayoutListRelationFilter
+  }
+
+  export type InfluencerOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    isActive?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    codes?: InfluencerCodeOrderByRelationAggregateInput
+    clicks?: InfluencerClickOrderByRelationAggregateInput
+    orders?: InfluencerOrderOrderByRelationAggregateInput
+    payouts?: InfluencerPayoutOrderByRelationAggregateInput
+  }
+
+  export type InfluencerWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId?: string
+    AND?: InfluencerWhereInput | InfluencerWhereInput[]
+    OR?: InfluencerWhereInput[]
+    NOT?: InfluencerWhereInput | InfluencerWhereInput[]
+    isActive?: BoolFilter<"Influencer"> | boolean
+    notes?: StringNullableFilter<"Influencer"> | string | null
+    createdAt?: DateTimeFilter<"Influencer"> | Date | string
+    updatedAt?: DateTimeFilter<"Influencer"> | Date | string
+    user?: XOR<UserRelationFilter, UserWhereInput>
+    codes?: InfluencerCodeListRelationFilter
+    clicks?: InfluencerClickListRelationFilter
+    orders?: InfluencerOrderListRelationFilter
+    payouts?: InfluencerPayoutListRelationFilter
+  }, "id" | "userId">
+
+  export type InfluencerOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    isActive?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: InfluencerCountOrderByAggregateInput
+    _max?: InfluencerMaxOrderByAggregateInput
+    _min?: InfluencerMinOrderByAggregateInput
+  }
+
+  export type InfluencerScalarWhereWithAggregatesInput = {
+    AND?: InfluencerScalarWhereWithAggregatesInput | InfluencerScalarWhereWithAggregatesInput[]
+    OR?: InfluencerScalarWhereWithAggregatesInput[]
+    NOT?: InfluencerScalarWhereWithAggregatesInput | InfluencerScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Influencer"> | string
+    userId?: StringWithAggregatesFilter<"Influencer"> | string
+    isActive?: BoolWithAggregatesFilter<"Influencer"> | boolean
+    notes?: StringNullableWithAggregatesFilter<"Influencer"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Influencer"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Influencer"> | Date | string
+  }
+
+  export type InfluencerCodeWhereInput = {
+    AND?: InfluencerCodeWhereInput | InfluencerCodeWhereInput[]
+    OR?: InfluencerCodeWhereInput[]
+    NOT?: InfluencerCodeWhereInput | InfluencerCodeWhereInput[]
+    id?: StringFilter<"InfluencerCode"> | string
+    influencerId?: StringFilter<"InfluencerCode"> | string
+    name?: StringFilter<"InfluencerCode"> | string
+    code?: StringFilter<"InfluencerCode"> | string
+    slug?: StringFilter<"InfluencerCode"> | string
+    couponId?: StringFilter<"InfluencerCode"> | string
+    customerDiscountType?: EnumCommissionTypeFilter<"InfluencerCode"> | $Enums.CommissionType
+    customerDiscountValue?: FloatFilter<"InfluencerCode"> | number
+    commissionType?: EnumCommissionTypeFilter<"InfluencerCode"> | $Enums.CommissionType
+    commissionValue?: FloatFilter<"InfluencerCode"> | number
+    startsAt?: DateTimeFilter<"InfluencerCode"> | Date | string
+    endsAt?: DateTimeFilter<"InfluencerCode"> | Date | string
+    isPaused?: BoolFilter<"InfluencerCode"> | boolean
+    minOrder?: FloatNullableFilter<"InfluencerCode"> | number | null
+    usageLimit?: IntNullableFilter<"InfluencerCode"> | number | null
+    usedCount?: IntFilter<"InfluencerCode"> | number
+    reminderSentAt?: DateTimeNullableFilter<"InfluencerCode"> | Date | string | null
+    createdAt?: DateTimeFilter<"InfluencerCode"> | Date | string
+    updatedAt?: DateTimeFilter<"InfluencerCode"> | Date | string
+    influencer?: XOR<InfluencerRelationFilter, InfluencerWhereInput>
+    coupon?: XOR<CouponRelationFilter, CouponWhereInput>
+    clicks?: InfluencerClickListRelationFilter
+    orders?: InfluencerOrderListRelationFilter
+  }
+
+  export type InfluencerCodeOrderByWithRelationInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    slug?: SortOrder
+    couponId?: SortOrder
+    customerDiscountType?: SortOrder
+    customerDiscountValue?: SortOrder
+    commissionType?: SortOrder
+    commissionValue?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    isPaused?: SortOrder
+    minOrder?: SortOrderInput | SortOrder
+    usageLimit?: SortOrderInput | SortOrder
+    usedCount?: SortOrder
+    reminderSentAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    influencer?: InfluencerOrderByWithRelationInput
+    coupon?: CouponOrderByWithRelationInput
+    clicks?: InfluencerClickOrderByRelationAggregateInput
+    orders?: InfluencerOrderOrderByRelationAggregateInput
+  }
+
+  export type InfluencerCodeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    code?: string
+    slug?: string
+    couponId?: string
+    AND?: InfluencerCodeWhereInput | InfluencerCodeWhereInput[]
+    OR?: InfluencerCodeWhereInput[]
+    NOT?: InfluencerCodeWhereInput | InfluencerCodeWhereInput[]
+    influencerId?: StringFilter<"InfluencerCode"> | string
+    name?: StringFilter<"InfluencerCode"> | string
+    customerDiscountType?: EnumCommissionTypeFilter<"InfluencerCode"> | $Enums.CommissionType
+    customerDiscountValue?: FloatFilter<"InfluencerCode"> | number
+    commissionType?: EnumCommissionTypeFilter<"InfluencerCode"> | $Enums.CommissionType
+    commissionValue?: FloatFilter<"InfluencerCode"> | number
+    startsAt?: DateTimeFilter<"InfluencerCode"> | Date | string
+    endsAt?: DateTimeFilter<"InfluencerCode"> | Date | string
+    isPaused?: BoolFilter<"InfluencerCode"> | boolean
+    minOrder?: FloatNullableFilter<"InfluencerCode"> | number | null
+    usageLimit?: IntNullableFilter<"InfluencerCode"> | number | null
+    usedCount?: IntFilter<"InfluencerCode"> | number
+    reminderSentAt?: DateTimeNullableFilter<"InfluencerCode"> | Date | string | null
+    createdAt?: DateTimeFilter<"InfluencerCode"> | Date | string
+    updatedAt?: DateTimeFilter<"InfluencerCode"> | Date | string
+    influencer?: XOR<InfluencerRelationFilter, InfluencerWhereInput>
+    coupon?: XOR<CouponRelationFilter, CouponWhereInput>
+    clicks?: InfluencerClickListRelationFilter
+    orders?: InfluencerOrderListRelationFilter
+  }, "id" | "code" | "slug" | "couponId">
+
+  export type InfluencerCodeOrderByWithAggregationInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    slug?: SortOrder
+    couponId?: SortOrder
+    customerDiscountType?: SortOrder
+    customerDiscountValue?: SortOrder
+    commissionType?: SortOrder
+    commissionValue?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    isPaused?: SortOrder
+    minOrder?: SortOrderInput | SortOrder
+    usageLimit?: SortOrderInput | SortOrder
+    usedCount?: SortOrder
+    reminderSentAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: InfluencerCodeCountOrderByAggregateInput
+    _avg?: InfluencerCodeAvgOrderByAggregateInput
+    _max?: InfluencerCodeMaxOrderByAggregateInput
+    _min?: InfluencerCodeMinOrderByAggregateInput
+    _sum?: InfluencerCodeSumOrderByAggregateInput
+  }
+
+  export type InfluencerCodeScalarWhereWithAggregatesInput = {
+    AND?: InfluencerCodeScalarWhereWithAggregatesInput | InfluencerCodeScalarWhereWithAggregatesInput[]
+    OR?: InfluencerCodeScalarWhereWithAggregatesInput[]
+    NOT?: InfluencerCodeScalarWhereWithAggregatesInput | InfluencerCodeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"InfluencerCode"> | string
+    influencerId?: StringWithAggregatesFilter<"InfluencerCode"> | string
+    name?: StringWithAggregatesFilter<"InfluencerCode"> | string
+    code?: StringWithAggregatesFilter<"InfluencerCode"> | string
+    slug?: StringWithAggregatesFilter<"InfluencerCode"> | string
+    couponId?: StringWithAggregatesFilter<"InfluencerCode"> | string
+    customerDiscountType?: EnumCommissionTypeWithAggregatesFilter<"InfluencerCode"> | $Enums.CommissionType
+    customerDiscountValue?: FloatWithAggregatesFilter<"InfluencerCode"> | number
+    commissionType?: EnumCommissionTypeWithAggregatesFilter<"InfluencerCode"> | $Enums.CommissionType
+    commissionValue?: FloatWithAggregatesFilter<"InfluencerCode"> | number
+    startsAt?: DateTimeWithAggregatesFilter<"InfluencerCode"> | Date | string
+    endsAt?: DateTimeWithAggregatesFilter<"InfluencerCode"> | Date | string
+    isPaused?: BoolWithAggregatesFilter<"InfluencerCode"> | boolean
+    minOrder?: FloatNullableWithAggregatesFilter<"InfluencerCode"> | number | null
+    usageLimit?: IntNullableWithAggregatesFilter<"InfluencerCode"> | number | null
+    usedCount?: IntWithAggregatesFilter<"InfluencerCode"> | number
+    reminderSentAt?: DateTimeNullableWithAggregatesFilter<"InfluencerCode"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"InfluencerCode"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"InfluencerCode"> | Date | string
+  }
+
+  export type InfluencerClickWhereInput = {
+    AND?: InfluencerClickWhereInput | InfluencerClickWhereInput[]
+    OR?: InfluencerClickWhereInput[]
+    NOT?: InfluencerClickWhereInput | InfluencerClickWhereInput[]
+    id?: StringFilter<"InfluencerClick"> | string
+    influencerId?: StringFilter<"InfluencerClick"> | string
+    influencerCodeId?: StringFilter<"InfluencerClick"> | string
+    ipHash?: StringNullableFilter<"InfluencerClick"> | string | null
+    userAgent?: StringNullableFilter<"InfluencerClick"> | string | null
+    createdAt?: DateTimeFilter<"InfluencerClick"> | Date | string
+    influencer?: XOR<InfluencerRelationFilter, InfluencerWhereInput>
+    influencerCode?: XOR<InfluencerCodeRelationFilter, InfluencerCodeWhereInput>
+  }
+
+  export type InfluencerClickOrderByWithRelationInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    influencerCodeId?: SortOrder
+    ipHash?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    influencer?: InfluencerOrderByWithRelationInput
+    influencerCode?: InfluencerCodeOrderByWithRelationInput
+  }
+
+  export type InfluencerClickWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: InfluencerClickWhereInput | InfluencerClickWhereInput[]
+    OR?: InfluencerClickWhereInput[]
+    NOT?: InfluencerClickWhereInput | InfluencerClickWhereInput[]
+    influencerId?: StringFilter<"InfluencerClick"> | string
+    influencerCodeId?: StringFilter<"InfluencerClick"> | string
+    ipHash?: StringNullableFilter<"InfluencerClick"> | string | null
+    userAgent?: StringNullableFilter<"InfluencerClick"> | string | null
+    createdAt?: DateTimeFilter<"InfluencerClick"> | Date | string
+    influencer?: XOR<InfluencerRelationFilter, InfluencerWhereInput>
+    influencerCode?: XOR<InfluencerCodeRelationFilter, InfluencerCodeWhereInput>
+  }, "id">
+
+  export type InfluencerClickOrderByWithAggregationInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    influencerCodeId?: SortOrder
+    ipHash?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: InfluencerClickCountOrderByAggregateInput
+    _max?: InfluencerClickMaxOrderByAggregateInput
+    _min?: InfluencerClickMinOrderByAggregateInput
+  }
+
+  export type InfluencerClickScalarWhereWithAggregatesInput = {
+    AND?: InfluencerClickScalarWhereWithAggregatesInput | InfluencerClickScalarWhereWithAggregatesInput[]
+    OR?: InfluencerClickScalarWhereWithAggregatesInput[]
+    NOT?: InfluencerClickScalarWhereWithAggregatesInput | InfluencerClickScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"InfluencerClick"> | string
+    influencerId?: StringWithAggregatesFilter<"InfluencerClick"> | string
+    influencerCodeId?: StringWithAggregatesFilter<"InfluencerClick"> | string
+    ipHash?: StringNullableWithAggregatesFilter<"InfluencerClick"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"InfluencerClick"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"InfluencerClick"> | Date | string
+  }
+
+  export type InfluencerOrderWhereInput = {
+    AND?: InfluencerOrderWhereInput | InfluencerOrderWhereInput[]
+    OR?: InfluencerOrderWhereInput[]
+    NOT?: InfluencerOrderWhereInput | InfluencerOrderWhereInput[]
+    id?: StringFilter<"InfluencerOrder"> | string
+    influencerId?: StringFilter<"InfluencerOrder"> | string
+    influencerCodeId?: StringFilter<"InfluencerOrder"> | string
+    orderId?: StringFilter<"InfluencerOrder"> | string
+    orderAmount?: FloatFilter<"InfluencerOrder"> | number
+    commissionBaseAmount?: FloatFilter<"InfluencerOrder"> | number
+    commissionAmount?: FloatFilter<"InfluencerOrder"> | number
+    status?: EnumInfluencerOrderStatusFilter<"InfluencerOrder"> | $Enums.InfluencerOrderStatus
+    approvedAt?: DateTimeNullableFilter<"InfluencerOrder"> | Date | string | null
+    paidAt?: DateTimeNullableFilter<"InfluencerOrder"> | Date | string | null
+    payoutId?: StringNullableFilter<"InfluencerOrder"> | string | null
+    createdAt?: DateTimeFilter<"InfluencerOrder"> | Date | string
+    updatedAt?: DateTimeFilter<"InfluencerOrder"> | Date | string
+    influencer?: XOR<InfluencerRelationFilter, InfluencerWhereInput>
+    influencerCode?: XOR<InfluencerCodeRelationFilter, InfluencerCodeWhereInput>
+    order?: XOR<OrderRelationFilter, OrderWhereInput>
+    payout?: XOR<InfluencerPayoutNullableRelationFilter, InfluencerPayoutWhereInput> | null
+  }
+
+  export type InfluencerOrderOrderByWithRelationInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    influencerCodeId?: SortOrder
+    orderId?: SortOrder
+    orderAmount?: SortOrder
+    commissionBaseAmount?: SortOrder
+    commissionAmount?: SortOrder
+    status?: SortOrder
+    approvedAt?: SortOrderInput | SortOrder
+    paidAt?: SortOrderInput | SortOrder
+    payoutId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    influencer?: InfluencerOrderByWithRelationInput
+    influencerCode?: InfluencerCodeOrderByWithRelationInput
+    order?: OrderOrderByWithRelationInput
+    payout?: InfluencerPayoutOrderByWithRelationInput
+  }
+
+  export type InfluencerOrderWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    orderId?: string
+    AND?: InfluencerOrderWhereInput | InfluencerOrderWhereInput[]
+    OR?: InfluencerOrderWhereInput[]
+    NOT?: InfluencerOrderWhereInput | InfluencerOrderWhereInput[]
+    influencerId?: StringFilter<"InfluencerOrder"> | string
+    influencerCodeId?: StringFilter<"InfluencerOrder"> | string
+    orderAmount?: FloatFilter<"InfluencerOrder"> | number
+    commissionBaseAmount?: FloatFilter<"InfluencerOrder"> | number
+    commissionAmount?: FloatFilter<"InfluencerOrder"> | number
+    status?: EnumInfluencerOrderStatusFilter<"InfluencerOrder"> | $Enums.InfluencerOrderStatus
+    approvedAt?: DateTimeNullableFilter<"InfluencerOrder"> | Date | string | null
+    paidAt?: DateTimeNullableFilter<"InfluencerOrder"> | Date | string | null
+    payoutId?: StringNullableFilter<"InfluencerOrder"> | string | null
+    createdAt?: DateTimeFilter<"InfluencerOrder"> | Date | string
+    updatedAt?: DateTimeFilter<"InfluencerOrder"> | Date | string
+    influencer?: XOR<InfluencerRelationFilter, InfluencerWhereInput>
+    influencerCode?: XOR<InfluencerCodeRelationFilter, InfluencerCodeWhereInput>
+    order?: XOR<OrderRelationFilter, OrderWhereInput>
+    payout?: XOR<InfluencerPayoutNullableRelationFilter, InfluencerPayoutWhereInput> | null
+  }, "id" | "orderId">
+
+  export type InfluencerOrderOrderByWithAggregationInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    influencerCodeId?: SortOrder
+    orderId?: SortOrder
+    orderAmount?: SortOrder
+    commissionBaseAmount?: SortOrder
+    commissionAmount?: SortOrder
+    status?: SortOrder
+    approvedAt?: SortOrderInput | SortOrder
+    paidAt?: SortOrderInput | SortOrder
+    payoutId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: InfluencerOrderCountOrderByAggregateInput
+    _avg?: InfluencerOrderAvgOrderByAggregateInput
+    _max?: InfluencerOrderMaxOrderByAggregateInput
+    _min?: InfluencerOrderMinOrderByAggregateInput
+    _sum?: InfluencerOrderSumOrderByAggregateInput
+  }
+
+  export type InfluencerOrderScalarWhereWithAggregatesInput = {
+    AND?: InfluencerOrderScalarWhereWithAggregatesInput | InfluencerOrderScalarWhereWithAggregatesInput[]
+    OR?: InfluencerOrderScalarWhereWithAggregatesInput[]
+    NOT?: InfluencerOrderScalarWhereWithAggregatesInput | InfluencerOrderScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"InfluencerOrder"> | string
+    influencerId?: StringWithAggregatesFilter<"InfluencerOrder"> | string
+    influencerCodeId?: StringWithAggregatesFilter<"InfluencerOrder"> | string
+    orderId?: StringWithAggregatesFilter<"InfluencerOrder"> | string
+    orderAmount?: FloatWithAggregatesFilter<"InfluencerOrder"> | number
+    commissionBaseAmount?: FloatWithAggregatesFilter<"InfluencerOrder"> | number
+    commissionAmount?: FloatWithAggregatesFilter<"InfluencerOrder"> | number
+    status?: EnumInfluencerOrderStatusWithAggregatesFilter<"InfluencerOrder"> | $Enums.InfluencerOrderStatus
+    approvedAt?: DateTimeNullableWithAggregatesFilter<"InfluencerOrder"> | Date | string | null
+    paidAt?: DateTimeNullableWithAggregatesFilter<"InfluencerOrder"> | Date | string | null
+    payoutId?: StringNullableWithAggregatesFilter<"InfluencerOrder"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"InfluencerOrder"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"InfluencerOrder"> | Date | string
+  }
+
+  export type InfluencerPayoutWhereInput = {
+    AND?: InfluencerPayoutWhereInput | InfluencerPayoutWhereInput[]
+    OR?: InfluencerPayoutWhereInput[]
+    NOT?: InfluencerPayoutWhereInput | InfluencerPayoutWhereInput[]
+    id?: StringFilter<"InfluencerPayout"> | string
+    influencerId?: StringFilter<"InfluencerPayout"> | string
+    amount?: FloatFilter<"InfluencerPayout"> | number
+    referenceNumber?: StringFilter<"InfluencerPayout"> | string
+    note?: StringNullableFilter<"InfluencerPayout"> | string | null
+    paidBy?: StringNullableFilter<"InfluencerPayout"> | string | null
+    ordersCount?: IntFilter<"InfluencerPayout"> | number
+    createdAt?: DateTimeFilter<"InfluencerPayout"> | Date | string
+    influencer?: XOR<InfluencerRelationFilter, InfluencerWhereInput>
+    orders?: InfluencerOrderListRelationFilter
+  }
+
+  export type InfluencerPayoutOrderByWithRelationInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    amount?: SortOrder
+    referenceNumber?: SortOrder
+    note?: SortOrderInput | SortOrder
+    paidBy?: SortOrderInput | SortOrder
+    ordersCount?: SortOrder
+    createdAt?: SortOrder
+    influencer?: InfluencerOrderByWithRelationInput
+    orders?: InfluencerOrderOrderByRelationAggregateInput
+  }
+
+  export type InfluencerPayoutWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: InfluencerPayoutWhereInput | InfluencerPayoutWhereInput[]
+    OR?: InfluencerPayoutWhereInput[]
+    NOT?: InfluencerPayoutWhereInput | InfluencerPayoutWhereInput[]
+    influencerId?: StringFilter<"InfluencerPayout"> | string
+    amount?: FloatFilter<"InfluencerPayout"> | number
+    referenceNumber?: StringFilter<"InfluencerPayout"> | string
+    note?: StringNullableFilter<"InfluencerPayout"> | string | null
+    paidBy?: StringNullableFilter<"InfluencerPayout"> | string | null
+    ordersCount?: IntFilter<"InfluencerPayout"> | number
+    createdAt?: DateTimeFilter<"InfluencerPayout"> | Date | string
+    influencer?: XOR<InfluencerRelationFilter, InfluencerWhereInput>
+    orders?: InfluencerOrderListRelationFilter
+  }, "id">
+
+  export type InfluencerPayoutOrderByWithAggregationInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    amount?: SortOrder
+    referenceNumber?: SortOrder
+    note?: SortOrderInput | SortOrder
+    paidBy?: SortOrderInput | SortOrder
+    ordersCount?: SortOrder
+    createdAt?: SortOrder
+    _count?: InfluencerPayoutCountOrderByAggregateInput
+    _avg?: InfluencerPayoutAvgOrderByAggregateInput
+    _max?: InfluencerPayoutMaxOrderByAggregateInput
+    _min?: InfluencerPayoutMinOrderByAggregateInput
+    _sum?: InfluencerPayoutSumOrderByAggregateInput
+  }
+
+  export type InfluencerPayoutScalarWhereWithAggregatesInput = {
+    AND?: InfluencerPayoutScalarWhereWithAggregatesInput | InfluencerPayoutScalarWhereWithAggregatesInput[]
+    OR?: InfluencerPayoutScalarWhereWithAggregatesInput[]
+    NOT?: InfluencerPayoutScalarWhereWithAggregatesInput | InfluencerPayoutScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"InfluencerPayout"> | string
+    influencerId?: StringWithAggregatesFilter<"InfluencerPayout"> | string
+    amount?: FloatWithAggregatesFilter<"InfluencerPayout"> | number
+    referenceNumber?: StringWithAggregatesFilter<"InfluencerPayout"> | string
+    note?: StringNullableWithAggregatesFilter<"InfluencerPayout"> | string | null
+    paidBy?: StringNullableWithAggregatesFilter<"InfluencerPayout"> | string | null
+    ordersCount?: IntWithAggregatesFilter<"InfluencerPayout"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"InfluencerPayout"> | Date | string
+  }
+
+  export type NotificationWhereInput = {
+    AND?: NotificationWhereInput | NotificationWhereInput[]
+    OR?: NotificationWhereInput[]
+    NOT?: NotificationWhereInput | NotificationWhereInput[]
+    id?: StringFilter<"Notification"> | string
+    userId?: StringFilter<"Notification"> | string
+    title?: StringFilter<"Notification"> | string
+    body?: StringFilter<"Notification"> | string
+    link?: StringNullableFilter<"Notification"> | string | null
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    user?: XOR<UserRelationFilter, UserWhereInput>
+  }
+
+  export type NotificationOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrderInput | SortOrder
+    readAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type NotificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: NotificationWhereInput | NotificationWhereInput[]
+    OR?: NotificationWhereInput[]
+    NOT?: NotificationWhereInput | NotificationWhereInput[]
+    userId?: StringFilter<"Notification"> | string
+    title?: StringFilter<"Notification"> | string
+    body?: StringFilter<"Notification"> | string
+    link?: StringNullableFilter<"Notification"> | string | null
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    user?: XOR<UserRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type NotificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrderInput | SortOrder
+    readAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: NotificationCountOrderByAggregateInput
+    _max?: NotificationMaxOrderByAggregateInput
+    _min?: NotificationMinOrderByAggregateInput
+  }
+
+  export type NotificationScalarWhereWithAggregatesInput = {
+    AND?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
+    OR?: NotificationScalarWhereWithAggregatesInput[]
+    NOT?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Notification"> | string
+    userId?: StringWithAggregatesFilter<"Notification"> | string
+    title?: StringWithAggregatesFilter<"Notification"> | string
+    body?: StringWithAggregatesFilter<"Notification"> | string
+    link?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    readAt?: DateTimeNullableWithAggregatesFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Notification"> | Date | string
+  }
+
+  export type MediaWhereInput = {
+    AND?: MediaWhereInput | MediaWhereInput[]
+    OR?: MediaWhereInput[]
+    NOT?: MediaWhereInput | MediaWhereInput[]
+    id?: StringFilter<"Media"> | string
+    url?: StringFilter<"Media"> | string
+    alt?: StringFilter<"Media"> | string
+    width?: IntNullableFilter<"Media"> | number | null
+    height?: IntNullableFilter<"Media"> | number | null
+    createdAt?: DateTimeFilter<"Media"> | Date | string
+  }
+
+  export type MediaOrderByWithRelationInput = {
+    id?: SortOrder
+    url?: SortOrder
+    alt?: SortOrder
+    width?: SortOrderInput | SortOrder
+    height?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MediaWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MediaWhereInput | MediaWhereInput[]
+    OR?: MediaWhereInput[]
+    NOT?: MediaWhereInput | MediaWhereInput[]
+    url?: StringFilter<"Media"> | string
+    alt?: StringFilter<"Media"> | string
+    width?: IntNullableFilter<"Media"> | number | null
+    height?: IntNullableFilter<"Media"> | number | null
+    createdAt?: DateTimeFilter<"Media"> | Date | string
+  }, "id">
+
+  export type MediaOrderByWithAggregationInput = {
+    id?: SortOrder
+    url?: SortOrder
+    alt?: SortOrder
+    width?: SortOrderInput | SortOrder
+    height?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: MediaCountOrderByAggregateInput
+    _avg?: MediaAvgOrderByAggregateInput
+    _max?: MediaMaxOrderByAggregateInput
+    _min?: MediaMinOrderByAggregateInput
+    _sum?: MediaSumOrderByAggregateInput
+  }
+
+  export type MediaScalarWhereWithAggregatesInput = {
+    AND?: MediaScalarWhereWithAggregatesInput | MediaScalarWhereWithAggregatesInput[]
+    OR?: MediaScalarWhereWithAggregatesInput[]
+    NOT?: MediaScalarWhereWithAggregatesInput | MediaScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Media"> | string
+    url?: StringWithAggregatesFilter<"Media"> | string
+    alt?: StringWithAggregatesFilter<"Media"> | string
+    width?: IntNullableWithAggregatesFilter<"Media"> | number | null
+    height?: IntNullableWithAggregatesFilter<"Media"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"Media"> | Date | string
+  }
+
+  export type PagePermissionWhereInput = {
+    AND?: PagePermissionWhereInput | PagePermissionWhereInput[]
+    OR?: PagePermissionWhereInput[]
+    NOT?: PagePermissionWhereInput | PagePermissionWhereInput[]
+    id?: StringFilter<"PagePermission"> | string
+    userId?: StringFilter<"PagePermission"> | string
+    pageKey?: StringFilter<"PagePermission"> | string
+    createdAt?: DateTimeFilter<"PagePermission"> | Date | string
+    user?: XOR<AdminUserRelationFilter, AdminUserWhereInput>
+  }
+
+  export type PagePermissionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    pageKey?: SortOrder
+    createdAt?: SortOrder
+    user?: AdminUserOrderByWithRelationInput
+  }
+
+  export type PagePermissionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_pageKey?: PagePermissionUserIdPageKeyCompoundUniqueInput
+    AND?: PagePermissionWhereInput | PagePermissionWhereInput[]
+    OR?: PagePermissionWhereInput[]
+    NOT?: PagePermissionWhereInput | PagePermissionWhereInput[]
+    userId?: StringFilter<"PagePermission"> | string
+    pageKey?: StringFilter<"PagePermission"> | string
+    createdAt?: DateTimeFilter<"PagePermission"> | Date | string
+    user?: XOR<AdminUserRelationFilter, AdminUserWhereInput>
+  }, "id" | "userId_pageKey">
+
+  export type PagePermissionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    pageKey?: SortOrder
+    createdAt?: SortOrder
+    _count?: PagePermissionCountOrderByAggregateInput
+    _max?: PagePermissionMaxOrderByAggregateInput
+    _min?: PagePermissionMinOrderByAggregateInput
+  }
+
+  export type PagePermissionScalarWhereWithAggregatesInput = {
+    AND?: PagePermissionScalarWhereWithAggregatesInput | PagePermissionScalarWhereWithAggregatesInput[]
+    OR?: PagePermissionScalarWhereWithAggregatesInput[]
+    NOT?: PagePermissionScalarWhereWithAggregatesInput | PagePermissionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PagePermission"> | string
+    userId?: StringWithAggregatesFilter<"PagePermission"> | string
+    pageKey?: StringWithAggregatesFilter<"PagePermission"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"PagePermission"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -46752,6 +60556,8 @@ export namespace Prisma {
     cart?: CartCreateNestedOneWithoutUserInput
     wishlist?: WishlistCreateNestedManyWithoutUserInput
     loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
+    influencer?: InfluencerCreateNestedOneWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -46773,6 +60579,8 @@ export namespace Prisma {
     cart?: CartUncheckedCreateNestedOneWithoutUserInput
     wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
     loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -46794,6 +60602,8 @@ export namespace Prisma {
     cart?: CartUpdateOneWithoutUserNestedInput
     wishlist?: WishlistUpdateManyWithoutUserNestedInput
     loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -46815,6 +60625,8 @@ export namespace Prisma {
     cart?: CartUncheckedUpdateOneWithoutUserNestedInput
     wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
     loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -46877,6 +60689,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     loginHistories?: AdminLoginHistoryCreateNestedManyWithoutAdminInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutAdminInput
+    pagePermissions?: PagePermissionCreateNestedManyWithoutUserInput
   }
 
   export type AdminUserUncheckedCreateInput = {
@@ -46891,6 +60704,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     loginHistories?: AdminLoginHistoryUncheckedCreateNestedManyWithoutAdminInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutAdminInput
+    pagePermissions?: PagePermissionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AdminUserUpdateInput = {
@@ -46905,6 +60719,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     loginHistories?: AdminLoginHistoryUpdateManyWithoutAdminNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutAdminNestedInput
+    pagePermissions?: PagePermissionUpdateManyWithoutUserNestedInput
   }
 
   export type AdminUserUncheckedUpdateInput = {
@@ -46919,6 +60734,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     loginHistories?: AdminLoginHistoryUncheckedUpdateManyWithoutAdminNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutAdminNestedInput
+    pagePermissions?: PagePermissionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AdminUserCreateManyInput = {
@@ -47950,6 +61766,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
@@ -47961,6 +61779,7 @@ export namespace Prisma {
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateInput = {
@@ -47979,6 +61798,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -47987,6 +61808,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUpdateInput = {
@@ -48002,6 +61824,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -48013,6 +61837,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateInput = {
@@ -48031,6 +61856,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -48039,6 +61866,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderCreateManyInput = {
@@ -48057,6 +61885,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -48074,6 +61904,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -48094,6 +61926,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -48429,11 +62263,13 @@ export namespace Prisma {
     startsAt?: Date | string
     expiresAt?: Date | string | null
     active?: boolean
+    isInfluencer?: boolean
     discountType?: $Enums.CouponDiscountType
     discountValue?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     orders?: OrderCreateNestedManyWithoutCouponInput
+    influencerCode?: InfluencerCodeCreateNestedOneWithoutCouponInput
   }
 
   export type CouponUncheckedCreateInput = {
@@ -48449,11 +62285,13 @@ export namespace Prisma {
     startsAt?: Date | string
     expiresAt?: Date | string | null
     active?: boolean
+    isInfluencer?: boolean
     discountType?: $Enums.CouponDiscountType
     discountValue?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     orders?: OrderUncheckedCreateNestedManyWithoutCouponInput
+    influencerCode?: InfluencerCodeUncheckedCreateNestedOneWithoutCouponInput
   }
 
   export type CouponUpdateInput = {
@@ -48469,11 +62307,13 @@ export namespace Prisma {
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
+    isInfluencer?: BoolFieldUpdateOperationsInput | boolean
     discountType?: EnumCouponDiscountTypeFieldUpdateOperationsInput | $Enums.CouponDiscountType
     discountValue?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orders?: OrderUpdateManyWithoutCouponNestedInput
+    influencerCode?: InfluencerCodeUpdateOneWithoutCouponNestedInput
   }
 
   export type CouponUncheckedUpdateInput = {
@@ -48489,11 +62329,13 @@ export namespace Prisma {
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
+    isInfluencer?: BoolFieldUpdateOperationsInput | boolean
     discountType?: EnumCouponDiscountTypeFieldUpdateOperationsInput | $Enums.CouponDiscountType
     discountValue?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orders?: OrderUncheckedUpdateManyWithoutCouponNestedInput
+    influencerCode?: InfluencerCodeUncheckedUpdateOneWithoutCouponNestedInput
   }
 
   export type CouponCreateManyInput = {
@@ -48509,6 +62351,7 @@ export namespace Prisma {
     startsAt?: Date | string
     expiresAt?: Date | string | null
     active?: boolean
+    isInfluencer?: boolean
     discountType?: $Enums.CouponDiscountType
     discountValue?: number
     createdAt?: Date | string
@@ -48528,6 +62371,7 @@ export namespace Prisma {
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
+    isInfluencer?: BoolFieldUpdateOperationsInput | boolean
     discountType?: EnumCouponDiscountTypeFieldUpdateOperationsInput | $Enums.CouponDiscountType
     discountValue?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -48547,6 +62391,7 @@ export namespace Prisma {
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
+    isInfluencer?: BoolFieldUpdateOperationsInput | boolean
     discountType?: EnumCouponDiscountTypeFieldUpdateOperationsInput | $Enums.CouponDiscountType
     discountValue?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -50032,57 +63877,76 @@ export namespace Prisma {
 
   export type PageCreateInput = {
     id?: string
+    key: string
     slug: string
     title: string
-    contentHtml: string
+    contentHtml?: string
+    seoTitle?: string | null
+    seoDescription?: string | null
     metaTitle?: string | null
     metaDescription?: string | null
     published?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    sections?: PageSectionCreateNestedManyWithoutPageInput
   }
 
   export type PageUncheckedCreateInput = {
     id?: string
+    key: string
     slug: string
     title: string
-    contentHtml: string
+    contentHtml?: string
+    seoTitle?: string | null
+    seoDescription?: string | null
     metaTitle?: string | null
     metaDescription?: string | null
     published?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    sections?: PageSectionUncheckedCreateNestedManyWithoutPageInput
   }
 
   export type PageUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     contentHtml?: StringFieldUpdateOperationsInput | string
+    seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
     metaTitle?: NullableStringFieldUpdateOperationsInput | string | null
     metaDescription?: NullableStringFieldUpdateOperationsInput | string | null
     published?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sections?: PageSectionUpdateManyWithoutPageNestedInput
   }
 
   export type PageUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     contentHtml?: StringFieldUpdateOperationsInput | string
+    seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
     metaTitle?: NullableStringFieldUpdateOperationsInput | string | null
     metaDescription?: NullableStringFieldUpdateOperationsInput | string | null
     published?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sections?: PageSectionUncheckedUpdateManyWithoutPageNestedInput
   }
 
   export type PageCreateManyInput = {
     id?: string
+    key: string
     slug: string
     title: string
-    contentHtml: string
+    contentHtml?: string
+    seoTitle?: string | null
+    seoDescription?: string | null
     metaTitle?: string | null
     metaDescription?: string | null
     published?: boolean
@@ -50092,9 +63956,12 @@ export namespace Prisma {
 
   export type PageUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     contentHtml?: StringFieldUpdateOperationsInput | string
+    seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
     metaTitle?: NullableStringFieldUpdateOperationsInput | string | null
     metaDescription?: NullableStringFieldUpdateOperationsInput | string | null
     published?: BoolFieldUpdateOperationsInput | boolean
@@ -50104,14 +63971,1008 @@ export namespace Prisma {
 
   export type PageUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     contentHtml?: StringFieldUpdateOperationsInput | string
+    seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
     metaTitle?: NullableStringFieldUpdateOperationsInput | string | null
     metaDescription?: NullableStringFieldUpdateOperationsInput | string | null
     published?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PageSectionCreateInput = {
+    id?: string
+    key: string
+    type: string
+    title: string
+    description?: string | null
+    isVisible?: boolean
+    sortOrder?: number
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    draftData: JsonNullValueInput | InputJsonValue
+    publishedData: JsonNullValueInput | InputJsonValue
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    page: PageCreateNestedOneWithoutSectionsInput
+    versions?: PageSectionVersionCreateNestedManyWithoutSectionInput
+  }
+
+  export type PageSectionUncheckedCreateInput = {
+    id?: string
+    pageId: string
+    key: string
+    type: string
+    title: string
+    description?: string | null
+    isVisible?: boolean
+    sortOrder?: number
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    draftData: JsonNullValueInput | InputJsonValue
+    publishedData: JsonNullValueInput | InputJsonValue
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versions?: PageSectionVersionUncheckedCreateNestedManyWithoutSectionInput
+  }
+
+  export type PageSectionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVisible?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    draftData?: JsonNullValueInput | InputJsonValue
+    publishedData?: JsonNullValueInput | InputJsonValue
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    page?: PageUpdateOneRequiredWithoutSectionsNestedInput
+    versions?: PageSectionVersionUpdateManyWithoutSectionNestedInput
+  }
+
+  export type PageSectionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageId?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVisible?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    draftData?: JsonNullValueInput | InputJsonValue
+    publishedData?: JsonNullValueInput | InputJsonValue
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versions?: PageSectionVersionUncheckedUpdateManyWithoutSectionNestedInput
+  }
+
+  export type PageSectionCreateManyInput = {
+    id?: string
+    pageId: string
+    key: string
+    type: string
+    title: string
+    description?: string | null
+    isVisible?: boolean
+    sortOrder?: number
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    draftData: JsonNullValueInput | InputJsonValue
+    publishedData: JsonNullValueInput | InputJsonValue
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PageSectionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVisible?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    draftData?: JsonNullValueInput | InputJsonValue
+    publishedData?: JsonNullValueInput | InputJsonValue
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PageSectionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageId?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVisible?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    draftData?: JsonNullValueInput | InputJsonValue
+    publishedData?: JsonNullValueInput | InputJsonValue
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PageSectionVersionCreateInput = {
+    id?: string
+    data: JsonNullValueInput | InputJsonValue
+    createdBy?: string | null
+    createdAt?: Date | string
+    section: PageSectionCreateNestedOneWithoutVersionsInput
+  }
+
+  export type PageSectionVersionUncheckedCreateInput = {
+    id?: string
+    sectionId: string
+    data: JsonNullValueInput | InputJsonValue
+    createdBy?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PageSectionVersionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    section?: PageSectionUpdateOneRequiredWithoutVersionsNestedInput
+  }
+
+  export type PageSectionVersionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sectionId?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PageSectionVersionCreateManyInput = {
+    id?: string
+    sectionId: string
+    data: JsonNullValueInput | InputJsonValue
+    createdBy?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PageSectionVersionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PageSectionVersionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sectionId?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SiteSettingsCreateInput = {
+    id?: string
+    brandName?: string
+    logo?: string
+    favicon?: string
+    supportEmail?: string
+    helplinePhone?: string
+    whatsapp?: string
+    supportHours?: string
+    address?: string
+    socialLinks?: JsonNullValueInput | InputJsonValue
+    announcementMessages?: JsonNullValueInput | InputJsonValue
+    welcomeCouponCode?: string
+    freeDeliveryLimit?: number
+    codFee?: number
+    prepaidDiscountPercent?: number
+    commissionReturnDays?: number
+    updatedAt?: Date | string
+  }
+
+  export type SiteSettingsUncheckedCreateInput = {
+    id?: string
+    brandName?: string
+    logo?: string
+    favicon?: string
+    supportEmail?: string
+    helplinePhone?: string
+    whatsapp?: string
+    supportHours?: string
+    address?: string
+    socialLinks?: JsonNullValueInput | InputJsonValue
+    announcementMessages?: JsonNullValueInput | InputJsonValue
+    welcomeCouponCode?: string
+    freeDeliveryLimit?: number
+    codFee?: number
+    prepaidDiscountPercent?: number
+    commissionReturnDays?: number
+    updatedAt?: Date | string
+  }
+
+  export type SiteSettingsUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    brandName?: StringFieldUpdateOperationsInput | string
+    logo?: StringFieldUpdateOperationsInput | string
+    favicon?: StringFieldUpdateOperationsInput | string
+    supportEmail?: StringFieldUpdateOperationsInput | string
+    helplinePhone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: StringFieldUpdateOperationsInput | string
+    supportHours?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    socialLinks?: JsonNullValueInput | InputJsonValue
+    announcementMessages?: JsonNullValueInput | InputJsonValue
+    welcomeCouponCode?: StringFieldUpdateOperationsInput | string
+    freeDeliveryLimit?: FloatFieldUpdateOperationsInput | number
+    codFee?: FloatFieldUpdateOperationsInput | number
+    prepaidDiscountPercent?: FloatFieldUpdateOperationsInput | number
+    commissionReturnDays?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SiteSettingsUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    brandName?: StringFieldUpdateOperationsInput | string
+    logo?: StringFieldUpdateOperationsInput | string
+    favicon?: StringFieldUpdateOperationsInput | string
+    supportEmail?: StringFieldUpdateOperationsInput | string
+    helplinePhone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: StringFieldUpdateOperationsInput | string
+    supportHours?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    socialLinks?: JsonNullValueInput | InputJsonValue
+    announcementMessages?: JsonNullValueInput | InputJsonValue
+    welcomeCouponCode?: StringFieldUpdateOperationsInput | string
+    freeDeliveryLimit?: FloatFieldUpdateOperationsInput | number
+    codFee?: FloatFieldUpdateOperationsInput | number
+    prepaidDiscountPercent?: FloatFieldUpdateOperationsInput | number
+    commissionReturnDays?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SiteSettingsCreateManyInput = {
+    id?: string
+    brandName?: string
+    logo?: string
+    favicon?: string
+    supportEmail?: string
+    helplinePhone?: string
+    whatsapp?: string
+    supportHours?: string
+    address?: string
+    socialLinks?: JsonNullValueInput | InputJsonValue
+    announcementMessages?: JsonNullValueInput | InputJsonValue
+    welcomeCouponCode?: string
+    freeDeliveryLimit?: number
+    codFee?: number
+    prepaidDiscountPercent?: number
+    commissionReturnDays?: number
+    updatedAt?: Date | string
+  }
+
+  export type SiteSettingsUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    brandName?: StringFieldUpdateOperationsInput | string
+    logo?: StringFieldUpdateOperationsInput | string
+    favicon?: StringFieldUpdateOperationsInput | string
+    supportEmail?: StringFieldUpdateOperationsInput | string
+    helplinePhone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: StringFieldUpdateOperationsInput | string
+    supportHours?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    socialLinks?: JsonNullValueInput | InputJsonValue
+    announcementMessages?: JsonNullValueInput | InputJsonValue
+    welcomeCouponCode?: StringFieldUpdateOperationsInput | string
+    freeDeliveryLimit?: FloatFieldUpdateOperationsInput | number
+    codFee?: FloatFieldUpdateOperationsInput | number
+    prepaidDiscountPercent?: FloatFieldUpdateOperationsInput | number
+    commissionReturnDays?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SiteSettingsUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    brandName?: StringFieldUpdateOperationsInput | string
+    logo?: StringFieldUpdateOperationsInput | string
+    favicon?: StringFieldUpdateOperationsInput | string
+    supportEmail?: StringFieldUpdateOperationsInput | string
+    helplinePhone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: StringFieldUpdateOperationsInput | string
+    supportHours?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    socialLinks?: JsonNullValueInput | InputJsonValue
+    announcementMessages?: JsonNullValueInput | InputJsonValue
+    welcomeCouponCode?: StringFieldUpdateOperationsInput | string
+    freeDeliveryLimit?: FloatFieldUpdateOperationsInput | number
+    codFee?: FloatFieldUpdateOperationsInput | number
+    prepaidDiscountPercent?: FloatFieldUpdateOperationsInput | number
+    commissionReturnDays?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerCreateInput = {
+    id?: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutInfluencerInput
+    codes?: InfluencerCodeCreateNestedManyWithoutInfluencerInput
+    clicks?: InfluencerClickCreateNestedManyWithoutInfluencerInput
+    orders?: InfluencerOrderCreateNestedManyWithoutInfluencerInput
+    payouts?: InfluencerPayoutCreateNestedManyWithoutInfluencerInput
+  }
+
+  export type InfluencerUncheckedCreateInput = {
+    id?: string
+    userId: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: InfluencerCodeUncheckedCreateNestedManyWithoutInfluencerInput
+    clicks?: InfluencerClickUncheckedCreateNestedManyWithoutInfluencerInput
+    orders?: InfluencerOrderUncheckedCreateNestedManyWithoutInfluencerInput
+    payouts?: InfluencerPayoutUncheckedCreateNestedManyWithoutInfluencerInput
+  }
+
+  export type InfluencerUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutInfluencerNestedInput
+    codes?: InfluencerCodeUpdateManyWithoutInfluencerNestedInput
+    clicks?: InfluencerClickUpdateManyWithoutInfluencerNestedInput
+    orders?: InfluencerOrderUpdateManyWithoutInfluencerNestedInput
+    payouts?: InfluencerPayoutUpdateManyWithoutInfluencerNestedInput
+  }
+
+  export type InfluencerUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: InfluencerCodeUncheckedUpdateManyWithoutInfluencerNestedInput
+    clicks?: InfluencerClickUncheckedUpdateManyWithoutInfluencerNestedInput
+    orders?: InfluencerOrderUncheckedUpdateManyWithoutInfluencerNestedInput
+    payouts?: InfluencerPayoutUncheckedUpdateManyWithoutInfluencerNestedInput
+  }
+
+  export type InfluencerCreateManyInput = {
+    id?: string
+    userId: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InfluencerUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerCodeCreateInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    customerDiscountType?: $Enums.CommissionType
+    customerDiscountValue?: number
+    commissionType?: $Enums.CommissionType
+    commissionValue?: number
+    startsAt: Date | string
+    endsAt: Date | string
+    isPaused?: boolean
+    minOrder?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    reminderSentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    influencer: InfluencerCreateNestedOneWithoutCodesInput
+    coupon: CouponCreateNestedOneWithoutInfluencerCodeInput
+    clicks?: InfluencerClickCreateNestedManyWithoutInfluencerCodeInput
+    orders?: InfluencerOrderCreateNestedManyWithoutInfluencerCodeInput
+  }
+
+  export type InfluencerCodeUncheckedCreateInput = {
+    id?: string
+    influencerId: string
+    name: string
+    code: string
+    slug: string
+    couponId: string
+    customerDiscountType?: $Enums.CommissionType
+    customerDiscountValue?: number
+    commissionType?: $Enums.CommissionType
+    commissionValue?: number
+    startsAt: Date | string
+    endsAt: Date | string
+    isPaused?: boolean
+    minOrder?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    reminderSentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clicks?: InfluencerClickUncheckedCreateNestedManyWithoutInfluencerCodeInput
+    orders?: InfluencerOrderUncheckedCreateNestedManyWithoutInfluencerCodeInput
+  }
+
+  export type InfluencerCodeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencer?: InfluencerUpdateOneRequiredWithoutCodesNestedInput
+    coupon?: CouponUpdateOneRequiredWithoutInfluencerCodeNestedInput
+    clicks?: InfluencerClickUpdateManyWithoutInfluencerCodeNestedInput
+    orders?: InfluencerOrderUpdateManyWithoutInfluencerCodeNestedInput
+  }
+
+  export type InfluencerCodeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    couponId?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clicks?: InfluencerClickUncheckedUpdateManyWithoutInfluencerCodeNestedInput
+    orders?: InfluencerOrderUncheckedUpdateManyWithoutInfluencerCodeNestedInput
+  }
+
+  export type InfluencerCodeCreateManyInput = {
+    id?: string
+    influencerId: string
+    name: string
+    code: string
+    slug: string
+    couponId: string
+    customerDiscountType?: $Enums.CommissionType
+    customerDiscountValue?: number
+    commissionType?: $Enums.CommissionType
+    commissionValue?: number
+    startsAt: Date | string
+    endsAt: Date | string
+    isPaused?: boolean
+    minOrder?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    reminderSentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InfluencerCodeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerCodeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    couponId?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerClickCreateInput = {
+    id?: string
+    ipHash?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+    influencer: InfluencerCreateNestedOneWithoutClicksInput
+    influencerCode: InfluencerCodeCreateNestedOneWithoutClicksInput
+  }
+
+  export type InfluencerClickUncheckedCreateInput = {
+    id?: string
+    influencerId: string
+    influencerCodeId: string
+    ipHash?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type InfluencerClickUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencer?: InfluencerUpdateOneRequiredWithoutClicksNestedInput
+    influencerCode?: InfluencerCodeUpdateOneRequiredWithoutClicksNestedInput
+  }
+
+  export type InfluencerClickUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    influencerCodeId?: StringFieldUpdateOperationsInput | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerClickCreateManyInput = {
+    id?: string
+    influencerId: string
+    influencerCodeId: string
+    ipHash?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type InfluencerClickUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerClickUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    influencerCodeId?: StringFieldUpdateOperationsInput | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerOrderCreateInput = {
+    id?: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    influencer: InfluencerCreateNestedOneWithoutOrdersInput
+    influencerCode: InfluencerCodeCreateNestedOneWithoutOrdersInput
+    order: OrderCreateNestedOneWithoutInfluencerOrderInput
+    payout?: InfluencerPayoutCreateNestedOneWithoutOrdersInput
+  }
+
+  export type InfluencerOrderUncheckedCreateInput = {
+    id?: string
+    influencerId: string
+    influencerCodeId: string
+    orderId: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    payoutId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InfluencerOrderUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencer?: InfluencerUpdateOneRequiredWithoutOrdersNestedInput
+    influencerCode?: InfluencerCodeUpdateOneRequiredWithoutOrdersNestedInput
+    order?: OrderUpdateOneRequiredWithoutInfluencerOrderNestedInput
+    payout?: InfluencerPayoutUpdateOneWithoutOrdersNestedInput
+  }
+
+  export type InfluencerOrderUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    influencerCodeId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payoutId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerOrderCreateManyInput = {
+    id?: string
+    influencerId: string
+    influencerCodeId: string
+    orderId: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    payoutId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InfluencerOrderUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerOrderUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    influencerCodeId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payoutId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerPayoutCreateInput = {
+    id?: string
+    amount: number
+    referenceNumber: string
+    note?: string | null
+    paidBy?: string | null
+    ordersCount?: number
+    createdAt?: Date | string
+    influencer: InfluencerCreateNestedOneWithoutPayoutsInput
+    orders?: InfluencerOrderCreateNestedManyWithoutPayoutInput
+  }
+
+  export type InfluencerPayoutUncheckedCreateInput = {
+    id?: string
+    influencerId: string
+    amount: number
+    referenceNumber: string
+    note?: string | null
+    paidBy?: string | null
+    ordersCount?: number
+    createdAt?: Date | string
+    orders?: InfluencerOrderUncheckedCreateNestedManyWithoutPayoutInput
+  }
+
+  export type InfluencerPayoutUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencer?: InfluencerUpdateOneRequiredWithoutPayoutsNestedInput
+    orders?: InfluencerOrderUpdateManyWithoutPayoutNestedInput
+  }
+
+  export type InfluencerPayoutUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: InfluencerOrderUncheckedUpdateManyWithoutPayoutNestedInput
+  }
+
+  export type InfluencerPayoutCreateManyInput = {
+    id?: string
+    influencerId: string
+    amount: number
+    referenceNumber: string
+    note?: string | null
+    paidBy?: string | null
+    ordersCount?: number
+    createdAt?: Date | string
+  }
+
+  export type InfluencerPayoutUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerPayoutUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationCreateInput = {
+    id?: string
+    title: string
+    body: string
+    link?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutNotificationsInput
+  }
+
+  export type NotificationUncheckedCreateInput = {
+    id?: string
+    userId: string
+    title: string
+    body: string
+    link?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutNotificationsNestedInput
+  }
+
+  export type NotificationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationCreateManyInput = {
+    id?: string
+    userId: string
+    title: string
+    body: string
+    link?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MediaCreateInput = {
+    id?: string
+    url: string
+    alt?: string
+    width?: number | null
+    height?: number | null
+    createdAt?: Date | string
+  }
+
+  export type MediaUncheckedCreateInput = {
+    id?: string
+    url: string
+    alt?: string
+    width?: number | null
+    height?: number | null
+    createdAt?: Date | string
+  }
+
+  export type MediaUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    alt?: StringFieldUpdateOperationsInput | string
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MediaUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    alt?: StringFieldUpdateOperationsInput | string
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MediaCreateManyInput = {
+    id?: string
+    url: string
+    alt?: string
+    width?: number | null
+    height?: number | null
+    createdAt?: Date | string
+  }
+
+  export type MediaUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    alt?: StringFieldUpdateOperationsInput | string
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MediaUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    alt?: StringFieldUpdateOperationsInput | string
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PagePermissionCreateInput = {
+    id?: string
+    pageKey: string
+    createdAt?: Date | string
+    user: AdminUserCreateNestedOneWithoutPagePermissionsInput
+  }
+
+  export type PagePermissionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    pageKey: string
+    createdAt?: Date | string
+  }
+
+  export type PagePermissionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: AdminUserUpdateOneRequiredWithoutPagePermissionsNestedInput
+  }
+
+  export type PagePermissionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PagePermissionCreateManyInput = {
+    id?: string
+    userId: string
+    pageKey: string
+    createdAt?: Date | string
+  }
+
+  export type PagePermissionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PagePermissionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -50200,6 +65061,17 @@ export namespace Prisma {
     none?: LoginHistoryWhereInput
   }
 
+  export type InfluencerNullableRelationFilter = {
+    is?: InfluencerWhereInput | null
+    isNot?: InfluencerWhereInput | null
+  }
+
+  export type NotificationListRelationFilter = {
+    every?: NotificationWhereInput
+    some?: NotificationWhereInput
+    none?: NotificationWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -50218,6 +65090,10 @@ export namespace Prisma {
   }
 
   export type LoginHistoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type NotificationOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -50360,11 +65236,21 @@ export namespace Prisma {
     none?: AdminActivityLogWhereInput
   }
 
+  export type PagePermissionListRelationFilter = {
+    every?: PagePermissionWhereInput
+    some?: PagePermissionWhereInput
+    none?: PagePermissionWhereInput
+  }
+
   export type AdminLoginHistoryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type AdminActivityLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PagePermissionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -51116,6 +66002,11 @@ export namespace Prisma {
     none?: OrderStatusLogWhereInput
   }
 
+  export type InfluencerOrderNullableRelationFilter = {
+    is?: InfluencerOrderWhereInput | null
+    isNot?: InfluencerOrderWhereInput | null
+  }
+
   export type OrderTimelineOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -51140,6 +66031,8 @@ export namespace Prisma {
     trackingUrl?: SortOrder
     adminNotes?: SortOrder
     isTest?: SortOrder
+    deliveredAt?: SortOrder
+    returnedAmount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -51148,6 +66041,7 @@ export namespace Prisma {
     subtotal?: SortOrder
     discount?: SortOrder
     total?: SortOrder
+    returnedAmount?: SortOrder
   }
 
   export type OrderMaxOrderByAggregateInput = {
@@ -51166,6 +66060,8 @@ export namespace Prisma {
     trackingUrl?: SortOrder
     adminNotes?: SortOrder
     isTest?: SortOrder
+    deliveredAt?: SortOrder
+    returnedAmount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -51186,6 +66082,8 @@ export namespace Prisma {
     trackingUrl?: SortOrder
     adminNotes?: SortOrder
     isTest?: SortOrder
+    deliveredAt?: SortOrder
+    returnedAmount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -51194,6 +66092,7 @@ export namespace Prisma {
     subtotal?: SortOrder
     discount?: SortOrder
     total?: SortOrder
+    returnedAmount?: SortOrder
   }
 
   export type EnumOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -51475,6 +66374,11 @@ export namespace Prisma {
     not?: NestedEnumCouponDiscountTypeFilter<$PrismaModel> | $Enums.CouponDiscountType
   }
 
+  export type InfluencerCodeNullableRelationFilter = {
+    is?: InfluencerCodeWhereInput | null
+    isNot?: InfluencerCodeWhereInput | null
+  }
+
   export type CouponCountOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
@@ -51488,6 +66392,7 @@ export namespace Prisma {
     startsAt?: SortOrder
     expiresAt?: SortOrder
     active?: SortOrder
+    isInfluencer?: SortOrder
     discountType?: SortOrder
     discountValue?: SortOrder
     createdAt?: SortOrder
@@ -51517,6 +66422,7 @@ export namespace Prisma {
     startsAt?: SortOrder
     expiresAt?: SortOrder
     active?: SortOrder
+    isInfluencer?: SortOrder
     discountType?: SortOrder
     discountValue?: SortOrder
     createdAt?: SortOrder
@@ -51536,6 +66442,7 @@ export namespace Prisma {
     startsAt?: SortOrder
     expiresAt?: SortOrder
     active?: SortOrder
+    isInfluencer?: SortOrder
     discountType?: SortOrder
     discountValue?: SortOrder
     createdAt?: SortOrder
@@ -52467,11 +67374,24 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type PageSectionListRelationFilter = {
+    every?: PageSectionWhereInput
+    some?: PageSectionWhereInput
+    none?: PageSectionWhereInput
+  }
+
+  export type PageSectionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type PageCountOrderByAggregateInput = {
     id?: SortOrder
+    key?: SortOrder
     slug?: SortOrder
     title?: SortOrder
     contentHtml?: SortOrder
+    seoTitle?: SortOrder
+    seoDescription?: SortOrder
     metaTitle?: SortOrder
     metaDescription?: SortOrder
     published?: SortOrder
@@ -52481,9 +67401,12 @@ export namespace Prisma {
 
   export type PageMaxOrderByAggregateInput = {
     id?: SortOrder
+    key?: SortOrder
     slug?: SortOrder
     title?: SortOrder
     contentHtml?: SortOrder
+    seoTitle?: SortOrder
+    seoDescription?: SortOrder
     metaTitle?: SortOrder
     metaDescription?: SortOrder
     published?: SortOrder
@@ -52493,14 +67416,596 @@ export namespace Prisma {
 
   export type PageMinOrderByAggregateInput = {
     id?: SortOrder
+    key?: SortOrder
     slug?: SortOrder
     title?: SortOrder
     contentHtml?: SortOrder
+    seoTitle?: SortOrder
+    seoDescription?: SortOrder
     metaTitle?: SortOrder
     metaDescription?: SortOrder
     published?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type PageRelationFilter = {
+    is?: PageWhereInput
+    isNot?: PageWhereInput
+  }
+
+  export type PageSectionVersionListRelationFilter = {
+    every?: PageSectionVersionWhereInput
+    some?: PageSectionVersionWhereInput
+    none?: PageSectionVersionWhereInput
+  }
+
+  export type PageSectionVersionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PageSectionCountOrderByAggregateInput = {
+    id?: SortOrder
+    pageId?: SortOrder
+    key?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    isVisible?: SortOrder
+    sortOrder?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    draftData?: SortOrder
+    publishedData?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PageSectionAvgOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type PageSectionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    pageId?: SortOrder
+    key?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    isVisible?: SortOrder
+    sortOrder?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PageSectionMinOrderByAggregateInput = {
+    id?: SortOrder
+    pageId?: SortOrder
+    key?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    isVisible?: SortOrder
+    sortOrder?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PageSectionSumOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type PageSectionRelationFilter = {
+    is?: PageSectionWhereInput
+    isNot?: PageSectionWhereInput
+  }
+
+  export type PageSectionVersionCountOrderByAggregateInput = {
+    id?: SortOrder
+    sectionId?: SortOrder
+    data?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PageSectionVersionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    sectionId?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PageSectionVersionMinOrderByAggregateInput = {
+    id?: SortOrder
+    sectionId?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SiteSettingsCountOrderByAggregateInput = {
+    id?: SortOrder
+    brandName?: SortOrder
+    logo?: SortOrder
+    favicon?: SortOrder
+    supportEmail?: SortOrder
+    helplinePhone?: SortOrder
+    whatsapp?: SortOrder
+    supportHours?: SortOrder
+    address?: SortOrder
+    socialLinks?: SortOrder
+    announcementMessages?: SortOrder
+    welcomeCouponCode?: SortOrder
+    freeDeliveryLimit?: SortOrder
+    codFee?: SortOrder
+    prepaidDiscountPercent?: SortOrder
+    commissionReturnDays?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SiteSettingsAvgOrderByAggregateInput = {
+    freeDeliveryLimit?: SortOrder
+    codFee?: SortOrder
+    prepaidDiscountPercent?: SortOrder
+    commissionReturnDays?: SortOrder
+  }
+
+  export type SiteSettingsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    brandName?: SortOrder
+    logo?: SortOrder
+    favicon?: SortOrder
+    supportEmail?: SortOrder
+    helplinePhone?: SortOrder
+    whatsapp?: SortOrder
+    supportHours?: SortOrder
+    address?: SortOrder
+    welcomeCouponCode?: SortOrder
+    freeDeliveryLimit?: SortOrder
+    codFee?: SortOrder
+    prepaidDiscountPercent?: SortOrder
+    commissionReturnDays?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SiteSettingsMinOrderByAggregateInput = {
+    id?: SortOrder
+    brandName?: SortOrder
+    logo?: SortOrder
+    favicon?: SortOrder
+    supportEmail?: SortOrder
+    helplinePhone?: SortOrder
+    whatsapp?: SortOrder
+    supportHours?: SortOrder
+    address?: SortOrder
+    welcomeCouponCode?: SortOrder
+    freeDeliveryLimit?: SortOrder
+    codFee?: SortOrder
+    prepaidDiscountPercent?: SortOrder
+    commissionReturnDays?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SiteSettingsSumOrderByAggregateInput = {
+    freeDeliveryLimit?: SortOrder
+    codFee?: SortOrder
+    prepaidDiscountPercent?: SortOrder
+    commissionReturnDays?: SortOrder
+  }
+
+  export type InfluencerCodeListRelationFilter = {
+    every?: InfluencerCodeWhereInput
+    some?: InfluencerCodeWhereInput
+    none?: InfluencerCodeWhereInput
+  }
+
+  export type InfluencerClickListRelationFilter = {
+    every?: InfluencerClickWhereInput
+    some?: InfluencerClickWhereInput
+    none?: InfluencerClickWhereInput
+  }
+
+  export type InfluencerOrderListRelationFilter = {
+    every?: InfluencerOrderWhereInput
+    some?: InfluencerOrderWhereInput
+    none?: InfluencerOrderWhereInput
+  }
+
+  export type InfluencerPayoutListRelationFilter = {
+    every?: InfluencerPayoutWhereInput
+    some?: InfluencerPayoutWhereInput
+    none?: InfluencerPayoutWhereInput
+  }
+
+  export type InfluencerCodeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type InfluencerClickOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type InfluencerOrderOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type InfluencerPayoutOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type InfluencerCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    isActive?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InfluencerMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    isActive?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InfluencerMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    isActive?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InfluencerRelationFilter = {
+    is?: InfluencerWhereInput
+    isNot?: InfluencerWhereInput
+  }
+
+  export type CouponRelationFilter = {
+    is?: CouponWhereInput
+    isNot?: CouponWhereInput
+  }
+
+  export type InfluencerCodeCountOrderByAggregateInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    slug?: SortOrder
+    couponId?: SortOrder
+    customerDiscountType?: SortOrder
+    customerDiscountValue?: SortOrder
+    commissionType?: SortOrder
+    commissionValue?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    isPaused?: SortOrder
+    minOrder?: SortOrder
+    usageLimit?: SortOrder
+    usedCount?: SortOrder
+    reminderSentAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InfluencerCodeAvgOrderByAggregateInput = {
+    customerDiscountValue?: SortOrder
+    commissionValue?: SortOrder
+    minOrder?: SortOrder
+    usageLimit?: SortOrder
+    usedCount?: SortOrder
+  }
+
+  export type InfluencerCodeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    slug?: SortOrder
+    couponId?: SortOrder
+    customerDiscountType?: SortOrder
+    customerDiscountValue?: SortOrder
+    commissionType?: SortOrder
+    commissionValue?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    isPaused?: SortOrder
+    minOrder?: SortOrder
+    usageLimit?: SortOrder
+    usedCount?: SortOrder
+    reminderSentAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InfluencerCodeMinOrderByAggregateInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    slug?: SortOrder
+    couponId?: SortOrder
+    customerDiscountType?: SortOrder
+    customerDiscountValue?: SortOrder
+    commissionType?: SortOrder
+    commissionValue?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    isPaused?: SortOrder
+    minOrder?: SortOrder
+    usageLimit?: SortOrder
+    usedCount?: SortOrder
+    reminderSentAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InfluencerCodeSumOrderByAggregateInput = {
+    customerDiscountValue?: SortOrder
+    commissionValue?: SortOrder
+    minOrder?: SortOrder
+    usageLimit?: SortOrder
+    usedCount?: SortOrder
+  }
+
+  export type InfluencerCodeRelationFilter = {
+    is?: InfluencerCodeWhereInput
+    isNot?: InfluencerCodeWhereInput
+  }
+
+  export type InfluencerClickCountOrderByAggregateInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    influencerCodeId?: SortOrder
+    ipHash?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type InfluencerClickMaxOrderByAggregateInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    influencerCodeId?: SortOrder
+    ipHash?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type InfluencerClickMinOrderByAggregateInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    influencerCodeId?: SortOrder
+    ipHash?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumInfluencerOrderStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.InfluencerOrderStatus | EnumInfluencerOrderStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.InfluencerOrderStatus[] | ListEnumInfluencerOrderStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InfluencerOrderStatus[] | ListEnumInfluencerOrderStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumInfluencerOrderStatusFilter<$PrismaModel> | $Enums.InfluencerOrderStatus
+  }
+
+  export type InfluencerPayoutNullableRelationFilter = {
+    is?: InfluencerPayoutWhereInput | null
+    isNot?: InfluencerPayoutWhereInput | null
+  }
+
+  export type InfluencerOrderCountOrderByAggregateInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    influencerCodeId?: SortOrder
+    orderId?: SortOrder
+    orderAmount?: SortOrder
+    commissionBaseAmount?: SortOrder
+    commissionAmount?: SortOrder
+    status?: SortOrder
+    approvedAt?: SortOrder
+    paidAt?: SortOrder
+    payoutId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InfluencerOrderAvgOrderByAggregateInput = {
+    orderAmount?: SortOrder
+    commissionBaseAmount?: SortOrder
+    commissionAmount?: SortOrder
+  }
+
+  export type InfluencerOrderMaxOrderByAggregateInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    influencerCodeId?: SortOrder
+    orderId?: SortOrder
+    orderAmount?: SortOrder
+    commissionBaseAmount?: SortOrder
+    commissionAmount?: SortOrder
+    status?: SortOrder
+    approvedAt?: SortOrder
+    paidAt?: SortOrder
+    payoutId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InfluencerOrderMinOrderByAggregateInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    influencerCodeId?: SortOrder
+    orderId?: SortOrder
+    orderAmount?: SortOrder
+    commissionBaseAmount?: SortOrder
+    commissionAmount?: SortOrder
+    status?: SortOrder
+    approvedAt?: SortOrder
+    paidAt?: SortOrder
+    payoutId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InfluencerOrderSumOrderByAggregateInput = {
+    orderAmount?: SortOrder
+    commissionBaseAmount?: SortOrder
+    commissionAmount?: SortOrder
+  }
+
+  export type EnumInfluencerOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.InfluencerOrderStatus | EnumInfluencerOrderStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.InfluencerOrderStatus[] | ListEnumInfluencerOrderStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InfluencerOrderStatus[] | ListEnumInfluencerOrderStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumInfluencerOrderStatusWithAggregatesFilter<$PrismaModel> | $Enums.InfluencerOrderStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumInfluencerOrderStatusFilter<$PrismaModel>
+    _max?: NestedEnumInfluencerOrderStatusFilter<$PrismaModel>
+  }
+
+  export type InfluencerPayoutCountOrderByAggregateInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    amount?: SortOrder
+    referenceNumber?: SortOrder
+    note?: SortOrder
+    paidBy?: SortOrder
+    ordersCount?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type InfluencerPayoutAvgOrderByAggregateInput = {
+    amount?: SortOrder
+    ordersCount?: SortOrder
+  }
+
+  export type InfluencerPayoutMaxOrderByAggregateInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    amount?: SortOrder
+    referenceNumber?: SortOrder
+    note?: SortOrder
+    paidBy?: SortOrder
+    ordersCount?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type InfluencerPayoutMinOrderByAggregateInput = {
+    id?: SortOrder
+    influencerId?: SortOrder
+    amount?: SortOrder
+    referenceNumber?: SortOrder
+    note?: SortOrder
+    paidBy?: SortOrder
+    ordersCount?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type InfluencerPayoutSumOrderByAggregateInput = {
+    amount?: SortOrder
+    ordersCount?: SortOrder
+  }
+
+  export type NotificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NotificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NotificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MediaCountOrderByAggregateInput = {
+    id?: SortOrder
+    url?: SortOrder
+    alt?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MediaAvgOrderByAggregateInput = {
+    width?: SortOrder
+    height?: SortOrder
+  }
+
+  export type MediaMaxOrderByAggregateInput = {
+    id?: SortOrder
+    url?: SortOrder
+    alt?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MediaMinOrderByAggregateInput = {
+    id?: SortOrder
+    url?: SortOrder
+    alt?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MediaSumOrderByAggregateInput = {
+    width?: SortOrder
+    height?: SortOrder
+  }
+
+  export type PagePermissionUserIdPageKeyCompoundUniqueInput = {
+    userId: string
+    pageKey: string
+  }
+
+  export type PagePermissionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    pageKey?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PagePermissionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    pageKey?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PagePermissionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    pageKey?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type AddressCreateNestedManyWithoutUserInput = {
@@ -52537,6 +68042,19 @@ export namespace Prisma {
     connect?: LoginHistoryWhereUniqueInput | LoginHistoryWhereUniqueInput[]
   }
 
+  export type InfluencerCreateNestedOneWithoutUserInput = {
+    create?: XOR<InfluencerCreateWithoutUserInput, InfluencerUncheckedCreateWithoutUserInput>
+    connectOrCreate?: InfluencerCreateOrConnectWithoutUserInput
+    connect?: InfluencerWhereUniqueInput
+  }
+
+  export type NotificationCreateNestedManyWithoutUserInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
   export type AddressUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AddressCreateWithoutUserInput, AddressUncheckedCreateWithoutUserInput> | AddressCreateWithoutUserInput[] | AddressUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AddressCreateOrConnectWithoutUserInput | AddressCreateOrConnectWithoutUserInput[]
@@ -52569,6 +68087,19 @@ export namespace Prisma {
     connectOrCreate?: LoginHistoryCreateOrConnectWithoutUserInput | LoginHistoryCreateOrConnectWithoutUserInput[]
     createMany?: LoginHistoryCreateManyUserInputEnvelope
     connect?: LoginHistoryWhereUniqueInput | LoginHistoryWhereUniqueInput[]
+  }
+
+  export type InfluencerUncheckedCreateNestedOneWithoutUserInput = {
+    create?: XOR<InfluencerCreateWithoutUserInput, InfluencerUncheckedCreateWithoutUserInput>
+    connectOrCreate?: InfluencerCreateOrConnectWithoutUserInput
+    connect?: InfluencerWhereUniqueInput
+  }
+
+  export type NotificationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -52657,6 +68188,30 @@ export namespace Prisma {
     deleteMany?: LoginHistoryScalarWhereInput | LoginHistoryScalarWhereInput[]
   }
 
+  export type InfluencerUpdateOneWithoutUserNestedInput = {
+    create?: XOR<InfluencerCreateWithoutUserInput, InfluencerUncheckedCreateWithoutUserInput>
+    connectOrCreate?: InfluencerCreateOrConnectWithoutUserInput
+    upsert?: InfluencerUpsertWithoutUserInput
+    disconnect?: InfluencerWhereInput | boolean
+    delete?: InfluencerWhereInput | boolean
+    connect?: InfluencerWhereUniqueInput
+    update?: XOR<XOR<InfluencerUpdateToOneWithWhereWithoutUserInput, InfluencerUpdateWithoutUserInput>, InfluencerUncheckedUpdateWithoutUserInput>
+  }
+
+  export type NotificationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutUserInput | NotificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutUserInput | NotificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutUserInput | NotificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
   export type AddressUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AddressCreateWithoutUserInput, AddressUncheckedCreateWithoutUserInput> | AddressCreateWithoutUserInput[] | AddressUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AddressCreateOrConnectWithoutUserInput | AddressCreateOrConnectWithoutUserInput[]
@@ -52723,6 +68278,30 @@ export namespace Prisma {
     deleteMany?: LoginHistoryScalarWhereInput | LoginHistoryScalarWhereInput[]
   }
 
+  export type InfluencerUncheckedUpdateOneWithoutUserNestedInput = {
+    create?: XOR<InfluencerCreateWithoutUserInput, InfluencerUncheckedCreateWithoutUserInput>
+    connectOrCreate?: InfluencerCreateOrConnectWithoutUserInput
+    upsert?: InfluencerUpsertWithoutUserInput
+    disconnect?: InfluencerWhereInput | boolean
+    delete?: InfluencerWhereInput | boolean
+    connect?: InfluencerWhereUniqueInput
+    update?: XOR<XOR<InfluencerUpdateToOneWithWhereWithoutUserInput, InfluencerUpdateWithoutUserInput>, InfluencerUncheckedUpdateWithoutUserInput>
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutUserInput | NotificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutUserInput | NotificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutUserInput | NotificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
   export type AdminLoginHistoryCreateNestedManyWithoutAdminInput = {
     create?: XOR<AdminLoginHistoryCreateWithoutAdminInput, AdminLoginHistoryUncheckedCreateWithoutAdminInput> | AdminLoginHistoryCreateWithoutAdminInput[] | AdminLoginHistoryUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: AdminLoginHistoryCreateOrConnectWithoutAdminInput | AdminLoginHistoryCreateOrConnectWithoutAdminInput[]
@@ -52737,6 +68316,13 @@ export namespace Prisma {
     connect?: AdminActivityLogWhereUniqueInput | AdminActivityLogWhereUniqueInput[]
   }
 
+  export type PagePermissionCreateNestedManyWithoutUserInput = {
+    create?: XOR<PagePermissionCreateWithoutUserInput, PagePermissionUncheckedCreateWithoutUserInput> | PagePermissionCreateWithoutUserInput[] | PagePermissionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PagePermissionCreateOrConnectWithoutUserInput | PagePermissionCreateOrConnectWithoutUserInput[]
+    createMany?: PagePermissionCreateManyUserInputEnvelope
+    connect?: PagePermissionWhereUniqueInput | PagePermissionWhereUniqueInput[]
+  }
+
   export type AdminLoginHistoryUncheckedCreateNestedManyWithoutAdminInput = {
     create?: XOR<AdminLoginHistoryCreateWithoutAdminInput, AdminLoginHistoryUncheckedCreateWithoutAdminInput> | AdminLoginHistoryCreateWithoutAdminInput[] | AdminLoginHistoryUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: AdminLoginHistoryCreateOrConnectWithoutAdminInput | AdminLoginHistoryCreateOrConnectWithoutAdminInput[]
@@ -52749,6 +68335,13 @@ export namespace Prisma {
     connectOrCreate?: AdminActivityLogCreateOrConnectWithoutAdminInput | AdminActivityLogCreateOrConnectWithoutAdminInput[]
     createMany?: AdminActivityLogCreateManyAdminInputEnvelope
     connect?: AdminActivityLogWhereUniqueInput | AdminActivityLogWhereUniqueInput[]
+  }
+
+  export type PagePermissionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<PagePermissionCreateWithoutUserInput, PagePermissionUncheckedCreateWithoutUserInput> | PagePermissionCreateWithoutUserInput[] | PagePermissionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PagePermissionCreateOrConnectWithoutUserInput | PagePermissionCreateOrConnectWithoutUserInput[]
+    createMany?: PagePermissionCreateManyUserInputEnvelope
+    connect?: PagePermissionWhereUniqueInput | PagePermissionWhereUniqueInput[]
   }
 
   export type EnumAdminRoleFieldUpdateOperationsInput = {
@@ -52783,6 +68376,20 @@ export namespace Prisma {
     deleteMany?: AdminActivityLogScalarWhereInput | AdminActivityLogScalarWhereInput[]
   }
 
+  export type PagePermissionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PagePermissionCreateWithoutUserInput, PagePermissionUncheckedCreateWithoutUserInput> | PagePermissionCreateWithoutUserInput[] | PagePermissionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PagePermissionCreateOrConnectWithoutUserInput | PagePermissionCreateOrConnectWithoutUserInput[]
+    upsert?: PagePermissionUpsertWithWhereUniqueWithoutUserInput | PagePermissionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PagePermissionCreateManyUserInputEnvelope
+    set?: PagePermissionWhereUniqueInput | PagePermissionWhereUniqueInput[]
+    disconnect?: PagePermissionWhereUniqueInput | PagePermissionWhereUniqueInput[]
+    delete?: PagePermissionWhereUniqueInput | PagePermissionWhereUniqueInput[]
+    connect?: PagePermissionWhereUniqueInput | PagePermissionWhereUniqueInput[]
+    update?: PagePermissionUpdateWithWhereUniqueWithoutUserInput | PagePermissionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PagePermissionUpdateManyWithWhereWithoutUserInput | PagePermissionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PagePermissionScalarWhereInput | PagePermissionScalarWhereInput[]
+  }
+
   export type AdminLoginHistoryUncheckedUpdateManyWithoutAdminNestedInput = {
     create?: XOR<AdminLoginHistoryCreateWithoutAdminInput, AdminLoginHistoryUncheckedCreateWithoutAdminInput> | AdminLoginHistoryCreateWithoutAdminInput[] | AdminLoginHistoryUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: AdminLoginHistoryCreateOrConnectWithoutAdminInput | AdminLoginHistoryCreateOrConnectWithoutAdminInput[]
@@ -52809,6 +68416,20 @@ export namespace Prisma {
     update?: AdminActivityLogUpdateWithWhereUniqueWithoutAdminInput | AdminActivityLogUpdateWithWhereUniqueWithoutAdminInput[]
     updateMany?: AdminActivityLogUpdateManyWithWhereWithoutAdminInput | AdminActivityLogUpdateManyWithWhereWithoutAdminInput[]
     deleteMany?: AdminActivityLogScalarWhereInput | AdminActivityLogScalarWhereInput[]
+  }
+
+  export type PagePermissionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PagePermissionCreateWithoutUserInput, PagePermissionUncheckedCreateWithoutUserInput> | PagePermissionCreateWithoutUserInput[] | PagePermissionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PagePermissionCreateOrConnectWithoutUserInput | PagePermissionCreateOrConnectWithoutUserInput[]
+    upsert?: PagePermissionUpsertWithWhereUniqueWithoutUserInput | PagePermissionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PagePermissionCreateManyUserInputEnvelope
+    set?: PagePermissionWhereUniqueInput | PagePermissionWhereUniqueInput[]
+    disconnect?: PagePermissionWhereUniqueInput | PagePermissionWhereUniqueInput[]
+    delete?: PagePermissionWhereUniqueInput | PagePermissionWhereUniqueInput[]
+    connect?: PagePermissionWhereUniqueInput | PagePermissionWhereUniqueInput[]
+    update?: PagePermissionUpdateWithWhereUniqueWithoutUserInput | PagePermissionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PagePermissionUpdateManyWithWhereWithoutUserInput | PagePermissionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PagePermissionScalarWhereInput | PagePermissionScalarWhereInput[]
   }
 
   export type AdminUserCreateNestedOneWithoutLoginHistoriesInput = {
@@ -53591,6 +69212,12 @@ export namespace Prisma {
     connect?: OrderStatusLogWhereUniqueInput | OrderStatusLogWhereUniqueInput[]
   }
 
+  export type InfluencerOrderCreateNestedOneWithoutOrderInput = {
+    create?: XOR<InfluencerOrderCreateWithoutOrderInput, InfluencerOrderUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutOrderInput
+    connect?: InfluencerOrderWhereUniqueInput
+  }
+
   export type OrderItemUncheckedCreateNestedManyWithoutOrderInput = {
     create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
@@ -53629,6 +69256,12 @@ export namespace Prisma {
     connectOrCreate?: OrderStatusLogCreateOrConnectWithoutOrderInput | OrderStatusLogCreateOrConnectWithoutOrderInput[]
     createMany?: OrderStatusLogCreateManyOrderInputEnvelope
     connect?: OrderStatusLogWhereUniqueInput | OrderStatusLogWhereUniqueInput[]
+  }
+
+  export type InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput = {
+    create?: XOR<InfluencerOrderCreateWithoutOrderInput, InfluencerOrderUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutOrderInput
+    connect?: InfluencerOrderWhereUniqueInput
   }
 
   export type EnumOrderStatusFieldUpdateOperationsInput = {
@@ -53741,6 +69374,16 @@ export namespace Prisma {
     deleteMany?: OrderStatusLogScalarWhereInput | OrderStatusLogScalarWhereInput[]
   }
 
+  export type InfluencerOrderUpdateOneWithoutOrderNestedInput = {
+    create?: XOR<InfluencerOrderCreateWithoutOrderInput, InfluencerOrderUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutOrderInput
+    upsert?: InfluencerOrderUpsertWithoutOrderInput
+    disconnect?: InfluencerOrderWhereInput | boolean
+    delete?: InfluencerOrderWhereInput | boolean
+    connect?: InfluencerOrderWhereUniqueInput
+    update?: XOR<XOR<InfluencerOrderUpdateToOneWithWhereWithoutOrderInput, InfluencerOrderUpdateWithoutOrderInput>, InfluencerOrderUncheckedUpdateWithoutOrderInput>
+  }
+
   export type OrderItemUncheckedUpdateManyWithoutOrderNestedInput = {
     create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
@@ -53817,6 +69460,16 @@ export namespace Prisma {
     deleteMany?: OrderStatusLogScalarWhereInput | OrderStatusLogScalarWhereInput[]
   }
 
+  export type InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput = {
+    create?: XOR<InfluencerOrderCreateWithoutOrderInput, InfluencerOrderUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutOrderInput
+    upsert?: InfluencerOrderUpsertWithoutOrderInput
+    disconnect?: InfluencerOrderWhereInput | boolean
+    delete?: InfluencerOrderWhereInput | boolean
+    connect?: InfluencerOrderWhereUniqueInput
+    update?: XOR<XOR<InfluencerOrderUpdateToOneWithWhereWithoutOrderInput, InfluencerOrderUpdateWithoutOrderInput>, InfluencerOrderUncheckedUpdateWithoutOrderInput>
+  }
+
   export type OrderCreateNestedOneWithoutItemsInput = {
     create?: XOR<OrderCreateWithoutItemsInput, OrderUncheckedCreateWithoutItemsInput>
     connectOrCreate?: OrderCreateOrConnectWithoutItemsInput
@@ -53884,11 +69537,23 @@ export namespace Prisma {
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
   }
 
+  export type InfluencerCodeCreateNestedOneWithoutCouponInput = {
+    create?: XOR<InfluencerCodeCreateWithoutCouponInput, InfluencerCodeUncheckedCreateWithoutCouponInput>
+    connectOrCreate?: InfluencerCodeCreateOrConnectWithoutCouponInput
+    connect?: InfluencerCodeWhereUniqueInput
+  }
+
   export type OrderUncheckedCreateNestedManyWithoutCouponInput = {
     create?: XOR<OrderCreateWithoutCouponInput, OrderUncheckedCreateWithoutCouponInput> | OrderCreateWithoutCouponInput[] | OrderUncheckedCreateWithoutCouponInput[]
     connectOrCreate?: OrderCreateOrConnectWithoutCouponInput | OrderCreateOrConnectWithoutCouponInput[]
     createMany?: OrderCreateManyCouponInputEnvelope
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+  }
+
+  export type InfluencerCodeUncheckedCreateNestedOneWithoutCouponInput = {
+    create?: XOR<InfluencerCodeCreateWithoutCouponInput, InfluencerCodeUncheckedCreateWithoutCouponInput>
+    connectOrCreate?: InfluencerCodeCreateOrConnectWithoutCouponInput
+    connect?: InfluencerCodeWhereUniqueInput
   }
 
   export type EnumCouponTypeFieldUpdateOperationsInput = {
@@ -53929,6 +69594,16 @@ export namespace Prisma {
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
   }
 
+  export type InfluencerCodeUpdateOneWithoutCouponNestedInput = {
+    create?: XOR<InfluencerCodeCreateWithoutCouponInput, InfluencerCodeUncheckedCreateWithoutCouponInput>
+    connectOrCreate?: InfluencerCodeCreateOrConnectWithoutCouponInput
+    upsert?: InfluencerCodeUpsertWithoutCouponInput
+    disconnect?: InfluencerCodeWhereInput | boolean
+    delete?: InfluencerCodeWhereInput | boolean
+    connect?: InfluencerCodeWhereUniqueInput
+    update?: XOR<XOR<InfluencerCodeUpdateToOneWithWhereWithoutCouponInput, InfluencerCodeUpdateWithoutCouponInput>, InfluencerCodeUncheckedUpdateWithoutCouponInput>
+  }
+
   export type OrderUncheckedUpdateManyWithoutCouponNestedInput = {
     create?: XOR<OrderCreateWithoutCouponInput, OrderUncheckedCreateWithoutCouponInput> | OrderCreateWithoutCouponInput[] | OrderUncheckedCreateWithoutCouponInput[]
     connectOrCreate?: OrderCreateOrConnectWithoutCouponInput | OrderCreateOrConnectWithoutCouponInput[]
@@ -53941,6 +69616,16 @@ export namespace Prisma {
     update?: OrderUpdateWithWhereUniqueWithoutCouponInput | OrderUpdateWithWhereUniqueWithoutCouponInput[]
     updateMany?: OrderUpdateManyWithWhereWithoutCouponInput | OrderUpdateManyWithWhereWithoutCouponInput[]
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
+  }
+
+  export type InfluencerCodeUncheckedUpdateOneWithoutCouponNestedInput = {
+    create?: XOR<InfluencerCodeCreateWithoutCouponInput, InfluencerCodeUncheckedCreateWithoutCouponInput>
+    connectOrCreate?: InfluencerCodeCreateOrConnectWithoutCouponInput
+    upsert?: InfluencerCodeUpsertWithoutCouponInput
+    disconnect?: InfluencerCodeWhereInput | boolean
+    delete?: InfluencerCodeWhereInput | boolean
+    connect?: InfluencerCodeWhereUniqueInput
+    update?: XOR<XOR<InfluencerCodeUpdateToOneWithWhereWithoutCouponInput, InfluencerCodeUpdateWithoutCouponInput>, InfluencerCodeUncheckedUpdateWithoutCouponInput>
   }
 
   export type ProductVariantCreateNestedOneWithoutStockMovementsInput = {
@@ -54157,6 +69842,586 @@ export namespace Prisma {
     delete?: AdminUserWhereInput | boolean
     connect?: AdminUserWhereUniqueInput
     update?: XOR<XOR<AdminUserUpdateToOneWithWhereWithoutAdminActivityLogsInput, AdminUserUpdateWithoutAdminActivityLogsInput>, AdminUserUncheckedUpdateWithoutAdminActivityLogsInput>
+  }
+
+  export type PageSectionCreateNestedManyWithoutPageInput = {
+    create?: XOR<PageSectionCreateWithoutPageInput, PageSectionUncheckedCreateWithoutPageInput> | PageSectionCreateWithoutPageInput[] | PageSectionUncheckedCreateWithoutPageInput[]
+    connectOrCreate?: PageSectionCreateOrConnectWithoutPageInput | PageSectionCreateOrConnectWithoutPageInput[]
+    createMany?: PageSectionCreateManyPageInputEnvelope
+    connect?: PageSectionWhereUniqueInput | PageSectionWhereUniqueInput[]
+  }
+
+  export type PageSectionUncheckedCreateNestedManyWithoutPageInput = {
+    create?: XOR<PageSectionCreateWithoutPageInput, PageSectionUncheckedCreateWithoutPageInput> | PageSectionCreateWithoutPageInput[] | PageSectionUncheckedCreateWithoutPageInput[]
+    connectOrCreate?: PageSectionCreateOrConnectWithoutPageInput | PageSectionCreateOrConnectWithoutPageInput[]
+    createMany?: PageSectionCreateManyPageInputEnvelope
+    connect?: PageSectionWhereUniqueInput | PageSectionWhereUniqueInput[]
+  }
+
+  export type PageSectionUpdateManyWithoutPageNestedInput = {
+    create?: XOR<PageSectionCreateWithoutPageInput, PageSectionUncheckedCreateWithoutPageInput> | PageSectionCreateWithoutPageInput[] | PageSectionUncheckedCreateWithoutPageInput[]
+    connectOrCreate?: PageSectionCreateOrConnectWithoutPageInput | PageSectionCreateOrConnectWithoutPageInput[]
+    upsert?: PageSectionUpsertWithWhereUniqueWithoutPageInput | PageSectionUpsertWithWhereUniqueWithoutPageInput[]
+    createMany?: PageSectionCreateManyPageInputEnvelope
+    set?: PageSectionWhereUniqueInput | PageSectionWhereUniqueInput[]
+    disconnect?: PageSectionWhereUniqueInput | PageSectionWhereUniqueInput[]
+    delete?: PageSectionWhereUniqueInput | PageSectionWhereUniqueInput[]
+    connect?: PageSectionWhereUniqueInput | PageSectionWhereUniqueInput[]
+    update?: PageSectionUpdateWithWhereUniqueWithoutPageInput | PageSectionUpdateWithWhereUniqueWithoutPageInput[]
+    updateMany?: PageSectionUpdateManyWithWhereWithoutPageInput | PageSectionUpdateManyWithWhereWithoutPageInput[]
+    deleteMany?: PageSectionScalarWhereInput | PageSectionScalarWhereInput[]
+  }
+
+  export type PageSectionUncheckedUpdateManyWithoutPageNestedInput = {
+    create?: XOR<PageSectionCreateWithoutPageInput, PageSectionUncheckedCreateWithoutPageInput> | PageSectionCreateWithoutPageInput[] | PageSectionUncheckedCreateWithoutPageInput[]
+    connectOrCreate?: PageSectionCreateOrConnectWithoutPageInput | PageSectionCreateOrConnectWithoutPageInput[]
+    upsert?: PageSectionUpsertWithWhereUniqueWithoutPageInput | PageSectionUpsertWithWhereUniqueWithoutPageInput[]
+    createMany?: PageSectionCreateManyPageInputEnvelope
+    set?: PageSectionWhereUniqueInput | PageSectionWhereUniqueInput[]
+    disconnect?: PageSectionWhereUniqueInput | PageSectionWhereUniqueInput[]
+    delete?: PageSectionWhereUniqueInput | PageSectionWhereUniqueInput[]
+    connect?: PageSectionWhereUniqueInput | PageSectionWhereUniqueInput[]
+    update?: PageSectionUpdateWithWhereUniqueWithoutPageInput | PageSectionUpdateWithWhereUniqueWithoutPageInput[]
+    updateMany?: PageSectionUpdateManyWithWhereWithoutPageInput | PageSectionUpdateManyWithWhereWithoutPageInput[]
+    deleteMany?: PageSectionScalarWhereInput | PageSectionScalarWhereInput[]
+  }
+
+  export type PageCreateNestedOneWithoutSectionsInput = {
+    create?: XOR<PageCreateWithoutSectionsInput, PageUncheckedCreateWithoutSectionsInput>
+    connectOrCreate?: PageCreateOrConnectWithoutSectionsInput
+    connect?: PageWhereUniqueInput
+  }
+
+  export type PageSectionVersionCreateNestedManyWithoutSectionInput = {
+    create?: XOR<PageSectionVersionCreateWithoutSectionInput, PageSectionVersionUncheckedCreateWithoutSectionInput> | PageSectionVersionCreateWithoutSectionInput[] | PageSectionVersionUncheckedCreateWithoutSectionInput[]
+    connectOrCreate?: PageSectionVersionCreateOrConnectWithoutSectionInput | PageSectionVersionCreateOrConnectWithoutSectionInput[]
+    createMany?: PageSectionVersionCreateManySectionInputEnvelope
+    connect?: PageSectionVersionWhereUniqueInput | PageSectionVersionWhereUniqueInput[]
+  }
+
+  export type PageSectionVersionUncheckedCreateNestedManyWithoutSectionInput = {
+    create?: XOR<PageSectionVersionCreateWithoutSectionInput, PageSectionVersionUncheckedCreateWithoutSectionInput> | PageSectionVersionCreateWithoutSectionInput[] | PageSectionVersionUncheckedCreateWithoutSectionInput[]
+    connectOrCreate?: PageSectionVersionCreateOrConnectWithoutSectionInput | PageSectionVersionCreateOrConnectWithoutSectionInput[]
+    createMany?: PageSectionVersionCreateManySectionInputEnvelope
+    connect?: PageSectionVersionWhereUniqueInput | PageSectionVersionWhereUniqueInput[]
+  }
+
+  export type PageUpdateOneRequiredWithoutSectionsNestedInput = {
+    create?: XOR<PageCreateWithoutSectionsInput, PageUncheckedCreateWithoutSectionsInput>
+    connectOrCreate?: PageCreateOrConnectWithoutSectionsInput
+    upsert?: PageUpsertWithoutSectionsInput
+    connect?: PageWhereUniqueInput
+    update?: XOR<XOR<PageUpdateToOneWithWhereWithoutSectionsInput, PageUpdateWithoutSectionsInput>, PageUncheckedUpdateWithoutSectionsInput>
+  }
+
+  export type PageSectionVersionUpdateManyWithoutSectionNestedInput = {
+    create?: XOR<PageSectionVersionCreateWithoutSectionInput, PageSectionVersionUncheckedCreateWithoutSectionInput> | PageSectionVersionCreateWithoutSectionInput[] | PageSectionVersionUncheckedCreateWithoutSectionInput[]
+    connectOrCreate?: PageSectionVersionCreateOrConnectWithoutSectionInput | PageSectionVersionCreateOrConnectWithoutSectionInput[]
+    upsert?: PageSectionVersionUpsertWithWhereUniqueWithoutSectionInput | PageSectionVersionUpsertWithWhereUniqueWithoutSectionInput[]
+    createMany?: PageSectionVersionCreateManySectionInputEnvelope
+    set?: PageSectionVersionWhereUniqueInput | PageSectionVersionWhereUniqueInput[]
+    disconnect?: PageSectionVersionWhereUniqueInput | PageSectionVersionWhereUniqueInput[]
+    delete?: PageSectionVersionWhereUniqueInput | PageSectionVersionWhereUniqueInput[]
+    connect?: PageSectionVersionWhereUniqueInput | PageSectionVersionWhereUniqueInput[]
+    update?: PageSectionVersionUpdateWithWhereUniqueWithoutSectionInput | PageSectionVersionUpdateWithWhereUniqueWithoutSectionInput[]
+    updateMany?: PageSectionVersionUpdateManyWithWhereWithoutSectionInput | PageSectionVersionUpdateManyWithWhereWithoutSectionInput[]
+    deleteMany?: PageSectionVersionScalarWhereInput | PageSectionVersionScalarWhereInput[]
+  }
+
+  export type PageSectionVersionUncheckedUpdateManyWithoutSectionNestedInput = {
+    create?: XOR<PageSectionVersionCreateWithoutSectionInput, PageSectionVersionUncheckedCreateWithoutSectionInput> | PageSectionVersionCreateWithoutSectionInput[] | PageSectionVersionUncheckedCreateWithoutSectionInput[]
+    connectOrCreate?: PageSectionVersionCreateOrConnectWithoutSectionInput | PageSectionVersionCreateOrConnectWithoutSectionInput[]
+    upsert?: PageSectionVersionUpsertWithWhereUniqueWithoutSectionInput | PageSectionVersionUpsertWithWhereUniqueWithoutSectionInput[]
+    createMany?: PageSectionVersionCreateManySectionInputEnvelope
+    set?: PageSectionVersionWhereUniqueInput | PageSectionVersionWhereUniqueInput[]
+    disconnect?: PageSectionVersionWhereUniqueInput | PageSectionVersionWhereUniqueInput[]
+    delete?: PageSectionVersionWhereUniqueInput | PageSectionVersionWhereUniqueInput[]
+    connect?: PageSectionVersionWhereUniqueInput | PageSectionVersionWhereUniqueInput[]
+    update?: PageSectionVersionUpdateWithWhereUniqueWithoutSectionInput | PageSectionVersionUpdateWithWhereUniqueWithoutSectionInput[]
+    updateMany?: PageSectionVersionUpdateManyWithWhereWithoutSectionInput | PageSectionVersionUpdateManyWithWhereWithoutSectionInput[]
+    deleteMany?: PageSectionVersionScalarWhereInput | PageSectionVersionScalarWhereInput[]
+  }
+
+  export type PageSectionCreateNestedOneWithoutVersionsInput = {
+    create?: XOR<PageSectionCreateWithoutVersionsInput, PageSectionUncheckedCreateWithoutVersionsInput>
+    connectOrCreate?: PageSectionCreateOrConnectWithoutVersionsInput
+    connect?: PageSectionWhereUniqueInput
+  }
+
+  export type PageSectionUpdateOneRequiredWithoutVersionsNestedInput = {
+    create?: XOR<PageSectionCreateWithoutVersionsInput, PageSectionUncheckedCreateWithoutVersionsInput>
+    connectOrCreate?: PageSectionCreateOrConnectWithoutVersionsInput
+    upsert?: PageSectionUpsertWithoutVersionsInput
+    connect?: PageSectionWhereUniqueInput
+    update?: XOR<XOR<PageSectionUpdateToOneWithWhereWithoutVersionsInput, PageSectionUpdateWithoutVersionsInput>, PageSectionUncheckedUpdateWithoutVersionsInput>
+  }
+
+  export type UserCreateNestedOneWithoutInfluencerInput = {
+    create?: XOR<UserCreateWithoutInfluencerInput, UserUncheckedCreateWithoutInfluencerInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInfluencerInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type InfluencerCodeCreateNestedManyWithoutInfluencerInput = {
+    create?: XOR<InfluencerCodeCreateWithoutInfluencerInput, InfluencerCodeUncheckedCreateWithoutInfluencerInput> | InfluencerCodeCreateWithoutInfluencerInput[] | InfluencerCodeUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerCodeCreateOrConnectWithoutInfluencerInput | InfluencerCodeCreateOrConnectWithoutInfluencerInput[]
+    createMany?: InfluencerCodeCreateManyInfluencerInputEnvelope
+    connect?: InfluencerCodeWhereUniqueInput | InfluencerCodeWhereUniqueInput[]
+  }
+
+  export type InfluencerClickCreateNestedManyWithoutInfluencerInput = {
+    create?: XOR<InfluencerClickCreateWithoutInfluencerInput, InfluencerClickUncheckedCreateWithoutInfluencerInput> | InfluencerClickCreateWithoutInfluencerInput[] | InfluencerClickUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerClickCreateOrConnectWithoutInfluencerInput | InfluencerClickCreateOrConnectWithoutInfluencerInput[]
+    createMany?: InfluencerClickCreateManyInfluencerInputEnvelope
+    connect?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+  }
+
+  export type InfluencerOrderCreateNestedManyWithoutInfluencerInput = {
+    create?: XOR<InfluencerOrderCreateWithoutInfluencerInput, InfluencerOrderUncheckedCreateWithoutInfluencerInput> | InfluencerOrderCreateWithoutInfluencerInput[] | InfluencerOrderUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutInfluencerInput | InfluencerOrderCreateOrConnectWithoutInfluencerInput[]
+    createMany?: InfluencerOrderCreateManyInfluencerInputEnvelope
+    connect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+  }
+
+  export type InfluencerPayoutCreateNestedManyWithoutInfluencerInput = {
+    create?: XOR<InfluencerPayoutCreateWithoutInfluencerInput, InfluencerPayoutUncheckedCreateWithoutInfluencerInput> | InfluencerPayoutCreateWithoutInfluencerInput[] | InfluencerPayoutUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerPayoutCreateOrConnectWithoutInfluencerInput | InfluencerPayoutCreateOrConnectWithoutInfluencerInput[]
+    createMany?: InfluencerPayoutCreateManyInfluencerInputEnvelope
+    connect?: InfluencerPayoutWhereUniqueInput | InfluencerPayoutWhereUniqueInput[]
+  }
+
+  export type InfluencerCodeUncheckedCreateNestedManyWithoutInfluencerInput = {
+    create?: XOR<InfluencerCodeCreateWithoutInfluencerInput, InfluencerCodeUncheckedCreateWithoutInfluencerInput> | InfluencerCodeCreateWithoutInfluencerInput[] | InfluencerCodeUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerCodeCreateOrConnectWithoutInfluencerInput | InfluencerCodeCreateOrConnectWithoutInfluencerInput[]
+    createMany?: InfluencerCodeCreateManyInfluencerInputEnvelope
+    connect?: InfluencerCodeWhereUniqueInput | InfluencerCodeWhereUniqueInput[]
+  }
+
+  export type InfluencerClickUncheckedCreateNestedManyWithoutInfluencerInput = {
+    create?: XOR<InfluencerClickCreateWithoutInfluencerInput, InfluencerClickUncheckedCreateWithoutInfluencerInput> | InfluencerClickCreateWithoutInfluencerInput[] | InfluencerClickUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerClickCreateOrConnectWithoutInfluencerInput | InfluencerClickCreateOrConnectWithoutInfluencerInput[]
+    createMany?: InfluencerClickCreateManyInfluencerInputEnvelope
+    connect?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+  }
+
+  export type InfluencerOrderUncheckedCreateNestedManyWithoutInfluencerInput = {
+    create?: XOR<InfluencerOrderCreateWithoutInfluencerInput, InfluencerOrderUncheckedCreateWithoutInfluencerInput> | InfluencerOrderCreateWithoutInfluencerInput[] | InfluencerOrderUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutInfluencerInput | InfluencerOrderCreateOrConnectWithoutInfluencerInput[]
+    createMany?: InfluencerOrderCreateManyInfluencerInputEnvelope
+    connect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+  }
+
+  export type InfluencerPayoutUncheckedCreateNestedManyWithoutInfluencerInput = {
+    create?: XOR<InfluencerPayoutCreateWithoutInfluencerInput, InfluencerPayoutUncheckedCreateWithoutInfluencerInput> | InfluencerPayoutCreateWithoutInfluencerInput[] | InfluencerPayoutUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerPayoutCreateOrConnectWithoutInfluencerInput | InfluencerPayoutCreateOrConnectWithoutInfluencerInput[]
+    createMany?: InfluencerPayoutCreateManyInfluencerInputEnvelope
+    connect?: InfluencerPayoutWhereUniqueInput | InfluencerPayoutWhereUniqueInput[]
+  }
+
+  export type UserUpdateOneRequiredWithoutInfluencerNestedInput = {
+    create?: XOR<UserCreateWithoutInfluencerInput, UserUncheckedCreateWithoutInfluencerInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInfluencerInput
+    upsert?: UserUpsertWithoutInfluencerInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInfluencerInput, UserUpdateWithoutInfluencerInput>, UserUncheckedUpdateWithoutInfluencerInput>
+  }
+
+  export type InfluencerCodeUpdateManyWithoutInfluencerNestedInput = {
+    create?: XOR<InfluencerCodeCreateWithoutInfluencerInput, InfluencerCodeUncheckedCreateWithoutInfluencerInput> | InfluencerCodeCreateWithoutInfluencerInput[] | InfluencerCodeUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerCodeCreateOrConnectWithoutInfluencerInput | InfluencerCodeCreateOrConnectWithoutInfluencerInput[]
+    upsert?: InfluencerCodeUpsertWithWhereUniqueWithoutInfluencerInput | InfluencerCodeUpsertWithWhereUniqueWithoutInfluencerInput[]
+    createMany?: InfluencerCodeCreateManyInfluencerInputEnvelope
+    set?: InfluencerCodeWhereUniqueInput | InfluencerCodeWhereUniqueInput[]
+    disconnect?: InfluencerCodeWhereUniqueInput | InfluencerCodeWhereUniqueInput[]
+    delete?: InfluencerCodeWhereUniqueInput | InfluencerCodeWhereUniqueInput[]
+    connect?: InfluencerCodeWhereUniqueInput | InfluencerCodeWhereUniqueInput[]
+    update?: InfluencerCodeUpdateWithWhereUniqueWithoutInfluencerInput | InfluencerCodeUpdateWithWhereUniqueWithoutInfluencerInput[]
+    updateMany?: InfluencerCodeUpdateManyWithWhereWithoutInfluencerInput | InfluencerCodeUpdateManyWithWhereWithoutInfluencerInput[]
+    deleteMany?: InfluencerCodeScalarWhereInput | InfluencerCodeScalarWhereInput[]
+  }
+
+  export type InfluencerClickUpdateManyWithoutInfluencerNestedInput = {
+    create?: XOR<InfluencerClickCreateWithoutInfluencerInput, InfluencerClickUncheckedCreateWithoutInfluencerInput> | InfluencerClickCreateWithoutInfluencerInput[] | InfluencerClickUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerClickCreateOrConnectWithoutInfluencerInput | InfluencerClickCreateOrConnectWithoutInfluencerInput[]
+    upsert?: InfluencerClickUpsertWithWhereUniqueWithoutInfluencerInput | InfluencerClickUpsertWithWhereUniqueWithoutInfluencerInput[]
+    createMany?: InfluencerClickCreateManyInfluencerInputEnvelope
+    set?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    disconnect?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    delete?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    connect?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    update?: InfluencerClickUpdateWithWhereUniqueWithoutInfluencerInput | InfluencerClickUpdateWithWhereUniqueWithoutInfluencerInput[]
+    updateMany?: InfluencerClickUpdateManyWithWhereWithoutInfluencerInput | InfluencerClickUpdateManyWithWhereWithoutInfluencerInput[]
+    deleteMany?: InfluencerClickScalarWhereInput | InfluencerClickScalarWhereInput[]
+  }
+
+  export type InfluencerOrderUpdateManyWithoutInfluencerNestedInput = {
+    create?: XOR<InfluencerOrderCreateWithoutInfluencerInput, InfluencerOrderUncheckedCreateWithoutInfluencerInput> | InfluencerOrderCreateWithoutInfluencerInput[] | InfluencerOrderUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutInfluencerInput | InfluencerOrderCreateOrConnectWithoutInfluencerInput[]
+    upsert?: InfluencerOrderUpsertWithWhereUniqueWithoutInfluencerInput | InfluencerOrderUpsertWithWhereUniqueWithoutInfluencerInput[]
+    createMany?: InfluencerOrderCreateManyInfluencerInputEnvelope
+    set?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    disconnect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    delete?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    connect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    update?: InfluencerOrderUpdateWithWhereUniqueWithoutInfluencerInput | InfluencerOrderUpdateWithWhereUniqueWithoutInfluencerInput[]
+    updateMany?: InfluencerOrderUpdateManyWithWhereWithoutInfluencerInput | InfluencerOrderUpdateManyWithWhereWithoutInfluencerInput[]
+    deleteMany?: InfluencerOrderScalarWhereInput | InfluencerOrderScalarWhereInput[]
+  }
+
+  export type InfluencerPayoutUpdateManyWithoutInfluencerNestedInput = {
+    create?: XOR<InfluencerPayoutCreateWithoutInfluencerInput, InfluencerPayoutUncheckedCreateWithoutInfluencerInput> | InfluencerPayoutCreateWithoutInfluencerInput[] | InfluencerPayoutUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerPayoutCreateOrConnectWithoutInfluencerInput | InfluencerPayoutCreateOrConnectWithoutInfluencerInput[]
+    upsert?: InfluencerPayoutUpsertWithWhereUniqueWithoutInfluencerInput | InfluencerPayoutUpsertWithWhereUniqueWithoutInfluencerInput[]
+    createMany?: InfluencerPayoutCreateManyInfluencerInputEnvelope
+    set?: InfluencerPayoutWhereUniqueInput | InfluencerPayoutWhereUniqueInput[]
+    disconnect?: InfluencerPayoutWhereUniqueInput | InfluencerPayoutWhereUniqueInput[]
+    delete?: InfluencerPayoutWhereUniqueInput | InfluencerPayoutWhereUniqueInput[]
+    connect?: InfluencerPayoutWhereUniqueInput | InfluencerPayoutWhereUniqueInput[]
+    update?: InfluencerPayoutUpdateWithWhereUniqueWithoutInfluencerInput | InfluencerPayoutUpdateWithWhereUniqueWithoutInfluencerInput[]
+    updateMany?: InfluencerPayoutUpdateManyWithWhereWithoutInfluencerInput | InfluencerPayoutUpdateManyWithWhereWithoutInfluencerInput[]
+    deleteMany?: InfluencerPayoutScalarWhereInput | InfluencerPayoutScalarWhereInput[]
+  }
+
+  export type InfluencerCodeUncheckedUpdateManyWithoutInfluencerNestedInput = {
+    create?: XOR<InfluencerCodeCreateWithoutInfluencerInput, InfluencerCodeUncheckedCreateWithoutInfluencerInput> | InfluencerCodeCreateWithoutInfluencerInput[] | InfluencerCodeUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerCodeCreateOrConnectWithoutInfluencerInput | InfluencerCodeCreateOrConnectWithoutInfluencerInput[]
+    upsert?: InfluencerCodeUpsertWithWhereUniqueWithoutInfluencerInput | InfluencerCodeUpsertWithWhereUniqueWithoutInfluencerInput[]
+    createMany?: InfluencerCodeCreateManyInfluencerInputEnvelope
+    set?: InfluencerCodeWhereUniqueInput | InfluencerCodeWhereUniqueInput[]
+    disconnect?: InfluencerCodeWhereUniqueInput | InfluencerCodeWhereUniqueInput[]
+    delete?: InfluencerCodeWhereUniqueInput | InfluencerCodeWhereUniqueInput[]
+    connect?: InfluencerCodeWhereUniqueInput | InfluencerCodeWhereUniqueInput[]
+    update?: InfluencerCodeUpdateWithWhereUniqueWithoutInfluencerInput | InfluencerCodeUpdateWithWhereUniqueWithoutInfluencerInput[]
+    updateMany?: InfluencerCodeUpdateManyWithWhereWithoutInfluencerInput | InfluencerCodeUpdateManyWithWhereWithoutInfluencerInput[]
+    deleteMany?: InfluencerCodeScalarWhereInput | InfluencerCodeScalarWhereInput[]
+  }
+
+  export type InfluencerClickUncheckedUpdateManyWithoutInfluencerNestedInput = {
+    create?: XOR<InfluencerClickCreateWithoutInfluencerInput, InfluencerClickUncheckedCreateWithoutInfluencerInput> | InfluencerClickCreateWithoutInfluencerInput[] | InfluencerClickUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerClickCreateOrConnectWithoutInfluencerInput | InfluencerClickCreateOrConnectWithoutInfluencerInput[]
+    upsert?: InfluencerClickUpsertWithWhereUniqueWithoutInfluencerInput | InfluencerClickUpsertWithWhereUniqueWithoutInfluencerInput[]
+    createMany?: InfluencerClickCreateManyInfluencerInputEnvelope
+    set?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    disconnect?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    delete?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    connect?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    update?: InfluencerClickUpdateWithWhereUniqueWithoutInfluencerInput | InfluencerClickUpdateWithWhereUniqueWithoutInfluencerInput[]
+    updateMany?: InfluencerClickUpdateManyWithWhereWithoutInfluencerInput | InfluencerClickUpdateManyWithWhereWithoutInfluencerInput[]
+    deleteMany?: InfluencerClickScalarWhereInput | InfluencerClickScalarWhereInput[]
+  }
+
+  export type InfluencerOrderUncheckedUpdateManyWithoutInfluencerNestedInput = {
+    create?: XOR<InfluencerOrderCreateWithoutInfluencerInput, InfluencerOrderUncheckedCreateWithoutInfluencerInput> | InfluencerOrderCreateWithoutInfluencerInput[] | InfluencerOrderUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutInfluencerInput | InfluencerOrderCreateOrConnectWithoutInfluencerInput[]
+    upsert?: InfluencerOrderUpsertWithWhereUniqueWithoutInfluencerInput | InfluencerOrderUpsertWithWhereUniqueWithoutInfluencerInput[]
+    createMany?: InfluencerOrderCreateManyInfluencerInputEnvelope
+    set?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    disconnect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    delete?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    connect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    update?: InfluencerOrderUpdateWithWhereUniqueWithoutInfluencerInput | InfluencerOrderUpdateWithWhereUniqueWithoutInfluencerInput[]
+    updateMany?: InfluencerOrderUpdateManyWithWhereWithoutInfluencerInput | InfluencerOrderUpdateManyWithWhereWithoutInfluencerInput[]
+    deleteMany?: InfluencerOrderScalarWhereInput | InfluencerOrderScalarWhereInput[]
+  }
+
+  export type InfluencerPayoutUncheckedUpdateManyWithoutInfluencerNestedInput = {
+    create?: XOR<InfluencerPayoutCreateWithoutInfluencerInput, InfluencerPayoutUncheckedCreateWithoutInfluencerInput> | InfluencerPayoutCreateWithoutInfluencerInput[] | InfluencerPayoutUncheckedCreateWithoutInfluencerInput[]
+    connectOrCreate?: InfluencerPayoutCreateOrConnectWithoutInfluencerInput | InfluencerPayoutCreateOrConnectWithoutInfluencerInput[]
+    upsert?: InfluencerPayoutUpsertWithWhereUniqueWithoutInfluencerInput | InfluencerPayoutUpsertWithWhereUniqueWithoutInfluencerInput[]
+    createMany?: InfluencerPayoutCreateManyInfluencerInputEnvelope
+    set?: InfluencerPayoutWhereUniqueInput | InfluencerPayoutWhereUniqueInput[]
+    disconnect?: InfluencerPayoutWhereUniqueInput | InfluencerPayoutWhereUniqueInput[]
+    delete?: InfluencerPayoutWhereUniqueInput | InfluencerPayoutWhereUniqueInput[]
+    connect?: InfluencerPayoutWhereUniqueInput | InfluencerPayoutWhereUniqueInput[]
+    update?: InfluencerPayoutUpdateWithWhereUniqueWithoutInfluencerInput | InfluencerPayoutUpdateWithWhereUniqueWithoutInfluencerInput[]
+    updateMany?: InfluencerPayoutUpdateManyWithWhereWithoutInfluencerInput | InfluencerPayoutUpdateManyWithWhereWithoutInfluencerInput[]
+    deleteMany?: InfluencerPayoutScalarWhereInput | InfluencerPayoutScalarWhereInput[]
+  }
+
+  export type InfluencerCreateNestedOneWithoutCodesInput = {
+    create?: XOR<InfluencerCreateWithoutCodesInput, InfluencerUncheckedCreateWithoutCodesInput>
+    connectOrCreate?: InfluencerCreateOrConnectWithoutCodesInput
+    connect?: InfluencerWhereUniqueInput
+  }
+
+  export type CouponCreateNestedOneWithoutInfluencerCodeInput = {
+    create?: XOR<CouponCreateWithoutInfluencerCodeInput, CouponUncheckedCreateWithoutInfluencerCodeInput>
+    connectOrCreate?: CouponCreateOrConnectWithoutInfluencerCodeInput
+    connect?: CouponWhereUniqueInput
+  }
+
+  export type InfluencerClickCreateNestedManyWithoutInfluencerCodeInput = {
+    create?: XOR<InfluencerClickCreateWithoutInfluencerCodeInput, InfluencerClickUncheckedCreateWithoutInfluencerCodeInput> | InfluencerClickCreateWithoutInfluencerCodeInput[] | InfluencerClickUncheckedCreateWithoutInfluencerCodeInput[]
+    connectOrCreate?: InfluencerClickCreateOrConnectWithoutInfluencerCodeInput | InfluencerClickCreateOrConnectWithoutInfluencerCodeInput[]
+    createMany?: InfluencerClickCreateManyInfluencerCodeInputEnvelope
+    connect?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+  }
+
+  export type InfluencerOrderCreateNestedManyWithoutInfluencerCodeInput = {
+    create?: XOR<InfluencerOrderCreateWithoutInfluencerCodeInput, InfluencerOrderUncheckedCreateWithoutInfluencerCodeInput> | InfluencerOrderCreateWithoutInfluencerCodeInput[] | InfluencerOrderUncheckedCreateWithoutInfluencerCodeInput[]
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutInfluencerCodeInput | InfluencerOrderCreateOrConnectWithoutInfluencerCodeInput[]
+    createMany?: InfluencerOrderCreateManyInfluencerCodeInputEnvelope
+    connect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+  }
+
+  export type InfluencerClickUncheckedCreateNestedManyWithoutInfluencerCodeInput = {
+    create?: XOR<InfluencerClickCreateWithoutInfluencerCodeInput, InfluencerClickUncheckedCreateWithoutInfluencerCodeInput> | InfluencerClickCreateWithoutInfluencerCodeInput[] | InfluencerClickUncheckedCreateWithoutInfluencerCodeInput[]
+    connectOrCreate?: InfluencerClickCreateOrConnectWithoutInfluencerCodeInput | InfluencerClickCreateOrConnectWithoutInfluencerCodeInput[]
+    createMany?: InfluencerClickCreateManyInfluencerCodeInputEnvelope
+    connect?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+  }
+
+  export type InfluencerOrderUncheckedCreateNestedManyWithoutInfluencerCodeInput = {
+    create?: XOR<InfluencerOrderCreateWithoutInfluencerCodeInput, InfluencerOrderUncheckedCreateWithoutInfluencerCodeInput> | InfluencerOrderCreateWithoutInfluencerCodeInput[] | InfluencerOrderUncheckedCreateWithoutInfluencerCodeInput[]
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutInfluencerCodeInput | InfluencerOrderCreateOrConnectWithoutInfluencerCodeInput[]
+    createMany?: InfluencerOrderCreateManyInfluencerCodeInputEnvelope
+    connect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+  }
+
+  export type InfluencerUpdateOneRequiredWithoutCodesNestedInput = {
+    create?: XOR<InfluencerCreateWithoutCodesInput, InfluencerUncheckedCreateWithoutCodesInput>
+    connectOrCreate?: InfluencerCreateOrConnectWithoutCodesInput
+    upsert?: InfluencerUpsertWithoutCodesInput
+    connect?: InfluencerWhereUniqueInput
+    update?: XOR<XOR<InfluencerUpdateToOneWithWhereWithoutCodesInput, InfluencerUpdateWithoutCodesInput>, InfluencerUncheckedUpdateWithoutCodesInput>
+  }
+
+  export type CouponUpdateOneRequiredWithoutInfluencerCodeNestedInput = {
+    create?: XOR<CouponCreateWithoutInfluencerCodeInput, CouponUncheckedCreateWithoutInfluencerCodeInput>
+    connectOrCreate?: CouponCreateOrConnectWithoutInfluencerCodeInput
+    upsert?: CouponUpsertWithoutInfluencerCodeInput
+    connect?: CouponWhereUniqueInput
+    update?: XOR<XOR<CouponUpdateToOneWithWhereWithoutInfluencerCodeInput, CouponUpdateWithoutInfluencerCodeInput>, CouponUncheckedUpdateWithoutInfluencerCodeInput>
+  }
+
+  export type InfluencerClickUpdateManyWithoutInfluencerCodeNestedInput = {
+    create?: XOR<InfluencerClickCreateWithoutInfluencerCodeInput, InfluencerClickUncheckedCreateWithoutInfluencerCodeInput> | InfluencerClickCreateWithoutInfluencerCodeInput[] | InfluencerClickUncheckedCreateWithoutInfluencerCodeInput[]
+    connectOrCreate?: InfluencerClickCreateOrConnectWithoutInfluencerCodeInput | InfluencerClickCreateOrConnectWithoutInfluencerCodeInput[]
+    upsert?: InfluencerClickUpsertWithWhereUniqueWithoutInfluencerCodeInput | InfluencerClickUpsertWithWhereUniqueWithoutInfluencerCodeInput[]
+    createMany?: InfluencerClickCreateManyInfluencerCodeInputEnvelope
+    set?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    disconnect?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    delete?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    connect?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    update?: InfluencerClickUpdateWithWhereUniqueWithoutInfluencerCodeInput | InfluencerClickUpdateWithWhereUniqueWithoutInfluencerCodeInput[]
+    updateMany?: InfluencerClickUpdateManyWithWhereWithoutInfluencerCodeInput | InfluencerClickUpdateManyWithWhereWithoutInfluencerCodeInput[]
+    deleteMany?: InfluencerClickScalarWhereInput | InfluencerClickScalarWhereInput[]
+  }
+
+  export type InfluencerOrderUpdateManyWithoutInfluencerCodeNestedInput = {
+    create?: XOR<InfluencerOrderCreateWithoutInfluencerCodeInput, InfluencerOrderUncheckedCreateWithoutInfluencerCodeInput> | InfluencerOrderCreateWithoutInfluencerCodeInput[] | InfluencerOrderUncheckedCreateWithoutInfluencerCodeInput[]
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutInfluencerCodeInput | InfluencerOrderCreateOrConnectWithoutInfluencerCodeInput[]
+    upsert?: InfluencerOrderUpsertWithWhereUniqueWithoutInfluencerCodeInput | InfluencerOrderUpsertWithWhereUniqueWithoutInfluencerCodeInput[]
+    createMany?: InfluencerOrderCreateManyInfluencerCodeInputEnvelope
+    set?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    disconnect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    delete?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    connect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    update?: InfluencerOrderUpdateWithWhereUniqueWithoutInfluencerCodeInput | InfluencerOrderUpdateWithWhereUniqueWithoutInfluencerCodeInput[]
+    updateMany?: InfluencerOrderUpdateManyWithWhereWithoutInfluencerCodeInput | InfluencerOrderUpdateManyWithWhereWithoutInfluencerCodeInput[]
+    deleteMany?: InfluencerOrderScalarWhereInput | InfluencerOrderScalarWhereInput[]
+  }
+
+  export type InfluencerClickUncheckedUpdateManyWithoutInfluencerCodeNestedInput = {
+    create?: XOR<InfluencerClickCreateWithoutInfluencerCodeInput, InfluencerClickUncheckedCreateWithoutInfluencerCodeInput> | InfluencerClickCreateWithoutInfluencerCodeInput[] | InfluencerClickUncheckedCreateWithoutInfluencerCodeInput[]
+    connectOrCreate?: InfluencerClickCreateOrConnectWithoutInfluencerCodeInput | InfluencerClickCreateOrConnectWithoutInfluencerCodeInput[]
+    upsert?: InfluencerClickUpsertWithWhereUniqueWithoutInfluencerCodeInput | InfluencerClickUpsertWithWhereUniqueWithoutInfluencerCodeInput[]
+    createMany?: InfluencerClickCreateManyInfluencerCodeInputEnvelope
+    set?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    disconnect?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    delete?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    connect?: InfluencerClickWhereUniqueInput | InfluencerClickWhereUniqueInput[]
+    update?: InfluencerClickUpdateWithWhereUniqueWithoutInfluencerCodeInput | InfluencerClickUpdateWithWhereUniqueWithoutInfluencerCodeInput[]
+    updateMany?: InfluencerClickUpdateManyWithWhereWithoutInfluencerCodeInput | InfluencerClickUpdateManyWithWhereWithoutInfluencerCodeInput[]
+    deleteMany?: InfluencerClickScalarWhereInput | InfluencerClickScalarWhereInput[]
+  }
+
+  export type InfluencerOrderUncheckedUpdateManyWithoutInfluencerCodeNestedInput = {
+    create?: XOR<InfluencerOrderCreateWithoutInfluencerCodeInput, InfluencerOrderUncheckedCreateWithoutInfluencerCodeInput> | InfluencerOrderCreateWithoutInfluencerCodeInput[] | InfluencerOrderUncheckedCreateWithoutInfluencerCodeInput[]
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutInfluencerCodeInput | InfluencerOrderCreateOrConnectWithoutInfluencerCodeInput[]
+    upsert?: InfluencerOrderUpsertWithWhereUniqueWithoutInfluencerCodeInput | InfluencerOrderUpsertWithWhereUniqueWithoutInfluencerCodeInput[]
+    createMany?: InfluencerOrderCreateManyInfluencerCodeInputEnvelope
+    set?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    disconnect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    delete?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    connect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    update?: InfluencerOrderUpdateWithWhereUniqueWithoutInfluencerCodeInput | InfluencerOrderUpdateWithWhereUniqueWithoutInfluencerCodeInput[]
+    updateMany?: InfluencerOrderUpdateManyWithWhereWithoutInfluencerCodeInput | InfluencerOrderUpdateManyWithWhereWithoutInfluencerCodeInput[]
+    deleteMany?: InfluencerOrderScalarWhereInput | InfluencerOrderScalarWhereInput[]
+  }
+
+  export type InfluencerCreateNestedOneWithoutClicksInput = {
+    create?: XOR<InfluencerCreateWithoutClicksInput, InfluencerUncheckedCreateWithoutClicksInput>
+    connectOrCreate?: InfluencerCreateOrConnectWithoutClicksInput
+    connect?: InfluencerWhereUniqueInput
+  }
+
+  export type InfluencerCodeCreateNestedOneWithoutClicksInput = {
+    create?: XOR<InfluencerCodeCreateWithoutClicksInput, InfluencerCodeUncheckedCreateWithoutClicksInput>
+    connectOrCreate?: InfluencerCodeCreateOrConnectWithoutClicksInput
+    connect?: InfluencerCodeWhereUniqueInput
+  }
+
+  export type InfluencerUpdateOneRequiredWithoutClicksNestedInput = {
+    create?: XOR<InfluencerCreateWithoutClicksInput, InfluencerUncheckedCreateWithoutClicksInput>
+    connectOrCreate?: InfluencerCreateOrConnectWithoutClicksInput
+    upsert?: InfluencerUpsertWithoutClicksInput
+    connect?: InfluencerWhereUniqueInput
+    update?: XOR<XOR<InfluencerUpdateToOneWithWhereWithoutClicksInput, InfluencerUpdateWithoutClicksInput>, InfluencerUncheckedUpdateWithoutClicksInput>
+  }
+
+  export type InfluencerCodeUpdateOneRequiredWithoutClicksNestedInput = {
+    create?: XOR<InfluencerCodeCreateWithoutClicksInput, InfluencerCodeUncheckedCreateWithoutClicksInput>
+    connectOrCreate?: InfluencerCodeCreateOrConnectWithoutClicksInput
+    upsert?: InfluencerCodeUpsertWithoutClicksInput
+    connect?: InfluencerCodeWhereUniqueInput
+    update?: XOR<XOR<InfluencerCodeUpdateToOneWithWhereWithoutClicksInput, InfluencerCodeUpdateWithoutClicksInput>, InfluencerCodeUncheckedUpdateWithoutClicksInput>
+  }
+
+  export type InfluencerCreateNestedOneWithoutOrdersInput = {
+    create?: XOR<InfluencerCreateWithoutOrdersInput, InfluencerUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: InfluencerCreateOrConnectWithoutOrdersInput
+    connect?: InfluencerWhereUniqueInput
+  }
+
+  export type InfluencerCodeCreateNestedOneWithoutOrdersInput = {
+    create?: XOR<InfluencerCodeCreateWithoutOrdersInput, InfluencerCodeUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: InfluencerCodeCreateOrConnectWithoutOrdersInput
+    connect?: InfluencerCodeWhereUniqueInput
+  }
+
+  export type OrderCreateNestedOneWithoutInfluencerOrderInput = {
+    create?: XOR<OrderCreateWithoutInfluencerOrderInput, OrderUncheckedCreateWithoutInfluencerOrderInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutInfluencerOrderInput
+    connect?: OrderWhereUniqueInput
+  }
+
+  export type InfluencerPayoutCreateNestedOneWithoutOrdersInput = {
+    create?: XOR<InfluencerPayoutCreateWithoutOrdersInput, InfluencerPayoutUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: InfluencerPayoutCreateOrConnectWithoutOrdersInput
+    connect?: InfluencerPayoutWhereUniqueInput
+  }
+
+  export type EnumInfluencerOrderStatusFieldUpdateOperationsInput = {
+    set?: $Enums.InfluencerOrderStatus
+  }
+
+  export type InfluencerUpdateOneRequiredWithoutOrdersNestedInput = {
+    create?: XOR<InfluencerCreateWithoutOrdersInput, InfluencerUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: InfluencerCreateOrConnectWithoutOrdersInput
+    upsert?: InfluencerUpsertWithoutOrdersInput
+    connect?: InfluencerWhereUniqueInput
+    update?: XOR<XOR<InfluencerUpdateToOneWithWhereWithoutOrdersInput, InfluencerUpdateWithoutOrdersInput>, InfluencerUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type InfluencerCodeUpdateOneRequiredWithoutOrdersNestedInput = {
+    create?: XOR<InfluencerCodeCreateWithoutOrdersInput, InfluencerCodeUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: InfluencerCodeCreateOrConnectWithoutOrdersInput
+    upsert?: InfluencerCodeUpsertWithoutOrdersInput
+    connect?: InfluencerCodeWhereUniqueInput
+    update?: XOR<XOR<InfluencerCodeUpdateToOneWithWhereWithoutOrdersInput, InfluencerCodeUpdateWithoutOrdersInput>, InfluencerCodeUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type OrderUpdateOneRequiredWithoutInfluencerOrderNestedInput = {
+    create?: XOR<OrderCreateWithoutInfluencerOrderInput, OrderUncheckedCreateWithoutInfluencerOrderInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutInfluencerOrderInput
+    upsert?: OrderUpsertWithoutInfluencerOrderInput
+    connect?: OrderWhereUniqueInput
+    update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutInfluencerOrderInput, OrderUpdateWithoutInfluencerOrderInput>, OrderUncheckedUpdateWithoutInfluencerOrderInput>
+  }
+
+  export type InfluencerPayoutUpdateOneWithoutOrdersNestedInput = {
+    create?: XOR<InfluencerPayoutCreateWithoutOrdersInput, InfluencerPayoutUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: InfluencerPayoutCreateOrConnectWithoutOrdersInput
+    upsert?: InfluencerPayoutUpsertWithoutOrdersInput
+    disconnect?: InfluencerPayoutWhereInput | boolean
+    delete?: InfluencerPayoutWhereInput | boolean
+    connect?: InfluencerPayoutWhereUniqueInput
+    update?: XOR<XOR<InfluencerPayoutUpdateToOneWithWhereWithoutOrdersInput, InfluencerPayoutUpdateWithoutOrdersInput>, InfluencerPayoutUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type InfluencerCreateNestedOneWithoutPayoutsInput = {
+    create?: XOR<InfluencerCreateWithoutPayoutsInput, InfluencerUncheckedCreateWithoutPayoutsInput>
+    connectOrCreate?: InfluencerCreateOrConnectWithoutPayoutsInput
+    connect?: InfluencerWhereUniqueInput
+  }
+
+  export type InfluencerOrderCreateNestedManyWithoutPayoutInput = {
+    create?: XOR<InfluencerOrderCreateWithoutPayoutInput, InfluencerOrderUncheckedCreateWithoutPayoutInput> | InfluencerOrderCreateWithoutPayoutInput[] | InfluencerOrderUncheckedCreateWithoutPayoutInput[]
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutPayoutInput | InfluencerOrderCreateOrConnectWithoutPayoutInput[]
+    createMany?: InfluencerOrderCreateManyPayoutInputEnvelope
+    connect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+  }
+
+  export type InfluencerOrderUncheckedCreateNestedManyWithoutPayoutInput = {
+    create?: XOR<InfluencerOrderCreateWithoutPayoutInput, InfluencerOrderUncheckedCreateWithoutPayoutInput> | InfluencerOrderCreateWithoutPayoutInput[] | InfluencerOrderUncheckedCreateWithoutPayoutInput[]
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutPayoutInput | InfluencerOrderCreateOrConnectWithoutPayoutInput[]
+    createMany?: InfluencerOrderCreateManyPayoutInputEnvelope
+    connect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+  }
+
+  export type InfluencerUpdateOneRequiredWithoutPayoutsNestedInput = {
+    create?: XOR<InfluencerCreateWithoutPayoutsInput, InfluencerUncheckedCreateWithoutPayoutsInput>
+    connectOrCreate?: InfluencerCreateOrConnectWithoutPayoutsInput
+    upsert?: InfluencerUpsertWithoutPayoutsInput
+    connect?: InfluencerWhereUniqueInput
+    update?: XOR<XOR<InfluencerUpdateToOneWithWhereWithoutPayoutsInput, InfluencerUpdateWithoutPayoutsInput>, InfluencerUncheckedUpdateWithoutPayoutsInput>
+  }
+
+  export type InfluencerOrderUpdateManyWithoutPayoutNestedInput = {
+    create?: XOR<InfluencerOrderCreateWithoutPayoutInput, InfluencerOrderUncheckedCreateWithoutPayoutInput> | InfluencerOrderCreateWithoutPayoutInput[] | InfluencerOrderUncheckedCreateWithoutPayoutInput[]
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutPayoutInput | InfluencerOrderCreateOrConnectWithoutPayoutInput[]
+    upsert?: InfluencerOrderUpsertWithWhereUniqueWithoutPayoutInput | InfluencerOrderUpsertWithWhereUniqueWithoutPayoutInput[]
+    createMany?: InfluencerOrderCreateManyPayoutInputEnvelope
+    set?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    disconnect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    delete?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    connect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    update?: InfluencerOrderUpdateWithWhereUniqueWithoutPayoutInput | InfluencerOrderUpdateWithWhereUniqueWithoutPayoutInput[]
+    updateMany?: InfluencerOrderUpdateManyWithWhereWithoutPayoutInput | InfluencerOrderUpdateManyWithWhereWithoutPayoutInput[]
+    deleteMany?: InfluencerOrderScalarWhereInput | InfluencerOrderScalarWhereInput[]
+  }
+
+  export type InfluencerOrderUncheckedUpdateManyWithoutPayoutNestedInput = {
+    create?: XOR<InfluencerOrderCreateWithoutPayoutInput, InfluencerOrderUncheckedCreateWithoutPayoutInput> | InfluencerOrderCreateWithoutPayoutInput[] | InfluencerOrderUncheckedCreateWithoutPayoutInput[]
+    connectOrCreate?: InfluencerOrderCreateOrConnectWithoutPayoutInput | InfluencerOrderCreateOrConnectWithoutPayoutInput[]
+    upsert?: InfluencerOrderUpsertWithWhereUniqueWithoutPayoutInput | InfluencerOrderUpsertWithWhereUniqueWithoutPayoutInput[]
+    createMany?: InfluencerOrderCreateManyPayoutInputEnvelope
+    set?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    disconnect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    delete?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    connect?: InfluencerOrderWhereUniqueInput | InfluencerOrderWhereUniqueInput[]
+    update?: InfluencerOrderUpdateWithWhereUniqueWithoutPayoutInput | InfluencerOrderUpdateWithWhereUniqueWithoutPayoutInput[]
+    updateMany?: InfluencerOrderUpdateManyWithWhereWithoutPayoutInput | InfluencerOrderUpdateManyWithWhereWithoutPayoutInput[]
+    deleteMany?: InfluencerOrderScalarWhereInput | InfluencerOrderScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutNotificationsInput = {
+    create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
+    create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
+    upsert?: UserUpsertWithoutNotificationsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutNotificationsInput, UserUpdateWithoutNotificationsInput>, UserUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type AdminUserCreateNestedOneWithoutPagePermissionsInput = {
+    create?: XOR<AdminUserCreateWithoutPagePermissionsInput, AdminUserUncheckedCreateWithoutPagePermissionsInput>
+    connectOrCreate?: AdminUserCreateOrConnectWithoutPagePermissionsInput
+    connect?: AdminUserWhereUniqueInput
+  }
+
+  export type AdminUserUpdateOneRequiredWithoutPagePermissionsNestedInput = {
+    create?: XOR<AdminUserCreateWithoutPagePermissionsInput, AdminUserUncheckedCreateWithoutPagePermissionsInput>
+    connectOrCreate?: AdminUserCreateOrConnectWithoutPagePermissionsInput
+    upsert?: AdminUserUpsertWithoutPagePermissionsInput
+    connect?: AdminUserWhereUniqueInput
+    update?: XOR<XOR<AdminUserUpdateToOneWithWhereWithoutPagePermissionsInput, AdminUserUpdateWithoutPagePermissionsInput>, AdminUserUncheckedUpdateWithoutPagePermissionsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -54606,6 +70871,23 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type NestedEnumInfluencerOrderStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.InfluencerOrderStatus | EnumInfluencerOrderStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.InfluencerOrderStatus[] | ListEnumInfluencerOrderStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InfluencerOrderStatus[] | ListEnumInfluencerOrderStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumInfluencerOrderStatusFilter<$PrismaModel> | $Enums.InfluencerOrderStatus
+  }
+
+  export type NestedEnumInfluencerOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.InfluencerOrderStatus | EnumInfluencerOrderStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.InfluencerOrderStatus[] | ListEnumInfluencerOrderStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InfluencerOrderStatus[] | ListEnumInfluencerOrderStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumInfluencerOrderStatusWithAggregatesFilter<$PrismaModel> | $Enums.InfluencerOrderStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumInfluencerOrderStatusFilter<$PrismaModel>
+    _max?: NestedEnumInfluencerOrderStatusFilter<$PrismaModel>
+  }
+
   export type AddressCreateWithoutUserInput = {
     id?: string
     fullName: string
@@ -54659,6 +70941,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     address: AddressCreateNestedOneWithoutOrdersInput
@@ -54669,6 +70953,7 @@ export namespace Prisma {
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutUserInput = {
@@ -54686,6 +70971,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -54694,6 +70981,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutUserInput = {
@@ -54779,6 +71067,63 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type InfluencerCreateWithoutUserInput = {
+    id?: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: InfluencerCodeCreateNestedManyWithoutInfluencerInput
+    clicks?: InfluencerClickCreateNestedManyWithoutInfluencerInput
+    orders?: InfluencerOrderCreateNestedManyWithoutInfluencerInput
+    payouts?: InfluencerPayoutCreateNestedManyWithoutInfluencerInput
+  }
+
+  export type InfluencerUncheckedCreateWithoutUserInput = {
+    id?: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: InfluencerCodeUncheckedCreateNestedManyWithoutInfluencerInput
+    clicks?: InfluencerClickUncheckedCreateNestedManyWithoutInfluencerInput
+    orders?: InfluencerOrderUncheckedCreateNestedManyWithoutInfluencerInput
+    payouts?: InfluencerPayoutUncheckedCreateNestedManyWithoutInfluencerInput
+  }
+
+  export type InfluencerCreateOrConnectWithoutUserInput = {
+    where: InfluencerWhereUniqueInput
+    create: XOR<InfluencerCreateWithoutUserInput, InfluencerUncheckedCreateWithoutUserInput>
+  }
+
+  export type NotificationCreateWithoutUserInput = {
+    id?: string
+    title: string
+    body: string
+    link?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationUncheckedCreateWithoutUserInput = {
+    id?: string
+    title: string
+    body: string
+    link?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationCreateOrConnectWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    create: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type NotificationCreateManyUserInputEnvelope = {
+    data: NotificationCreateManyUserInput | NotificationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AddressUpsertWithWhereUniqueWithoutUserInput = {
     where: AddressWhereUniqueInput
     update: XOR<AddressUpdateWithoutUserInput, AddressUncheckedUpdateWithoutUserInput>
@@ -54848,6 +71193,8 @@ export namespace Prisma {
     trackingUrl?: StringNullableFilter<"Order"> | string | null
     adminNotes?: StringNullableFilter<"Order"> | string | null
     isTest?: BoolFilter<"Order"> | boolean
+    deliveredAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    returnedAmount?: FloatFilter<"Order"> | number
     createdAt?: DateTimeFilter<"Order"> | Date | string
     updatedAt?: DateTimeFilter<"Order"> | Date | string
   }
@@ -54938,6 +71285,70 @@ export namespace Prisma {
     loggedInAt?: DateTimeFilter<"LoginHistory"> | Date | string
   }
 
+  export type InfluencerUpsertWithoutUserInput = {
+    update: XOR<InfluencerUpdateWithoutUserInput, InfluencerUncheckedUpdateWithoutUserInput>
+    create: XOR<InfluencerCreateWithoutUserInput, InfluencerUncheckedCreateWithoutUserInput>
+    where?: InfluencerWhereInput
+  }
+
+  export type InfluencerUpdateToOneWithWhereWithoutUserInput = {
+    where?: InfluencerWhereInput
+    data: XOR<InfluencerUpdateWithoutUserInput, InfluencerUncheckedUpdateWithoutUserInput>
+  }
+
+  export type InfluencerUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: InfluencerCodeUpdateManyWithoutInfluencerNestedInput
+    clicks?: InfluencerClickUpdateManyWithoutInfluencerNestedInput
+    orders?: InfluencerOrderUpdateManyWithoutInfluencerNestedInput
+    payouts?: InfluencerPayoutUpdateManyWithoutInfluencerNestedInput
+  }
+
+  export type InfluencerUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: InfluencerCodeUncheckedUpdateManyWithoutInfluencerNestedInput
+    clicks?: InfluencerClickUncheckedUpdateManyWithoutInfluencerNestedInput
+    orders?: InfluencerOrderUncheckedUpdateManyWithoutInfluencerNestedInput
+    payouts?: InfluencerPayoutUncheckedUpdateManyWithoutInfluencerNestedInput
+  }
+
+  export type NotificationUpsertWithWhereUniqueWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    update: XOR<NotificationUpdateWithoutUserInput, NotificationUncheckedUpdateWithoutUserInput>
+    create: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type NotificationUpdateWithWhereUniqueWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    data: XOR<NotificationUpdateWithoutUserInput, NotificationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type NotificationUpdateManyWithWhereWithoutUserInput = {
+    where: NotificationScalarWhereInput
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type NotificationScalarWhereInput = {
+    AND?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+    OR?: NotificationScalarWhereInput[]
+    NOT?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+    id?: StringFilter<"Notification"> | string
+    userId?: StringFilter<"Notification"> | string
+    title?: StringFilter<"Notification"> | string
+    body?: StringFilter<"Notification"> | string
+    link?: StringNullableFilter<"Notification"> | string | null
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+  }
+
   export type AdminLoginHistoryCreateWithoutAdminInput = {
     id?: string
     loggedInAt?: Date | string
@@ -54987,6 +71398,28 @@ export namespace Prisma {
 
   export type AdminActivityLogCreateManyAdminInputEnvelope = {
     data: AdminActivityLogCreateManyAdminInput | AdminActivityLogCreateManyAdminInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PagePermissionCreateWithoutUserInput = {
+    id?: string
+    pageKey: string
+    createdAt?: Date | string
+  }
+
+  export type PagePermissionUncheckedCreateWithoutUserInput = {
+    id?: string
+    pageKey: string
+    createdAt?: Date | string
+  }
+
+  export type PagePermissionCreateOrConnectWithoutUserInput = {
+    where: PagePermissionWhereUniqueInput
+    create: XOR<PagePermissionCreateWithoutUserInput, PagePermissionUncheckedCreateWithoutUserInput>
+  }
+
+  export type PagePermissionCreateManyUserInputEnvelope = {
+    data: PagePermissionCreateManyUserInput | PagePermissionCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -55046,6 +71479,32 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"AdminActivityLog"> | Date | string
   }
 
+  export type PagePermissionUpsertWithWhereUniqueWithoutUserInput = {
+    where: PagePermissionWhereUniqueInput
+    update: XOR<PagePermissionUpdateWithoutUserInput, PagePermissionUncheckedUpdateWithoutUserInput>
+    create: XOR<PagePermissionCreateWithoutUserInput, PagePermissionUncheckedCreateWithoutUserInput>
+  }
+
+  export type PagePermissionUpdateWithWhereUniqueWithoutUserInput = {
+    where: PagePermissionWhereUniqueInput
+    data: XOR<PagePermissionUpdateWithoutUserInput, PagePermissionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type PagePermissionUpdateManyWithWhereWithoutUserInput = {
+    where: PagePermissionScalarWhereInput
+    data: XOR<PagePermissionUpdateManyMutationInput, PagePermissionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type PagePermissionScalarWhereInput = {
+    AND?: PagePermissionScalarWhereInput | PagePermissionScalarWhereInput[]
+    OR?: PagePermissionScalarWhereInput[]
+    NOT?: PagePermissionScalarWhereInput | PagePermissionScalarWhereInput[]
+    id?: StringFilter<"PagePermission"> | string
+    userId?: StringFilter<"PagePermission"> | string
+    pageKey?: StringFilter<"PagePermission"> | string
+    createdAt?: DateTimeFilter<"PagePermission"> | Date | string
+  }
+
   export type AdminUserCreateWithoutLoginHistoriesInput = {
     id?: string
     name: string
@@ -55057,6 +71516,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutAdminInput
+    pagePermissions?: PagePermissionCreateNestedManyWithoutUserInput
   }
 
   export type AdminUserUncheckedCreateWithoutLoginHistoriesInput = {
@@ -55070,6 +71530,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutAdminInput
+    pagePermissions?: PagePermissionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AdminUserCreateOrConnectWithoutLoginHistoriesInput = {
@@ -55099,6 +71560,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutAdminNestedInput
+    pagePermissions?: PagePermissionUpdateManyWithoutUserNestedInput
   }
 
   export type AdminUserUncheckedUpdateWithoutLoginHistoriesInput = {
@@ -55112,6 +71574,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutAdminNestedInput
+    pagePermissions?: PagePermissionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAddressesInput = {
@@ -55132,6 +71595,8 @@ export namespace Prisma {
     cart?: CartCreateNestedOneWithoutUserInput
     wishlist?: WishlistCreateNestedManyWithoutUserInput
     loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
+    influencer?: InfluencerCreateNestedOneWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAddressesInput = {
@@ -55152,6 +71617,8 @@ export namespace Prisma {
     cart?: CartUncheckedCreateNestedOneWithoutUserInput
     wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
     loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAddressesInput = {
@@ -55172,6 +71639,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
@@ -55182,6 +71651,7 @@ export namespace Prisma {
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutAddressInput = {
@@ -55199,6 +71669,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -55207,6 +71679,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutAddressInput = {
@@ -55248,6 +71721,8 @@ export namespace Prisma {
     cart?: CartUpdateOneWithoutUserNestedInput
     wishlist?: WishlistUpdateManyWithoutUserNestedInput
     loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAddressesInput = {
@@ -55268,6 +71743,8 @@ export namespace Prisma {
     cart?: CartUncheckedUpdateOneWithoutUserNestedInput
     wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
     loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderUpsertWithWhereUniqueWithoutAddressInput = {
@@ -56682,6 +73159,8 @@ export namespace Prisma {
     orders?: OrderCreateNestedManyWithoutUserInput
     wishlist?: WishlistCreateNestedManyWithoutUserInput
     loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
+    influencer?: InfluencerCreateNestedOneWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCartInput = {
@@ -56702,6 +73181,8 @@ export namespace Prisma {
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
     loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCartInput = {
@@ -56764,6 +73245,8 @@ export namespace Prisma {
     orders?: OrderUpdateManyWithoutUserNestedInput
     wishlist?: WishlistUpdateManyWithoutUserNestedInput
     loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCartInput = {
@@ -56784,6 +73267,8 @@ export namespace Prisma {
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
     loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CartItemUpsertWithWhereUniqueWithoutCartInput = {
@@ -56960,6 +73445,8 @@ export namespace Prisma {
     orders?: OrderCreateNestedManyWithoutUserInput
     cart?: CartCreateNestedOneWithoutUserInput
     loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
+    influencer?: InfluencerCreateNestedOneWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutWishlistInput = {
@@ -56980,6 +73467,8 @@ export namespace Prisma {
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     cart?: CartUncheckedCreateNestedOneWithoutUserInput
     loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutWishlistInput = {
@@ -57087,6 +73576,8 @@ export namespace Prisma {
     orders?: OrderUpdateManyWithoutUserNestedInput
     cart?: CartUpdateOneWithoutUserNestedInput
     loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutWishlistInput = {
@@ -57107,6 +73598,8 @@ export namespace Prisma {
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     cart?: CartUncheckedUpdateOneWithoutUserNestedInput
     loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProductUpsertWithoutWishlistItemsInput = {
@@ -57204,6 +73697,8 @@ export namespace Prisma {
     cart?: CartCreateNestedOneWithoutUserInput
     wishlist?: WishlistCreateNestedManyWithoutUserInput
     loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
+    influencer?: InfluencerCreateNestedOneWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOrdersInput = {
@@ -57224,6 +73719,8 @@ export namespace Prisma {
     cart?: CartUncheckedCreateNestedOneWithoutUserInput
     wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
     loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOrdersInput = {
@@ -57279,10 +73776,12 @@ export namespace Prisma {
     startsAt?: Date | string
     expiresAt?: Date | string | null
     active?: boolean
+    isInfluencer?: boolean
     discountType?: $Enums.CouponDiscountType
     discountValue?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    influencerCode?: InfluencerCodeCreateNestedOneWithoutCouponInput
   }
 
   export type CouponUncheckedCreateWithoutOrdersInput = {
@@ -57298,10 +73797,12 @@ export namespace Prisma {
     startsAt?: Date | string
     expiresAt?: Date | string | null
     active?: boolean
+    isInfluencer?: boolean
     discountType?: $Enums.CouponDiscountType
     discountValue?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    influencerCode?: InfluencerCodeUncheckedCreateNestedOneWithoutCouponInput
   }
 
   export type CouponCreateOrConnectWithoutOrdersInput = {
@@ -57479,6 +73980,41 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type InfluencerOrderCreateWithoutOrderInput = {
+    id?: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    influencer: InfluencerCreateNestedOneWithoutOrdersInput
+    influencerCode: InfluencerCodeCreateNestedOneWithoutOrdersInput
+    payout?: InfluencerPayoutCreateNestedOneWithoutOrdersInput
+  }
+
+  export type InfluencerOrderUncheckedCreateWithoutOrderInput = {
+    id?: string
+    influencerId: string
+    influencerCodeId: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    payoutId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InfluencerOrderCreateOrConnectWithoutOrderInput = {
+    where: InfluencerOrderWhereUniqueInput
+    create: XOR<InfluencerOrderCreateWithoutOrderInput, InfluencerOrderUncheckedCreateWithoutOrderInput>
+  }
+
   export type UserUpsertWithoutOrdersInput = {
     update: XOR<UserUpdateWithoutOrdersInput, UserUncheckedUpdateWithoutOrdersInput>
     create: XOR<UserCreateWithoutOrdersInput, UserUncheckedCreateWithoutOrdersInput>
@@ -57508,6 +74044,8 @@ export namespace Prisma {
     cart?: CartUpdateOneWithoutUserNestedInput
     wishlist?: WishlistUpdateManyWithoutUserNestedInput
     loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -57528,6 +74066,8 @@ export namespace Prisma {
     cart?: CartUncheckedUpdateOneWithoutUserNestedInput
     wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
     loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AddressUpsertWithoutOrdersInput = {
@@ -57595,10 +74135,12 @@ export namespace Prisma {
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
+    isInfluencer?: BoolFieldUpdateOperationsInput | boolean
     discountType?: EnumCouponDiscountTypeFieldUpdateOperationsInput | $Enums.CouponDiscountType
     discountValue?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencerCode?: InfluencerCodeUpdateOneWithoutCouponNestedInput
   }
 
   export type CouponUncheckedUpdateWithoutOrdersInput = {
@@ -57614,10 +74156,12 @@ export namespace Prisma {
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
+    isInfluencer?: BoolFieldUpdateOperationsInput | boolean
     discountType?: EnumCouponDiscountTypeFieldUpdateOperationsInput | $Enums.CouponDiscountType
     discountValue?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencerCode?: InfluencerCodeUncheckedUpdateOneWithoutCouponNestedInput
   }
 
   export type OrderItemUpsertWithWhereUniqueWithoutOrderInput = {
@@ -57783,6 +74327,47 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"OrderStatusLog"> | Date | string
   }
 
+  export type InfluencerOrderUpsertWithoutOrderInput = {
+    update: XOR<InfluencerOrderUpdateWithoutOrderInput, InfluencerOrderUncheckedUpdateWithoutOrderInput>
+    create: XOR<InfluencerOrderCreateWithoutOrderInput, InfluencerOrderUncheckedCreateWithoutOrderInput>
+    where?: InfluencerOrderWhereInput
+  }
+
+  export type InfluencerOrderUpdateToOneWithWhereWithoutOrderInput = {
+    where?: InfluencerOrderWhereInput
+    data: XOR<InfluencerOrderUpdateWithoutOrderInput, InfluencerOrderUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type InfluencerOrderUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencer?: InfluencerUpdateOneRequiredWithoutOrdersNestedInput
+    influencerCode?: InfluencerCodeUpdateOneRequiredWithoutOrdersNestedInput
+    payout?: InfluencerPayoutUpdateOneWithoutOrdersNestedInput
+  }
+
+  export type InfluencerOrderUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    influencerCodeId?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payoutId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OrderCreateWithoutItemsInput = {
     id?: string
     orderNumber: string
@@ -57796,6 +74381,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
@@ -57806,6 +74393,7 @@ export namespace Prisma {
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutItemsInput = {
@@ -57824,6 +74412,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     payment?: PaymentUncheckedCreateNestedOneWithoutOrderInput
@@ -57831,6 +74421,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutItemsInput = {
@@ -57899,6 +74490,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -57909,6 +74502,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutItemsInput = {
@@ -57927,6 +74521,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payment?: PaymentUncheckedUpdateOneWithoutOrderNestedInput
@@ -57934,6 +74530,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type ProductVariantUpsertWithoutOrderItemsInput = {
@@ -57992,6 +74589,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
@@ -58002,6 +74601,7 @@ export namespace Prisma {
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutPaymentInput = {
@@ -58020,6 +74620,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -58027,6 +74629,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutPaymentInput = {
@@ -58058,6 +74661,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -58068,6 +74673,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutPaymentInput = {
@@ -58086,6 +74692,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -58093,6 +74701,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderCreateWithoutShipmentInput = {
@@ -58108,6 +74717,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
@@ -58118,6 +74729,7 @@ export namespace Prisma {
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutShipmentInput = {
@@ -58136,6 +74748,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -58143,6 +74757,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutShipmentInput = {
@@ -58174,6 +74789,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -58184,6 +74801,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutShipmentInput = {
@@ -58202,6 +74820,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -58209,6 +74829,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderCreateWithoutCouponInput = {
@@ -58224,6 +74845,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
@@ -58234,6 +74857,7 @@ export namespace Prisma {
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutCouponInput = {
@@ -58251,6 +74875,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -58259,6 +74885,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutCouponInput = {
@@ -58269,6 +74896,57 @@ export namespace Prisma {
   export type OrderCreateManyCouponInputEnvelope = {
     data: OrderCreateManyCouponInput | OrderCreateManyCouponInput[]
     skipDuplicates?: boolean
+  }
+
+  export type InfluencerCodeCreateWithoutCouponInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    customerDiscountType?: $Enums.CommissionType
+    customerDiscountValue?: number
+    commissionType?: $Enums.CommissionType
+    commissionValue?: number
+    startsAt: Date | string
+    endsAt: Date | string
+    isPaused?: boolean
+    minOrder?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    reminderSentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    influencer: InfluencerCreateNestedOneWithoutCodesInput
+    clicks?: InfluencerClickCreateNestedManyWithoutInfluencerCodeInput
+    orders?: InfluencerOrderCreateNestedManyWithoutInfluencerCodeInput
+  }
+
+  export type InfluencerCodeUncheckedCreateWithoutCouponInput = {
+    id?: string
+    influencerId: string
+    name: string
+    code: string
+    slug: string
+    customerDiscountType?: $Enums.CommissionType
+    customerDiscountValue?: number
+    commissionType?: $Enums.CommissionType
+    commissionValue?: number
+    startsAt: Date | string
+    endsAt: Date | string
+    isPaused?: boolean
+    minOrder?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    reminderSentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clicks?: InfluencerClickUncheckedCreateNestedManyWithoutInfluencerCodeInput
+    orders?: InfluencerOrderUncheckedCreateNestedManyWithoutInfluencerCodeInput
+  }
+
+  export type InfluencerCodeCreateOrConnectWithoutCouponInput = {
+    where: InfluencerCodeWhereUniqueInput
+    create: XOR<InfluencerCodeCreateWithoutCouponInput, InfluencerCodeUncheckedCreateWithoutCouponInput>
   }
 
   export type OrderUpsertWithWhereUniqueWithoutCouponInput = {
@@ -58285,6 +74963,63 @@ export namespace Prisma {
   export type OrderUpdateManyWithWhereWithoutCouponInput = {
     where: OrderScalarWhereInput
     data: XOR<OrderUpdateManyMutationInput, OrderUncheckedUpdateManyWithoutCouponInput>
+  }
+
+  export type InfluencerCodeUpsertWithoutCouponInput = {
+    update: XOR<InfluencerCodeUpdateWithoutCouponInput, InfluencerCodeUncheckedUpdateWithoutCouponInput>
+    create: XOR<InfluencerCodeCreateWithoutCouponInput, InfluencerCodeUncheckedCreateWithoutCouponInput>
+    where?: InfluencerCodeWhereInput
+  }
+
+  export type InfluencerCodeUpdateToOneWithWhereWithoutCouponInput = {
+    where?: InfluencerCodeWhereInput
+    data: XOR<InfluencerCodeUpdateWithoutCouponInput, InfluencerCodeUncheckedUpdateWithoutCouponInput>
+  }
+
+  export type InfluencerCodeUpdateWithoutCouponInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencer?: InfluencerUpdateOneRequiredWithoutCodesNestedInput
+    clicks?: InfluencerClickUpdateManyWithoutInfluencerCodeNestedInput
+    orders?: InfluencerOrderUpdateManyWithoutInfluencerCodeNestedInput
+  }
+
+  export type InfluencerCodeUncheckedUpdateWithoutCouponInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clicks?: InfluencerClickUncheckedUpdateManyWithoutInfluencerCodeNestedInput
+    orders?: InfluencerOrderUncheckedUpdateManyWithoutInfluencerCodeNestedInput
   }
 
   export type ProductVariantCreateWithoutStockMovementsInput = {
@@ -58337,6 +75072,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
@@ -58347,6 +75084,7 @@ export namespace Prisma {
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutStockMovementsInput = {
@@ -58365,6 +75103,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -58372,6 +75112,7 @@ export namespace Prisma {
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutStockMovementsInput = {
@@ -58446,6 +75187,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -58456,6 +75199,7 @@ export namespace Prisma {
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutStockMovementsInput = {
@@ -58474,6 +75218,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -58481,6 +75227,7 @@ export namespace Prisma {
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type AffiliateClickCreateWithoutAffiliateInput = {
@@ -58767,6 +75514,8 @@ export namespace Prisma {
     orders?: OrderCreateNestedManyWithoutUserInput
     cart?: CartCreateNestedOneWithoutUserInput
     wishlist?: WishlistCreateNestedManyWithoutUserInput
+    influencer?: InfluencerCreateNestedOneWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutLoginHistoriesInput = {
@@ -58787,6 +75536,8 @@ export namespace Prisma {
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     cart?: CartUncheckedCreateNestedOneWithoutUserInput
     wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
+    influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutLoginHistoriesInput = {
@@ -58823,6 +75574,8 @@ export namespace Prisma {
     orders?: OrderUpdateManyWithoutUserNestedInput
     cart?: CartUpdateOneWithoutUserNestedInput
     wishlist?: WishlistUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLoginHistoriesInput = {
@@ -58843,6 +75596,8 @@ export namespace Prisma {
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     cart?: CartUncheckedUpdateOneWithoutUserNestedInput
     wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderCreateWithoutTimelineInput = {
@@ -58858,6 +75613,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
@@ -58868,6 +75625,7 @@ export namespace Prisma {
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutTimelineInput = {
@@ -58886,6 +75644,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -58893,6 +75653,7 @@ export namespace Prisma {
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutTimelineInput = {
@@ -58924,6 +75685,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -58934,6 +75697,7 @@ export namespace Prisma {
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutTimelineInput = {
@@ -58952,6 +75716,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -58959,6 +75725,7 @@ export namespace Prisma {
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderCreateWithoutStatusLogsInput = {
@@ -58974,6 +75741,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
@@ -58984,6 +75753,7 @@ export namespace Prisma {
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutStatusLogsInput = {
@@ -59002,6 +75772,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -59009,6 +75781,7 @@ export namespace Prisma {
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutStatusLogsInput = {
@@ -59040,6 +75813,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -59050,6 +75825,7 @@ export namespace Prisma {
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutStatusLogsInput = {
@@ -59068,6 +75844,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -59075,6 +75853,7 @@ export namespace Prisma {
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type AdminUserCreateWithoutAdminActivityLogsInput = {
@@ -59088,6 +75867,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     loginHistories?: AdminLoginHistoryCreateNestedManyWithoutAdminInput
+    pagePermissions?: PagePermissionCreateNestedManyWithoutUserInput
   }
 
   export type AdminUserUncheckedCreateWithoutAdminActivityLogsInput = {
@@ -59101,6 +75881,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     loginHistories?: AdminLoginHistoryUncheckedCreateNestedManyWithoutAdminInput
+    pagePermissions?: PagePermissionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AdminUserCreateOrConnectWithoutAdminActivityLogsInput = {
@@ -59130,6 +75911,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     loginHistories?: AdminLoginHistoryUpdateManyWithoutAdminNestedInput
+    pagePermissions?: PagePermissionUpdateManyWithoutUserNestedInput
   }
 
   export type AdminUserUncheckedUpdateWithoutAdminActivityLogsInput = {
@@ -59143,6 +75925,1787 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     loginHistories?: AdminLoginHistoryUncheckedUpdateManyWithoutAdminNestedInput
+    pagePermissions?: PagePermissionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type PageSectionCreateWithoutPageInput = {
+    id?: string
+    key: string
+    type: string
+    title: string
+    description?: string | null
+    isVisible?: boolean
+    sortOrder?: number
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    draftData: JsonNullValueInput | InputJsonValue
+    publishedData: JsonNullValueInput | InputJsonValue
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versions?: PageSectionVersionCreateNestedManyWithoutSectionInput
+  }
+
+  export type PageSectionUncheckedCreateWithoutPageInput = {
+    id?: string
+    key: string
+    type: string
+    title: string
+    description?: string | null
+    isVisible?: boolean
+    sortOrder?: number
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    draftData: JsonNullValueInput | InputJsonValue
+    publishedData: JsonNullValueInput | InputJsonValue
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versions?: PageSectionVersionUncheckedCreateNestedManyWithoutSectionInput
+  }
+
+  export type PageSectionCreateOrConnectWithoutPageInput = {
+    where: PageSectionWhereUniqueInput
+    create: XOR<PageSectionCreateWithoutPageInput, PageSectionUncheckedCreateWithoutPageInput>
+  }
+
+  export type PageSectionCreateManyPageInputEnvelope = {
+    data: PageSectionCreateManyPageInput | PageSectionCreateManyPageInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PageSectionUpsertWithWhereUniqueWithoutPageInput = {
+    where: PageSectionWhereUniqueInput
+    update: XOR<PageSectionUpdateWithoutPageInput, PageSectionUncheckedUpdateWithoutPageInput>
+    create: XOR<PageSectionCreateWithoutPageInput, PageSectionUncheckedCreateWithoutPageInput>
+  }
+
+  export type PageSectionUpdateWithWhereUniqueWithoutPageInput = {
+    where: PageSectionWhereUniqueInput
+    data: XOR<PageSectionUpdateWithoutPageInput, PageSectionUncheckedUpdateWithoutPageInput>
+  }
+
+  export type PageSectionUpdateManyWithWhereWithoutPageInput = {
+    where: PageSectionScalarWhereInput
+    data: XOR<PageSectionUpdateManyMutationInput, PageSectionUncheckedUpdateManyWithoutPageInput>
+  }
+
+  export type PageSectionScalarWhereInput = {
+    AND?: PageSectionScalarWhereInput | PageSectionScalarWhereInput[]
+    OR?: PageSectionScalarWhereInput[]
+    NOT?: PageSectionScalarWhereInput | PageSectionScalarWhereInput[]
+    id?: StringFilter<"PageSection"> | string
+    pageId?: StringFilter<"PageSection"> | string
+    key?: StringFilter<"PageSection"> | string
+    type?: StringFilter<"PageSection"> | string
+    title?: StringFilter<"PageSection"> | string
+    description?: StringNullableFilter<"PageSection"> | string | null
+    isVisible?: BoolFilter<"PageSection"> | boolean
+    sortOrder?: IntFilter<"PageSection"> | number
+    startsAt?: DateTimeNullableFilter<"PageSection"> | Date | string | null
+    endsAt?: DateTimeNullableFilter<"PageSection"> | Date | string | null
+    draftData?: JsonFilter<"PageSection">
+    publishedData?: JsonFilter<"PageSection">
+    updatedBy?: StringNullableFilter<"PageSection"> | string | null
+    createdAt?: DateTimeFilter<"PageSection"> | Date | string
+    updatedAt?: DateTimeFilter<"PageSection"> | Date | string
+  }
+
+  export type PageCreateWithoutSectionsInput = {
+    id?: string
+    key: string
+    slug: string
+    title: string
+    contentHtml?: string
+    seoTitle?: string | null
+    seoDescription?: string | null
+    metaTitle?: string | null
+    metaDescription?: string | null
+    published?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PageUncheckedCreateWithoutSectionsInput = {
+    id?: string
+    key: string
+    slug: string
+    title: string
+    contentHtml?: string
+    seoTitle?: string | null
+    seoDescription?: string | null
+    metaTitle?: string | null
+    metaDescription?: string | null
+    published?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PageCreateOrConnectWithoutSectionsInput = {
+    where: PageWhereUniqueInput
+    create: XOR<PageCreateWithoutSectionsInput, PageUncheckedCreateWithoutSectionsInput>
+  }
+
+  export type PageSectionVersionCreateWithoutSectionInput = {
+    id?: string
+    data: JsonNullValueInput | InputJsonValue
+    createdBy?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PageSectionVersionUncheckedCreateWithoutSectionInput = {
+    id?: string
+    data: JsonNullValueInput | InputJsonValue
+    createdBy?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PageSectionVersionCreateOrConnectWithoutSectionInput = {
+    where: PageSectionVersionWhereUniqueInput
+    create: XOR<PageSectionVersionCreateWithoutSectionInput, PageSectionVersionUncheckedCreateWithoutSectionInput>
+  }
+
+  export type PageSectionVersionCreateManySectionInputEnvelope = {
+    data: PageSectionVersionCreateManySectionInput | PageSectionVersionCreateManySectionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PageUpsertWithoutSectionsInput = {
+    update: XOR<PageUpdateWithoutSectionsInput, PageUncheckedUpdateWithoutSectionsInput>
+    create: XOR<PageCreateWithoutSectionsInput, PageUncheckedCreateWithoutSectionsInput>
+    where?: PageWhereInput
+  }
+
+  export type PageUpdateToOneWithWhereWithoutSectionsInput = {
+    where?: PageWhereInput
+    data: XOR<PageUpdateWithoutSectionsInput, PageUncheckedUpdateWithoutSectionsInput>
+  }
+
+  export type PageUpdateWithoutSectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    contentHtml?: StringFieldUpdateOperationsInput | string
+    seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    metaTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    metaDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    published?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PageUncheckedUpdateWithoutSectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    contentHtml?: StringFieldUpdateOperationsInput | string
+    seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    metaTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    metaDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    published?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PageSectionVersionUpsertWithWhereUniqueWithoutSectionInput = {
+    where: PageSectionVersionWhereUniqueInput
+    update: XOR<PageSectionVersionUpdateWithoutSectionInput, PageSectionVersionUncheckedUpdateWithoutSectionInput>
+    create: XOR<PageSectionVersionCreateWithoutSectionInput, PageSectionVersionUncheckedCreateWithoutSectionInput>
+  }
+
+  export type PageSectionVersionUpdateWithWhereUniqueWithoutSectionInput = {
+    where: PageSectionVersionWhereUniqueInput
+    data: XOR<PageSectionVersionUpdateWithoutSectionInput, PageSectionVersionUncheckedUpdateWithoutSectionInput>
+  }
+
+  export type PageSectionVersionUpdateManyWithWhereWithoutSectionInput = {
+    where: PageSectionVersionScalarWhereInput
+    data: XOR<PageSectionVersionUpdateManyMutationInput, PageSectionVersionUncheckedUpdateManyWithoutSectionInput>
+  }
+
+  export type PageSectionVersionScalarWhereInput = {
+    AND?: PageSectionVersionScalarWhereInput | PageSectionVersionScalarWhereInput[]
+    OR?: PageSectionVersionScalarWhereInput[]
+    NOT?: PageSectionVersionScalarWhereInput | PageSectionVersionScalarWhereInput[]
+    id?: StringFilter<"PageSectionVersion"> | string
+    sectionId?: StringFilter<"PageSectionVersion"> | string
+    data?: JsonFilter<"PageSectionVersion">
+    createdBy?: StringNullableFilter<"PageSectionVersion"> | string | null
+    createdAt?: DateTimeFilter<"PageSectionVersion"> | Date | string
+  }
+
+  export type PageSectionCreateWithoutVersionsInput = {
+    id?: string
+    key: string
+    type: string
+    title: string
+    description?: string | null
+    isVisible?: boolean
+    sortOrder?: number
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    draftData: JsonNullValueInput | InputJsonValue
+    publishedData: JsonNullValueInput | InputJsonValue
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    page: PageCreateNestedOneWithoutSectionsInput
+  }
+
+  export type PageSectionUncheckedCreateWithoutVersionsInput = {
+    id?: string
+    pageId: string
+    key: string
+    type: string
+    title: string
+    description?: string | null
+    isVisible?: boolean
+    sortOrder?: number
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    draftData: JsonNullValueInput | InputJsonValue
+    publishedData: JsonNullValueInput | InputJsonValue
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PageSectionCreateOrConnectWithoutVersionsInput = {
+    where: PageSectionWhereUniqueInput
+    create: XOR<PageSectionCreateWithoutVersionsInput, PageSectionUncheckedCreateWithoutVersionsInput>
+  }
+
+  export type PageSectionUpsertWithoutVersionsInput = {
+    update: XOR<PageSectionUpdateWithoutVersionsInput, PageSectionUncheckedUpdateWithoutVersionsInput>
+    create: XOR<PageSectionCreateWithoutVersionsInput, PageSectionUncheckedCreateWithoutVersionsInput>
+    where?: PageSectionWhereInput
+  }
+
+  export type PageSectionUpdateToOneWithWhereWithoutVersionsInput = {
+    where?: PageSectionWhereInput
+    data: XOR<PageSectionUpdateWithoutVersionsInput, PageSectionUncheckedUpdateWithoutVersionsInput>
+  }
+
+  export type PageSectionUpdateWithoutVersionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVisible?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    draftData?: JsonNullValueInput | InputJsonValue
+    publishedData?: JsonNullValueInput | InputJsonValue
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    page?: PageUpdateOneRequiredWithoutSectionsNestedInput
+  }
+
+  export type PageSectionUncheckedUpdateWithoutVersionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageId?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVisible?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    draftData?: JsonNullValueInput | InputJsonValue
+    publishedData?: JsonNullValueInput | InputJsonValue
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreateWithoutInfluencerInput = {
+    id?: string
+    name?: string | null
+    email: string
+    phone?: string | null
+    password?: string | null
+    gender?: string | null
+    dob?: string | null
+    skinType?: string | null
+    marketingConsent?: boolean
+    isBlocked?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    addresses?: AddressCreateNestedManyWithoutUserInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    cart?: CartCreateNestedOneWithoutUserInput
+    wishlist?: WishlistCreateNestedManyWithoutUserInput
+    loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutInfluencerInput = {
+    id?: string
+    name?: string | null
+    email: string
+    phone?: string | null
+    password?: string | null
+    gender?: string | null
+    dob?: string | null
+    skinType?: string | null
+    marketingConsent?: boolean
+    isBlocked?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    cart?: CartUncheckedCreateNestedOneWithoutUserInput
+    wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
+    loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutInfluencerInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutInfluencerInput, UserUncheckedCreateWithoutInfluencerInput>
+  }
+
+  export type InfluencerCodeCreateWithoutInfluencerInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    customerDiscountType?: $Enums.CommissionType
+    customerDiscountValue?: number
+    commissionType?: $Enums.CommissionType
+    commissionValue?: number
+    startsAt: Date | string
+    endsAt: Date | string
+    isPaused?: boolean
+    minOrder?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    reminderSentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    coupon: CouponCreateNestedOneWithoutInfluencerCodeInput
+    clicks?: InfluencerClickCreateNestedManyWithoutInfluencerCodeInput
+    orders?: InfluencerOrderCreateNestedManyWithoutInfluencerCodeInput
+  }
+
+  export type InfluencerCodeUncheckedCreateWithoutInfluencerInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    couponId: string
+    customerDiscountType?: $Enums.CommissionType
+    customerDiscountValue?: number
+    commissionType?: $Enums.CommissionType
+    commissionValue?: number
+    startsAt: Date | string
+    endsAt: Date | string
+    isPaused?: boolean
+    minOrder?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    reminderSentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clicks?: InfluencerClickUncheckedCreateNestedManyWithoutInfluencerCodeInput
+    orders?: InfluencerOrderUncheckedCreateNestedManyWithoutInfluencerCodeInput
+  }
+
+  export type InfluencerCodeCreateOrConnectWithoutInfluencerInput = {
+    where: InfluencerCodeWhereUniqueInput
+    create: XOR<InfluencerCodeCreateWithoutInfluencerInput, InfluencerCodeUncheckedCreateWithoutInfluencerInput>
+  }
+
+  export type InfluencerCodeCreateManyInfluencerInputEnvelope = {
+    data: InfluencerCodeCreateManyInfluencerInput | InfluencerCodeCreateManyInfluencerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InfluencerClickCreateWithoutInfluencerInput = {
+    id?: string
+    ipHash?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+    influencerCode: InfluencerCodeCreateNestedOneWithoutClicksInput
+  }
+
+  export type InfluencerClickUncheckedCreateWithoutInfluencerInput = {
+    id?: string
+    influencerCodeId: string
+    ipHash?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type InfluencerClickCreateOrConnectWithoutInfluencerInput = {
+    where: InfluencerClickWhereUniqueInput
+    create: XOR<InfluencerClickCreateWithoutInfluencerInput, InfluencerClickUncheckedCreateWithoutInfluencerInput>
+  }
+
+  export type InfluencerClickCreateManyInfluencerInputEnvelope = {
+    data: InfluencerClickCreateManyInfluencerInput | InfluencerClickCreateManyInfluencerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InfluencerOrderCreateWithoutInfluencerInput = {
+    id?: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    influencerCode: InfluencerCodeCreateNestedOneWithoutOrdersInput
+    order: OrderCreateNestedOneWithoutInfluencerOrderInput
+    payout?: InfluencerPayoutCreateNestedOneWithoutOrdersInput
+  }
+
+  export type InfluencerOrderUncheckedCreateWithoutInfluencerInput = {
+    id?: string
+    influencerCodeId: string
+    orderId: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    payoutId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InfluencerOrderCreateOrConnectWithoutInfluencerInput = {
+    where: InfluencerOrderWhereUniqueInput
+    create: XOR<InfluencerOrderCreateWithoutInfluencerInput, InfluencerOrderUncheckedCreateWithoutInfluencerInput>
+  }
+
+  export type InfluencerOrderCreateManyInfluencerInputEnvelope = {
+    data: InfluencerOrderCreateManyInfluencerInput | InfluencerOrderCreateManyInfluencerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InfluencerPayoutCreateWithoutInfluencerInput = {
+    id?: string
+    amount: number
+    referenceNumber: string
+    note?: string | null
+    paidBy?: string | null
+    ordersCount?: number
+    createdAt?: Date | string
+    orders?: InfluencerOrderCreateNestedManyWithoutPayoutInput
+  }
+
+  export type InfluencerPayoutUncheckedCreateWithoutInfluencerInput = {
+    id?: string
+    amount: number
+    referenceNumber: string
+    note?: string | null
+    paidBy?: string | null
+    ordersCount?: number
+    createdAt?: Date | string
+    orders?: InfluencerOrderUncheckedCreateNestedManyWithoutPayoutInput
+  }
+
+  export type InfluencerPayoutCreateOrConnectWithoutInfluencerInput = {
+    where: InfluencerPayoutWhereUniqueInput
+    create: XOR<InfluencerPayoutCreateWithoutInfluencerInput, InfluencerPayoutUncheckedCreateWithoutInfluencerInput>
+  }
+
+  export type InfluencerPayoutCreateManyInfluencerInputEnvelope = {
+    data: InfluencerPayoutCreateManyInfluencerInput | InfluencerPayoutCreateManyInfluencerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutInfluencerInput = {
+    update: XOR<UserUpdateWithoutInfluencerInput, UserUncheckedUpdateWithoutInfluencerInput>
+    create: XOR<UserCreateWithoutInfluencerInput, UserUncheckedCreateWithoutInfluencerInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutInfluencerInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutInfluencerInput, UserUncheckedUpdateWithoutInfluencerInput>
+  }
+
+  export type UserUpdateWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    skinType?: NullableStringFieldUpdateOperationsInput | string | null
+    marketingConsent?: BoolFieldUpdateOperationsInput | boolean
+    isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    addresses?: AddressUpdateManyWithoutUserNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    cart?: CartUpdateOneWithoutUserNestedInput
+    wishlist?: WishlistUpdateManyWithoutUserNestedInput
+    loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    skinType?: NullableStringFieldUpdateOperationsInput | string | null
+    marketingConsent?: BoolFieldUpdateOperationsInput | boolean
+    isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    cart?: CartUncheckedUpdateOneWithoutUserNestedInput
+    wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
+    loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type InfluencerCodeUpsertWithWhereUniqueWithoutInfluencerInput = {
+    where: InfluencerCodeWhereUniqueInput
+    update: XOR<InfluencerCodeUpdateWithoutInfluencerInput, InfluencerCodeUncheckedUpdateWithoutInfluencerInput>
+    create: XOR<InfluencerCodeCreateWithoutInfluencerInput, InfluencerCodeUncheckedCreateWithoutInfluencerInput>
+  }
+
+  export type InfluencerCodeUpdateWithWhereUniqueWithoutInfluencerInput = {
+    where: InfluencerCodeWhereUniqueInput
+    data: XOR<InfluencerCodeUpdateWithoutInfluencerInput, InfluencerCodeUncheckedUpdateWithoutInfluencerInput>
+  }
+
+  export type InfluencerCodeUpdateManyWithWhereWithoutInfluencerInput = {
+    where: InfluencerCodeScalarWhereInput
+    data: XOR<InfluencerCodeUpdateManyMutationInput, InfluencerCodeUncheckedUpdateManyWithoutInfluencerInput>
+  }
+
+  export type InfluencerCodeScalarWhereInput = {
+    AND?: InfluencerCodeScalarWhereInput | InfluencerCodeScalarWhereInput[]
+    OR?: InfluencerCodeScalarWhereInput[]
+    NOT?: InfluencerCodeScalarWhereInput | InfluencerCodeScalarWhereInput[]
+    id?: StringFilter<"InfluencerCode"> | string
+    influencerId?: StringFilter<"InfluencerCode"> | string
+    name?: StringFilter<"InfluencerCode"> | string
+    code?: StringFilter<"InfluencerCode"> | string
+    slug?: StringFilter<"InfluencerCode"> | string
+    couponId?: StringFilter<"InfluencerCode"> | string
+    customerDiscountType?: EnumCommissionTypeFilter<"InfluencerCode"> | $Enums.CommissionType
+    customerDiscountValue?: FloatFilter<"InfluencerCode"> | number
+    commissionType?: EnumCommissionTypeFilter<"InfluencerCode"> | $Enums.CommissionType
+    commissionValue?: FloatFilter<"InfluencerCode"> | number
+    startsAt?: DateTimeFilter<"InfluencerCode"> | Date | string
+    endsAt?: DateTimeFilter<"InfluencerCode"> | Date | string
+    isPaused?: BoolFilter<"InfluencerCode"> | boolean
+    minOrder?: FloatNullableFilter<"InfluencerCode"> | number | null
+    usageLimit?: IntNullableFilter<"InfluencerCode"> | number | null
+    usedCount?: IntFilter<"InfluencerCode"> | number
+    reminderSentAt?: DateTimeNullableFilter<"InfluencerCode"> | Date | string | null
+    createdAt?: DateTimeFilter<"InfluencerCode"> | Date | string
+    updatedAt?: DateTimeFilter<"InfluencerCode"> | Date | string
+  }
+
+  export type InfluencerClickUpsertWithWhereUniqueWithoutInfluencerInput = {
+    where: InfluencerClickWhereUniqueInput
+    update: XOR<InfluencerClickUpdateWithoutInfluencerInput, InfluencerClickUncheckedUpdateWithoutInfluencerInput>
+    create: XOR<InfluencerClickCreateWithoutInfluencerInput, InfluencerClickUncheckedCreateWithoutInfluencerInput>
+  }
+
+  export type InfluencerClickUpdateWithWhereUniqueWithoutInfluencerInput = {
+    where: InfluencerClickWhereUniqueInput
+    data: XOR<InfluencerClickUpdateWithoutInfluencerInput, InfluencerClickUncheckedUpdateWithoutInfluencerInput>
+  }
+
+  export type InfluencerClickUpdateManyWithWhereWithoutInfluencerInput = {
+    where: InfluencerClickScalarWhereInput
+    data: XOR<InfluencerClickUpdateManyMutationInput, InfluencerClickUncheckedUpdateManyWithoutInfluencerInput>
+  }
+
+  export type InfluencerClickScalarWhereInput = {
+    AND?: InfluencerClickScalarWhereInput | InfluencerClickScalarWhereInput[]
+    OR?: InfluencerClickScalarWhereInput[]
+    NOT?: InfluencerClickScalarWhereInput | InfluencerClickScalarWhereInput[]
+    id?: StringFilter<"InfluencerClick"> | string
+    influencerId?: StringFilter<"InfluencerClick"> | string
+    influencerCodeId?: StringFilter<"InfluencerClick"> | string
+    ipHash?: StringNullableFilter<"InfluencerClick"> | string | null
+    userAgent?: StringNullableFilter<"InfluencerClick"> | string | null
+    createdAt?: DateTimeFilter<"InfluencerClick"> | Date | string
+  }
+
+  export type InfluencerOrderUpsertWithWhereUniqueWithoutInfluencerInput = {
+    where: InfluencerOrderWhereUniqueInput
+    update: XOR<InfluencerOrderUpdateWithoutInfluencerInput, InfluencerOrderUncheckedUpdateWithoutInfluencerInput>
+    create: XOR<InfluencerOrderCreateWithoutInfluencerInput, InfluencerOrderUncheckedCreateWithoutInfluencerInput>
+  }
+
+  export type InfluencerOrderUpdateWithWhereUniqueWithoutInfluencerInput = {
+    where: InfluencerOrderWhereUniqueInput
+    data: XOR<InfluencerOrderUpdateWithoutInfluencerInput, InfluencerOrderUncheckedUpdateWithoutInfluencerInput>
+  }
+
+  export type InfluencerOrderUpdateManyWithWhereWithoutInfluencerInput = {
+    where: InfluencerOrderScalarWhereInput
+    data: XOR<InfluencerOrderUpdateManyMutationInput, InfluencerOrderUncheckedUpdateManyWithoutInfluencerInput>
+  }
+
+  export type InfluencerOrderScalarWhereInput = {
+    AND?: InfluencerOrderScalarWhereInput | InfluencerOrderScalarWhereInput[]
+    OR?: InfluencerOrderScalarWhereInput[]
+    NOT?: InfluencerOrderScalarWhereInput | InfluencerOrderScalarWhereInput[]
+    id?: StringFilter<"InfluencerOrder"> | string
+    influencerId?: StringFilter<"InfluencerOrder"> | string
+    influencerCodeId?: StringFilter<"InfluencerOrder"> | string
+    orderId?: StringFilter<"InfluencerOrder"> | string
+    orderAmount?: FloatFilter<"InfluencerOrder"> | number
+    commissionBaseAmount?: FloatFilter<"InfluencerOrder"> | number
+    commissionAmount?: FloatFilter<"InfluencerOrder"> | number
+    status?: EnumInfluencerOrderStatusFilter<"InfluencerOrder"> | $Enums.InfluencerOrderStatus
+    approvedAt?: DateTimeNullableFilter<"InfluencerOrder"> | Date | string | null
+    paidAt?: DateTimeNullableFilter<"InfluencerOrder"> | Date | string | null
+    payoutId?: StringNullableFilter<"InfluencerOrder"> | string | null
+    createdAt?: DateTimeFilter<"InfluencerOrder"> | Date | string
+    updatedAt?: DateTimeFilter<"InfluencerOrder"> | Date | string
+  }
+
+  export type InfluencerPayoutUpsertWithWhereUniqueWithoutInfluencerInput = {
+    where: InfluencerPayoutWhereUniqueInput
+    update: XOR<InfluencerPayoutUpdateWithoutInfluencerInput, InfluencerPayoutUncheckedUpdateWithoutInfluencerInput>
+    create: XOR<InfluencerPayoutCreateWithoutInfluencerInput, InfluencerPayoutUncheckedCreateWithoutInfluencerInput>
+  }
+
+  export type InfluencerPayoutUpdateWithWhereUniqueWithoutInfluencerInput = {
+    where: InfluencerPayoutWhereUniqueInput
+    data: XOR<InfluencerPayoutUpdateWithoutInfluencerInput, InfluencerPayoutUncheckedUpdateWithoutInfluencerInput>
+  }
+
+  export type InfluencerPayoutUpdateManyWithWhereWithoutInfluencerInput = {
+    where: InfluencerPayoutScalarWhereInput
+    data: XOR<InfluencerPayoutUpdateManyMutationInput, InfluencerPayoutUncheckedUpdateManyWithoutInfluencerInput>
+  }
+
+  export type InfluencerPayoutScalarWhereInput = {
+    AND?: InfluencerPayoutScalarWhereInput | InfluencerPayoutScalarWhereInput[]
+    OR?: InfluencerPayoutScalarWhereInput[]
+    NOT?: InfluencerPayoutScalarWhereInput | InfluencerPayoutScalarWhereInput[]
+    id?: StringFilter<"InfluencerPayout"> | string
+    influencerId?: StringFilter<"InfluencerPayout"> | string
+    amount?: FloatFilter<"InfluencerPayout"> | number
+    referenceNumber?: StringFilter<"InfluencerPayout"> | string
+    note?: StringNullableFilter<"InfluencerPayout"> | string | null
+    paidBy?: StringNullableFilter<"InfluencerPayout"> | string | null
+    ordersCount?: IntFilter<"InfluencerPayout"> | number
+    createdAt?: DateTimeFilter<"InfluencerPayout"> | Date | string
+  }
+
+  export type InfluencerCreateWithoutCodesInput = {
+    id?: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutInfluencerInput
+    clicks?: InfluencerClickCreateNestedManyWithoutInfluencerInput
+    orders?: InfluencerOrderCreateNestedManyWithoutInfluencerInput
+    payouts?: InfluencerPayoutCreateNestedManyWithoutInfluencerInput
+  }
+
+  export type InfluencerUncheckedCreateWithoutCodesInput = {
+    id?: string
+    userId: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clicks?: InfluencerClickUncheckedCreateNestedManyWithoutInfluencerInput
+    orders?: InfluencerOrderUncheckedCreateNestedManyWithoutInfluencerInput
+    payouts?: InfluencerPayoutUncheckedCreateNestedManyWithoutInfluencerInput
+  }
+
+  export type InfluencerCreateOrConnectWithoutCodesInput = {
+    where: InfluencerWhereUniqueInput
+    create: XOR<InfluencerCreateWithoutCodesInput, InfluencerUncheckedCreateWithoutCodesInput>
+  }
+
+  export type CouponCreateWithoutInfluencerCodeInput = {
+    id?: string
+    code: string
+    type?: $Enums.CouponType
+    value?: number
+    minOrder?: number
+    maxDiscount?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    perUserLimit?: number
+    startsAt?: Date | string
+    expiresAt?: Date | string | null
+    active?: boolean
+    isInfluencer?: boolean
+    discountType?: $Enums.CouponDiscountType
+    discountValue?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderCreateNestedManyWithoutCouponInput
+  }
+
+  export type CouponUncheckedCreateWithoutInfluencerCodeInput = {
+    id?: string
+    code: string
+    type?: $Enums.CouponType
+    value?: number
+    minOrder?: number
+    maxDiscount?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    perUserLimit?: number
+    startsAt?: Date | string
+    expiresAt?: Date | string | null
+    active?: boolean
+    isInfluencer?: boolean
+    discountType?: $Enums.CouponDiscountType
+    discountValue?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderUncheckedCreateNestedManyWithoutCouponInput
+  }
+
+  export type CouponCreateOrConnectWithoutInfluencerCodeInput = {
+    where: CouponWhereUniqueInput
+    create: XOR<CouponCreateWithoutInfluencerCodeInput, CouponUncheckedCreateWithoutInfluencerCodeInput>
+  }
+
+  export type InfluencerClickCreateWithoutInfluencerCodeInput = {
+    id?: string
+    ipHash?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+    influencer: InfluencerCreateNestedOneWithoutClicksInput
+  }
+
+  export type InfluencerClickUncheckedCreateWithoutInfluencerCodeInput = {
+    id?: string
+    influencerId: string
+    ipHash?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type InfluencerClickCreateOrConnectWithoutInfluencerCodeInput = {
+    where: InfluencerClickWhereUniqueInput
+    create: XOR<InfluencerClickCreateWithoutInfluencerCodeInput, InfluencerClickUncheckedCreateWithoutInfluencerCodeInput>
+  }
+
+  export type InfluencerClickCreateManyInfluencerCodeInputEnvelope = {
+    data: InfluencerClickCreateManyInfluencerCodeInput | InfluencerClickCreateManyInfluencerCodeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InfluencerOrderCreateWithoutInfluencerCodeInput = {
+    id?: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    influencer: InfluencerCreateNestedOneWithoutOrdersInput
+    order: OrderCreateNestedOneWithoutInfluencerOrderInput
+    payout?: InfluencerPayoutCreateNestedOneWithoutOrdersInput
+  }
+
+  export type InfluencerOrderUncheckedCreateWithoutInfluencerCodeInput = {
+    id?: string
+    influencerId: string
+    orderId: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    payoutId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InfluencerOrderCreateOrConnectWithoutInfluencerCodeInput = {
+    where: InfluencerOrderWhereUniqueInput
+    create: XOR<InfluencerOrderCreateWithoutInfluencerCodeInput, InfluencerOrderUncheckedCreateWithoutInfluencerCodeInput>
+  }
+
+  export type InfluencerOrderCreateManyInfluencerCodeInputEnvelope = {
+    data: InfluencerOrderCreateManyInfluencerCodeInput | InfluencerOrderCreateManyInfluencerCodeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InfluencerUpsertWithoutCodesInput = {
+    update: XOR<InfluencerUpdateWithoutCodesInput, InfluencerUncheckedUpdateWithoutCodesInput>
+    create: XOR<InfluencerCreateWithoutCodesInput, InfluencerUncheckedCreateWithoutCodesInput>
+    where?: InfluencerWhereInput
+  }
+
+  export type InfluencerUpdateToOneWithWhereWithoutCodesInput = {
+    where?: InfluencerWhereInput
+    data: XOR<InfluencerUpdateWithoutCodesInput, InfluencerUncheckedUpdateWithoutCodesInput>
+  }
+
+  export type InfluencerUpdateWithoutCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutInfluencerNestedInput
+    clicks?: InfluencerClickUpdateManyWithoutInfluencerNestedInput
+    orders?: InfluencerOrderUpdateManyWithoutInfluencerNestedInput
+    payouts?: InfluencerPayoutUpdateManyWithoutInfluencerNestedInput
+  }
+
+  export type InfluencerUncheckedUpdateWithoutCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clicks?: InfluencerClickUncheckedUpdateManyWithoutInfluencerNestedInput
+    orders?: InfluencerOrderUncheckedUpdateManyWithoutInfluencerNestedInput
+    payouts?: InfluencerPayoutUncheckedUpdateManyWithoutInfluencerNestedInput
+  }
+
+  export type CouponUpsertWithoutInfluencerCodeInput = {
+    update: XOR<CouponUpdateWithoutInfluencerCodeInput, CouponUncheckedUpdateWithoutInfluencerCodeInput>
+    create: XOR<CouponCreateWithoutInfluencerCodeInput, CouponUncheckedCreateWithoutInfluencerCodeInput>
+    where?: CouponWhereInput
+  }
+
+  export type CouponUpdateToOneWithWhereWithoutInfluencerCodeInput = {
+    where?: CouponWhereInput
+    data: XOR<CouponUpdateWithoutInfluencerCodeInput, CouponUncheckedUpdateWithoutInfluencerCodeInput>
+  }
+
+  export type CouponUpdateWithoutInfluencerCodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type?: EnumCouponTypeFieldUpdateOperationsInput | $Enums.CouponType
+    value?: FloatFieldUpdateOperationsInput | number
+    minOrder?: FloatFieldUpdateOperationsInput | number
+    maxDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    perUserLimit?: IntFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    isInfluencer?: BoolFieldUpdateOperationsInput | boolean
+    discountType?: EnumCouponDiscountTypeFieldUpdateOperationsInput | $Enums.CouponDiscountType
+    discountValue?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUpdateManyWithoutCouponNestedInput
+  }
+
+  export type CouponUncheckedUpdateWithoutInfluencerCodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type?: EnumCouponTypeFieldUpdateOperationsInput | $Enums.CouponType
+    value?: FloatFieldUpdateOperationsInput | number
+    minOrder?: FloatFieldUpdateOperationsInput | number
+    maxDiscount?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    perUserLimit?: IntFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    isInfluencer?: BoolFieldUpdateOperationsInput | boolean
+    discountType?: EnumCouponDiscountTypeFieldUpdateOperationsInput | $Enums.CouponDiscountType
+    discountValue?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUncheckedUpdateManyWithoutCouponNestedInput
+  }
+
+  export type InfluencerClickUpsertWithWhereUniqueWithoutInfluencerCodeInput = {
+    where: InfluencerClickWhereUniqueInput
+    update: XOR<InfluencerClickUpdateWithoutInfluencerCodeInput, InfluencerClickUncheckedUpdateWithoutInfluencerCodeInput>
+    create: XOR<InfluencerClickCreateWithoutInfluencerCodeInput, InfluencerClickUncheckedCreateWithoutInfluencerCodeInput>
+  }
+
+  export type InfluencerClickUpdateWithWhereUniqueWithoutInfluencerCodeInput = {
+    where: InfluencerClickWhereUniqueInput
+    data: XOR<InfluencerClickUpdateWithoutInfluencerCodeInput, InfluencerClickUncheckedUpdateWithoutInfluencerCodeInput>
+  }
+
+  export type InfluencerClickUpdateManyWithWhereWithoutInfluencerCodeInput = {
+    where: InfluencerClickScalarWhereInput
+    data: XOR<InfluencerClickUpdateManyMutationInput, InfluencerClickUncheckedUpdateManyWithoutInfluencerCodeInput>
+  }
+
+  export type InfluencerOrderUpsertWithWhereUniqueWithoutInfluencerCodeInput = {
+    where: InfluencerOrderWhereUniqueInput
+    update: XOR<InfluencerOrderUpdateWithoutInfluencerCodeInput, InfluencerOrderUncheckedUpdateWithoutInfluencerCodeInput>
+    create: XOR<InfluencerOrderCreateWithoutInfluencerCodeInput, InfluencerOrderUncheckedCreateWithoutInfluencerCodeInput>
+  }
+
+  export type InfluencerOrderUpdateWithWhereUniqueWithoutInfluencerCodeInput = {
+    where: InfluencerOrderWhereUniqueInput
+    data: XOR<InfluencerOrderUpdateWithoutInfluencerCodeInput, InfluencerOrderUncheckedUpdateWithoutInfluencerCodeInput>
+  }
+
+  export type InfluencerOrderUpdateManyWithWhereWithoutInfluencerCodeInput = {
+    where: InfluencerOrderScalarWhereInput
+    data: XOR<InfluencerOrderUpdateManyMutationInput, InfluencerOrderUncheckedUpdateManyWithoutInfluencerCodeInput>
+  }
+
+  export type InfluencerCreateWithoutClicksInput = {
+    id?: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutInfluencerInput
+    codes?: InfluencerCodeCreateNestedManyWithoutInfluencerInput
+    orders?: InfluencerOrderCreateNestedManyWithoutInfluencerInput
+    payouts?: InfluencerPayoutCreateNestedManyWithoutInfluencerInput
+  }
+
+  export type InfluencerUncheckedCreateWithoutClicksInput = {
+    id?: string
+    userId: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: InfluencerCodeUncheckedCreateNestedManyWithoutInfluencerInput
+    orders?: InfluencerOrderUncheckedCreateNestedManyWithoutInfluencerInput
+    payouts?: InfluencerPayoutUncheckedCreateNestedManyWithoutInfluencerInput
+  }
+
+  export type InfluencerCreateOrConnectWithoutClicksInput = {
+    where: InfluencerWhereUniqueInput
+    create: XOR<InfluencerCreateWithoutClicksInput, InfluencerUncheckedCreateWithoutClicksInput>
+  }
+
+  export type InfluencerCodeCreateWithoutClicksInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    customerDiscountType?: $Enums.CommissionType
+    customerDiscountValue?: number
+    commissionType?: $Enums.CommissionType
+    commissionValue?: number
+    startsAt: Date | string
+    endsAt: Date | string
+    isPaused?: boolean
+    minOrder?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    reminderSentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    influencer: InfluencerCreateNestedOneWithoutCodesInput
+    coupon: CouponCreateNestedOneWithoutInfluencerCodeInput
+    orders?: InfluencerOrderCreateNestedManyWithoutInfluencerCodeInput
+  }
+
+  export type InfluencerCodeUncheckedCreateWithoutClicksInput = {
+    id?: string
+    influencerId: string
+    name: string
+    code: string
+    slug: string
+    couponId: string
+    customerDiscountType?: $Enums.CommissionType
+    customerDiscountValue?: number
+    commissionType?: $Enums.CommissionType
+    commissionValue?: number
+    startsAt: Date | string
+    endsAt: Date | string
+    isPaused?: boolean
+    minOrder?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    reminderSentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: InfluencerOrderUncheckedCreateNestedManyWithoutInfluencerCodeInput
+  }
+
+  export type InfluencerCodeCreateOrConnectWithoutClicksInput = {
+    where: InfluencerCodeWhereUniqueInput
+    create: XOR<InfluencerCodeCreateWithoutClicksInput, InfluencerCodeUncheckedCreateWithoutClicksInput>
+  }
+
+  export type InfluencerUpsertWithoutClicksInput = {
+    update: XOR<InfluencerUpdateWithoutClicksInput, InfluencerUncheckedUpdateWithoutClicksInput>
+    create: XOR<InfluencerCreateWithoutClicksInput, InfluencerUncheckedCreateWithoutClicksInput>
+    where?: InfluencerWhereInput
+  }
+
+  export type InfluencerUpdateToOneWithWhereWithoutClicksInput = {
+    where?: InfluencerWhereInput
+    data: XOR<InfluencerUpdateWithoutClicksInput, InfluencerUncheckedUpdateWithoutClicksInput>
+  }
+
+  export type InfluencerUpdateWithoutClicksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutInfluencerNestedInput
+    codes?: InfluencerCodeUpdateManyWithoutInfluencerNestedInput
+    orders?: InfluencerOrderUpdateManyWithoutInfluencerNestedInput
+    payouts?: InfluencerPayoutUpdateManyWithoutInfluencerNestedInput
+  }
+
+  export type InfluencerUncheckedUpdateWithoutClicksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: InfluencerCodeUncheckedUpdateManyWithoutInfluencerNestedInput
+    orders?: InfluencerOrderUncheckedUpdateManyWithoutInfluencerNestedInput
+    payouts?: InfluencerPayoutUncheckedUpdateManyWithoutInfluencerNestedInput
+  }
+
+  export type InfluencerCodeUpsertWithoutClicksInput = {
+    update: XOR<InfluencerCodeUpdateWithoutClicksInput, InfluencerCodeUncheckedUpdateWithoutClicksInput>
+    create: XOR<InfluencerCodeCreateWithoutClicksInput, InfluencerCodeUncheckedCreateWithoutClicksInput>
+    where?: InfluencerCodeWhereInput
+  }
+
+  export type InfluencerCodeUpdateToOneWithWhereWithoutClicksInput = {
+    where?: InfluencerCodeWhereInput
+    data: XOR<InfluencerCodeUpdateWithoutClicksInput, InfluencerCodeUncheckedUpdateWithoutClicksInput>
+  }
+
+  export type InfluencerCodeUpdateWithoutClicksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencer?: InfluencerUpdateOneRequiredWithoutCodesNestedInput
+    coupon?: CouponUpdateOneRequiredWithoutInfluencerCodeNestedInput
+    orders?: InfluencerOrderUpdateManyWithoutInfluencerCodeNestedInput
+  }
+
+  export type InfluencerCodeUncheckedUpdateWithoutClicksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    couponId?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: InfluencerOrderUncheckedUpdateManyWithoutInfluencerCodeNestedInput
+  }
+
+  export type InfluencerCreateWithoutOrdersInput = {
+    id?: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutInfluencerInput
+    codes?: InfluencerCodeCreateNestedManyWithoutInfluencerInput
+    clicks?: InfluencerClickCreateNestedManyWithoutInfluencerInput
+    payouts?: InfluencerPayoutCreateNestedManyWithoutInfluencerInput
+  }
+
+  export type InfluencerUncheckedCreateWithoutOrdersInput = {
+    id?: string
+    userId: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: InfluencerCodeUncheckedCreateNestedManyWithoutInfluencerInput
+    clicks?: InfluencerClickUncheckedCreateNestedManyWithoutInfluencerInput
+    payouts?: InfluencerPayoutUncheckedCreateNestedManyWithoutInfluencerInput
+  }
+
+  export type InfluencerCreateOrConnectWithoutOrdersInput = {
+    where: InfluencerWhereUniqueInput
+    create: XOR<InfluencerCreateWithoutOrdersInput, InfluencerUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type InfluencerCodeCreateWithoutOrdersInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    customerDiscountType?: $Enums.CommissionType
+    customerDiscountValue?: number
+    commissionType?: $Enums.CommissionType
+    commissionValue?: number
+    startsAt: Date | string
+    endsAt: Date | string
+    isPaused?: boolean
+    minOrder?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    reminderSentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    influencer: InfluencerCreateNestedOneWithoutCodesInput
+    coupon: CouponCreateNestedOneWithoutInfluencerCodeInput
+    clicks?: InfluencerClickCreateNestedManyWithoutInfluencerCodeInput
+  }
+
+  export type InfluencerCodeUncheckedCreateWithoutOrdersInput = {
+    id?: string
+    influencerId: string
+    name: string
+    code: string
+    slug: string
+    couponId: string
+    customerDiscountType?: $Enums.CommissionType
+    customerDiscountValue?: number
+    commissionType?: $Enums.CommissionType
+    commissionValue?: number
+    startsAt: Date | string
+    endsAt: Date | string
+    isPaused?: boolean
+    minOrder?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    reminderSentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clicks?: InfluencerClickUncheckedCreateNestedManyWithoutInfluencerCodeInput
+  }
+
+  export type InfluencerCodeCreateOrConnectWithoutOrdersInput = {
+    where: InfluencerCodeWhereUniqueInput
+    create: XOR<InfluencerCodeCreateWithoutOrdersInput, InfluencerCodeUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type OrderCreateWithoutInfluencerOrderInput = {
+    id?: string
+    orderNumber: string
+    status?: $Enums.OrderStatus
+    paymentMode?: $Enums.PaymentMode
+    subtotal: number
+    discount?: number
+    total: number
+    awb?: string | null
+    courier?: string | null
+    trackingUrl?: string | null
+    adminNotes?: string | null
+    isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOrdersInput
+    address: AddressCreateNestedOneWithoutOrdersInput
+    coupon?: CouponCreateNestedOneWithoutOrdersInput
+    items?: OrderItemCreateNestedManyWithoutOrderInput
+    payment?: PaymentCreateNestedOneWithoutOrderInput
+    shipment?: ShipmentCreateNestedOneWithoutOrderInput
+    stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
+    timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
+    statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderUncheckedCreateWithoutInfluencerOrderInput = {
+    id?: string
+    orderNumber: string
+    userId: string
+    addressId: string
+    status?: $Enums.OrderStatus
+    paymentMode?: $Enums.PaymentMode
+    subtotal: number
+    discount?: number
+    total: number
+    couponId?: string | null
+    awb?: string | null
+    courier?: string | null
+    trackingUrl?: string | null
+    adminNotes?: string | null
+    isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    payment?: PaymentUncheckedCreateNestedOneWithoutOrderInput
+    shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
+    stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
+    timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
+    statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutInfluencerOrderInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutInfluencerOrderInput, OrderUncheckedCreateWithoutInfluencerOrderInput>
+  }
+
+  export type InfluencerPayoutCreateWithoutOrdersInput = {
+    id?: string
+    amount: number
+    referenceNumber: string
+    note?: string | null
+    paidBy?: string | null
+    ordersCount?: number
+    createdAt?: Date | string
+    influencer: InfluencerCreateNestedOneWithoutPayoutsInput
+  }
+
+  export type InfluencerPayoutUncheckedCreateWithoutOrdersInput = {
+    id?: string
+    influencerId: string
+    amount: number
+    referenceNumber: string
+    note?: string | null
+    paidBy?: string | null
+    ordersCount?: number
+    createdAt?: Date | string
+  }
+
+  export type InfluencerPayoutCreateOrConnectWithoutOrdersInput = {
+    where: InfluencerPayoutWhereUniqueInput
+    create: XOR<InfluencerPayoutCreateWithoutOrdersInput, InfluencerPayoutUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type InfluencerUpsertWithoutOrdersInput = {
+    update: XOR<InfluencerUpdateWithoutOrdersInput, InfluencerUncheckedUpdateWithoutOrdersInput>
+    create: XOR<InfluencerCreateWithoutOrdersInput, InfluencerUncheckedCreateWithoutOrdersInput>
+    where?: InfluencerWhereInput
+  }
+
+  export type InfluencerUpdateToOneWithWhereWithoutOrdersInput = {
+    where?: InfluencerWhereInput
+    data: XOR<InfluencerUpdateWithoutOrdersInput, InfluencerUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type InfluencerUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutInfluencerNestedInput
+    codes?: InfluencerCodeUpdateManyWithoutInfluencerNestedInput
+    clicks?: InfluencerClickUpdateManyWithoutInfluencerNestedInput
+    payouts?: InfluencerPayoutUpdateManyWithoutInfluencerNestedInput
+  }
+
+  export type InfluencerUncheckedUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: InfluencerCodeUncheckedUpdateManyWithoutInfluencerNestedInput
+    clicks?: InfluencerClickUncheckedUpdateManyWithoutInfluencerNestedInput
+    payouts?: InfluencerPayoutUncheckedUpdateManyWithoutInfluencerNestedInput
+  }
+
+  export type InfluencerCodeUpsertWithoutOrdersInput = {
+    update: XOR<InfluencerCodeUpdateWithoutOrdersInput, InfluencerCodeUncheckedUpdateWithoutOrdersInput>
+    create: XOR<InfluencerCodeCreateWithoutOrdersInput, InfluencerCodeUncheckedCreateWithoutOrdersInput>
+    where?: InfluencerCodeWhereInput
+  }
+
+  export type InfluencerCodeUpdateToOneWithWhereWithoutOrdersInput = {
+    where?: InfluencerCodeWhereInput
+    data: XOR<InfluencerCodeUpdateWithoutOrdersInput, InfluencerCodeUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type InfluencerCodeUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencer?: InfluencerUpdateOneRequiredWithoutCodesNestedInput
+    coupon?: CouponUpdateOneRequiredWithoutInfluencerCodeNestedInput
+    clicks?: InfluencerClickUpdateManyWithoutInfluencerCodeNestedInput
+  }
+
+  export type InfluencerCodeUncheckedUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    couponId?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clicks?: InfluencerClickUncheckedUpdateManyWithoutInfluencerCodeNestedInput
+  }
+
+  export type OrderUpsertWithoutInfluencerOrderInput = {
+    update: XOR<OrderUpdateWithoutInfluencerOrderInput, OrderUncheckedUpdateWithoutInfluencerOrderInput>
+    create: XOR<OrderCreateWithoutInfluencerOrderInput, OrderUncheckedCreateWithoutInfluencerOrderInput>
+    where?: OrderWhereInput
+  }
+
+  export type OrderUpdateToOneWithWhereWithoutInfluencerOrderInput = {
+    where?: OrderWhereInput
+    data: XOR<OrderUpdateWithoutInfluencerOrderInput, OrderUncheckedUpdateWithoutInfluencerOrderInput>
+  }
+
+  export type OrderUpdateWithoutInfluencerOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    paymentMode?: EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+    subtotal?: FloatFieldUpdateOperationsInput | number
+    discount?: FloatFieldUpdateOperationsInput | number
+    total?: FloatFieldUpdateOperationsInput | number
+    awb?: NullableStringFieldUpdateOperationsInput | string | null
+    courier?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOrdersNestedInput
+    address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
+    coupon?: CouponUpdateOneWithoutOrdersNestedInput
+    items?: OrderItemUpdateManyWithoutOrderNestedInput
+    payment?: PaymentUpdateOneWithoutOrderNestedInput
+    shipment?: ShipmentUpdateOneWithoutOrderNestedInput
+    stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
+    timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
+    statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutInfluencerOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderNumber?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    addressId?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    paymentMode?: EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+    subtotal?: FloatFieldUpdateOperationsInput | number
+    discount?: FloatFieldUpdateOperationsInput | number
+    total?: FloatFieldUpdateOperationsInput | number
+    couponId?: NullableStringFieldUpdateOperationsInput | string | null
+    awb?: NullableStringFieldUpdateOperationsInput | string | null
+    courier?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    payment?: PaymentUncheckedUpdateOneWithoutOrderNestedInput
+    shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
+    stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
+    timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
+    statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type InfluencerPayoutUpsertWithoutOrdersInput = {
+    update: XOR<InfluencerPayoutUpdateWithoutOrdersInput, InfluencerPayoutUncheckedUpdateWithoutOrdersInput>
+    create: XOR<InfluencerPayoutCreateWithoutOrdersInput, InfluencerPayoutUncheckedCreateWithoutOrdersInput>
+    where?: InfluencerPayoutWhereInput
+  }
+
+  export type InfluencerPayoutUpdateToOneWithWhereWithoutOrdersInput = {
+    where?: InfluencerPayoutWhereInput
+    data: XOR<InfluencerPayoutUpdateWithoutOrdersInput, InfluencerPayoutUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type InfluencerPayoutUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencer?: InfluencerUpdateOneRequiredWithoutPayoutsNestedInput
+  }
+
+  export type InfluencerPayoutUncheckedUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerCreateWithoutPayoutsInput = {
+    id?: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutInfluencerInput
+    codes?: InfluencerCodeCreateNestedManyWithoutInfluencerInput
+    clicks?: InfluencerClickCreateNestedManyWithoutInfluencerInput
+    orders?: InfluencerOrderCreateNestedManyWithoutInfluencerInput
+  }
+
+  export type InfluencerUncheckedCreateWithoutPayoutsInput = {
+    id?: string
+    userId: string
+    isActive?: boolean
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    codes?: InfluencerCodeUncheckedCreateNestedManyWithoutInfluencerInput
+    clicks?: InfluencerClickUncheckedCreateNestedManyWithoutInfluencerInput
+    orders?: InfluencerOrderUncheckedCreateNestedManyWithoutInfluencerInput
+  }
+
+  export type InfluencerCreateOrConnectWithoutPayoutsInput = {
+    where: InfluencerWhereUniqueInput
+    create: XOR<InfluencerCreateWithoutPayoutsInput, InfluencerUncheckedCreateWithoutPayoutsInput>
+  }
+
+  export type InfluencerOrderCreateWithoutPayoutInput = {
+    id?: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    influencer: InfluencerCreateNestedOneWithoutOrdersInput
+    influencerCode: InfluencerCodeCreateNestedOneWithoutOrdersInput
+    order: OrderCreateNestedOneWithoutInfluencerOrderInput
+  }
+
+  export type InfluencerOrderUncheckedCreateWithoutPayoutInput = {
+    id?: string
+    influencerId: string
+    influencerCodeId: string
+    orderId: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InfluencerOrderCreateOrConnectWithoutPayoutInput = {
+    where: InfluencerOrderWhereUniqueInput
+    create: XOR<InfluencerOrderCreateWithoutPayoutInput, InfluencerOrderUncheckedCreateWithoutPayoutInput>
+  }
+
+  export type InfluencerOrderCreateManyPayoutInputEnvelope = {
+    data: InfluencerOrderCreateManyPayoutInput | InfluencerOrderCreateManyPayoutInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InfluencerUpsertWithoutPayoutsInput = {
+    update: XOR<InfluencerUpdateWithoutPayoutsInput, InfluencerUncheckedUpdateWithoutPayoutsInput>
+    create: XOR<InfluencerCreateWithoutPayoutsInput, InfluencerUncheckedCreateWithoutPayoutsInput>
+    where?: InfluencerWhereInput
+  }
+
+  export type InfluencerUpdateToOneWithWhereWithoutPayoutsInput = {
+    where?: InfluencerWhereInput
+    data: XOR<InfluencerUpdateWithoutPayoutsInput, InfluencerUncheckedUpdateWithoutPayoutsInput>
+  }
+
+  export type InfluencerUpdateWithoutPayoutsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutInfluencerNestedInput
+    codes?: InfluencerCodeUpdateManyWithoutInfluencerNestedInput
+    clicks?: InfluencerClickUpdateManyWithoutInfluencerNestedInput
+    orders?: InfluencerOrderUpdateManyWithoutInfluencerNestedInput
+  }
+
+  export type InfluencerUncheckedUpdateWithoutPayoutsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    codes?: InfluencerCodeUncheckedUpdateManyWithoutInfluencerNestedInput
+    clicks?: InfluencerClickUncheckedUpdateManyWithoutInfluencerNestedInput
+    orders?: InfluencerOrderUncheckedUpdateManyWithoutInfluencerNestedInput
+  }
+
+  export type InfluencerOrderUpsertWithWhereUniqueWithoutPayoutInput = {
+    where: InfluencerOrderWhereUniqueInput
+    update: XOR<InfluencerOrderUpdateWithoutPayoutInput, InfluencerOrderUncheckedUpdateWithoutPayoutInput>
+    create: XOR<InfluencerOrderCreateWithoutPayoutInput, InfluencerOrderUncheckedCreateWithoutPayoutInput>
+  }
+
+  export type InfluencerOrderUpdateWithWhereUniqueWithoutPayoutInput = {
+    where: InfluencerOrderWhereUniqueInput
+    data: XOR<InfluencerOrderUpdateWithoutPayoutInput, InfluencerOrderUncheckedUpdateWithoutPayoutInput>
+  }
+
+  export type InfluencerOrderUpdateManyWithWhereWithoutPayoutInput = {
+    where: InfluencerOrderScalarWhereInput
+    data: XOR<InfluencerOrderUpdateManyMutationInput, InfluencerOrderUncheckedUpdateManyWithoutPayoutInput>
+  }
+
+  export type UserCreateWithoutNotificationsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    phone?: string | null
+    password?: string | null
+    gender?: string | null
+    dob?: string | null
+    skinType?: string | null
+    marketingConsent?: boolean
+    isBlocked?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    addresses?: AddressCreateNestedManyWithoutUserInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    cart?: CartCreateNestedOneWithoutUserInput
+    wishlist?: WishlistCreateNestedManyWithoutUserInput
+    loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
+    influencer?: InfluencerCreateNestedOneWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutNotificationsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    phone?: string | null
+    password?: string | null
+    gender?: string | null
+    dob?: string | null
+    skinType?: string | null
+    marketingConsent?: boolean
+    isBlocked?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    cart?: CartUncheckedCreateNestedOneWithoutUserInput
+    wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
+    loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutNotificationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+  }
+
+  export type UserUpsertWithoutNotificationsInput = {
+    update: XOR<UserUpdateWithoutNotificationsInput, UserUncheckedUpdateWithoutNotificationsInput>
+    create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutNotificationsInput, UserUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type UserUpdateWithoutNotificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    skinType?: NullableStringFieldUpdateOperationsInput | string | null
+    marketingConsent?: BoolFieldUpdateOperationsInput | boolean
+    isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    addresses?: AddressUpdateManyWithoutUserNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    cart?: CartUpdateOneWithoutUserNestedInput
+    wishlist?: WishlistUpdateManyWithoutUserNestedInput
+    loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutNotificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    skinType?: NullableStringFieldUpdateOperationsInput | string | null
+    marketingConsent?: BoolFieldUpdateOperationsInput | boolean
+    isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    cart?: CartUncheckedUpdateOneWithoutUserNestedInput
+    wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
+    loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
+  }
+
+  export type AdminUserCreateWithoutPagePermissionsInput = {
+    id?: string
+    name: string
+    email: string
+    passwordHash: string
+    role?: $Enums.AdminRole
+    isActive?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    loginHistories?: AdminLoginHistoryCreateNestedManyWithoutAdminInput
+    adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminUserUncheckedCreateWithoutPagePermissionsInput = {
+    id?: string
+    name: string
+    email: string
+    passwordHash: string
+    role?: $Enums.AdminRole
+    isActive?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    loginHistories?: AdminLoginHistoryUncheckedCreateNestedManyWithoutAdminInput
+    adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminUserCreateOrConnectWithoutPagePermissionsInput = {
+    where: AdminUserWhereUniqueInput
+    create: XOR<AdminUserCreateWithoutPagePermissionsInput, AdminUserUncheckedCreateWithoutPagePermissionsInput>
+  }
+
+  export type AdminUserUpsertWithoutPagePermissionsInput = {
+    update: XOR<AdminUserUpdateWithoutPagePermissionsInput, AdminUserUncheckedUpdateWithoutPagePermissionsInput>
+    create: XOR<AdminUserCreateWithoutPagePermissionsInput, AdminUserUncheckedCreateWithoutPagePermissionsInput>
+    where?: AdminUserWhereInput
+  }
+
+  export type AdminUserUpdateToOneWithWhereWithoutPagePermissionsInput = {
+    where?: AdminUserWhereInput
+    data: XOR<AdminUserUpdateWithoutPagePermissionsInput, AdminUserUncheckedUpdateWithoutPagePermissionsInput>
+  }
+
+  export type AdminUserUpdateWithoutPagePermissionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    loginHistories?: AdminLoginHistoryUpdateManyWithoutAdminNestedInput
+    adminActivityLogs?: AdminActivityLogUpdateManyWithoutAdminNestedInput
+  }
+
+  export type AdminUserUncheckedUpdateWithoutPagePermissionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    loginHistories?: AdminLoginHistoryUncheckedUpdateManyWithoutAdminNestedInput
+    adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type AddressCreateManyUserInput = {
@@ -59174,6 +77737,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -59189,6 +77754,15 @@ export namespace Prisma {
     ip?: string | null
     userAgent?: string | null
     loggedInAt?: Date | string
+  }
+
+  export type NotificationCreateManyUserInput = {
+    id?: string
+    title: string
+    body: string
+    link?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
   }
 
   export type AddressUpdateWithoutUserInput = {
@@ -59248,6 +77822,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
@@ -59258,6 +77834,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutUserInput = {
@@ -59275,6 +77852,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -59283,6 +77862,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutUserInput = {
@@ -59300,6 +77880,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -59343,6 +77925,33 @@ export namespace Prisma {
     loggedInAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type NotificationUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type AdminLoginHistoryCreateManyAdminInput = {
     id?: string
     loggedInAt?: Date | string
@@ -59356,6 +77965,12 @@ export namespace Prisma {
     targetType: string
     targetId?: string | null
     details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type PagePermissionCreateManyUserInput = {
+    id?: string
+    pageKey: string
     createdAt?: Date | string
   }
 
@@ -59407,6 +78022,24 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PagePermissionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PagePermissionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PagePermissionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OrderCreateManyAddressInput = {
     id?: string
     orderNumber: string
@@ -59422,6 +78055,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -59439,6 +78074,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -59449,6 +78086,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutAddressInput = {
@@ -59466,6 +78104,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -59474,6 +78114,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutAddressInput = {
@@ -59491,6 +78132,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -60134,6 +78777,8 @@ export namespace Prisma {
     trackingUrl?: string | null
     adminNotes?: string | null
     isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -60151,6 +78796,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -60161,6 +78808,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutCouponInput = {
@@ -60178,6 +78826,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -60186,6 +78836,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutCouponInput = {
@@ -60203,6 +78854,8 @@ export namespace Prisma {
     trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
     adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
     isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -60279,6 +78932,478 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PageSectionCreateManyPageInput = {
+    id?: string
+    key: string
+    type: string
+    title: string
+    description?: string | null
+    isVisible?: boolean
+    sortOrder?: number
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    draftData: JsonNullValueInput | InputJsonValue
+    publishedData: JsonNullValueInput | InputJsonValue
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PageSectionUpdateWithoutPageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVisible?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    draftData?: JsonNullValueInput | InputJsonValue
+    publishedData?: JsonNullValueInput | InputJsonValue
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versions?: PageSectionVersionUpdateManyWithoutSectionNestedInput
+  }
+
+  export type PageSectionUncheckedUpdateWithoutPageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVisible?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    draftData?: JsonNullValueInput | InputJsonValue
+    publishedData?: JsonNullValueInput | InputJsonValue
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versions?: PageSectionVersionUncheckedUpdateManyWithoutSectionNestedInput
+  }
+
+  export type PageSectionUncheckedUpdateManyWithoutPageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isVisible?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    draftData?: JsonNullValueInput | InputJsonValue
+    publishedData?: JsonNullValueInput | InputJsonValue
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PageSectionVersionCreateManySectionInput = {
+    id?: string
+    data: JsonNullValueInput | InputJsonValue
+    createdBy?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PageSectionVersionUpdateWithoutSectionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PageSectionVersionUncheckedUpdateWithoutSectionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PageSectionVersionUncheckedUpdateManyWithoutSectionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerCodeCreateManyInfluencerInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    couponId: string
+    customerDiscountType?: $Enums.CommissionType
+    customerDiscountValue?: number
+    commissionType?: $Enums.CommissionType
+    commissionValue?: number
+    startsAt: Date | string
+    endsAt: Date | string
+    isPaused?: boolean
+    minOrder?: number | null
+    usageLimit?: number | null
+    usedCount?: number
+    reminderSentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InfluencerClickCreateManyInfluencerInput = {
+    id?: string
+    influencerCodeId: string
+    ipHash?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type InfluencerOrderCreateManyInfluencerInput = {
+    id?: string
+    influencerCodeId: string
+    orderId: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    payoutId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InfluencerPayoutCreateManyInfluencerInput = {
+    id?: string
+    amount: number
+    referenceNumber: string
+    note?: string | null
+    paidBy?: string | null
+    ordersCount?: number
+    createdAt?: Date | string
+  }
+
+  export type InfluencerCodeUpdateWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    coupon?: CouponUpdateOneRequiredWithoutInfluencerCodeNestedInput
+    clicks?: InfluencerClickUpdateManyWithoutInfluencerCodeNestedInput
+    orders?: InfluencerOrderUpdateManyWithoutInfluencerCodeNestedInput
+  }
+
+  export type InfluencerCodeUncheckedUpdateWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    couponId?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clicks?: InfluencerClickUncheckedUpdateManyWithoutInfluencerCodeNestedInput
+    orders?: InfluencerOrderUncheckedUpdateManyWithoutInfluencerCodeNestedInput
+  }
+
+  export type InfluencerCodeUncheckedUpdateManyWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    couponId?: StringFieldUpdateOperationsInput | string
+    customerDiscountType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    customerDiscountValue?: FloatFieldUpdateOperationsInput | number
+    commissionType?: EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+    commissionValue?: FloatFieldUpdateOperationsInput | number
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPaused?: BoolFieldUpdateOperationsInput | boolean
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usageLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    usedCount?: IntFieldUpdateOperationsInput | number
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerClickUpdateWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencerCode?: InfluencerCodeUpdateOneRequiredWithoutClicksNestedInput
+  }
+
+  export type InfluencerClickUncheckedUpdateWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerCodeId?: StringFieldUpdateOperationsInput | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerClickUncheckedUpdateManyWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerCodeId?: StringFieldUpdateOperationsInput | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerOrderUpdateWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencerCode?: InfluencerCodeUpdateOneRequiredWithoutOrdersNestedInput
+    order?: OrderUpdateOneRequiredWithoutInfluencerOrderNestedInput
+    payout?: InfluencerPayoutUpdateOneWithoutOrdersNestedInput
+  }
+
+  export type InfluencerOrderUncheckedUpdateWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerCodeId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payoutId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerOrderUncheckedUpdateManyWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerCodeId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payoutId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerPayoutUpdateWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: InfluencerOrderUpdateManyWithoutPayoutNestedInput
+  }
+
+  export type InfluencerPayoutUncheckedUpdateWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: InfluencerOrderUncheckedUpdateManyWithoutPayoutNestedInput
+  }
+
+  export type InfluencerPayoutUncheckedUpdateManyWithoutInfluencerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerClickCreateManyInfluencerCodeInput = {
+    id?: string
+    influencerId: string
+    ipHash?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type InfluencerOrderCreateManyInfluencerCodeInput = {
+    id?: string
+    influencerId: string
+    orderId: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    payoutId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InfluencerClickUpdateWithoutInfluencerCodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencer?: InfluencerUpdateOneRequiredWithoutClicksNestedInput
+  }
+
+  export type InfluencerClickUncheckedUpdateWithoutInfluencerCodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerClickUncheckedUpdateManyWithoutInfluencerCodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerOrderUpdateWithoutInfluencerCodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencer?: InfluencerUpdateOneRequiredWithoutOrdersNestedInput
+    order?: OrderUpdateOneRequiredWithoutInfluencerOrderNestedInput
+    payout?: InfluencerPayoutUpdateOneWithoutOrdersNestedInput
+  }
+
+  export type InfluencerOrderUncheckedUpdateWithoutInfluencerCodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payoutId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerOrderUncheckedUpdateManyWithoutInfluencerCodeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payoutId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerOrderCreateManyPayoutInput = {
+    id?: string
+    influencerId: string
+    influencerCodeId: string
+    orderId: string
+    orderAmount: number
+    commissionBaseAmount: number
+    commissionAmount: number
+    status?: $Enums.InfluencerOrderStatus
+    approvedAt?: Date | string | null
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InfluencerOrderUpdateWithoutPayoutInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    influencer?: InfluencerUpdateOneRequiredWithoutOrdersNestedInput
+    influencerCode?: InfluencerCodeUpdateOneRequiredWithoutOrdersNestedInput
+    order?: OrderUpdateOneRequiredWithoutInfluencerOrderNestedInput
+  }
+
+  export type InfluencerOrderUncheckedUpdateWithoutPayoutInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    influencerCodeId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InfluencerOrderUncheckedUpdateManyWithoutPayoutInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    influencerId?: StringFieldUpdateOperationsInput | string
+    influencerCodeId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    orderAmount?: FloatFieldUpdateOperationsInput | number
+    commissionBaseAmount?: FloatFieldUpdateOperationsInput | number
+    commissionAmount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumInfluencerOrderStatusFieldUpdateOperationsInput | $Enums.InfluencerOrderStatus
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
 
 
   /**
@@ -60324,6 +79449,26 @@ export namespace Prisma {
      * @deprecated Use AffiliateCountOutputTypeDefaultArgs instead
      */
     export type AffiliateCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AffiliateCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PageCountOutputTypeDefaultArgs instead
+     */
+    export type PageCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PageCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PageSectionCountOutputTypeDefaultArgs instead
+     */
+    export type PageSectionCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PageSectionCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use InfluencerCountOutputTypeDefaultArgs instead
+     */
+    export type InfluencerCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = InfluencerCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use InfluencerCodeCountOutputTypeDefaultArgs instead
+     */
+    export type InfluencerCodeCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = InfluencerCodeCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use InfluencerPayoutCountOutputTypeDefaultArgs instead
+     */
+    export type InfluencerPayoutCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = InfluencerPayoutCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use UserDefaultArgs instead
      */
@@ -60476,6 +79621,50 @@ export namespace Prisma {
      * @deprecated Use PageDefaultArgs instead
      */
     export type PageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PageDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PageSectionDefaultArgs instead
+     */
+    export type PageSectionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PageSectionDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PageSectionVersionDefaultArgs instead
+     */
+    export type PageSectionVersionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PageSectionVersionDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SiteSettingsDefaultArgs instead
+     */
+    export type SiteSettingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SiteSettingsDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use InfluencerDefaultArgs instead
+     */
+    export type InfluencerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = InfluencerDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use InfluencerCodeDefaultArgs instead
+     */
+    export type InfluencerCodeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = InfluencerCodeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use InfluencerClickDefaultArgs instead
+     */
+    export type InfluencerClickArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = InfluencerClickDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use InfluencerOrderDefaultArgs instead
+     */
+    export type InfluencerOrderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = InfluencerOrderDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use InfluencerPayoutDefaultArgs instead
+     */
+    export type InfluencerPayoutArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = InfluencerPayoutDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use NotificationDefaultArgs instead
+     */
+    export type NotificationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = NotificationDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use MediaDefaultArgs instead
+     */
+    export type MediaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MediaDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PagePermissionDefaultArgs instead
+     */
+    export type PagePermissionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PagePermissionDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

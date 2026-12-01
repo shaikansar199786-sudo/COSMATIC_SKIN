@@ -1,16 +1,12 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { sendAbandonedCartReminder } from "@/lib/notifications";
+import { verifyCronRequest } from "@/lib/cron/auth";
 
 export async function GET(request: Request) {
   try {
-    const authHeader = request.headers.get("authorization");
-    const cronSecret = process.env.CRON_SECRET || "ozelis_cron_secret_2026";
-
-    // Verify Bearer Token
-    if (authHeader !== `Bearer ${cronSecret}`) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const unauthorized = verifyCronRequest(request);
+    if (unauthorized) return unauthorized;
 
     const now = new Date();
     const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000);

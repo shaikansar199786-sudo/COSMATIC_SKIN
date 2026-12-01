@@ -72,6 +72,30 @@
   }
 }
 
+/* Admin Panel Inter Typography & Clean SaaS Design System */
+.admin-inter,
+.admin-inter h1,
+.admin-inter h2,
+.admin-inter h3,
+.admin-inter h4,
+.admin-inter .font-heading,
+.admin-inter .font-serif {
+  font-family: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.admin-inter main h1 {
+  font-size: 1.625rem;
+  line-height: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.admin-inter main .rounded-xl,
+.admin-inter main .rounded-2xl {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
 /* Animations respecting prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {

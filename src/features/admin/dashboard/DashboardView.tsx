@@ -91,11 +91,12 @@ const PRESET_PERIOD_TEXT: Record<DateFilterPreset, string> = {
 export function DashboardView({ initialData }: DashboardViewProps) {
   const [data, setData] = useState<DashboardData | undefined>(initialData);
   const [preset, setPreset] = useState<DateFilterPreset>(
-    (initialData?.meta?.preset as DateFilterPreset) || "7d"
+    (initialData?.meta?.preset as DateFilterPreset) || "today"
   );
   const [customStart, setCustomStart] = useState("");
   const [customEnd, setCustomEnd] = useState("");
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const loadData = async (
     nextPreset: DateFilterPreset,
@@ -103,18 +104,25 @@ export function DashboardView({ initialData }: DashboardViewProps) {
     eDate = customEnd
   ) => {
     setLoading(true);
+    setErrorMsg(null);
     try {
-      let url = `/api/admin/dashboard?preset=${nextPreset}`;
+      let url = `/api/admin/dashboard?preset=${encodeURIComponent(nextPreset)}`;
       if (nextPreset === "custom" && sDate && eDate) {
-        url += `&startDate=${sDate}&endDate=${eDate}`;
+        url += `&startDate=${encodeURIComponent(sDate)}&endDate=${encodeURIComponent(eDate)}`;
       }
-      const res = await fetch(url);
-      if (res.ok) {
-        const json = await res.json();
-        if (json.data) setData(json.data);
+      const res = await fetch(url, {
+        cache: "no-store",
+        credentials: "include",
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.data) {
+        setData(json.data);
+      } else {
+        setErrorMsg(json.error || "Failed to load dashboard data for this date range.");
       }
     } catch (err) {
       console.error("Failed to refresh dashboard:", err);
+      setErrorMsg("Network error while updating date filter.");
     } finally {
       setLoading(false);
     }
@@ -185,6 +193,13 @@ export function DashboardView({ initialData }: DashboardViewProps) {
           </button>
         </div>
       </div>
+
+      {/* Error Banner if filter fetch fails */}
+      {errorMsg && (
+        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
+          {errorMsg}
+        </div>
+      )}
 
       {/* C. Stat Cards */}
       <section aria-label="Key store metrics" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -342,6 +357,31 @@ export function DashboardView({ initialData }: DashboardViewProps) {
             {data.kpis.loginsToday}
           </p>
           <p className="mt-0.5 text-xs text-gray-500">Unique shoppers active today (IST)</p>
+        </Link>
+
+        {/* 10. Influencers Card + Alerts */}
+        <Link
+          href="/admin/influencers"
+          className="rounded-xl border border-[#E8E2D9] bg-white p-5 shadow-sm hover:border-[#C9A24B] transition-colors"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-gray-600">Influencers</span>
+            <InfoTooltip text="Active creators, codes not yet set up, and codes expiring within 3 days." />
+          </div>
+          <p className="mt-2 text-2xl font-bold text-[#0F2A1D] tabular-nums">
+            {data.kpis.influencers.totalCount}
+          </p>
+          <p className="mt-0.5 text-xs text-gray-500">
+            {data.kpis.influencers.notSetUpCount > 0 ||
+            data.kpis.influencers.expiringIn3DaysCount > 0 ? (
+              <span className="font-semibold text-amber-800">
+                {data.kpis.influencers.notSetUpCount} not set up ·{" "}
+                {data.kpis.influencers.expiringIn3DaysCount} ending in 3 days
+              </span>
+            ) : (
+              "All creator codes configured and healthy"
+            )}
+          </p>
         </Link>
       </section>
 
