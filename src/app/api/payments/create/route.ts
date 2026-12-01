@@ -1,0 +1,273 @@
+import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { db } from "@/lib/db";
+import { verifySessionToken } from "@/lib/auth/session";
+import { paymentProvider } from "@/lib/providers/payment";
+import { calculateOrderPricing } from "@/lib/pricing";
+import { getStorePricingSettings } from "@/lib/pricing-server";
+
+const VERIFIED_PRICES: Record<string, { price: number; mrp: number; name: string }> = {
+  "rice-water-amino-acid-face-wash": { price: 549, mrp: 749, name: "Rice Water & Amino Acid Face Wash" },
+  "pdrn-multi-peptide-glass-skin-serum": { price: 899, mrp: 1299, name: "PDRN & Multi-Peptide Face Serum" },
+  "rice-ferment-ceramide-cloud-moisturizer": { price: 749, mrp: 999, name: "Rice Ferment Cloud Moisturizer" },
+  "rice-ferment-ectoin-sunscreen-spf50": { price: 699, mrp: 899, name: "Rice Ferment Invisible Sunscreen SPF 50+" },
+  "complete-ritual-box": { price: 2499, mrp: 3946, name: "The Complete 4-Step Glass Skin Ritual Box" },
+};
+
+export async function POST(request: Request) {
+  try {
+    const cookieStore = cookies();
+    const token = cookieStore.get("ozelis_session")?.value;
+
+    if (!token) {
+      return NextResponse.json(
+        { error: "Authentication required to initiate payment." },
+        { status: 401 }
+      );
+    }
+
+    const payload = verifySessionToken(token);
+    if (!payload?.userId) {
+      return NextResponse.json({ error: "Invalid session." }, { status: 401 });
+    }
+
+    const user = await db.user.findUnique({ where: { id: payload.userId } });
+    if (!user) {
+      return NextResponse.json({ error: "User not found." }, { status: 404 });
+    }
+
+    const body = await request.json();
+    const { items, address, paymentMode = "PREPAID", couponCode } = body;
+
+    if (!items || !Array.isArray(items) || items.length === 0) {
+      return NextResponse.json({ error: "Cart is empty." }, { status: 400 });
+    }
+
+    if (!address || !address.fullName || !address.phone || !address.street || !address.city || !address.postalCode) {
+      return NextResponse.json({ error: "Complete delivery address is required." }, { status: 400 });
+    }
+
+    // 1. Recalculate Subtotal on Server
+    let calculatedSubtotal = 0;
+    const verifiedOrderItems: Array<{
+      variantId?: string;
+      name: string;
+      quantity: number;
+      unitPrice: number;
+      mrp: number;
+    }> = [];
+
+    for (const item of items) {
+      const slugKey = item.slug || (item.name ? item.name.toLowerCase().replace(/\s+/g, "-") : "");
+      let price = VERIFIED_PRICES[slugKey]?.price;
+      let mrp = VERIFIED_PRICES[slugKey]?.mrp;
+      let name = VERIFIED_PRICES[slugKey]?.name || item.name;
+      let variantId = item.variantId;
+
+      if (!price) {
+        const dbVariant = await db.productVariant.findFirst({
+          where: {
+            OR: [
+              { id: item.id },
+              { productId: item.productId },
+              { product: { slug: slugKey } },
+            ],
+          },
+          include: { product: true },
+        });
+
+        if (dbVariant) {
+          price = dbVariant.price;
+          mrp = dbVariant.mrp;
+          name = dbVariant.product.name;
+          variantId = dbVariant.id;
+        } else {
+          price = Number(item.price) > 0 ? Number(item.price) : 549;
+          mrp = Number(item.mrp) > price ? Number(item.mrp) : price * 1.3;
+        }
+      }
+
+      const qty = Math.max(1, Math.min(20, Number(item.quantity) || 1));
+      calculatedSubtotal += price * qty;
+      verifiedOrderItems.push({
+        variantId,
+        name,
+        quantity: qty,
+        unitPrice: price,
+        mrp: mrp || price,
+      });
+    }
+
+    // 2. Validate Coupon & Discount
+    let couponDiscount = 0;
+    let appliedCouponId: string | undefined = undefined;
+
+    if (couponCode) {
+      const cleanCode = couponCode.trim().toUpperCase();
+      const dbCoupon = await db.coupon.findUnique({ where: { code: cleanCode } });
+
+      if (dbCoupon && dbCoupon.active) {
+        const now = new Date();
+        const validDates = (!dbCoupon.startsAt || now >= dbCoupon.startsAt) && (!dbCoupon.expiresAt || now <= dbCoupon.expiresAt);
+        const validMinOrder = !dbCoupon.minOrder || calculatedSubtotal >= dbCoupon.minOrder;
+        const validLimit = !dbCoupon.usageLimit || dbCoupon.usedCount < dbCoupon.usageLimit;
+
+        if (validDates && validMinOrder && validLimit) {
+          appliedCouponId = dbCoupon.id;
+          if (dbCoupon.type === "PERCENT") {
+            const rawDiscount = (calculatedSubtotal * dbCoupon.value) / 100;
+            couponDiscount = dbCoupon.maxDiscount ? Math.min(rawDiscount, dbCoupon.maxDiscount) : rawDiscount;
+          } else {
+            couponDiscount = dbCoupon.value;
+          }
+          couponDiscount = Math.round(couponDiscount);
+        }
+      }
+    }
+
+    // 3. Centralized Pricing & Fees (server-side enforcement from SiteSetting)
+    const isPrepaid = paymentMode === "PREPAID";
+    const settings = await getStorePricingSettings();
+    const pricing = calculateOrderPricing({
+      subtotal: calculatedSubtotal,
+      couponDiscount,
+      paymentMode: isPrepaid ? "PREPAID" : "COD",
+      settings,
+    });
+    const prepaidDiscount = pricing.prepaidDiscount;
+    const shippingFee = pricing.deliveryFee;
+    const codFee = pricing.codFee;
+    const finalTotal = pricing.total;
+
+    // 7. Reuse Existing Saved Address or Save New Address
+    let savedAddress = address.id
+      ? await db.address.findFirst({ where: { id: address.id, userId: user.id } })
+      : null;
+
+    if (!savedAddress) {
+      savedAddress = await db.address.create({
+        data: {
+          userId: user.id,
+          fullName: address.fullName.trim(),
+          phone: address.phone.trim(),
+          street: address.street.trim() + (address.landmark ? ` (Near ${address.landmark.trim()})` : ""),
+          city: address.city.trim(),
+          state: address.state.trim(),
+          postalCode: address.postalCode.trim(),
+          country: "IN",
+        },
+      });
+    }
+
+    // 8. Order Number
+    const orderNumber = `OZ-${Math.floor(100000 + Math.random() * 900000)}`;
+
+    // Fallback Variant
+    let fallbackVariant = await db.productVariant.findFirst();
+
+    // 9. Create Order
+    const order = await db.order.create({
+      data: {
+        orderNumber,
+        userId: user.id,
+        addressId: savedAddress.id,
+        couponId: appliedCouponId,
+        status: isPrepaid ? "PLACED" : "PLACED",
+        paymentMode: isPrepaid ? "PREPAID" : "COD",
+        subtotal: calculatedSubtotal,
+        discount: couponDiscount + prepaidDiscount,
+        total: finalTotal,
+      },
+    });
+
+    // 10. Create Order Items
+    for (const item of verifiedOrderItems) {
+      await db.orderItem.create({
+        data: {
+          orderId: order.id,
+          variantId: item.variantId || fallbackVariant?.id || "",
+          quantity: item.quantity,
+          price: item.unitPrice,
+          mrp: item.mrp,
+        },
+      });
+    }
+
+    // Increment coupon usedCount if coupon applied
+    if (appliedCouponId) {
+      await db.coupon.update({
+        where: { id: appliedCouponId },
+        data: { usedCount: { increment: 1 } },
+      }).catch(() => {});
+    }
+
+    // COD FLOW: Instant completion without gateway
+    if (!isPrepaid) {
+      await db.payment.create({
+        data: {
+          orderId: order.id,
+          amount: finalTotal,
+          status: "COD_PENDING",
+          gateway: "COD",
+        },
+      });
+
+      // Clear user's persisted cart after COD order placement
+      await db.cart.updateMany({
+        where: { userId: user.id },
+        data: { itemsJson: "[]", recoveredAt: new Date() },
+      }).catch(() => {});
+
+      return NextResponse.json({
+        success: true,
+        orderId: order.id,
+        orderNumber: order.orderNumber,
+        isCod: true,
+        total: finalTotal,
+      });
+    }
+
+    // PREPAID FLOW: Create Gateway Order
+    const gatewayOrder = await paymentProvider.createOrder({
+      amount: Math.round(finalTotal * 100), // paise
+      currency: "INR",
+      receipt: order.orderNumber,
+      notes: { orderId: order.id, orderNumber: order.orderNumber },
+    });
+
+    await db.payment.create({
+      data: {
+        orderId: order.id,
+        amount: finalTotal,
+        status: "PENDING",
+        gateway: "RAZORPAY",
+        gatewayOrderId: gatewayOrder.id,
+        razorpayOrderId: gatewayOrder.id,
+      },
+    });
+
+    const isMock = paymentProvider.isMock || gatewayOrder.isMock;
+
+    return NextResponse.json({
+      success: true,
+      orderId: order.id,
+      orderNumber: order.orderNumber,
+      isCod: false,
+      isMock,
+      gatewayOrderId: gatewayOrder.id,
+      amount: finalTotal,
+      currency: "INR",
+      keyId: gatewayOrder.keyId || "rzp_mock_test_key",
+      mockPaymentUrl: isMock
+        ? `/mock-payment?orderId=${order.id}&orderNumber=${order.orderNumber}&gatewayOrderId=${gatewayOrder.id}&amount=${finalTotal}`
+        : undefined,
+    });
+  } catch (error: any) {
+    console.error("[Payments Create] Error:", error);
+    return NextResponse.json(
+      { error: error.message || "Failed to initiate payment" },
+      { status: 500 }
+    );
+  }
+}
+
