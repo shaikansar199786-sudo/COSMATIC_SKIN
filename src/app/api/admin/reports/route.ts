@@ -10,7 +10,7 @@ export async function GET(req: Request) {
     const url = new URL(req.url);
     const tab = url.searchParams.get("tab") || "sales";
 
-    const [orders, payments, users, logins] = await Promise.all([
+    const [orders, payments, users, logins, refunds] = await Promise.all([
       db.order.findMany({
         where: { isTest: false },
         select: {
@@ -44,6 +44,22 @@ export async function GET(req: Request) {
         orderBy: { loggedInAt: "desc" },
         take: 50,
       }),
+      db.refund.findMany({
+        where: { order: { isTest: false } },
+        select: {
+          id: true,
+          amount: true,
+          destination: true,
+          status: true,
+          razorpayRefundId: true,
+          speedRequested: true,
+          speedProcessed: true,
+          createdAt: true,
+          processedAt: true,
+          order: { select: { orderNumber: true } },
+        },
+        orderBy: { createdAt: "desc" },
+      }),
     ]);
 
     return NextResponse.json({
@@ -52,6 +68,7 @@ export async function GET(req: Request) {
       payments,
       users,
       logins,
+      refunds,
     });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });

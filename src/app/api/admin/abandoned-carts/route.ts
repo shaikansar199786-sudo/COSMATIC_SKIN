@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { sendAbandonedCartReminder } from "@/lib/notifications";
+import { requireAdmin } from "@/lib/admin/guard";
 
-export async function GET() {
+export async function GET(request: Request) {
+  const guard = await requireAdmin(request);
+  if (!guard.authorized) return guard.response;
+
   try {
     const carts = await db.cart.findMany({
       where: {
@@ -52,6 +56,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const guard = await requireAdmin(request);
+  if (!guard.authorized) return guard.response;
+
   try {
     const { cartId, phone } = await request.json();
 

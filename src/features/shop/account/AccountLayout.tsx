@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -26,23 +26,7 @@ interface AccountLayoutProps {
 
 export function AccountLayout({ children }: AccountLayoutProps) {
   const pathname = usePathname();
-  const { user, isLoading, openLoginModal, logout } = useAuth();
-  const [isInfluencer, setIsInfluencer] = useState(false);
-
-  useEffect(() => {
-    if (!user) {
-      setIsInfluencer(false);
-      return;
-    }
-    fetch("/api/account/notifications", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (typeof data?.isInfluencer === "boolean") {
-          setIsInfluencer(data.isInfluencer);
-        }
-      })
-      .catch(() => {});
-  }, [user]);
+  const { user, isLoading, isInfluencer, openLoginModal, logout } = useAuth();
 
   const SIDEBAR_ITEMS = [
     { label: "Account overview", href: "/account", icon: UserIcon, exact: true },

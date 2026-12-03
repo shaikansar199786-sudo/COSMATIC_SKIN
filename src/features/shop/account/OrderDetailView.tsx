@@ -86,8 +86,17 @@ export function OrderDetailView({ orderId }: OrderDetailViewProps) {
 
   // Cancel modal state
   const [showCancelModal, setShowCancelModal] = useState(false);
+  const [cancelStep, setCancelStep] = useState<1 | 2 | 3>(1);
   const [cancelReason, setCancelReason] = useState("Changed my mind");
+  const [refundDestination, setRefundDestination] = useState<"WALLET" | "ORIGINAL">("WALLET");
   const [cancelling, setCancelling] = useState(false);
+
+  const openCancelModal = () => {
+    setCancelStep(1);
+    setCancelReason("Changed my mind");
+    setRefundDestination("WALLET");
+    setShowCancelModal(true);
+  };
 
   const fetchOrderDetail = async () => {
     try {
@@ -145,10 +154,14 @@ export function OrderDetailView({ orderId }: OrderDetailViewProps) {
     e.preventDefault();
     try {
       setCancelling(true);
+      const isPrepaidOrder = order.paymentMode === "PREPAID";
       const res = await fetch(`/api/orders/${order.id}/cancel`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reason: cancelReason.trim() }),
+        body: JSON.stringify({
+          reason: cancelReason.trim(),
+          ...(isPrepaidOrder ? { destination: refundDestination } : {}),
+        }),
       });
 
       const data = await res.json();
@@ -207,9 +220,43 @@ export function OrderDetailView({ orderId }: OrderDetailViewProps) {
     );
   }
 
-  const isCancellable = order.status === "PLACED" || order.status === "CONFIRMED";
   const awb = order.shipment?.awb || order.awb;
   const courier = order.shipment?.courier || order.courier || "OZELIS Express";
+  const isCancellable =
+    ["PLACED", "CONFIRMED", "PACKED"].includes(order.status) && !awb;
+  const isShippedBlocked =
+    ["SHIPPED", "OUT_FOR_DELIVERY"].includes(order.status) ||
+    (Boolean(awb) &&
+      !["DELIVERED", "CANCELLED", "RETURNED", "RTO"].includes(order.status));
+  const isPrepaid = order.paymentMode === "PREPAID";
+  const onlinePaidAmount =
+    (order.payments || [])
+      .filter(
+        (p: any) =>
+          p.method !== "WALLET" &&
+          p.gateway !== "WALLET" &&
+          p.gateway !== "COD" &&
+          p.status === "COMPLETED"
+      )
+      .reduce((sum: number, p: any) => sum + Number(p.amount || 0), 0) ||
+    order.total;
+  const hasWalletPay = (order.payments || []).some(
+    (p: any) => p.method === "WALLET" || p.gateway === "WALLET"
+  );
+  const hasOnlinePay = (order.payments || []).some(
+    (p: any) =>
+      p.method !== "WALLET" && p.gateway !== "WALLET" && p.gateway !== "COD"
+  );
+  const paymentMethodLabel =
+    order.paymentMode === "COD"
+      ? "Cash on Delivery"
+      : hasWalletPay && hasOnlinePay
+      ? "Part wallet and part online"
+      : hasWalletPay
+      ? "Paid by wallet"
+      : "Paid online";
+
+  const latestRefund = order.refunds?.[0] || null;
 
   const TIMELINE_STAGES: Array<{
     key: string;
@@ -358,8 +405,8 @@ export function OrderDetailView({ orderId }: OrderDetailViewProps) {
             {isCancellable && (
               <button
                 type="button"
-                onClick={() => setShowCancelModal(true)}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-rose-200 bg-rose-50 text-xs font-medium text-rose-700 hover:bg-rose-100 transition-colors"
+                onClick={openCancelModal}
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-md border border-rose-200 bg-rose-50 text-xs font-medium text-rose-700 hover:bg-rose-100 transition-colors"
               >
                 <XCircle className="h-3.5 w-3.5" />
                 <span>Cancel Order</span>
@@ -367,6 +414,59 @@ export function OrderDetailView({ orderId }: OrderDetailViewProps) {
             )}
           </div>
         </div>
+
+        {isShippedBlocked && (
+          <div className="rounded-xl border border-[#EAE0D5] bg-[#F7F5F3] px-4 py-3 text-xs text-[#374151]">
+            This order has already shipped. You can request a return after delivery.
+          </div>
+        )}
+
+        {order.status === "CANCELLED" && latestRefund && (
+          <div
+            className={cn(
+              "rounded-xl border px-4 py-3.5 text-xs space-y-1",
+              latestRefund.status === "FAILED"
+                ? "border-rose-200 bg-rose-50 text-rose-900"
+                : latestRefund.status === "PROCESSED"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-950"
+                : "border-[#EAE0D5] bg-[#F7F5F3] text-[#111111]"
+            )}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-semibold text-sm">
+                {latestRefund.destination === "WALLET"
+                  ? `Added ${formatPrice(latestRefund.amount)} to your wallet`
+                  : `Refund of ${formatPrice(latestRefund.amount)} ${
+                      latestRefund.status === "PROCESSED"
+                        ? "completed"
+                        : latestRefund.status === "FAILED"
+                        ? "failed"
+                        : "started"
+                    }`}
+              </p>
+              <span className="rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold border border-black/10">
+                {latestRefund.status === "PROCESSED"
+                  ? "Completed"
+                  : latestRefund.status === "FAILED"
+                  ? "Failed — contact support"
+                  : "Started"}
+              </span>
+            </div>
+            <p className="text-[11px] opacity-80">
+              {latestRefund.destination === "WALLET"
+                ? "Store wallet (instant)"
+                : "Original payment method (5 to 7 business days)"}{" "}
+              ·{" "}
+              {new Date(
+                latestRefund.processedAt || latestRefund.createdAt
+              ).toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Main Grid: Items + Status Timeline Left | Delivery Address + Order Summary Right */}
@@ -660,18 +760,56 @@ export function OrderDetailView({ orderId }: OrderDetailViewProps) {
               </div>
 
               {order.payment && (
-                <div className="pt-2 text-[11px] text-[#6B7280] flex items-center justify-between border-t border-[#F3F4F6]">
-                  <span>Payment Status</span>
-                  <span
-                    className={cn(
-                      "font-semibold",
-                      order.payment.status === "COMPLETED"
-                        ? "text-[#246A3E]"
-                        : "text-[#9A6B26]"
-                    )}
-                  >
-                    {order.payment.status}
-                  </span>
+                <div className="pt-2 text-[11px] text-[#6B7280] space-y-1.5 border-t border-[#F3F4F6]">
+                  <div className="flex items-center justify-between">
+                    <span>Payment Method</span>
+                    <span className="font-semibold text-[#111111]">
+                      {paymentMethodLabel}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>Payment Status</span>
+                    <span
+                      className={cn(
+                        "font-semibold",
+                        order.payment.status === "COMPLETED"
+                          ? "text-[#246A3E]"
+                          : "text-[#9A6B26]"
+                      )}
+                    >
+                      {order.payment.status}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {order.status === "CANCELLED" && (
+                <div className="pt-2.5 border-t border-[#EAEAEA] text-[11px] space-y-1 text-[#374151]">
+                  <p className="font-semibold text-rose-700">Cancelled</p>
+                  {order.cancelledAt && (
+                    <p>
+                      Cancelled on:{" "}
+                      {new Date(order.cancelledAt).toLocaleDateString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </p>
+                  )}
+                  {latestRefund && (
+                    <>
+                      <p>Refund amount: {formatPrice(latestRefund.amount)}</p>
+                      <p>
+                        Destination:{" "}
+                        {latestRefund.destination === "WALLET"
+                          ? "Store wallet"
+                          : "Original payment method"}
+                      </p>
+                      <p className="font-mono text-[10px]">
+                        Refund ID: {latestRefund.razorpayRefundId || latestRefund.id}
+                      </p>
+                    </>
+                  )}
                 </div>
               )}
             </div>
@@ -681,8 +819,8 @@ export function OrderDetailView({ orderId }: OrderDetailViewProps) {
 
       {/* MODAL: CANCEL ORDER */}
       {showCancelModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
-          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl border border-[#E5E7EB] space-y-4">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4">
+          <div className="w-full max-w-md rounded-t-2xl sm:rounded-2xl bg-white p-5 sm:p-6 shadow-xl border border-[#E5E7EB] space-y-4">
             <div className="flex items-center justify-between border-b border-[#F3F4F6] pb-3">
               <h3
                 className="text-base font-semibold text-rose-700 flex items-center gap-2"
@@ -694,54 +832,216 @@ export function OrderDetailView({ orderId }: OrderDetailViewProps) {
               <button
                 type="button"
                 onClick={() => setShowCancelModal(false)}
-                className="text-[#6B7280] hover:text-[#111111] text-sm font-semibold"
+                aria-label="Close cancel modal"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#6B7280] hover:text-[#111111] hover:bg-[#F7F5F3] text-sm font-semibold"
               >
                 ✕
               </button>
             </div>
 
-            <p className="text-xs text-[#6B7280]">
-              Are you sure you wish to cancel this order? Items reserved for your shipment will be restored to inventory.
-            </p>
+            {!isPrepaid ? (
+              <form onSubmit={handleCancelOrder} className="space-y-4">
+                <p className="text-xs text-[#4B5563]">
+                  Are you sure you want to cancel this Cash on Delivery order? Your items will be returned to stock.
+                </p>
 
-            <form onSubmit={handleCancelOrder} className="space-y-3 pt-1">
-              <div>
-                <label className="text-xs font-medium text-[#374151] block mb-1.5">
-                  Reason for cancellation
-                </label>
-                <select
-                  value={cancelReason}
-                  onChange={(e) => setCancelReason(e.target.value)}
-                  className="w-full h-10 rounded-md border border-[#D1D5DB] bg-white px-3 text-xs font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
-                >
-                  <option value="Changed my mind">Changed my mind</option>
-                  <option value="Ordered by mistake">Ordered by mistake</option>
-                  <option value="Want to change delivery address">Want to change delivery address</option>
-                  <option value="Need to change items / bag">Need to change items / bag</option>
-                  <option value="Other reason">Other reason</option>
-                </select>
-              </div>
+                <div>
+                  <label className="text-xs font-medium text-[#374151] block mb-1.5">
+                    Reason for cancellation
+                  </label>
+                  <select
+                    value={cancelReason}
+                    onChange={(e) => setCancelReason(e.target.value)}
+                    className="w-full min-h-[44px] rounded-lg border border-[#D1D5DB] bg-white px-3 text-xs font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
+                  >
+                    <option value="Changed my mind">Changed my mind</option>
+                    <option value="Ordered by mistake">Ordered by mistake</option>
+                    <option value="Want to change delivery address">Want to change delivery address</option>
+                    <option value="Need to change items / bag">Need to change items / bag</option>
+                    <option value="Other reason">Other reason</option>
+                  </select>
+                </div>
 
-              <div className="flex justify-end gap-2 pt-3">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setShowCancelModal(false)}
-                  className="rounded-md border-[#D1D5DB]"
-                >
-                  Keep Order
-                </Button>
-                <Button
-                  type="submit"
-                  size="sm"
-                  disabled={cancelling}
-                  className="rounded-md bg-rose-600 hover:bg-rose-700 text-white"
-                >
-                  {cancelling ? "Cancelling..." : "Confirm Cancellation"}
-                </Button>
+                <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setShowCancelModal(false)}
+                    className="min-h-[44px] rounded-lg border-[#D1D5DB]"
+                  >
+                    Keep Order
+                  </Button>
+                  <Button
+                    type="submit"
+                    disabled={cancelling}
+                    className="min-h-[44px] rounded-lg bg-rose-600 hover:bg-rose-700 text-white"
+                  >
+                    {cancelling ? "Cancelling..." : "Yes, Cancel Order"}
+                  </Button>
+                </div>
+              </form>
+            ) : (
+              <div className="space-y-4">
+                <div className="flex items-center gap-2 text-[11px] font-medium text-[#6B7280]">
+                  <span className={cn("px-2 py-0.5 rounded-full", cancelStep === 1 ? "bg-[#111111] text-white" : "bg-[#F7F5F3]")}>1. Reason</span>
+                  <span>→</span>
+                  <span className={cn("px-2 py-0.5 rounded-full", cancelStep === 2 ? "bg-[#111111] text-white" : "bg-[#F7F5F3]")}>2. Refund Choice</span>
+                  <span>→</span>
+                  <span className={cn("px-2 py-0.5 rounded-full", cancelStep === 3 ? "bg-[#111111] text-white" : "bg-[#F7F5F3]")}>3. Confirm</span>
+                </div>
+
+                {cancelStep === 1 && (
+                  <div className="space-y-4">
+                    <div>
+                      <label className="text-xs font-medium text-[#374151] block mb-1.5">
+                        Why are you cancelling this order?
+                      </label>
+                      <select
+                        value={cancelReason}
+                        onChange={(e) => setCancelReason(e.target.value)}
+                        className="w-full min-h-[44px] rounded-lg border border-[#D1D5DB] bg-white px-3 text-xs font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
+                      >
+                        <option value="Changed my mind">Changed my mind</option>
+                        <option value="Ordered by mistake">Ordered by mistake</option>
+                        <option value="Want to change delivery address">Want to change delivery address</option>
+                        <option value="Need to change items / bag">Need to change items / bag</option>
+                        <option value="Other reason">Other reason</option>
+                      </select>
+                    </div>
+                    <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setShowCancelModal(false)}
+                        className="min-h-[44px] rounded-lg border-[#D1D5DB]"
+                      >
+                        Keep Order
+                      </Button>
+                      <Button
+                        type="button"
+                        onClick={() => setCancelStep(2)}
+                        className="min-h-[44px] rounded-lg bg-[#111111] text-white"
+                      >
+                        Choose Refund Method
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {cancelStep === 2 && (
+                  <div className="space-y-3">
+                    <p className="text-xs text-[#4B5563]">
+                      Where would you like your refund of{" "}
+                      <span className="font-semibold text-[#111111]">
+                        {formatPrice(onlinePaidAmount)}
+                      </span>
+                      ?
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => setRefundDestination("WALLET")}
+                      className={cn(
+                        "w-full min-h-[44px] text-left rounded-xl border p-3.5 transition-all",
+                        refundDestination === "WALLET"
+                          ? "border-[#162B1F] bg-[#F7F5F3]"
+                          : "border-[#E5E7EB] bg-white hover:bg-[#F7F5F3]/50"
+                      )}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-[#111111]">
+                          Store wallet ({formatPrice(onlinePaidAmount)})
+                        </span>
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                          Instant
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#6B7280] mt-1">
+                        Instant, use on your next order
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setRefundDestination("ORIGINAL")}
+                      className={cn(
+                        "w-full min-h-[44px] text-left rounded-xl border p-3.5 transition-all",
+                        refundDestination === "ORIGINAL"
+                          ? "border-[#162B1F] bg-[#F7F5F3]"
+                          : "border-[#E5E7EB] bg-white hover:bg-[#F7F5F3]/50"
+                      )}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-[#111111]">
+                          Original payment method ({formatPrice(onlinePaidAmount)})
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#6B7280] mt-1">
+                        Back to the UPI, card or bank you paid with, in 5 to 7 business days
+                      </p>
+                    </button>
+
+                    <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-2 pt-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setCancelStep(1)}
+                        className="min-h-[44px] rounded-lg border-[#D1D5DB]"
+                      >
+                        Back
+                      </Button>
+                      <Button
+                        type="button"
+                        onClick={() => setCancelStep(3)}
+                        className="min-h-[44px] rounded-lg bg-[#111111] text-white"
+                      >
+                        Continue
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {cancelStep === 3 && (
+                  <form onSubmit={handleCancelOrder} className="space-y-4">
+                    <div className="rounded-xl border border-[#EAE0D5] bg-[#F7F5F3] p-4 space-y-2 text-xs">
+                      <p className="font-semibold text-[#111111]">
+                        Confirm refund of {formatPrice(onlinePaidAmount)} to{" "}
+                        {refundDestination === "WALLET"
+                          ? "Store wallet"
+                          : "Original payment method"}
+                      </p>
+                      <p className="text-[#4B5563]">
+                        Once confirmed, this choice cannot be changed.
+                      </p>
+                      {refundDestination === "WALLET" && (
+                        <p className="text-[11px] text-[#6B7280] border-t border-[#EAE0D5] pt-2">
+                          {order.walletTermsText ||
+                            "Store credit is valid for future OZELIS orders only and cannot be withdrawn to bank/UPI."}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setCancelStep(2)}
+                        className="min-h-[44px] rounded-lg border-[#D1D5DB]"
+                      >
+                        Back
+                      </Button>
+                      <Button
+                        type="submit"
+                        disabled={cancelling}
+                        className="min-h-[44px] rounded-lg bg-rose-600 hover:bg-rose-700 text-white"
+                      >
+                        {cancelling ? "Cancelling..." : "Confirm Cancellation"}
+                      </Button>
+                    </div>
+                  </form>
+                )}
               </div>
-            </form>
+            )}
           </div>
         </div>
       )}

@@ -185,4 +185,28 @@ export class ShiprocketShippingProvider implements ShippingProvider {
     });
     return res.json();
   }
+
+  async cancelOrder(shiprocketOrderId: string): Promise<{ ok: boolean; error?: string }> {
+    const numericId = Number(shiprocketOrderId);
+    if (!Number.isFinite(numericId) || numericId <= 0) {
+      return { ok: false, error: "Invalid Shiprocket order ID." };
+    }
+    const token = await this.getToken();
+    const res = await fetch(`${BASE_URL}/orders/cancel`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ ids: [numericId] }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return {
+        ok: false,
+        error: data?.message || "Failed to cancel shipment in Shiprocket.",
+      };
+    }
+    return { ok: true };
+  }
 }

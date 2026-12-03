@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Bell, CheckCheck } from "lucide-react";
 import { formatISTDate } from "@/lib/admin/dateRange";
+import { useAuth } from "@/context/AuthContext";
 
 interface NotificationItem {
   id: string;
@@ -15,24 +16,30 @@ interface NotificationItem {
 }
 
 export function NotificationBell() {
+  const { unreadNotificationCount, setUnreadNotificationCount } = useAuth();
   const [open, setOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
-  const [unreadCount, setUnreadCount] = useState(0);
+  const [loadingList, setLoadingList] = useState(false);
+  const unreadCount = unreadNotificationCount;
   const containerRef = useRef<HTMLDivElement>(null);
 
   const load = async () => {
+    setLoadingList(true);
     try {
       const res = await fetch("/api/account/notifications", { cache: "no-store" });
       if (res.ok) {
         const json = await res.json();
         setNotifications(json.notifications || []);
-        setUnreadCount(json.unreadCount || 0);
+        setUnreadNotificationCount(json.unreadCount || 0);
       }
-    } catch {}
+    } catch {
+      // Ignore network errors
+    } finally {
+      setLoadingList(false);
+    }
   };
 
   useEffect(() => {
-    load();
     function onClickOutside(e: MouseEvent) {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false);
@@ -42,13 +49,21 @@ export function NotificationBell() {
     return () => document.removeEventListener("mousedown", onClickOutside);
   }, []);
 
+  const handleToggle = () => {
+    const nextOpen = !open;
+    setOpen(nextOpen);
+    if (nextOpen) {
+      load();
+    }
+  };
+
   const markAllRead = async () => {
     await fetch("/api/account/notifications", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ markAll: true }),
     });
-    setUnreadCount(0);
+    setUnreadNotificationCount(0);
     setNotifications((prev) => prev.map((n) => ({ ...n, readAt: new Date().toISOString() })));
   };
 
@@ -56,7 +71,7 @@ export function NotificationBell() {
     <div className="relative" ref={containerRef}>
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={handleToggle}
         aria-label={`Notifications (${unreadCount} unread)`}
         className="relative flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink hover:bg-canvas hover:text-moss transition-colors"
       >
@@ -84,7 +99,9 @@ export function NotificationBell() {
             )}
           </div>
           <div className="max-h-72 overflow-y-auto divide-y divide-line">
-            {notifications.length === 0 ? (
+            {loadingList && notifications.length === 0 ? (
+              <p className="p-5 text-center text-xs text-muted">Loading...</p>
+            ) : notifications.length === 0 ? (
               <p className="p-5 text-center text-xs text-muted">No notifications yet.</p>
             ) : (
               notifications.map((n) => (

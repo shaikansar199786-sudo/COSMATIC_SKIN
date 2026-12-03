@@ -38,6 +38,43 @@ enum PaymentStatus {
   REFUNDED
 }
 
+enum PaymentMethod {
+  RAZORPAY
+  WALLET
+  COD
+  MOCK
+}
+
+enum WalletTransactionType {
+  CREDIT
+  DEBIT
+}
+
+enum WalletTransactionReason {
+  REFUND
+  ORDER_PAYMENT
+  ADMIN_ADJUSTMENT
+  BONUS
+}
+
+enum RefundDestination {
+  WALLET
+  ORIGINAL
+}
+
+enum RefundStatus {
+  PENDING
+  PROCESSED
+  FAILED
+}
+
+enum OrderRefundStatus {
+  NONE
+  PENDING
+  PROCESSED
+  FAILED
+}
+
 enum CouponType {
   PERCENT
   FLAT
@@ -64,6 +101,11 @@ enum ConversionStatus {
   PAID
 }
 
+enum MessageStatus {
+  NEW
+  DONE
+}
+
 model User {
   id               String    @id @default(cuid())
   name             String?
@@ -75,15 +117,19 @@ model User {
   skinType         String?
   marketingConsent Boolean   @default(false)
   isBlocked        Boolean   @default(false)
+  walletBalance    Float     @default(0)
   lastLoginAt      DateTime?
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
 
-  addresses      Address[]
-  orders         Order[]
-  cart           Cart?
-  wishlist       Wishlist[]
-  loginHistories LoginHistory[]
+  addresses          Address[]
+  orders             Order[]
+  cart               Cart?
+  wishlist           Wishlist[]
+  loginHistories     LoginHistory[]
+  influencer         Influencer?
+  notifications      Notification[]
+  walletTransactions WalletTransaction[]
 
   @@index([createdAt])
   @@index([lastLoginAt])
@@ -103,6 +149,7 @@ model AdminUser {
 
   loginHistories    AdminLoginHistory[]
   adminActivityLogs AdminActivityLog[]
+  pagePermissions   PagePermission[]
 
   @@index([email])
   @@index([role])
@@ -216,6 +263,8 @@ model Product {
   @@index([isActive])
   @@index([isSoftDeleted])
   @@index([createdAt])
+  @@index([slug, isActive, categoryId])
+  @@index([isActive, isSoftDeleted, createdAt])
 }
 
 model ProductBundleItem {
@@ -280,6 +329,7 @@ model Cart {
   updatedAt        DateTime   @updatedAt
 
   @@index([createdAt])
+  @@index([userId, updatedAt])
 }
 
 model CartItem {
@@ -312,34 +362,46 @@ model Wishlist {
 }
 
 model Order {
-  id             String          @id @default(cuid())
-  orderNumber    String          @unique
-  userId         String
-  user           User            @relation(fields: [userId], references: [id])
-  addressId      String
-  address        Address         @relation(fields: [addressId], references: [id])
-  status         OrderStatus     @default(PLACED)
-  paymentMode    PaymentMode     @default(PREPAID)
-  subtotal       Float
-  discount       Float           @default(0)
-  total          Float
-  couponId       String?
-  coupon         Coupon?         @relation(fields: [couponId], references: [id])
-  awb            String?
-  courier        String?
-  trackingUrl    String?
-  adminNotes     String?
-  items          OrderItem[]
-  payment        Payment?
-  shipment       Shipment?
-  stockMovements StockMovement[]
-  timeline       OrderTimeline[]
-  createdAt      DateTime        @default(now())
-  updatedAt      DateTime        @updatedAt
+  id              String            @id @default(cuid())
+  orderNumber     String            @unique
+  userId          String
+  user            User              @relation(fields: [userId], references: [id])
+  addressId       String
+  address         Address           @relation(fields: [addressId], references: [id])
+  status          OrderStatus       @default(PLACED)
+  paymentMode     PaymentMode       @default(PREPAID)
+  subtotal        Float
+  discount        Float             @default(0)
+  total           Float
+  couponId        String?
+  coupon          Coupon?           @relation(fields: [couponId], references: [id])
+  awb             String?
+  courier         String?
+  trackingUrl     String?
+  adminNotes      String?
+  isTest          Boolean           @default(false)
+  deliveredAt     DateTime?
+  returnedAmount  Float             @default(0)
+  refundStatus    OrderRefundStatus @default(NONE)
+  cancelledAt     DateTime?
+  cancelReason    String?
+  cancelledBy     String?
+  items           OrderItem[]
+  payments        Payment[]
+  refunds         Refund[]
+  shipment        Shipment?
+  stockMovements  StockMovement[]
+  timeline        OrderTimeline[]
+  statusLogs      OrderStatusLog[]
+  influencerOrder InfluencerOrder?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
 
   @@index([status])
+  @@index([isTest])
   @@index([userId])
   @@index([createdAt])
+  @@index([userId, createdAt, status])
 }
 
 model OrderItem {
@@ -360,9 +422,10 @@ model OrderItem {
 
 model Payment {
   id                String        @id @default(cuid())
-  orderId           String        @unique
+  orderId           String
   order             Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  gateway           String        @default("MOCK") // RAZORPAY | MOCK | COD
+  method            PaymentMethod @default(RAZORPAY)
+  gateway           String        @default("MOCK") // RAZORPAY | MOCK | COD | WALLET
   gatewayOrderId    String?
   gatewayPaymentId  String?
   razorpayPaymentId String?
@@ -371,11 +434,58 @@ model Payment {
   status            PaymentStatus @default(PENDING)
   amount            Float
   rawPayload        Json?
+  refunds           Refund[]
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
 
+  @@index([orderId])
   @@index([status])
   @@index([createdAt])
+  @@index([orderId, status, createdAt])
+}
+
+model Refund {
+  id               String            @id @default(cuid())
+  orderId          String
+  order            Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  paymentId        String
+  payment          Payment           @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  razorpayRefundId String?           @unique
+  activeOrderId    String?           @unique // Enforces at most one active refund per order
+  destination      RefundDestination
+  amount           Float
+  status           RefundStatus      @default(PENDING)
+  speedRequested   String            @default("normal")
+  speedProcessed   String?
+  reason           String?
+  failureReason    String?
+  createdBy        String
+  createdAt        DateTime          @default(now())
+  processedAt      DateTime?
+
+  @@index([orderId])
+  @@index([paymentId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model WalletTransaction {
+  id           String                  @id @default(cuid())
+  userId       String
+  user         User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type         WalletTransactionType
+  amount       Float
+  reason       WalletTransactionReason
+  orderId      String?
+  refundId     String?
+  note         String
+  createdBy    String
+  balanceAfter Float
+  createdAt    DateTime                @default(now())
+
+  @@index([userId, createdAt])
+  @@index([orderId])
+  @@index([refundId])
 }
 
 model PaymentEvent {
@@ -407,23 +517,25 @@ model Shipment {
 }
 
 model Coupon {
-  id            String             @id @default(cuid())
-  code          String             @unique
-  type          CouponType         @default(PERCENT)
-  value         Float              @default(0)
-  minOrder      Float              @default(0)
-  maxDiscount   Float?
-  usageLimit    Int?
-  usedCount     Int                @default(0)
-  perUserLimit  Int                @default(1)
-  startsAt      DateTime           @default(now())
-  expiresAt     DateTime?
-  active        Boolean            @default(true)
-  discountType  CouponDiscountType @default(PERCENTAGE)
-  discountValue Float              @default(0)
-  orders        Order[]
-  createdAt     DateTime           @default(now())
-  updatedAt     DateTime           @updatedAt
+  id             String             @id @default(cuid())
+  code           String             @unique
+  type           CouponType         @default(PERCENT)
+  value          Float              @default(0)
+  minOrder       Float              @default(0)
+  maxDiscount    Float?
+  usageLimit     Int?
+  usedCount      Int                @default(0)
+  perUserLimit   Int                @default(1)
+  startsAt       DateTime           @default(now())
+  expiresAt      DateTime?
+  active         Boolean            @default(true)
+  isInfluencer   Boolean            @default(false)
+  discountType   CouponDiscountType @default(PERCENTAGE)
+  discountValue  Float              @default(0)
+  orders         Order[]
+  influencerCode InfluencerCode?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
 
   @@index([code])
   @@index([createdAt])
@@ -559,6 +671,7 @@ model AffiliateConversion {
   @@index([userId])
   @@index([status])
   @@index([createdAt])
+  @@index([orderId, status, createdAt])
 }
 
 model LoginHistory {
@@ -585,6 +698,34 @@ model OrderTimeline {
   @@index([orderId])
   @@index([status])
   @@index([at])
+}
+
+model OrderStatusLog {
+  id        String      @id @default(cuid())
+  orderId   String
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  from      OrderStatus
+  to        OrderStatus
+  changedBy String      @default("ADMIN")
+  note      String?
+  createdAt DateTime    @default(now())
+
+  @@index([orderId])
+  @@index([createdAt])
+}
+
+model Message {
+  id        String        @id @default(cuid())
+  name      String
+  contact   String
+  topic     String        @default("general")
+  text      String
+  status    MessageStatus @default(NEW)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
 }
 
 model AdminActivityLog {
@@ -621,6 +762,7 @@ model HomepageSection {
 
   @@index([sortOrder])
   @@index([isVisible])
+  @@index([sortOrder, isVisible])
 }
 
 model Reel {
@@ -691,16 +833,222 @@ model SiteSetting {
 }
 
 model Page {
-  id              String   @id @default(cuid())
-  slug            String   @unique // about, contact, privacy, terms, shipping, refund
+  id              String        @id @default(cuid())
+  key             String        @unique // home, about, contact, products, checkout, wallet, footer, header, shipping, returns, privacy, terms, faq
+  slug            String        @unique // backward-compatible slug
   title           String
-  contentHtml     String
+  contentHtml     String        @default("")
+  seoTitle        String?
+  seoDescription  String?
   metaTitle       String?
   metaDescription String?
-  published       Boolean  @default(true)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  published       Boolean       @default(true)
+  sections        PageSection[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
+  @@index([key])
   @@index([slug])
   @@index([published])
+}
+
+model PageSection {
+  id            String               @id @default(cuid())
+  pageId        String
+  page          Page                 @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  key           String               @unique // e.g. home.hero, home.categories
+  type          String // announcement | hero | categories | products | combo | story | bestsellers | routine | faq | reviews | newsletter | about_hero | about_pillars | about_benefits | contact_info | contact_topics | products_config | checkout_config | wallet_config | policy_richtext | header_nav | footer_layout
+  title         String
+  description   String?
+  isVisible     Boolean              @default(true)
+  sortOrder     Int                  @default(0)
+  startsAt      DateTime?
+  endsAt        DateTime?
+  draftData     Json
+  publishedData Json
+  updatedBy     String?
+  versions      PageSectionVersion[]
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@index([pageId, sortOrder])
+  @@index([isVisible])
+}
+
+model PageSectionVersion {
+  id        String      @id @default(cuid())
+  sectionId String
+  section   PageSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  data      Json
+  createdBy String?
+  createdAt DateTime    @default(now())
+
+  @@index([sectionId, createdAt])
+}
+
+model SiteSettings {
+  id                     String   @id @default("default")
+  brandName              String   @default("OZELIS")
+  logo                   String   @default("/images/ozelis-logo.webp")
+  favicon                String   @default("/favicon.ico")
+  supportEmail           String   @default("care@ozelis.in")
+  helplinePhone          String   @default("+91 98765 43210")
+  whatsapp               String   @default("+91 98765 43210")
+  supportHours           String   @default("Mon–Sat, 9:00 AM – 7:00 PM IST")
+  address                String   @default("OZELIS Botanicals, Mumbai, India")
+  socialLinks            Json     @default("{}")
+  announcementMessages   Json     @default("[]")
+  welcomeCouponCode      String   @default("FIRST10")
+  freeDeliveryLimit      Float    @default(499)
+  codFee                 Float    @default(40)
+  prepaidDiscountPercent Float    @default(10)
+  commissionReturnDays   Int      @default(7)
+  refundSpeed            String   @default("NORMAL")
+  walletBonusPercent     Float    @default(0)
+  walletCreditExpiryDays Int?
+  walletTermsText        String   @default("Store credit is valid for future OZELIS orders only and cannot be withdrawn to bank/UPI.")
+  updatedAt              DateTime @updatedAt
+}
+
+enum InfluencerOrderStatus {
+  PENDING
+  APPROVED
+  PAID
+  CANCELLED
+}
+
+model Influencer {
+  id        String             @id @default(cuid())
+  userId    String             @unique
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isActive  Boolean            @default(true)
+  notes     String?
+  codes     InfluencerCode[]
+  clicks    InfluencerClick[]
+  orders    InfluencerOrder[]
+  payouts   InfluencerPayout[]
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  @@index([isActive])
+  @@index([createdAt])
+}
+
+model InfluencerCode {
+  id                    String            @id @default(cuid())
+  influencerId          String
+  influencer            Influencer        @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  name                  String
+  code                  String            @unique
+  slug                  String            @unique
+  couponId              String            @unique
+  coupon                Coupon            @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  customerDiscountType  CommissionType    @default(PERCENT)
+  customerDiscountValue Float             @default(10)
+  commissionType        CommissionType    @default(PERCENT)
+  commissionValue       Float             @default(10)
+  startsAt              DateTime
+  endsAt                DateTime
+  isPaused              Boolean           @default(false)
+  minOrder              Float?
+  usageLimit            Int?
+  usedCount             Int               @default(0)
+  reminderSentAt        DateTime?
+  clicks                InfluencerClick[]
+  orders                InfluencerOrder[]
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  @@index([influencerId])
+  @@index([code])
+  @@index([slug])
+  @@index([startsAt, endsAt])
+}
+
+model InfluencerClick {
+  id               String         @id @default(cuid())
+  influencerId     String
+  influencer       Influencer     @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  influencerCodeId String
+  influencerCode   InfluencerCode @relation(fields: [influencerCodeId], references: [id], onDelete: Cascade)
+  ipHash           String?
+  userAgent        String?
+  createdAt        DateTime       @default(now())
+
+  @@index([influencerId])
+  @@index([influencerCodeId, ipHash, createdAt])
+}
+
+model InfluencerOrder {
+  id                   String                @id @default(cuid())
+  influencerId         String
+  influencer           Influencer            @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  influencerCodeId     String
+  influencerCode       InfluencerCode        @relation(fields: [influencerCodeId], references: [id], onDelete: Cascade)
+  orderId              String                @unique
+  order                Order                 @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderAmount          Float
+  commissionBaseAmount Float
+  commissionAmount     Float
+  status               InfluencerOrderStatus @default(PENDING)
+  approvedAt           DateTime?
+  paidAt               DateTime?
+  payoutId             String?
+  payout               InfluencerPayout?     @relation(fields: [payoutId], references: [id])
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+
+  @@index([influencerId, status])
+  @@index([influencerCodeId])
+  @@index([createdAt])
+}
+
+model InfluencerPayout {
+  id              String            @id @default(cuid())
+  influencerId    String
+  influencer      Influencer        @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  amount          Float
+  referenceNumber String
+  note            String?
+  paidBy          String?
+  ordersCount     Int               @default(0)
+  orders          InfluencerOrder[]
+  createdAt       DateTime          @default(now())
+
+  @@index([influencerId, createdAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt, createdAt])
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  alt       String   @default("")
+  width     Int?
+  height    Int?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model PagePermission {
+  id        String    @id @default(cuid())
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pageKey   String
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, pageKey])
+  @@index([userId])
 }

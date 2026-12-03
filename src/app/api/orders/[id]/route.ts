@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { verifySessionToken } from "@/lib/auth/session";
+import { getPrimaryPayment } from "@/lib/payments/helpers";
+import { getPublishedSiteSettings } from "@/lib/cms/queries";
 
 export async function GET(
   req: Request,
@@ -33,7 +35,10 @@ export async function GET(
       },
       include: {
         address: true,
-        payment: true,
+        payments: true,
+        refunds: {
+          orderBy: { createdAt: "desc" },
+        },
         shipment: true,
         coupon: true,
         items: {
@@ -63,7 +68,17 @@ export async function GET(
       );
     }
 
-    return NextResponse.json({ order });
+    const siteSettings = await getPublishedSiteSettings().catch(() => null);
+
+    return NextResponse.json({
+      order: {
+        ...order,
+        payment: getPrimaryPayment(order.payments),
+        walletTermsText:
+          siteSettings?.walletTermsText ||
+          "Store credit is valid for future OZELIS orders only and cannot be withdrawn to bank/UPI.",
+      },
+    });
   } catch (error) {
     console.error("Customer order detail GET error:", error);
     return NextResponse.json(

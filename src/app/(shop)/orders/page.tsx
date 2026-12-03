@@ -1,5 +1,5 @@
-import { OrdersListView } from "@/features/shop/my-orders";
+import { redirect } from "next/navigation";
 
-export default function OrdersPage() {
-  return <OrdersListView />;
+export default function OrdersRedirectPage() {
+  redirect("/account/orders");
 }

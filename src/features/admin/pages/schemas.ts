@@ -248,6 +248,21 @@ export const SiteSettingsSchema = z.object({
   freeDeliveryLimit: z.coerce.number().min(0).max(50000),
   codFee: z.coerce.number().min(0).max(2000),
   prepaidDiscountPercent: z.coerce.number().min(0).max(50),
+  refundSpeed: z.enum(["NORMAL", "INSTANT"]).optional().default("NORMAL"),
+  walletBonusPercent: z.coerce.number().min(0).max(50).optional().default(0),
+  walletCreditExpiryDays: z.preprocess(
+    (v) => (v === "" || v === null || v === undefined ? null : Number(v)),
+    z.number().int().min(1).max(3650).nullable().optional()
+  ),
+  walletTermsText: z
+    .string()
+    .trim()
+    .min(5)
+    .max(500)
+    .optional()
+    .default(
+      "Store credit is valid for future OZELIS orders only and cannot be withdrawn to bank/UPI."
+    ),
 });
 
 export const SECTION_SCHEMAS: Record<string, z.ZodTypeAny> = {

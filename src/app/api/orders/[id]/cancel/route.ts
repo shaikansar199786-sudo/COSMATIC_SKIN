@@ -1,20 +1,22 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { db } from "@/lib/db";
+import { z } from "zod";
 import { verifySessionToken } from "@/lib/auth/session";
-import { OrderStatus } from "@/generated/client";
-import { sendOrderCancelledNotification } from "@/lib/notifications";
-import { syncInfluencerOrderOnStatusChange } from "@/lib/influencers/attribution";
+import { checkRateLimit } from "@/lib/rateLimit";
+import { cancelOrderWithRefund } from "@/lib/orders/cancel";
+
+const CancelBodySchema = z.object({
+  reason: z.string().trim().min(2, "Please provide a reason").max(300),
+  destination: z.enum(["WALLET", "ORIGINAL"]).optional(),
+});
 
 export async function POST(
   req: Request,
   { params }: { params: { id: string } }
 ) {
   try {
-    const cookieStore = cookies();
-    const token = cookieStore.get("ozelis_session")?.value;
-
+    const token = cookies().get("ozelis_session")?.value;
     if (!token) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -24,124 +26,69 @@ export async function POST(
       return NextResponse.json({ error: "Invalid session" }, { status: 401 });
     }
 
-    const orderIdOrNumber = params.id;
-
-    // Find order belonging to logged-in user only
-    const order = await db.order.findFirst({
-      where: {
-        userId: payload.userId,
-        OR: [
-          { id: orderIdOrNumber },
-          { orderNumber: orderIdOrNumber },
-        ],
-      },
-      include: {
-        items: true,
-        payment: true,
-        shipment: true,
-      },
-    });
-
-    if (!order) {
+    const rl = checkRateLimit(`cancel:${payload.userId}`, 10, 5 * 60 * 1000);
+    if (!rl.allowed) {
       return NextResponse.json(
-        { error: "Order not found or access denied." },
-        { status: 404 }
+        {
+          error: `Too many cancellation requests. Please try again in ${rl.retryAfterSeconds}s.`,
+        },
+        { status: 429 }
       );
     }
 
-    // Cancellation is allowed ONLY while status is PLACED or CONFIRMED
-    if (order.status !== "PLACED" && order.status !== "CONFIRMED") {
+    const rawBody = await req.json().catch(() => ({}));
+    const parsed = CancelBodySchema.safeParse({
+      reason: rawBody?.reason || "Order cancelled by customer",
+      destination: rawBody?.destination,
+    });
+
+    if (!parsed.success) {
       return NextResponse.json(
         {
-          error: `Order cannot be cancelled in '${order.status}' status. Only Placed or Confirmed orders can be cancelled.`,
+          error:
+            parsed.error.issues[0]?.message ||
+            "Invalid cancellation request.",
         },
         { status: 400 }
       );
     }
 
-    let reason = "Order cancelled by customer";
-    try {
-      const body = await req.json();
-      if (body?.reason) reason = body.reason.trim();
-    } catch (e) {}
-
-    // Atomic transaction: Restore stock, update status, create timeline
-    await db.$transaction(async (tx) => {
-      // 1. Restore stock
-      for (const item of order.items) {
-        await tx.productVariant.update({
-          where: { id: item.variantId },
-          data: { stock: { increment: item.quantity } },
-        });
-
-        await tx.stockMovement.create({
-          data: {
-            variantId: item.variantId,
-            change: item.quantity,
-            reason: `Customer cancellation of order #${order.orderNumber}`,
-            orderId: order.id,
-          },
-        });
-      }
-
-      // 2. Update order status
-      await tx.order.update({
-        where: { id: order.id },
-        data: { status: OrderStatus.CANCELLED },
-      });
-
-      // 3. Record timeline & status log entry
-      await tx.orderTimeline.create({
-        data: {
-          orderId: order.id,
-          status: OrderStatus.CANCELLED,
-          note: `${reason}. Stock restored to inventory.`,
-          by: "CUSTOMER",
-        },
-      });
-
-      await tx.orderStatusLog.create({
-        data: {
-          orderId: order.id,
-          from: order.status,
-          to: OrderStatus.CANCELLED,
-          changedBy: "CUSTOMER",
-          note: reason,
-        },
-      });
-
-      // 4. Update shipment status if exists
-      if (order.shipment) {
-        await tx.shipment.update({
-          where: { id: order.shipment.id },
-          data: { trackingStatus: "CANCELLED" },
-        });
-      }
+    const result = await cancelOrderWithRefund({
+      orderIdOrNumber: params.id,
+      actorType: "CUSTOMER",
+      actorId: payload.userId,
+      actorLabel: "CUSTOMER",
+      userId: payload.userId,
+      reason: parsed.data.reason,
+      destination: parsed.data.destination,
     });
 
-    await syncInfluencerOrderOnStatusChange({
-      orderId: order.id,
-      newStatus: OrderStatus.CANCELLED,
-    });
-
-    // Send customer notification
-    try {
-      await sendOrderCancelledNotification(order.id, reason);
-    } catch (notifErr) {
-      console.warn("Failed to send order cancellation notification:", notifErr);
+    if (!result.ok) {
+      return NextResponse.json(
+        { error: result.error },
+        { status: result.statusCode }
+      );
     }
 
-    // Revalidate paths for immediate live view
-    revalidatePath("/account");
-    revalidatePath("/account/orders");
-    revalidatePath(`/account/orders/${order.id}`);
-    revalidatePath(`/orders/track`);
+    try {
+      revalidatePath("/account");
+      revalidatePath("/account/orders");
+      revalidatePath(`/account/orders/${result.orderId || params.id}`);
+      revalidatePath("/account/wallet");
+    } catch {}
 
     return NextResponse.json({
       success: true,
-      message: "Order cancelled successfully. Stock has been restored.",
+      message: result.message,
+      refund: result.refund,
     });
-  } catch (error) {
+  } catch (error: any) {
+    if (error?.message === "ORDER_ALREADY_CANCELLED") {
+      return NextResponse.json(
+        { success: true, message: "Order is already cancelled." },
+        { status: 200 }
+      );
+    }
     console.error("Customer order cancellation error:", error);
     return NextResponse.json(
       { error: "Failed to cancel order. Please try again." },
@@ -149,4 +96,3 @@ export async function POST(
     );
   }
 }
-

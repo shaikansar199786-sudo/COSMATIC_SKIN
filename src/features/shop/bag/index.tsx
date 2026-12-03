@@ -1,17 +1,19 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Trash2, Plus, Minus, Tag, ShoppingBag, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { useCart } from "@/context/CartContext";
-import { calculateOrderPricing, DEFAULT_PRICING_SETTINGS, type PricingSettings } from "@/lib/pricing";
+import { usePublicSettings } from "@/context/PublicSettingsContext";
+import { calculateOrderPricing } from "@/lib/pricing";
 import { siteConfig } from "@/lib/site";
 
 export function BagView() {
   const { success, error } = useToast();
+  const { pricingSettings } = usePublicSettings();
   const {
     items,
     subtotal,
@@ -24,18 +26,6 @@ export function BagView() {
   } = useCart();
 
   const [couponCode, setCouponCode] = useState("");
-  const [pricingSettings, setPricingSettings] = useState<PricingSettings>(DEFAULT_PRICING_SETTINGS);
-
-  useEffect(() => {
-    fetch("/api/settings/public")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && typeof data.freeDeliveryThreshold === "number") {
-          setPricingSettings(data);
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   const totalMrp = items.reduce(
     (sum, item) => sum + (item.mrp && item.mrp > item.price ? item.mrp : item.price) * item.quantity,

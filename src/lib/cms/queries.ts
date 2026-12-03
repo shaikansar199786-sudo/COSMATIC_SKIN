@@ -84,7 +84,7 @@ export const getPublishedSiteSettings = unstable_cache(
     }
   },
   ["cms-site-settings"],
-  { revalidate: 60, tags: ["cms-settings", "settings"] }
+  { revalidate: 300, tags: ["cms-settings", "settings"] }
 );
 
 export const getPublishedPage = unstable_cache(

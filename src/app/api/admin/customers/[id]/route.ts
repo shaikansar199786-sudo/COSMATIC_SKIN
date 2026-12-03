@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
+import { getPrimaryPayment } from "@/lib/payments/helpers";
 
 export async function GET(
   req: Request,
@@ -18,7 +19,7 @@ export async function GET(
         },
         orders: {
           include: {
-            payment: true,
+            payments: true,
             items: {
               include: {
                 variant: {
@@ -34,6 +35,10 @@ export async function GET(
         loginHistories: {
           orderBy: { loggedInAt: "desc" },
           take: 20,
+        },
+        walletTransactions: {
+          orderBy: { createdAt: "desc" },
+          take: 100,
         },
       },
     });
@@ -66,8 +71,13 @@ export async function GET(
         totalSpent,
         aov,
         addresses: user.addresses,
-        orders: user.orders,
+        orders: user.orders.map((o) => ({
+          ...o,
+          payment: getPrimaryPayment(o.payments),
+        })),
         loginHistories: user.loginHistories,
+        walletBalance: Number(user.walletBalance || 0),
+        walletTransactions: user.walletTransactions,
       },
     });
   } catch (error) {

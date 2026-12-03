@@ -57,6 +57,10 @@ export async function PUT(req: Request) {
         freeDeliveryLimit: d.freeDeliveryLimit,
         codFee: d.codFee,
         prepaidDiscountPercent: d.prepaidDiscountPercent,
+        refundSpeed: d.refundSpeed,
+        walletBonusPercent: d.walletBonusPercent,
+        walletCreditExpiryDays: d.walletCreditExpiryDays ?? null,
+        walletTermsText: d.walletTermsText,
       },
       create: {
         id: "default",
@@ -74,6 +78,10 @@ export async function PUT(req: Request) {
         freeDeliveryLimit: d.freeDeliveryLimit,
         codFee: d.codFee,
         prepaidDiscountPercent: d.prepaidDiscountPercent,
+        refundSpeed: d.refundSpeed,
+        walletBonusPercent: d.walletBonusPercent,
+        walletCreditExpiryDays: d.walletCreditExpiryDays ?? null,
+        walletTermsText: d.walletTermsText,
       },
     });
 

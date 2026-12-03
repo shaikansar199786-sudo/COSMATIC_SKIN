@@ -7,6 +7,7 @@ import { Heart, ShoppingBag, Star, Check } from "lucide-react";
 import { formatPrice, cn, BLUR_DATA_URL } from "@/lib/utils";
 import { useToast } from "@/components/ui/Toast";
 import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
 
 export interface ProductCardProps {
   id?: string;
@@ -47,7 +48,8 @@ export function ProductCard({
 }: ProductCardProps) {
   const { success, error } = useToast();
   const { addItem } = useCart();
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const { isWishlisted: checkWishlisted, toggleWishlist } = useWishlist();
+  const isWishlisted = checkWishlisted(id);
   const [isAdded, setIsAdded] = useState(false);
 
   const isSoldOut = Boolean(propIsSoldOut || (stock !== undefined && stock <= 0));
@@ -57,11 +59,23 @@ export function ProductCard({
       ? Math.round(((comparePrice - price) / comparePrice) * 100)
       : null;
 
-  const handleWishlist = (e: React.MouseEvent) => {
+  const handleWishlist = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsWishlisted(!isWishlisted);
-    success(!isWishlisted ? `Added ${name} to wishlist` : `Removed from wishlist`);
+    if (!id) {
+      if (error) error("Unable to save this item right now");
+      return;
+    }
+    const result = await toggleWishlist(id);
+    if (result.requiresAuth) {
+      if (error) error("Please sign in to save items to your wishlist");
+      return;
+    }
+    if (result.ok) {
+      success(result.wishlisted ? `Added ${name} to wishlist` : `Removed ${name} from wishlist`);
+    } else if (error) {
+      error("Could not update wishlist");
+    }
   };
 
   const handleAddToCart = (e: React.MouseEvent) => {

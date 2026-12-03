@@ -22,7 +22,7 @@ export interface CmsPageSeed {
 export const DEFAULT_SITE_SETTINGS = {
   id: "default",
   brandName: siteConfig.name || "OZELIS",
-  logo: "/images/logo-ozelis.png",
+  logo: "/images/ozelis-logo.webp",
   favicon: "/favicon.ico",
   supportEmail: siteConfig.company.email,
   helplinePhone: siteConfig.company.phone,
@@ -39,6 +39,8 @@ export const DEFAULT_SITE_SETTINGS = {
   freeDeliveryLimit: siteConfig.freeDeliveryThreshold,
   codFee: siteConfig.codFee,
   prepaidDiscountPercent: siteConfig.prepaidDiscountPercent,
+  walletTermsText:
+    "Store credit is valid for future OZELIS orders only and cannot be withdrawn to bank/UPI.",
 };
 
 export const CMS_PAGE_SEEDS: CmsPageSeed[] = [

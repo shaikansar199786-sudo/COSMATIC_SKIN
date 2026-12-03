@@ -28,6 +28,11 @@ interface OrderSummaryProps {
   onRemoveCoupon: () => void;
   onPlaceOrder: () => void;
   showCta?: boolean;
+  walletBalance?: number;
+  useWallet?: boolean;
+  onToggleWallet?: (checked: boolean) => void;
+  walletApplied?: number;
+  payableTotal?: number;
 }
 
 export function OrderSummary({
@@ -49,6 +54,11 @@ export function OrderSummary({
   onRemoveCoupon,
   onPlaceOrder,
   showCta = true,
+  walletBalance = 0,
+  useWallet = false,
+  onToggleWallet,
+  walletApplied = 0,
+  payableTotal,
 }: OrderSummaryProps) {
   const [couponInput, setCouponInput] = useState("");
   const [couponLoading, setCouponLoading] = useState(false);
@@ -232,15 +242,43 @@ export function OrderSummary({
             </div>
           )}
 
+          {walletBalance > 0 && paymentMode === "PREPAID" && onToggleWallet && (
+            <label className="flex items-center justify-between gap-3 rounded-lg border border-[#DCE6DF] bg-[#F7F5F3] px-3 py-2.5 cursor-pointer">
+              <div className="min-w-0">
+                <span className="block text-xs font-semibold text-[#162B1F]">
+                  Use wallet balance
+                </span>
+                <span className="block text-[11px] text-muted tabular-nums">
+                  Available: {formatPrice(walletBalance)}
+                </span>
+              </div>
+              <input
+                type="checkbox"
+                checked={useWallet}
+                onChange={(e) => onToggleWallet(e.target.checked)}
+                className="h-5 w-5 accent-[#162B1F] rounded cursor-pointer"
+              />
+            </label>
+          )}
+
+          {walletApplied > 0 && (
+            <div className="flex justify-between text-[#2E6F40] font-medium">
+              <span>OZELIS Wallet used</span>
+              <span className="tabular-nums">- {formatPrice(walletApplied)}</span>
+            </div>
+          )}
+
           <div className="pt-3 border-t border-[#EEF2EF] flex justify-between items-baseline">
             <div>
-              <span className="text-base font-semibold text-ink block">Total</span>
+              <span className="text-base font-semibold text-ink block">
+                {walletApplied > 0 ? "Amount to pay" : "Total"}
+              </span>
               <span className="text-[11px] text-muted">
                 Inclusive of all applicable taxes
               </span>
             </div>
             <span className="text-xl font-semibold text-ink tabular-nums">
-              {formatPrice(finalTotal)}
+              {formatPrice(payableTotal !== undefined ? payableTotal : finalTotal)}
             </span>
           </div>
         </div>

@@ -47,6 +47,31 @@ export function OrderDetailView({ orderId }: OrderDetailViewProps) {
   const [refundModalOpen, setRefundModalOpen] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
 
+  const handleRefundAction = async (
+    refundId: string,
+    action: "RETRY_REFUND" | "CONVERT_TO_WALLET"
+  ) => {
+    setActionLoading(true);
+    try {
+      const res = await fetch(`/api/admin/orders/${orderId}/refund`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refundId, action }),
+      });
+      const json = await res.json();
+      if (res.ok) {
+        alert(json.message || "Refund updated.");
+        fetchOrderDetail();
+      } else {
+        alert(json.error || "Refund action failed.");
+      }
+    } catch {
+      alert("Network error processing refund action.");
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
   const fetchOrderDetail = async () => {
     setLoading(true);
     try {
@@ -519,8 +544,130 @@ export function OrderDetailView({ orderId }: OrderDetailViewProps) {
                   </span>
                 </div>
               )}
+              {order.status === "CANCELLED" && (
+                <div className="mt-2 pt-2 border-t border-gray-100 space-y-1 text-[11px] text-gray-600">
+                  <p className="font-semibold text-rose-700">Cancelled</p>
+                  {order.cancelledAt && (
+                    <p>Date: {formatISTDateTime(order.cancelledAt)}</p>
+                  )}
+                  {order.cancelReason && <p>Reason: {order.cancelReason}</p>}
+                </div>
+              )}
             </div>
           </div>
+
+          {/* Refund Section */}
+          {Array.isArray(order.refunds) && order.refunds.length > 0 && (
+            <div className="rounded-xl border border-[#E8E2D9] bg-white p-5 shadow-sm space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F2A1D]">
+                  Refund Details
+                </h3>
+                <span className="rounded-full bg-[#F7F5F3] px-2.5 py-0.5 text-[10px] font-bold text-[#0F2A1D]">
+                  {order.refundStatus}
+                </span>
+              </div>
+
+              {order.refunds.map((ref: any) => (
+                <div
+                  key={ref.id}
+                  className="rounded-lg border border-[#E8E2D9] bg-[#FAF7F2]/60 p-3.5 space-y-2 text-xs"
+                >
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Destination</span>
+                    <span className="font-semibold text-[#0F2A1D]">
+                      {ref.destination === "WALLET"
+                        ? "Store Wallet"
+                        : "Original Payment Method"}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Amount</span>
+                    <span className="font-bold text-[#0F2A1D] tabular-nums">
+                      {formatPrice(ref.amount)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Status</span>
+                    <span
+                      className={cn(
+                        "font-bold",
+                        ref.status === "PROCESSED"
+                          ? "text-emerald-700"
+                          : ref.status === "FAILED"
+                          ? "text-rose-700"
+                          : "text-amber-700"
+                      )}
+                    >
+                      {ref.status}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Refund ID</span>
+                    <span className="font-mono text-[10px] text-gray-700">
+                      {ref.razorpayRefundId || ref.id}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Speed</span>
+                    <span className="text-gray-700">
+                      {ref.speedRequested || "normal"}
+                      {ref.speedProcessed ? ` → ${ref.speedProcessed}` : ""}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Created</span>
+                    <span className="text-[11px] text-gray-600">
+                      {formatISTDateTime(ref.createdAt)}
+                    </span>
+                  </div>
+                  {ref.processedAt && (
+                    <div className="flex justify-between">
+                      <span className="text-gray-500">Processed</span>
+                      <span className="text-[11px] text-gray-600">
+                        {formatISTDateTime(ref.processedAt)}
+                      </span>
+                    </div>
+                  )}
+
+                  {ref.destination === "WALLET" && (
+                    <p className="rounded bg-white p-2 text-[11px] text-[#0F2A1D] border border-[#E8E2D9]">
+                      Refunded to wallet. The Razorpay payment still shows as captured, this is correct.
+                    </p>
+                  )}
+
+                  {ref.failureReason && (
+                    <p className="rounded bg-rose-50 p-2 text-[11px] text-rose-700 border border-rose-200">
+                      {ref.failureReason}
+                    </p>
+                  )}
+
+                  {ref.status === "FAILED" && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <button
+                        type="button"
+                        disabled={actionLoading}
+                        onClick={() => handleRefundAction(ref.id, "RETRY_REFUND")}
+                        className="min-h-[44px] flex-1 rounded-lg bg-[#0F2A1D] px-3 py-2 text-[11px] font-semibold text-white hover:opacity-90 disabled:opacity-50"
+                      >
+                        Retry refund
+                      </button>
+                      <button
+                        type="button"
+                        disabled={actionLoading}
+                        onClick={() =>
+                          handleRefundAction(ref.id, "CONVERT_TO_WALLET")
+                        }
+                        className="min-h-[44px] flex-1 rounded-lg border border-[#C9A24B] bg-white px-3 py-2 text-[11px] font-semibold text-[#0F2A1D] hover:bg-[#FAF7F2] disabled:opacity-50"
+                      >
+                        Convert to wallet credit
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
 
         </div>
       </div>

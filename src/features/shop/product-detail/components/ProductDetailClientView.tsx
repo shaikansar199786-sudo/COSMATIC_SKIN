@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/Button";
 import { ProductCard } from "@/components/product/ProductCard";
 import { useToast } from "@/components/ui/Toast";
 import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
 
 interface ProductDetailClientProps {
   product: any;
@@ -30,8 +31,28 @@ export function ProductDetailClientView({
   bundleProduct,
   coupons,
 }: ProductDetailClientProps) {
-  const { success } = useToast();
+  const { success, error } = useToast();
   const { addItem } = useCart();
+  const { isWishlisted: checkWishlisted, toggleWishlist } = useWishlist();
+  const isWishlisted = checkWishlisted(product.id);
+
+  const handleToggleWishlist = async () => {
+    if (!product.id) return;
+    const result = await toggleWishlist(product.id);
+    if (result.requiresAuth) {
+      if (error) error("Please sign in to save items to your wishlist");
+      return;
+    }
+    if (result.ok) {
+      success(
+        result.wishlisted
+          ? `Added ${product.name} to wishlist`
+          : `Removed ${product.name} from wishlist`
+      );
+    } else if (error) {
+      error("Could not update wishlist");
+    }
+  };
 
   const variants = product.variants || [];
   const initialVariant = variants[0] || {
@@ -169,11 +190,11 @@ export function ProductDetailClientView({
               {isSoldOut ? "Sold Out" : "Add to Bag"}
             </Button>
             <button
-              onClick={() => success("Saved to wishlist")}
-              className="flex h-[50px] w-[50px] items-center justify-center rounded-full border border-line bg-surface text-ink hover:text-brand hover:border-brand active:scale-95 transition-all shadow-sm"
-              aria-label="Wishlist"
+              onClick={handleToggleWishlist}
+              className="flex h-[50px] w-[50px] items-center justify-center rounded-full border border-line bg-surface text-ink hover:text-sale hover:border-sale active:scale-95 transition-all shadow-sm"
+              aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
             >
-              <Heart className="h-5 w-5" />
+              <Heart className={`h-5 w-5 ${isWishlisted ? "fill-sale text-sale" : ""}`} />
             </button>
           </div>
 
@@ -228,6 +249,8 @@ export function ProductDetailClientView({
       {/* Mobile Sticky Bottom Bar (Add to Bag / Wishlist) */}
       <StickyBottomBar
         onAddToCart={handleAddToCart}
+        onToggleWishlist={handleToggleWishlist}
+        isWishlisted={isWishlisted}
         price={selectedVariant.price}
         isSoldOut={isSoldOut}
       />

@@ -17,9 +17,15 @@ import { useAuth } from "@/context/AuthContext";
 import { formatPrice } from "@/lib/utils";
 
 export function OverviewView() {
-  const { user } = useAuth();
+  const { user, ensureFullProfile } = useAuth();
   const [totalOrders, setTotalOrders] = useState<number>(0);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (user && user.addresses === undefined) {
+      ensureFullProfile();
+    }
+  }, [user, ensureFullProfile]);
 
   useEffect(() => {
     async function fetchOverview() {

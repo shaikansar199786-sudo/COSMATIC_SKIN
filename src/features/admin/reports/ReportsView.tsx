@@ -79,23 +79,47 @@ export function ReportsView() {
           </p>
         </div>
 
-        <Button
-          onClick={() => {
-            const rows = (data.orders || []).map((o: any) => [
-              o.id,
-              o.status,
-              o.paymentMode,
-              o.totalAmount,
-              o.city || "N/A",
-              new Date(o.createdAt).toLocaleDateString(),
-            ]);
-            exportCsv(`ozelis_${activeTab}_report`, ["Order ID", "Status", "Payment", "Amount", "City", "Date"], rows);
-          }}
-          className="flex items-center gap-2 shadow-gold"
-        >
-          <Download className="h-4 w-4" />
-          <span>Export CSV</span>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            onClick={() => {
+              const rows = (data.refunds || []).map((r: any) => [
+                r.order?.orderNumber || r.id,
+                new Date(r.createdAt).toISOString().split("T")[0],
+                r.amount,
+                r.destination,
+                r.status,
+                r.razorpayRefundId || "",
+              ]);
+              exportCsv(
+                "ozelis_refunds_report",
+                ["Order", "Date", "Amount", "Destination", "Status", "RazorpayRefundId"],
+                rows
+              );
+            }}
+            className="min-h-[44px] flex items-center gap-2"
+          >
+            <Download className="h-4 w-4" />
+            <span>Export Refunds CSV</span>
+          </Button>
+          <Button
+            onClick={() => {
+              const rows = (data.orders || []).map((o: any) => [
+                o.id,
+                o.status,
+                o.paymentMode,
+                o.totalAmount,
+                o.city || "N/A",
+                new Date(o.createdAt).toLocaleDateString(),
+              ]);
+              exportCsv(`ozelis_${activeTab}_report`, ["Order ID", "Status", "Payment", "Amount", "City", "Date"], rows);
+            }}
+            className="min-h-[44px] flex items-center gap-2 shadow-gold"
+          >
+            <Download className="h-4 w-4" />
+            <span>Export CSV</span>
+          </Button>
+        </div>
       </div>
 
       {/* Top Stat Summary Strip */}

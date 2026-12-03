@@ -38,6 +38,43 @@ enum PaymentStatus {
   REFUNDED
 }
 
+enum PaymentMethod {
+  RAZORPAY
+  WALLET
+  COD
+  MOCK
+}
+
+enum WalletTransactionType {
+  CREDIT
+  DEBIT
+}
+
+enum WalletTransactionReason {
+  REFUND
+  ORDER_PAYMENT
+  ADMIN_ADJUSTMENT
+  BONUS
+}
+
+enum RefundDestination {
+  WALLET
+  ORIGINAL
+}
+
+enum RefundStatus {
+  PENDING
+  PROCESSED
+  FAILED
+}
+
+enum OrderRefundStatus {
+  NONE
+  PENDING
+  PROCESSED
+  FAILED
+}
+
 enum CouponType {
   PERCENT
   FLAT
@@ -80,17 +117,19 @@ model User {
   skinType          String?
   marketingConsent  Boolean            @default(false)
   isBlocked         Boolean            @default(false)
+  walletBalance     Float              @default(0)
   lastLoginAt       DateTime?
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
 
-  addresses         Address[]
-  orders            Order[]
-  cart              Cart?
-  wishlist          Wishlist[]
-  loginHistories    LoginHistory[]
-  influencer        Influencer?
-  notifications     Notification[]
+  addresses          Address[]
+  orders             Order[]
+  cart               Cart?
+  wishlist           Wishlist[]
+  loginHistories     LoginHistory[]
+  influencer         Influencer?
+  notifications      Notification[]
+  walletTransactions WalletTransaction[]
 
   @@index([createdAt])
   @@index([lastLoginAt])
@@ -340,11 +379,16 @@ model Order {
   courier         String?
   trackingUrl     String?
   adminNotes      String?
-  isTest          Boolean          @default(false)
+  isTest          Boolean           @default(false)
   deliveredAt     DateTime?
-  returnedAmount  Float            @default(0)
+  returnedAmount  Float             @default(0)
+  refundStatus    OrderRefundStatus @default(NONE)
+  cancelledAt     DateTime?
+  cancelReason    String?
+  cancelledBy     String?
   items           OrderItem[]
-  payment         Payment?
+  payments        Payment[]
+  refunds         Refund[]
   shipment        Shipment?
   stockMovements  StockMovement[]
   timeline        OrderTimeline[]
@@ -378,9 +422,10 @@ model OrderItem {
 
 model Payment {
   id                String        @id @default(cuid())
-  orderId           String        @unique
+  orderId           String
   order             Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  gateway           String        @default("MOCK") // RAZORPAY | MOCK | COD
+  method            PaymentMethod @default(RAZORPAY)
+  gateway           String        @default("MOCK") // RAZORPAY | MOCK | COD | WALLET
   gatewayOrderId    String?
   gatewayPaymentId  String?
   razorpayPaymentId String?
@@ -389,12 +434,58 @@ model Payment {
   status            PaymentStatus @default(PENDING)
   amount            Float
   rawPayload        Json?
+  refunds           Refund[]
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
 
+  @@index([orderId])
   @@index([status])
   @@index([createdAt])
   @@index([orderId, status, createdAt])
+}
+
+model Refund {
+  id               String            @id @default(cuid())
+  orderId          String
+  order            Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  paymentId        String
+  payment          Payment           @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  razorpayRefundId String?           @unique
+  activeOrderId    String?           @unique // Enforces at most one active refund per order
+  destination      RefundDestination
+  amount           Float
+  status           RefundStatus      @default(PENDING)
+  speedRequested   String            @default("normal")
+  speedProcessed   String?
+  reason           String?
+  failureReason    String?
+  createdBy        String
+  createdAt        DateTime          @default(now())
+  processedAt      DateTime?
+
+  @@index([orderId])
+  @@index([paymentId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model WalletTransaction {
+  id           String                  @id @default(cuid())
+  userId       String
+  user         User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type         WalletTransactionType
+  amount       Float
+  reason       WalletTransactionReason
+  orderId      String?
+  refundId     String?
+  note         String
+  createdBy    String
+  balanceAfter Float
+  createdAt    DateTime                @default(now())
+
+  @@index([userId, createdAt])
+  @@index([orderId])
+  @@index([refundId])
 }
 
 model PaymentEvent {
@@ -798,7 +889,7 @@ model PageSectionVersion {
 model SiteSettings {
   id                     String   @id @default("default")
   brandName              String   @default("OZELIS")
-  logo                   String   @default("/images/logo-ozelis.png")
+  logo                   String   @default("/images/ozelis-logo.webp")
   favicon                String   @default("/favicon.ico")
   supportEmail           String   @default("care@ozelis.in")
   helplinePhone          String   @default("+91 98765 43210")
@@ -812,6 +903,10 @@ model SiteSettings {
   codFee                 Float    @default(40)
   prepaidDiscountPercent Float    @default(10)
   commissionReturnDays   Int      @default(7)
+  refundSpeed            String   @default("NORMAL")
+  walletBonusPercent     Float    @default(0)
+  walletCreditExpiryDays Int?
+  walletTermsText        String   @default("Store credit is valid for future OZELIS orders only and cannot be withdrawn to bank/UPI.")
   updatedAt              DateTime @updatedAt
 }
 

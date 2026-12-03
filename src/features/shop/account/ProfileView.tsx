@@ -17,8 +17,14 @@ import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 
 export function ProfileView() {
-  const { user, refreshUser } = useAuth();
+  const { user, refreshUser, ensureFullProfile } = useAuth();
   const { success, error: toastError } = useToast();
+
+  useEffect(() => {
+    if (user && user.addresses === undefined) {
+      ensureFullProfile();
+    }
+  }, [user, ensureFullProfile]);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

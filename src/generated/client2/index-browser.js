@@ -133,6 +133,7 @@ exports.Prisma.UserScalarFieldEnum = {
   skinType: 'skinType',
   marketingConsent: 'marketingConsent',
   isBlocked: 'isBlocked',
+  walletBalance: 'walletBalance',
   lastLoginAt: 'lastLoginAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -303,6 +304,10 @@ exports.Prisma.OrderScalarFieldEnum = {
   isTest: 'isTest',
   deliveredAt: 'deliveredAt',
   returnedAmount: 'returnedAmount',
+  refundStatus: 'refundStatus',
+  cancelledAt: 'cancelledAt',
+  cancelReason: 'cancelReason',
+  cancelledBy: 'cancelledBy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -320,6 +325,7 @@ exports.Prisma.OrderItemScalarFieldEnum = {
 exports.Prisma.PaymentScalarFieldEnum = {
   id: 'id',
   orderId: 'orderId',
+  method: 'method',
   gateway: 'gateway',
   gatewayOrderId: 'gatewayOrderId',
   gatewayPaymentId: 'gatewayPaymentId',
@@ -331,6 +337,38 @@ exports.Prisma.PaymentScalarFieldEnum = {
   rawPayload: 'rawPayload',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.RefundScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  paymentId: 'paymentId',
+  razorpayRefundId: 'razorpayRefundId',
+  activeOrderId: 'activeOrderId',
+  destination: 'destination',
+  amount: 'amount',
+  status: 'status',
+  speedRequested: 'speedRequested',
+  speedProcessed: 'speedProcessed',
+  reason: 'reason',
+  failureReason: 'failureReason',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  processedAt: 'processedAt'
+};
+
+exports.Prisma.WalletTransactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  amount: 'amount',
+  reason: 'reason',
+  orderId: 'orderId',
+  refundId: 'refundId',
+  note: 'note',
+  createdBy: 'createdBy',
+  balanceAfter: 'balanceAfter',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.PaymentEventScalarFieldEnum = {
@@ -642,6 +680,10 @@ exports.Prisma.SiteSettingsScalarFieldEnum = {
   codFee: 'codFee',
   prepaidDiscountPercent: 'prepaidDiscountPercent',
   commissionReturnDays: 'commissionReturnDays',
+  refundSpeed: 'refundSpeed',
+  walletBonusPercent: 'walletBonusPercent',
+  walletCreditExpiryDays: 'walletCreditExpiryDays',
+  walletTermsText: 'walletTermsText',
   updatedAt: 'updatedAt'
 };
 
@@ -789,12 +831,49 @@ exports.PaymentMode = exports.$Enums.PaymentMode = {
   PREPAID: 'PREPAID'
 };
 
+exports.OrderRefundStatus = exports.$Enums.OrderRefundStatus = {
+  NONE: 'NONE',
+  PENDING: 'PENDING',
+  PROCESSED: 'PROCESSED',
+  FAILED: 'FAILED'
+};
+
+exports.PaymentMethod = exports.$Enums.PaymentMethod = {
+  RAZORPAY: 'RAZORPAY',
+  WALLET: 'WALLET',
+  COD: 'COD',
+  MOCK: 'MOCK'
+};
+
 exports.PaymentStatus = exports.$Enums.PaymentStatus = {
   PENDING: 'PENDING',
   COD_PENDING: 'COD_PENDING',
   COMPLETED: 'COMPLETED',
   FAILED: 'FAILED',
   REFUNDED: 'REFUNDED'
+};
+
+exports.RefundDestination = exports.$Enums.RefundDestination = {
+  WALLET: 'WALLET',
+  ORIGINAL: 'ORIGINAL'
+};
+
+exports.RefundStatus = exports.$Enums.RefundStatus = {
+  PENDING: 'PENDING',
+  PROCESSED: 'PROCESSED',
+  FAILED: 'FAILED'
+};
+
+exports.WalletTransactionType = exports.$Enums.WalletTransactionType = {
+  CREDIT: 'CREDIT',
+  DEBIT: 'DEBIT'
+};
+
+exports.WalletTransactionReason = exports.$Enums.WalletTransactionReason = {
+  REFUND: 'REFUND',
+  ORDER_PAYMENT: 'ORDER_PAYMENT',
+  ADMIN_ADJUSTMENT: 'ADMIN_ADJUSTMENT',
+  BONUS: 'BONUS'
 };
 
 exports.CouponType = exports.$Enums.CouponType = {
@@ -852,6 +931,8 @@ exports.Prisma.ModelName = {
   Order: 'Order',
   OrderItem: 'OrderItem',
   Payment: 'Payment',
+  Refund: 'Refund',
+  WalletTransaction: 'WalletTransaction',
   PaymentEvent: 'PaymentEvent',
   Shipment: 'Shipment',
   Coupon: 'Coupon',

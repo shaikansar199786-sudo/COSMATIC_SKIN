@@ -43,7 +43,7 @@ export async function GET(request: Request) {
             },
           },
         },
-        payment: true,
+        payments: true,
         shipment: true,
       },
     });

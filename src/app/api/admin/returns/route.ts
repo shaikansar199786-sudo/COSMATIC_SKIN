@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
-import { OrderStatus, PaymentStatus } from "@/generated/client";
+import { OrderStatus, PaymentStatus } from "@/generated/client2";
+import { getPrimaryPayment } from "@/lib/payments/helpers";
 import { syncInfluencerOrderOnStatusChange } from "@/lib/influencers/attribution";
 
 export async function GET(req: Request) {
@@ -15,19 +16,25 @@ export async function GET(req: Request) {
         isTest: false,
         OR: [
           { status: { in: ["RTO", "RETURNED", "CANCELLED"] } },
-          { payment: { status: "REFUNDED" } },
+          { payments: { some: { status: "REFUNDED" } } },
         ],
       },
       include: {
         user: { select: { name: true, phone: true, email: true } },
-        payment: true,
+        payments: true,
         shipment: true,
       },
       orderBy: { updatedAt: "desc" },
       take: 100,
     });
 
-    return NextResponse.json({ success: true, orders });
+    return NextResponse.json({
+      success: true,
+      orders: orders.map((o) => ({
+        ...o,
+        payment: getPrimaryPayment(o.payments),
+      })),
+    });
   } catch (error: any) {
     return NextResponse.json(
       { success: false, error: error.message || "Failed to fetch returns & RTO orders" },
@@ -59,7 +66,7 @@ export async function PATCH(req: Request) {
     const { orderId, action, note } = parsed.data;
     const order = await db.order.findUnique({
       where: { id: orderId },
-      include: { payment: true },
+      include: { payments: true },
     });
 
     if (!order) {
@@ -98,9 +105,10 @@ export async function PATCH(req: Request) {
         });
       }
 
-      if (action === "MARK_REFUNDED" && order.payment) {
+      const primaryPayment = getPrimaryPayment(order.payments);
+      if (action === "MARK_REFUNDED" && primaryPayment) {
         await tx.payment.update({
-          where: { id: order.payment.id },
+          where: { id: primaryPayment.id },
           data: { status: PaymentStatus.REFUNDED },
         });
         await tx.orderTimeline.create({

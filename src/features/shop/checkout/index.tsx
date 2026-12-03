@@ -15,9 +15,10 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
+import { usePublicSettings } from "@/context/PublicSettingsContext";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
-import { calculateOrderPricing, DEFAULT_PRICING_SETTINGS, type PricingSettings } from "@/lib/pricing";
+import { calculateOrderPricing } from "@/lib/pricing";
 import { CheckoutStepper } from "./components/CheckoutStepper";
 import { AddressStep } from "./components/AddressStep";
 import { PaymentStep } from "./components/PaymentStep";
@@ -50,7 +51,13 @@ export function CheckoutView() {
   const searchParams = useSearchParams();
   const paymentErrorParam = searchParams.get("error");
 
-  const { user, isLoading: isAuthLoading, openLoginModal, refreshUser } = useAuth();
+  const { user, isLoading: isAuthLoading, openLoginModal, refreshUser, ensureFullProfile } = useAuth();
+
+  useEffect(() => {
+    if (user && user.addresses === undefined) {
+      ensureFullProfile();
+    }
+  }, [user, ensureFullProfile]);
   const {
     items,
     itemCount,
@@ -73,19 +80,26 @@ export function CheckoutView() {
   const [pincodeInfo, setPincodeInfo] = useState<PincodeInfo | null>(null);
   const [formData, setFormData] = useState<AddressFormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const { pricingSettings } = usePublicSettings();
   const [dismissedErrorBanner, setDismissedErrorBanner] = useState(false);
-  const [pricingSettings, setPricingSettings] = useState<PricingSettings>(DEFAULT_PRICING_SETTINGS);
+  const [walletBalance, setWalletBalance] = useState(0);
+  const [useWallet, setUseWallet] = useState(false);
 
   useEffect(() => {
-    fetch("/api/settings/public")
+    if (!user) {
+      setWalletBalance(0);
+      setUseWallet(false);
+      return;
+    }
+    fetch("/api/account/wallet", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data && typeof data.freeDeliveryThreshold === "number") {
-          setPricingSettings(data);
+        if (typeof data?.walletBalance === "number") {
+          setWalletBalance(data.walletBalance);
         }
       })
       .catch(() => {});
-  }, []);
+  }, [user]);
 
   // Accordion state for steps
   const [expandedSteps, setExpandedSteps] = useState({
@@ -140,44 +154,52 @@ export function CheckoutView() {
     }
   }, [user]);
 
-  // Handle PIN code lookup (exact same /api/pincode logic)
-  const handlePincodeChange = useCallback(async (val: string) => {
+  // Handle PIN code lookup (400ms debounced, 6 digits only)
+  const pincodeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const handlePincodeChange = useCallback((val: string) => {
     const clean = val.replace(/\D/g, "").slice(0, 6);
     setFormData((prev) => ({ ...prev, postalCode: clean }));
 
+    if (pincodeTimerRef.current) {
+      clearTimeout(pincodeTimerRef.current);
+      pincodeTimerRef.current = null;
+    }
+
     if (clean.length === 6) {
-      setPincodeLoading(true);
-      try {
-        const res = await fetch(`/api/pincode?code=${clean}`);
-        const data = await res.json();
-        if (res.ok) {
-          setFormData((prev) => ({
-            ...prev,
-            city: data.city || prev.city,
-            state: data.state || prev.state,
-          }));
-          setPincodeInfo({
-            city: data.city,
-            state: data.state,
-            days: data.estimatedDays,
-            deliveryDate: data.deliveryDate,
-          });
-          setErrors((prev) => {
-            const next = { ...prev };
-            delete next.postalCode;
-            delete next.city;
-            delete next.state;
-            return next;
-          });
-        } else {
-          setErrors((prev) => ({ ...prev, postalCode: data.error || "Invalid PIN code" }));
-          setPincodeInfo(null);
+      pincodeTimerRef.current = setTimeout(async () => {
+        setPincodeLoading(true);
+        try {
+          const res = await fetch(`/api/pincode?code=${clean}`);
+          const data = await res.json();
+          if (res.ok) {
+            setFormData((prev) => ({
+              ...prev,
+              city: data.city || prev.city,
+              state: data.state || prev.state,
+            }));
+            setPincodeInfo({
+              city: data.city,
+              state: data.state,
+              days: data.estimatedDays,
+              deliveryDate: data.deliveryDate,
+            });
+            setErrors((prev) => {
+              const next = { ...prev };
+              delete next.postalCode;
+              delete next.city;
+              delete next.state;
+              return next;
+            });
+          } else {
+            setErrors((prev) => ({ ...prev, postalCode: data.error || "Invalid PIN code" }));
+            setPincodeInfo(null);
+          }
+        } catch (err) {
+          console.error(err);
+        } finally {
+          setPincodeLoading(false);
         }
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setPincodeLoading(false);
-      }
+      }, 400);
     } else {
       setPincodeInfo(null);
     }
@@ -196,6 +218,14 @@ export function CheckoutView() {
   const shippingFee = pricing.deliveryFee;
   const codFee = pricing.codFee;
   const finalTotal = pricing.total;
+  const walletApplied =
+    paymentMode === "PREPAID" && useWallet && walletBalance > 0
+      ? Math.min(finalTotal, Math.round(walletBalance * 100) / 100)
+      : 0;
+  const payableTotal = Math.max(
+    0,
+    Math.round((finalTotal - walletApplied) * 100) / 100
+  );
 
   const hasOutOfStock = items.some((i) => i.stock !== undefined && i.stock <= 0);
 
@@ -370,6 +400,7 @@ export function CheckoutView() {
           address: finalAddress,
           paymentMode,
           couponCode: coupon?.code,
+          useWallet: paymentMode === "PREPAID" ? useWallet : false,
         }),
       });
 
@@ -378,6 +409,17 @@ export function CheckoutView() {
       if (!res.ok) {
         toastError(data.error || "Failed to initiate payment. Please try again.");
         setIsSubmitting(false);
+        return;
+      }
+
+      // 100% Wallet Flow (no Razorpay needed)
+      if (data.paidByWallet) {
+        try {
+          sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+        } catch {}
+        clearCart();
+        success(`Order placed using OZELIS Wallet! Order #${data.orderNumber}`);
+        router.push(`/checkout/success?orderNumber=${data.orderNumber}`);
         return;
       }
 
@@ -615,7 +657,7 @@ export function CheckoutView() {
 
         {/* Mobile Top Collapsible Order Summary */}
         <MobileSummaryBar
-          finalTotal={finalTotal}
+          finalTotal={payableTotal}
           itemCount={itemCount}
           paymentMode={paymentMode}
           isSubmitting={isSubmitting}
@@ -641,6 +683,11 @@ export function CheckoutView() {
             onRemoveCoupon={removeCoupon}
             onPlaceOrder={handlePlaceOrder}
             showCta={false}
+            walletBalance={walletBalance}
+            useWallet={useWallet}
+            onToggleWallet={setUseWallet}
+            walletApplied={walletApplied}
+            payableTotal={payableTotal}
           />
         </MobileSummaryBar>
 
@@ -709,6 +756,11 @@ export function CheckoutView() {
               onRemoveCoupon={removeCoupon}
               onPlaceOrder={handlePlaceOrder}
               showCta={true}
+              walletBalance={walletBalance}
+              useWallet={useWallet}
+              onToggleWallet={setUseWallet}
+              walletApplied={walletApplied}
+              payableTotal={payableTotal}
             />
           </div>
         </div>

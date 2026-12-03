@@ -94,6 +94,16 @@ export type OrderItem = $Result.DefaultSelection<Prisma.$OrderItemPayload>
  */
 export type Payment = $Result.DefaultSelection<Prisma.$PaymentPayload>
 /**
+ * Model Refund
+ * 
+ */
+export type Refund = $Result.DefaultSelection<Prisma.$RefundPayload>
+/**
+ * Model WalletTransaction
+ * 
+ */
+export type WalletTransaction = $Result.DefaultSelection<Prisma.$WalletTransactionPayload>
+/**
  * Model PaymentEvent
  * 
  */
@@ -294,6 +304,26 @@ export const PaymentMode: {
 export type PaymentMode = (typeof PaymentMode)[keyof typeof PaymentMode]
 
 
+export const OrderRefundStatus: {
+  NONE: 'NONE',
+  PENDING: 'PENDING',
+  PROCESSED: 'PROCESSED',
+  FAILED: 'FAILED'
+};
+
+export type OrderRefundStatus = (typeof OrderRefundStatus)[keyof typeof OrderRefundStatus]
+
+
+export const PaymentMethod: {
+  RAZORPAY: 'RAZORPAY',
+  WALLET: 'WALLET',
+  COD: 'COD',
+  MOCK: 'MOCK'
+};
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
 export const PaymentStatus: {
   PENDING: 'PENDING',
   COD_PENDING: 'COD_PENDING',
@@ -303,6 +333,41 @@ export const PaymentStatus: {
 };
 
 export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const RefundDestination: {
+  WALLET: 'WALLET',
+  ORIGINAL: 'ORIGINAL'
+};
+
+export type RefundDestination = (typeof RefundDestination)[keyof typeof RefundDestination]
+
+
+export const RefundStatus: {
+  PENDING: 'PENDING',
+  PROCESSED: 'PROCESSED',
+  FAILED: 'FAILED'
+};
+
+export type RefundStatus = (typeof RefundStatus)[keyof typeof RefundStatus]
+
+
+export const WalletTransactionType: {
+  CREDIT: 'CREDIT',
+  DEBIT: 'DEBIT'
+};
+
+export type WalletTransactionType = (typeof WalletTransactionType)[keyof typeof WalletTransactionType]
+
+
+export const WalletTransactionReason: {
+  REFUND: 'REFUND',
+  ORDER_PAYMENT: 'ORDER_PAYMENT',
+  ADMIN_ADJUSTMENT: 'ADMIN_ADJUSTMENT',
+  BONUS: 'BONUS'
+};
+
+export type WalletTransactionReason = (typeof WalletTransactionReason)[keyof typeof WalletTransactionReason]
 
 
 export const CouponType: {
@@ -377,9 +442,33 @@ export type PaymentMode = $Enums.PaymentMode
 
 export const PaymentMode: typeof $Enums.PaymentMode
 
+export type OrderRefundStatus = $Enums.OrderRefundStatus
+
+export const OrderRefundStatus: typeof $Enums.OrderRefundStatus
+
+export type PaymentMethod = $Enums.PaymentMethod
+
+export const PaymentMethod: typeof $Enums.PaymentMethod
+
 export type PaymentStatus = $Enums.PaymentStatus
 
 export const PaymentStatus: typeof $Enums.PaymentStatus
+
+export type RefundDestination = $Enums.RefundDestination
+
+export const RefundDestination: typeof $Enums.RefundDestination
+
+export type RefundStatus = $Enums.RefundStatus
+
+export const RefundStatus: typeof $Enums.RefundStatus
+
+export type WalletTransactionType = $Enums.WalletTransactionType
+
+export const WalletTransactionType: typeof $Enums.WalletTransactionType
+
+export type WalletTransactionReason = $Enums.WalletTransactionReason
+
+export const WalletTransactionReason: typeof $Enums.WalletTransactionReason
 
 export type CouponType = $Enums.CouponType
 
@@ -691,6 +780,26 @@ export class PrismaClient<
     * ```
     */
   get payment(): Prisma.PaymentDelegate<ExtArgs>;
+
+  /**
+   * `prisma.refund`: Exposes CRUD operations for the **Refund** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Refunds
+    * const refunds = await prisma.refund.findMany()
+    * ```
+    */
+  get refund(): Prisma.RefundDelegate<ExtArgs>;
+
+  /**
+   * `prisma.walletTransaction`: Exposes CRUD operations for the **WalletTransaction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WalletTransactions
+    * const walletTransactions = await prisma.walletTransaction.findMany()
+    * ```
+    */
+  get walletTransaction(): Prisma.WalletTransactionDelegate<ExtArgs>;
 
   /**
    * `prisma.paymentEvent`: Exposes CRUD operations for the **PaymentEvent** model.
@@ -1478,6 +1587,8 @@ export namespace Prisma {
     Order: 'Order',
     OrderItem: 'OrderItem',
     Payment: 'Payment',
+    Refund: 'Refund',
+    WalletTransaction: 'WalletTransaction',
     PaymentEvent: 'PaymentEvent',
     Shipment: 'Shipment',
     Coupon: 'Coupon',
@@ -1526,7 +1637,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "adminUser" | "adminLoginHistory" | "otp" | "address" | "category" | "product" | "productBundleItem" | "productVariant" | "productImage" | "cart" | "cartItem" | "wishlist" | "order" | "orderItem" | "payment" | "paymentEvent" | "shipment" | "coupon" | "notificationLog" | "offer" | "stockMovement" | "banner" | "searchLog" | "affiliate" | "affiliateClick" | "affiliateConversion" | "loginHistory" | "orderTimeline" | "orderStatusLog" | "message" | "adminActivityLog" | "homepageSection" | "reel" | "faq" | "review" | "siteSetting" | "page" | "pageSection" | "pageSectionVersion" | "siteSettings" | "influencer" | "influencerCode" | "influencerClick" | "influencerOrder" | "influencerPayout" | "notification" | "media" | "pagePermission"
+      modelProps: "user" | "adminUser" | "adminLoginHistory" | "otp" | "address" | "category" | "product" | "productBundleItem" | "productVariant" | "productImage" | "cart" | "cartItem" | "wishlist" | "order" | "orderItem" | "payment" | "refund" | "walletTransaction" | "paymentEvent" | "shipment" | "coupon" | "notificationLog" | "offer" | "stockMovement" | "banner" | "searchLog" | "affiliate" | "affiliateClick" | "affiliateConversion" | "loginHistory" | "orderTimeline" | "orderStatusLog" | "message" | "adminActivityLog" | "homepageSection" | "reel" | "faq" | "review" | "siteSetting" | "page" | "pageSection" | "pageSectionVersion" | "siteSettings" | "influencer" | "influencerCode" | "influencerClick" | "influencerOrder" | "influencerPayout" | "notification" | "media" | "pagePermission"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2647,6 +2758,146 @@ export namespace Prisma {
           count: {
             args: Prisma.PaymentCountArgs<ExtArgs>
             result: $Utils.Optional<PaymentCountAggregateOutputType> | number
+          }
+        }
+      }
+      Refund: {
+        payload: Prisma.$RefundPayload<ExtArgs>
+        fields: Prisma.RefundFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RefundFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefundPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RefundFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefundPayload>
+          }
+          findFirst: {
+            args: Prisma.RefundFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefundPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RefundFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefundPayload>
+          }
+          findMany: {
+            args: Prisma.RefundFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefundPayload>[]
+          }
+          create: {
+            args: Prisma.RefundCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefundPayload>
+          }
+          createMany: {
+            args: Prisma.RefundCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RefundCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefundPayload>[]
+          }
+          delete: {
+            args: Prisma.RefundDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefundPayload>
+          }
+          update: {
+            args: Prisma.RefundUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefundPayload>
+          }
+          deleteMany: {
+            args: Prisma.RefundDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RefundUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.RefundUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefundPayload>
+          }
+          aggregate: {
+            args: Prisma.RefundAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRefund>
+          }
+          groupBy: {
+            args: Prisma.RefundGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RefundGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RefundCountArgs<ExtArgs>
+            result: $Utils.Optional<RefundCountAggregateOutputType> | number
+          }
+        }
+      }
+      WalletTransaction: {
+        payload: Prisma.$WalletTransactionPayload<ExtArgs>
+        fields: Prisma.WalletTransactionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WalletTransactionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WalletTransactionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WalletTransactionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
+          }
+          findFirst: {
+            args: Prisma.WalletTransactionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WalletTransactionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WalletTransactionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
+          }
+          findMany: {
+            args: Prisma.WalletTransactionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WalletTransactionPayload>[]
+          }
+          create: {
+            args: Prisma.WalletTransactionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
+          }
+          createMany: {
+            args: Prisma.WalletTransactionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WalletTransactionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WalletTransactionPayload>[]
+          }
+          delete: {
+            args: Prisma.WalletTransactionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
+          }
+          update: {
+            args: Prisma.WalletTransactionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
+          }
+          deleteMany: {
+            args: Prisma.WalletTransactionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WalletTransactionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.WalletTransactionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
+          }
+          aggregate: {
+            args: Prisma.WalletTransactionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWalletTransaction>
+          }
+          groupBy: {
+            args: Prisma.WalletTransactionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WalletTransactionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WalletTransactionCountArgs<ExtArgs>
+            result: $Utils.Optional<WalletTransactionCountAggregateOutputType> | number
           }
         }
       }
@@ -5126,6 +5377,7 @@ export namespace Prisma {
     wishlist: number
     loginHistories: number
     notifications: number
+    walletTransactions: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5134,6 +5386,7 @@ export namespace Prisma {
     wishlist?: boolean | UserCountOutputTypeCountWishlistArgs
     loginHistories?: boolean | UserCountOutputTypeCountLoginHistoriesArgs
     notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+    walletTransactions?: boolean | UserCountOutputTypeCountWalletTransactionsArgs
   }
 
   // Custom InputTypes
@@ -5180,6 +5433,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: NotificationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountWalletTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WalletTransactionWhereInput
   }
 
 
@@ -5456,6 +5716,8 @@ export namespace Prisma {
 
   export type OrderCountOutputType = {
     items: number
+    payments: number
+    refunds: number
     stockMovements: number
     timeline: number
     statusLogs: number
@@ -5463,6 +5725,8 @@ export namespace Prisma {
 
   export type OrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     items?: boolean | OrderCountOutputTypeCountItemsArgs
+    payments?: boolean | OrderCountOutputTypeCountPaymentsArgs
+    refunds?: boolean | OrderCountOutputTypeCountRefundsArgs
     stockMovements?: boolean | OrderCountOutputTypeCountStockMovementsArgs
     timeline?: boolean | OrderCountOutputTypeCountTimelineArgs
     statusLogs?: boolean | OrderCountOutputTypeCountStatusLogsArgs
@@ -5489,6 +5753,20 @@ export namespace Prisma {
   /**
    * OrderCountOutputType without action
    */
+  export type OrderCountOutputTypeCountPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
+  }
+
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeCountRefundsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RefundWhereInput
+  }
+
+  /**
+   * OrderCountOutputType without action
+   */
   export type OrderCountOutputTypeCountStockMovementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StockMovementWhereInput
   }
@@ -5505,6 +5783,37 @@ export namespace Prisma {
    */
   export type OrderCountOutputTypeCountStatusLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrderStatusLogWhereInput
+  }
+
+
+  /**
+   * Count Type PaymentCountOutputType
+   */
+
+  export type PaymentCountOutputType = {
+    refunds: number
+  }
+
+  export type PaymentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    refunds?: boolean | PaymentCountOutputTypeCountRefundsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PaymentCountOutputType without action
+   */
+  export type PaymentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentCountOutputType
+     */
+    select?: PaymentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PaymentCountOutputType without action
+   */
+  export type PaymentCountOutputTypeCountRefundsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RefundWhereInput
   }
 
 
@@ -5780,8 +6089,18 @@ export namespace Prisma {
 
   export type AggregateUser = {
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
+  }
+
+  export type UserAvgAggregateOutputType = {
+    walletBalance: number | null
+  }
+
+  export type UserSumAggregateOutputType = {
+    walletBalance: number | null
   }
 
   export type UserMinAggregateOutputType = {
@@ -5795,6 +6114,7 @@ export namespace Prisma {
     skinType: string | null
     marketingConsent: boolean | null
     isBlocked: boolean | null
+    walletBalance: number | null
     lastLoginAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -5811,6 +6131,7 @@ export namespace Prisma {
     skinType: string | null
     marketingConsent: boolean | null
     isBlocked: boolean | null
+    walletBalance: number | null
     lastLoginAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -5827,12 +6148,21 @@ export namespace Prisma {
     skinType: number
     marketingConsent: number
     isBlocked: number
+    walletBalance: number
     lastLoginAt: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
+
+  export type UserAvgAggregateInputType = {
+    walletBalance?: true
+  }
+
+  export type UserSumAggregateInputType = {
+    walletBalance?: true
+  }
 
   export type UserMinAggregateInputType = {
     id?: true
@@ -5845,6 +6175,7 @@ export namespace Prisma {
     skinType?: true
     marketingConsent?: true
     isBlocked?: true
+    walletBalance?: true
     lastLoginAt?: true
     createdAt?: true
     updatedAt?: true
@@ -5861,6 +6192,7 @@ export namespace Prisma {
     skinType?: true
     marketingConsent?: true
     isBlocked?: true
+    walletBalance?: true
     lastLoginAt?: true
     createdAt?: true
     updatedAt?: true
@@ -5877,6 +6209,7 @@ export namespace Prisma {
     skinType?: true
     marketingConsent?: true
     isBlocked?: true
+    walletBalance?: true
     lastLoginAt?: true
     createdAt?: true
     updatedAt?: true
@@ -5921,6 +6254,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: UserAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: UserMinAggregateInputType
@@ -5951,6 +6296,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: UserCountAggregateInputType | true
+    _avg?: UserAvgAggregateInputType
+    _sum?: UserSumAggregateInputType
     _min?: UserMinAggregateInputType
     _max?: UserMaxAggregateInputType
   }
@@ -5966,10 +6313,13 @@ export namespace Prisma {
     skinType: string | null
     marketingConsent: boolean
     isBlocked: boolean
+    walletBalance: number
     lastLoginAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
   }
@@ -5999,6 +6349,7 @@ export namespace Prisma {
     skinType?: boolean
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: boolean
     lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -6009,6 +6360,7 @@ export namespace Prisma {
     loginHistories?: boolean | User$loginHistoriesArgs<ExtArgs>
     influencer?: boolean | User$influencerArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
+    walletTransactions?: boolean | User$walletTransactionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -6023,6 +6375,7 @@ export namespace Prisma {
     skinType?: boolean
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: boolean
     lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -6039,6 +6392,7 @@ export namespace Prisma {
     skinType?: boolean
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: boolean
     lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -6052,6 +6406,7 @@ export namespace Prisma {
     loginHistories?: boolean | User$loginHistoriesArgs<ExtArgs>
     influencer?: boolean | User$influencerArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
+    walletTransactions?: boolean | User$walletTransactionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -6066,6 +6421,7 @@ export namespace Prisma {
       loginHistories: Prisma.$LoginHistoryPayload<ExtArgs>[]
       influencer: Prisma.$InfluencerPayload<ExtArgs> | null
       notifications: Prisma.$NotificationPayload<ExtArgs>[]
+      walletTransactions: Prisma.$WalletTransactionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6078,6 +6434,7 @@ export namespace Prisma {
       skinType: string | null
       marketingConsent: boolean
       isBlocked: boolean
+      walletBalance: number
       lastLoginAt: Date | null
       createdAt: Date
       updatedAt: Date
@@ -6452,6 +6809,7 @@ export namespace Prisma {
     loginHistories<T extends User$loginHistoriesArgs<ExtArgs> = {}>(args?: Subset<T, User$loginHistoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoginHistoryPayload<ExtArgs>, T, "findMany"> | Null>
     influencer<T extends User$influencerArgs<ExtArgs> = {}>(args?: Subset<T, User$influencerArgs<ExtArgs>>): Prisma__InfluencerClient<$Result.GetResult<Prisma.$InfluencerPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany"> | Null>
+    walletTransactions<T extends User$walletTransactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$walletTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6491,6 +6849,7 @@ export namespace Prisma {
     readonly skinType: FieldRef<"User", 'String'>
     readonly marketingConsent: FieldRef<"User", 'Boolean'>
     readonly isBlocked: FieldRef<"User", 'Boolean'>
+    readonly walletBalance: FieldRef<"User", 'Float'>
     readonly lastLoginAt: FieldRef<"User", 'DateTime'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
@@ -6935,6 +7294,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * User.walletTransactions
+   */
+  export type User$walletTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WalletTransaction
+     */
+    select?: WalletTransactionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WalletTransactionInclude<ExtArgs> | null
+    where?: WalletTransactionWhereInput
+    orderBy?: WalletTransactionOrderByWithRelationInput | WalletTransactionOrderByWithRelationInput[]
+    cursor?: WalletTransactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WalletTransactionScalarFieldEnum | WalletTransactionScalarFieldEnum[]
   }
 
   /**
@@ -19397,6 +19776,10 @@ export namespace Prisma {
     isTest: boolean | null
     deliveredAt: Date | null
     returnedAmount: number | null
+    refundStatus: $Enums.OrderRefundStatus | null
+    cancelledAt: Date | null
+    cancelReason: string | null
+    cancelledBy: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -19419,6 +19802,10 @@ export namespace Prisma {
     isTest: boolean | null
     deliveredAt: Date | null
     returnedAmount: number | null
+    refundStatus: $Enums.OrderRefundStatus | null
+    cancelledAt: Date | null
+    cancelReason: string | null
+    cancelledBy: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -19441,6 +19828,10 @@ export namespace Prisma {
     isTest: number
     deliveredAt: number
     returnedAmount: number
+    refundStatus: number
+    cancelledAt: number
+    cancelReason: number
+    cancelledBy: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -19479,6 +19870,10 @@ export namespace Prisma {
     isTest?: true
     deliveredAt?: true
     returnedAmount?: true
+    refundStatus?: true
+    cancelledAt?: true
+    cancelReason?: true
+    cancelledBy?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -19501,6 +19896,10 @@ export namespace Prisma {
     isTest?: true
     deliveredAt?: true
     returnedAmount?: true
+    refundStatus?: true
+    cancelledAt?: true
+    cancelReason?: true
+    cancelledBy?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -19523,6 +19922,10 @@ export namespace Prisma {
     isTest?: true
     deliveredAt?: true
     returnedAmount?: true
+    refundStatus?: true
+    cancelledAt?: true
+    cancelReason?: true
+    cancelledBy?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -19632,6 +20035,10 @@ export namespace Prisma {
     isTest: boolean
     deliveredAt: Date | null
     returnedAmount: number
+    refundStatus: $Enums.OrderRefundStatus
+    cancelledAt: Date | null
+    cancelReason: string | null
+    cancelledBy: string | null
     createdAt: Date
     updatedAt: Date
     _count: OrderCountAggregateOutputType | null
@@ -19673,13 +20080,18 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: boolean
     returnedAmount?: boolean
+    refundStatus?: boolean
+    cancelledAt?: boolean
+    cancelReason?: boolean
+    cancelledBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     address?: boolean | AddressDefaultArgs<ExtArgs>
     coupon?: boolean | Order$couponArgs<ExtArgs>
     items?: boolean | Order$itemsArgs<ExtArgs>
-    payment?: boolean | Order$paymentArgs<ExtArgs>
+    payments?: boolean | Order$paymentsArgs<ExtArgs>
+    refunds?: boolean | Order$refundsArgs<ExtArgs>
     shipment?: boolean | Order$shipmentArgs<ExtArgs>
     stockMovements?: boolean | Order$stockMovementsArgs<ExtArgs>
     timeline?: boolean | Order$timelineArgs<ExtArgs>
@@ -19706,6 +20118,10 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: boolean
     returnedAmount?: boolean
+    refundStatus?: boolean
+    cancelledAt?: boolean
+    cancelReason?: boolean
+    cancelledBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -19731,6 +20147,10 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: boolean
     returnedAmount?: boolean
+    refundStatus?: boolean
+    cancelledAt?: boolean
+    cancelReason?: boolean
+    cancelledBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -19740,7 +20160,8 @@ export namespace Prisma {
     address?: boolean | AddressDefaultArgs<ExtArgs>
     coupon?: boolean | Order$couponArgs<ExtArgs>
     items?: boolean | Order$itemsArgs<ExtArgs>
-    payment?: boolean | Order$paymentArgs<ExtArgs>
+    payments?: boolean | Order$paymentsArgs<ExtArgs>
+    refunds?: boolean | Order$refundsArgs<ExtArgs>
     shipment?: boolean | Order$shipmentArgs<ExtArgs>
     stockMovements?: boolean | Order$stockMovementsArgs<ExtArgs>
     timeline?: boolean | Order$timelineArgs<ExtArgs>
@@ -19761,7 +20182,8 @@ export namespace Prisma {
       address: Prisma.$AddressPayload<ExtArgs>
       coupon: Prisma.$CouponPayload<ExtArgs> | null
       items: Prisma.$OrderItemPayload<ExtArgs>[]
-      payment: Prisma.$PaymentPayload<ExtArgs> | null
+      payments: Prisma.$PaymentPayload<ExtArgs>[]
+      refunds: Prisma.$RefundPayload<ExtArgs>[]
       shipment: Prisma.$ShipmentPayload<ExtArgs> | null
       stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
       timeline: Prisma.$OrderTimelinePayload<ExtArgs>[]
@@ -19786,6 +20208,10 @@ export namespace Prisma {
       isTest: boolean
       deliveredAt: Date | null
       returnedAmount: number
+      refundStatus: $Enums.OrderRefundStatus
+      cancelledAt: Date | null
+      cancelReason: string | null
+      cancelledBy: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["order"]>
@@ -20156,7 +20582,8 @@ export namespace Prisma {
     address<T extends AddressDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AddressDefaultArgs<ExtArgs>>): Prisma__AddressClient<$Result.GetResult<Prisma.$AddressPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     coupon<T extends Order$couponArgs<ExtArgs> = {}>(args?: Subset<T, Order$couponArgs<ExtArgs>>): Prisma__CouponClient<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     items<T extends Order$itemsArgs<ExtArgs> = {}>(args?: Subset<T, Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany"> | Null>
-    payment<T extends Order$paymentArgs<ExtArgs> = {}>(args?: Subset<T, Order$paymentArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    payments<T extends Order$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, Order$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany"> | Null>
+    refunds<T extends Order$refundsArgs<ExtArgs> = {}>(args?: Subset<T, Order$refundsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findMany"> | Null>
     shipment<T extends Order$shipmentArgs<ExtArgs> = {}>(args?: Subset<T, Order$shipmentArgs<ExtArgs>>): Prisma__ShipmentClient<$Result.GetResult<Prisma.$ShipmentPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     stockMovements<T extends Order$stockMovementsArgs<ExtArgs> = {}>(args?: Subset<T, Order$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany"> | Null>
     timeline<T extends Order$timelineArgs<ExtArgs> = {}>(args?: Subset<T, Order$timelineArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderTimelinePayload<ExtArgs>, T, "findMany"> | Null>
@@ -20208,6 +20635,10 @@ export namespace Prisma {
     readonly isTest: FieldRef<"Order", 'Boolean'>
     readonly deliveredAt: FieldRef<"Order", 'DateTime'>
     readonly returnedAmount: FieldRef<"Order", 'Float'>
+    readonly refundStatus: FieldRef<"Order", 'OrderRefundStatus'>
+    readonly cancelledAt: FieldRef<"Order", 'DateTime'>
+    readonly cancelReason: FieldRef<"Order", 'String'>
+    readonly cancelledBy: FieldRef<"Order", 'String'>
     readonly createdAt: FieldRef<"Order", 'DateTime'>
     readonly updatedAt: FieldRef<"Order", 'DateTime'>
   }
@@ -20563,9 +20994,9 @@ export namespace Prisma {
   }
 
   /**
-   * Order.payment
+   * Order.payments
    */
-  export type Order$paymentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Order$paymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Payment
      */
@@ -20575,6 +21006,31 @@ export namespace Prisma {
      */
     include?: PaymentInclude<ExtArgs> | null
     where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    cursor?: PaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Order.refunds
+   */
+  export type Order$refundsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundInclude<ExtArgs> | null
+    where?: RefundWhereInput
+    orderBy?: RefundOrderByWithRelationInput | RefundOrderByWithRelationInput[]
+    cursor?: RefundWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RefundScalarFieldEnum | RefundScalarFieldEnum[]
   }
 
   /**
@@ -21710,6 +22166,7 @@ export namespace Prisma {
   export type PaymentMinAggregateOutputType = {
     id: string | null
     orderId: string | null
+    method: $Enums.PaymentMethod | null
     gateway: string | null
     gatewayOrderId: string | null
     gatewayPaymentId: string | null
@@ -21725,6 +22182,7 @@ export namespace Prisma {
   export type PaymentMaxAggregateOutputType = {
     id: string | null
     orderId: string | null
+    method: $Enums.PaymentMethod | null
     gateway: string | null
     gatewayOrderId: string | null
     gatewayPaymentId: string | null
@@ -21740,6 +22198,7 @@ export namespace Prisma {
   export type PaymentCountAggregateOutputType = {
     id: number
     orderId: number
+    method: number
     gateway: number
     gatewayOrderId: number
     gatewayPaymentId: number
@@ -21766,6 +22225,7 @@ export namespace Prisma {
   export type PaymentMinAggregateInputType = {
     id?: true
     orderId?: true
+    method?: true
     gateway?: true
     gatewayOrderId?: true
     gatewayPaymentId?: true
@@ -21781,6 +22241,7 @@ export namespace Prisma {
   export type PaymentMaxAggregateInputType = {
     id?: true
     orderId?: true
+    method?: true
     gateway?: true
     gatewayOrderId?: true
     gatewayPaymentId?: true
@@ -21796,6 +22257,7 @@ export namespace Prisma {
   export type PaymentCountAggregateInputType = {
     id?: true
     orderId?: true
+    method?: true
     gateway?: true
     gatewayOrderId?: true
     gatewayPaymentId?: true
@@ -21899,6 +22361,7 @@ export namespace Prisma {
   export type PaymentGroupByOutputType = {
     id: string
     orderId: string
+    method: $Enums.PaymentMethod
     gateway: string
     gatewayOrderId: string | null
     gatewayPaymentId: string | null
@@ -21934,6 +22397,7 @@ export namespace Prisma {
   export type PaymentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     orderId?: boolean
+    method?: boolean
     gateway?: boolean
     gatewayOrderId?: boolean
     gatewayPaymentId?: boolean
@@ -21946,11 +22410,14 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     order?: boolean | OrderDefaultArgs<ExtArgs>
+    refunds?: boolean | Payment$refundsArgs<ExtArgs>
+    _count?: boolean | PaymentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["payment"]>
 
   export type PaymentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     orderId?: boolean
+    method?: boolean
     gateway?: boolean
     gatewayOrderId?: boolean
     gatewayPaymentId?: boolean
@@ -21968,6 +22435,7 @@ export namespace Prisma {
   export type PaymentSelectScalar = {
     id?: boolean
     orderId?: boolean
+    method?: boolean
     gateway?: boolean
     gatewayOrderId?: boolean
     gatewayPaymentId?: boolean
@@ -21983,6 +22451,8 @@ export namespace Prisma {
 
   export type PaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OrderDefaultArgs<ExtArgs>
+    refunds?: boolean | Payment$refundsArgs<ExtArgs>
+    _count?: boolean | PaymentCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PaymentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OrderDefaultArgs<ExtArgs>
@@ -21992,10 +22462,12 @@ export namespace Prisma {
     name: "Payment"
     objects: {
       order: Prisma.$OrderPayload<ExtArgs>
+      refunds: Prisma.$RefundPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       orderId: string
+      method: $Enums.PaymentMethod
       gateway: string
       gatewayOrderId: string | null
       gatewayPaymentId: string | null
@@ -22372,6 +22844,7 @@ export namespace Prisma {
   export interface Prisma__PaymentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     order<T extends OrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrderDefaultArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    refunds<T extends Payment$refundsArgs<ExtArgs> = {}>(args?: Subset<T, Payment$refundsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -22403,6 +22876,7 @@ export namespace Prisma {
   interface PaymentFieldRefs {
     readonly id: FieldRef<"Payment", 'String'>
     readonly orderId: FieldRef<"Payment", 'String'>
+    readonly method: FieldRef<"Payment", 'PaymentMethod'>
     readonly gateway: FieldRef<"Payment", 'String'>
     readonly gatewayOrderId: FieldRef<"Payment", 'String'>
     readonly gatewayPaymentId: FieldRef<"Payment", 'String'>
@@ -22732,6 +23206,26 @@ export namespace Prisma {
   }
 
   /**
+   * Payment.refunds
+   */
+  export type Payment$refundsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundInclude<ExtArgs> | null
+    where?: RefundWhereInput
+    orderBy?: RefundOrderByWithRelationInput | RefundOrderByWithRelationInput[]
+    cursor?: RefundWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RefundScalarFieldEnum | RefundScalarFieldEnum[]
+  }
+
+  /**
    * Payment without action
    */
   export type PaymentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -22743,6 +23237,2142 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: PaymentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Refund
+   */
+
+  export type AggregateRefund = {
+    _count: RefundCountAggregateOutputType | null
+    _avg: RefundAvgAggregateOutputType | null
+    _sum: RefundSumAggregateOutputType | null
+    _min: RefundMinAggregateOutputType | null
+    _max: RefundMaxAggregateOutputType | null
+  }
+
+  export type RefundAvgAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type RefundSumAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type RefundMinAggregateOutputType = {
+    id: string | null
+    orderId: string | null
+    paymentId: string | null
+    razorpayRefundId: string | null
+    activeOrderId: string | null
+    destination: $Enums.RefundDestination | null
+    amount: number | null
+    status: $Enums.RefundStatus | null
+    speedRequested: string | null
+    speedProcessed: string | null
+    reason: string | null
+    failureReason: string | null
+    createdBy: string | null
+    createdAt: Date | null
+    processedAt: Date | null
+  }
+
+  export type RefundMaxAggregateOutputType = {
+    id: string | null
+    orderId: string | null
+    paymentId: string | null
+    razorpayRefundId: string | null
+    activeOrderId: string | null
+    destination: $Enums.RefundDestination | null
+    amount: number | null
+    status: $Enums.RefundStatus | null
+    speedRequested: string | null
+    speedProcessed: string | null
+    reason: string | null
+    failureReason: string | null
+    createdBy: string | null
+    createdAt: Date | null
+    processedAt: Date | null
+  }
+
+  export type RefundCountAggregateOutputType = {
+    id: number
+    orderId: number
+    paymentId: number
+    razorpayRefundId: number
+    activeOrderId: number
+    destination: number
+    amount: number
+    status: number
+    speedRequested: number
+    speedProcessed: number
+    reason: number
+    failureReason: number
+    createdBy: number
+    createdAt: number
+    processedAt: number
+    _all: number
+  }
+
+
+  export type RefundAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type RefundSumAggregateInputType = {
+    amount?: true
+  }
+
+  export type RefundMinAggregateInputType = {
+    id?: true
+    orderId?: true
+    paymentId?: true
+    razorpayRefundId?: true
+    activeOrderId?: true
+    destination?: true
+    amount?: true
+    status?: true
+    speedRequested?: true
+    speedProcessed?: true
+    reason?: true
+    failureReason?: true
+    createdBy?: true
+    createdAt?: true
+    processedAt?: true
+  }
+
+  export type RefundMaxAggregateInputType = {
+    id?: true
+    orderId?: true
+    paymentId?: true
+    razorpayRefundId?: true
+    activeOrderId?: true
+    destination?: true
+    amount?: true
+    status?: true
+    speedRequested?: true
+    speedProcessed?: true
+    reason?: true
+    failureReason?: true
+    createdBy?: true
+    createdAt?: true
+    processedAt?: true
+  }
+
+  export type RefundCountAggregateInputType = {
+    id?: true
+    orderId?: true
+    paymentId?: true
+    razorpayRefundId?: true
+    activeOrderId?: true
+    destination?: true
+    amount?: true
+    status?: true
+    speedRequested?: true
+    speedProcessed?: true
+    reason?: true
+    failureReason?: true
+    createdBy?: true
+    createdAt?: true
+    processedAt?: true
+    _all?: true
+  }
+
+  export type RefundAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Refund to aggregate.
+     */
+    where?: RefundWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Refunds to fetch.
+     */
+    orderBy?: RefundOrderByWithRelationInput | RefundOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RefundWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Refunds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Refunds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Refunds
+    **/
+    _count?: true | RefundCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RefundAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RefundSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RefundMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RefundMaxAggregateInputType
+  }
+
+  export type GetRefundAggregateType<T extends RefundAggregateArgs> = {
+        [P in keyof T & keyof AggregateRefund]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRefund[P]>
+      : GetScalarType<T[P], AggregateRefund[P]>
+  }
+
+
+
+
+  export type RefundGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RefundWhereInput
+    orderBy?: RefundOrderByWithAggregationInput | RefundOrderByWithAggregationInput[]
+    by: RefundScalarFieldEnum[] | RefundScalarFieldEnum
+    having?: RefundScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RefundCountAggregateInputType | true
+    _avg?: RefundAvgAggregateInputType
+    _sum?: RefundSumAggregateInputType
+    _min?: RefundMinAggregateInputType
+    _max?: RefundMaxAggregateInputType
+  }
+
+  export type RefundGroupByOutputType = {
+    id: string
+    orderId: string
+    paymentId: string
+    razorpayRefundId: string | null
+    activeOrderId: string | null
+    destination: $Enums.RefundDestination
+    amount: number
+    status: $Enums.RefundStatus
+    speedRequested: string
+    speedProcessed: string | null
+    reason: string | null
+    failureReason: string | null
+    createdBy: string
+    createdAt: Date
+    processedAt: Date | null
+    _count: RefundCountAggregateOutputType | null
+    _avg: RefundAvgAggregateOutputType | null
+    _sum: RefundSumAggregateOutputType | null
+    _min: RefundMinAggregateOutputType | null
+    _max: RefundMaxAggregateOutputType | null
+  }
+
+  type GetRefundGroupByPayload<T extends RefundGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RefundGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RefundGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RefundGroupByOutputType[P]>
+            : GetScalarType<T[P], RefundGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RefundSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    paymentId?: boolean
+    razorpayRefundId?: boolean
+    activeOrderId?: boolean
+    destination?: boolean
+    amount?: boolean
+    status?: boolean
+    speedRequested?: boolean
+    speedProcessed?: boolean
+    reason?: boolean
+    failureReason?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    processedAt?: boolean
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    payment?: boolean | PaymentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["refund"]>
+
+  export type RefundSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    paymentId?: boolean
+    razorpayRefundId?: boolean
+    activeOrderId?: boolean
+    destination?: boolean
+    amount?: boolean
+    status?: boolean
+    speedRequested?: boolean
+    speedProcessed?: boolean
+    reason?: boolean
+    failureReason?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    processedAt?: boolean
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    payment?: boolean | PaymentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["refund"]>
+
+  export type RefundSelectScalar = {
+    id?: boolean
+    orderId?: boolean
+    paymentId?: boolean
+    razorpayRefundId?: boolean
+    activeOrderId?: boolean
+    destination?: boolean
+    amount?: boolean
+    status?: boolean
+    speedRequested?: boolean
+    speedProcessed?: boolean
+    reason?: boolean
+    failureReason?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    processedAt?: boolean
+  }
+
+  export type RefundInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    payment?: boolean | PaymentDefaultArgs<ExtArgs>
+  }
+  export type RefundIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    payment?: boolean | PaymentDefaultArgs<ExtArgs>
+  }
+
+  export type $RefundPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Refund"
+    objects: {
+      order: Prisma.$OrderPayload<ExtArgs>
+      payment: Prisma.$PaymentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      orderId: string
+      paymentId: string
+      razorpayRefundId: string | null
+      activeOrderId: string | null
+      destination: $Enums.RefundDestination
+      amount: number
+      status: $Enums.RefundStatus
+      speedRequested: string
+      speedProcessed: string | null
+      reason: string | null
+      failureReason: string | null
+      createdBy: string
+      createdAt: Date
+      processedAt: Date | null
+    }, ExtArgs["result"]["refund"]>
+    composites: {}
+  }
+
+  type RefundGetPayload<S extends boolean | null | undefined | RefundDefaultArgs> = $Result.GetResult<Prisma.$RefundPayload, S>
+
+  type RefundCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<RefundFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: RefundCountAggregateInputType | true
+    }
+
+  export interface RefundDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Refund'], meta: { name: 'Refund' } }
+    /**
+     * Find zero or one Refund that matches the filter.
+     * @param {RefundFindUniqueArgs} args - Arguments to find a Refund
+     * @example
+     * // Get one Refund
+     * const refund = await prisma.refund.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RefundFindUniqueArgs>(args: SelectSubset<T, RefundFindUniqueArgs<ExtArgs>>): Prisma__RefundClient<$Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Refund that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {RefundFindUniqueOrThrowArgs} args - Arguments to find a Refund
+     * @example
+     * // Get one Refund
+     * const refund = await prisma.refund.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RefundFindUniqueOrThrowArgs>(args: SelectSubset<T, RefundFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RefundClient<$Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Refund that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefundFindFirstArgs} args - Arguments to find a Refund
+     * @example
+     * // Get one Refund
+     * const refund = await prisma.refund.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RefundFindFirstArgs>(args?: SelectSubset<T, RefundFindFirstArgs<ExtArgs>>): Prisma__RefundClient<$Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Refund that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefundFindFirstOrThrowArgs} args - Arguments to find a Refund
+     * @example
+     * // Get one Refund
+     * const refund = await prisma.refund.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RefundFindFirstOrThrowArgs>(args?: SelectSubset<T, RefundFindFirstOrThrowArgs<ExtArgs>>): Prisma__RefundClient<$Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Refunds that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefundFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Refunds
+     * const refunds = await prisma.refund.findMany()
+     * 
+     * // Get first 10 Refunds
+     * const refunds = await prisma.refund.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const refundWithIdOnly = await prisma.refund.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RefundFindManyArgs>(args?: SelectSubset<T, RefundFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Refund.
+     * @param {RefundCreateArgs} args - Arguments to create a Refund.
+     * @example
+     * // Create one Refund
+     * const Refund = await prisma.refund.create({
+     *   data: {
+     *     // ... data to create a Refund
+     *   }
+     * })
+     * 
+     */
+    create<T extends RefundCreateArgs>(args: SelectSubset<T, RefundCreateArgs<ExtArgs>>): Prisma__RefundClient<$Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Refunds.
+     * @param {RefundCreateManyArgs} args - Arguments to create many Refunds.
+     * @example
+     * // Create many Refunds
+     * const refund = await prisma.refund.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RefundCreateManyArgs>(args?: SelectSubset<T, RefundCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Refunds and returns the data saved in the database.
+     * @param {RefundCreateManyAndReturnArgs} args - Arguments to create many Refunds.
+     * @example
+     * // Create many Refunds
+     * const refund = await prisma.refund.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Refunds and only return the `id`
+     * const refundWithIdOnly = await prisma.refund.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RefundCreateManyAndReturnArgs>(args?: SelectSubset<T, RefundCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Refund.
+     * @param {RefundDeleteArgs} args - Arguments to delete one Refund.
+     * @example
+     * // Delete one Refund
+     * const Refund = await prisma.refund.delete({
+     *   where: {
+     *     // ... filter to delete one Refund
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RefundDeleteArgs>(args: SelectSubset<T, RefundDeleteArgs<ExtArgs>>): Prisma__RefundClient<$Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Refund.
+     * @param {RefundUpdateArgs} args - Arguments to update one Refund.
+     * @example
+     * // Update one Refund
+     * const refund = await prisma.refund.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RefundUpdateArgs>(args: SelectSubset<T, RefundUpdateArgs<ExtArgs>>): Prisma__RefundClient<$Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Refunds.
+     * @param {RefundDeleteManyArgs} args - Arguments to filter Refunds to delete.
+     * @example
+     * // Delete a few Refunds
+     * const { count } = await prisma.refund.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RefundDeleteManyArgs>(args?: SelectSubset<T, RefundDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Refunds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefundUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Refunds
+     * const refund = await prisma.refund.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RefundUpdateManyArgs>(args: SelectSubset<T, RefundUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Refund.
+     * @param {RefundUpsertArgs} args - Arguments to update or create a Refund.
+     * @example
+     * // Update or create a Refund
+     * const refund = await prisma.refund.upsert({
+     *   create: {
+     *     // ... data to create a Refund
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Refund we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RefundUpsertArgs>(args: SelectSubset<T, RefundUpsertArgs<ExtArgs>>): Prisma__RefundClient<$Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Refunds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefundCountArgs} args - Arguments to filter Refunds to count.
+     * @example
+     * // Count the number of Refunds
+     * const count = await prisma.refund.count({
+     *   where: {
+     *     // ... the filter for the Refunds we want to count
+     *   }
+     * })
+    **/
+    count<T extends RefundCountArgs>(
+      args?: Subset<T, RefundCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RefundCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Refund.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefundAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RefundAggregateArgs>(args: Subset<T, RefundAggregateArgs>): Prisma.PrismaPromise<GetRefundAggregateType<T>>
+
+    /**
+     * Group by Refund.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefundGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RefundGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RefundGroupByArgs['orderBy'] }
+        : { orderBy?: RefundGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RefundGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRefundGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Refund model
+   */
+  readonly fields: RefundFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Refund.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RefundClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends OrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrderDefaultArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    payment<T extends PaymentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PaymentDefaultArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Refund model
+   */ 
+  interface RefundFieldRefs {
+    readonly id: FieldRef<"Refund", 'String'>
+    readonly orderId: FieldRef<"Refund", 'String'>
+    readonly paymentId: FieldRef<"Refund", 'String'>
+    readonly razorpayRefundId: FieldRef<"Refund", 'String'>
+    readonly activeOrderId: FieldRef<"Refund", 'String'>
+    readonly destination: FieldRef<"Refund", 'RefundDestination'>
+    readonly amount: FieldRef<"Refund", 'Float'>
+    readonly status: FieldRef<"Refund", 'RefundStatus'>
+    readonly speedRequested: FieldRef<"Refund", 'String'>
+    readonly speedProcessed: FieldRef<"Refund", 'String'>
+    readonly reason: FieldRef<"Refund", 'String'>
+    readonly failureReason: FieldRef<"Refund", 'String'>
+    readonly createdBy: FieldRef<"Refund", 'String'>
+    readonly createdAt: FieldRef<"Refund", 'DateTime'>
+    readonly processedAt: FieldRef<"Refund", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Refund findUnique
+   */
+  export type RefundFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundInclude<ExtArgs> | null
+    /**
+     * Filter, which Refund to fetch.
+     */
+    where: RefundWhereUniqueInput
+  }
+
+  /**
+   * Refund findUniqueOrThrow
+   */
+  export type RefundFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundInclude<ExtArgs> | null
+    /**
+     * Filter, which Refund to fetch.
+     */
+    where: RefundWhereUniqueInput
+  }
+
+  /**
+   * Refund findFirst
+   */
+  export type RefundFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundInclude<ExtArgs> | null
+    /**
+     * Filter, which Refund to fetch.
+     */
+    where?: RefundWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Refunds to fetch.
+     */
+    orderBy?: RefundOrderByWithRelationInput | RefundOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Refunds.
+     */
+    cursor?: RefundWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Refunds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Refunds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Refunds.
+     */
+    distinct?: RefundScalarFieldEnum | RefundScalarFieldEnum[]
+  }
+
+  /**
+   * Refund findFirstOrThrow
+   */
+  export type RefundFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundInclude<ExtArgs> | null
+    /**
+     * Filter, which Refund to fetch.
+     */
+    where?: RefundWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Refunds to fetch.
+     */
+    orderBy?: RefundOrderByWithRelationInput | RefundOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Refunds.
+     */
+    cursor?: RefundWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Refunds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Refunds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Refunds.
+     */
+    distinct?: RefundScalarFieldEnum | RefundScalarFieldEnum[]
+  }
+
+  /**
+   * Refund findMany
+   */
+  export type RefundFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundInclude<ExtArgs> | null
+    /**
+     * Filter, which Refunds to fetch.
+     */
+    where?: RefundWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Refunds to fetch.
+     */
+    orderBy?: RefundOrderByWithRelationInput | RefundOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Refunds.
+     */
+    cursor?: RefundWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Refunds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Refunds.
+     */
+    skip?: number
+    distinct?: RefundScalarFieldEnum | RefundScalarFieldEnum[]
+  }
+
+  /**
+   * Refund create
+   */
+  export type RefundCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Refund.
+     */
+    data: XOR<RefundCreateInput, RefundUncheckedCreateInput>
+  }
+
+  /**
+   * Refund createMany
+   */
+  export type RefundCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Refunds.
+     */
+    data: RefundCreateManyInput | RefundCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Refund createManyAndReturn
+   */
+  export type RefundCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many Refunds.
+     */
+    data: RefundCreateManyInput | RefundCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Refund update
+   */
+  export type RefundUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Refund.
+     */
+    data: XOR<RefundUpdateInput, RefundUncheckedUpdateInput>
+    /**
+     * Choose, which Refund to update.
+     */
+    where: RefundWhereUniqueInput
+  }
+
+  /**
+   * Refund updateMany
+   */
+  export type RefundUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Refunds.
+     */
+    data: XOR<RefundUpdateManyMutationInput, RefundUncheckedUpdateManyInput>
+    /**
+     * Filter which Refunds to update
+     */
+    where?: RefundWhereInput
+  }
+
+  /**
+   * Refund upsert
+   */
+  export type RefundUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Refund to update in case it exists.
+     */
+    where: RefundWhereUniqueInput
+    /**
+     * In case the Refund found by the `where` argument doesn't exist, create a new Refund with this data.
+     */
+    create: XOR<RefundCreateInput, RefundUncheckedCreateInput>
+    /**
+     * In case the Refund was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RefundUpdateInput, RefundUncheckedUpdateInput>
+  }
+
+  /**
+   * Refund delete
+   */
+  export type RefundDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundInclude<ExtArgs> | null
+    /**
+     * Filter which Refund to delete.
+     */
+    where: RefundWhereUniqueInput
+  }
+
+  /**
+   * Refund deleteMany
+   */
+  export type RefundDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Refunds to delete
+     */
+    where?: RefundWhereInput
+  }
+
+  /**
+   * Refund without action
+   */
+  export type RefundDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Refund
+     */
+    select?: RefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefundInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model WalletTransaction
+   */
+
+  export type AggregateWalletTransaction = {
+    _count: WalletTransactionCountAggregateOutputType | null
+    _avg: WalletTransactionAvgAggregateOutputType | null
+    _sum: WalletTransactionSumAggregateOutputType | null
+    _min: WalletTransactionMinAggregateOutputType | null
+    _max: WalletTransactionMaxAggregateOutputType | null
+  }
+
+  export type WalletTransactionAvgAggregateOutputType = {
+    amount: number | null
+    balanceAfter: number | null
+  }
+
+  export type WalletTransactionSumAggregateOutputType = {
+    amount: number | null
+    balanceAfter: number | null
+  }
+
+  export type WalletTransactionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    type: $Enums.WalletTransactionType | null
+    amount: number | null
+    reason: $Enums.WalletTransactionReason | null
+    orderId: string | null
+    refundId: string | null
+    note: string | null
+    createdBy: string | null
+    balanceAfter: number | null
+    createdAt: Date | null
+  }
+
+  export type WalletTransactionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    type: $Enums.WalletTransactionType | null
+    amount: number | null
+    reason: $Enums.WalletTransactionReason | null
+    orderId: string | null
+    refundId: string | null
+    note: string | null
+    createdBy: string | null
+    balanceAfter: number | null
+    createdAt: Date | null
+  }
+
+  export type WalletTransactionCountAggregateOutputType = {
+    id: number
+    userId: number
+    type: number
+    amount: number
+    reason: number
+    orderId: number
+    refundId: number
+    note: number
+    createdBy: number
+    balanceAfter: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type WalletTransactionAvgAggregateInputType = {
+    amount?: true
+    balanceAfter?: true
+  }
+
+  export type WalletTransactionSumAggregateInputType = {
+    amount?: true
+    balanceAfter?: true
+  }
+
+  export type WalletTransactionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    type?: true
+    amount?: true
+    reason?: true
+    orderId?: true
+    refundId?: true
+    note?: true
+    createdBy?: true
+    balanceAfter?: true
+    createdAt?: true
+  }
+
+  export type WalletTransactionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    type?: true
+    amount?: true
+    reason?: true
+    orderId?: true
+    refundId?: true
+    note?: true
+    createdBy?: true
+    balanceAfter?: true
+    createdAt?: true
+  }
+
+  export type WalletTransactionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    type?: true
+    amount?: true
+    reason?: true
+    orderId?: true
+    refundId?: true
+    note?: true
+    createdBy?: true
+    balanceAfter?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type WalletTransactionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WalletTransaction to aggregate.
+     */
+    where?: WalletTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WalletTransactions to fetch.
+     */
+    orderBy?: WalletTransactionOrderByWithRelationInput | WalletTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WalletTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WalletTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WalletTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WalletTransactions
+    **/
+    _count?: true | WalletTransactionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WalletTransactionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WalletTransactionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WalletTransactionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WalletTransactionMaxAggregateInputType
+  }
+
+  export type GetWalletTransactionAggregateType<T extends WalletTransactionAggregateArgs> = {
+        [P in keyof T & keyof AggregateWalletTransaction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWalletTransaction[P]>
+      : GetScalarType<T[P], AggregateWalletTransaction[P]>
+  }
+
+
+
+
+  export type WalletTransactionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WalletTransactionWhereInput
+    orderBy?: WalletTransactionOrderByWithAggregationInput | WalletTransactionOrderByWithAggregationInput[]
+    by: WalletTransactionScalarFieldEnum[] | WalletTransactionScalarFieldEnum
+    having?: WalletTransactionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WalletTransactionCountAggregateInputType | true
+    _avg?: WalletTransactionAvgAggregateInputType
+    _sum?: WalletTransactionSumAggregateInputType
+    _min?: WalletTransactionMinAggregateInputType
+    _max?: WalletTransactionMaxAggregateInputType
+  }
+
+  export type WalletTransactionGroupByOutputType = {
+    id: string
+    userId: string
+    type: $Enums.WalletTransactionType
+    amount: number
+    reason: $Enums.WalletTransactionReason
+    orderId: string | null
+    refundId: string | null
+    note: string
+    createdBy: string
+    balanceAfter: number
+    createdAt: Date
+    _count: WalletTransactionCountAggregateOutputType | null
+    _avg: WalletTransactionAvgAggregateOutputType | null
+    _sum: WalletTransactionSumAggregateOutputType | null
+    _min: WalletTransactionMinAggregateOutputType | null
+    _max: WalletTransactionMaxAggregateOutputType | null
+  }
+
+  type GetWalletTransactionGroupByPayload<T extends WalletTransactionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WalletTransactionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WalletTransactionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WalletTransactionGroupByOutputType[P]>
+            : GetScalarType<T[P], WalletTransactionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WalletTransactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    amount?: boolean
+    reason?: boolean
+    orderId?: boolean
+    refundId?: boolean
+    note?: boolean
+    createdBy?: boolean
+    balanceAfter?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["walletTransaction"]>
+
+  export type WalletTransactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    amount?: boolean
+    reason?: boolean
+    orderId?: boolean
+    refundId?: boolean
+    note?: boolean
+    createdBy?: boolean
+    balanceAfter?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["walletTransaction"]>
+
+  export type WalletTransactionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    amount?: boolean
+    reason?: boolean
+    orderId?: boolean
+    refundId?: boolean
+    note?: boolean
+    createdBy?: boolean
+    balanceAfter?: boolean
+    createdAt?: boolean
+  }
+
+  export type WalletTransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type WalletTransactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $WalletTransactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WalletTransaction"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      type: $Enums.WalletTransactionType
+      amount: number
+      reason: $Enums.WalletTransactionReason
+      orderId: string | null
+      refundId: string | null
+      note: string
+      createdBy: string
+      balanceAfter: number
+      createdAt: Date
+    }, ExtArgs["result"]["walletTransaction"]>
+    composites: {}
+  }
+
+  type WalletTransactionGetPayload<S extends boolean | null | undefined | WalletTransactionDefaultArgs> = $Result.GetResult<Prisma.$WalletTransactionPayload, S>
+
+  type WalletTransactionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<WalletTransactionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: WalletTransactionCountAggregateInputType | true
+    }
+
+  export interface WalletTransactionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WalletTransaction'], meta: { name: 'WalletTransaction' } }
+    /**
+     * Find zero or one WalletTransaction that matches the filter.
+     * @param {WalletTransactionFindUniqueArgs} args - Arguments to find a WalletTransaction
+     * @example
+     * // Get one WalletTransaction
+     * const walletTransaction = await prisma.walletTransaction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WalletTransactionFindUniqueArgs>(args: SelectSubset<T, WalletTransactionFindUniqueArgs<ExtArgs>>): Prisma__WalletTransactionClient<$Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one WalletTransaction that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {WalletTransactionFindUniqueOrThrowArgs} args - Arguments to find a WalletTransaction
+     * @example
+     * // Get one WalletTransaction
+     * const walletTransaction = await prisma.walletTransaction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WalletTransactionFindUniqueOrThrowArgs>(args: SelectSubset<T, WalletTransactionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WalletTransactionClient<$Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first WalletTransaction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WalletTransactionFindFirstArgs} args - Arguments to find a WalletTransaction
+     * @example
+     * // Get one WalletTransaction
+     * const walletTransaction = await prisma.walletTransaction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WalletTransactionFindFirstArgs>(args?: SelectSubset<T, WalletTransactionFindFirstArgs<ExtArgs>>): Prisma__WalletTransactionClient<$Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first WalletTransaction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WalletTransactionFindFirstOrThrowArgs} args - Arguments to find a WalletTransaction
+     * @example
+     * // Get one WalletTransaction
+     * const walletTransaction = await prisma.walletTransaction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WalletTransactionFindFirstOrThrowArgs>(args?: SelectSubset<T, WalletTransactionFindFirstOrThrowArgs<ExtArgs>>): Prisma__WalletTransactionClient<$Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more WalletTransactions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WalletTransactionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WalletTransactions
+     * const walletTransactions = await prisma.walletTransaction.findMany()
+     * 
+     * // Get first 10 WalletTransactions
+     * const walletTransactions = await prisma.walletTransaction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const walletTransactionWithIdOnly = await prisma.walletTransaction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WalletTransactionFindManyArgs>(args?: SelectSubset<T, WalletTransactionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a WalletTransaction.
+     * @param {WalletTransactionCreateArgs} args - Arguments to create a WalletTransaction.
+     * @example
+     * // Create one WalletTransaction
+     * const WalletTransaction = await prisma.walletTransaction.create({
+     *   data: {
+     *     // ... data to create a WalletTransaction
+     *   }
+     * })
+     * 
+     */
+    create<T extends WalletTransactionCreateArgs>(args: SelectSubset<T, WalletTransactionCreateArgs<ExtArgs>>): Prisma__WalletTransactionClient<$Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many WalletTransactions.
+     * @param {WalletTransactionCreateManyArgs} args - Arguments to create many WalletTransactions.
+     * @example
+     * // Create many WalletTransactions
+     * const walletTransaction = await prisma.walletTransaction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WalletTransactionCreateManyArgs>(args?: SelectSubset<T, WalletTransactionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WalletTransactions and returns the data saved in the database.
+     * @param {WalletTransactionCreateManyAndReturnArgs} args - Arguments to create many WalletTransactions.
+     * @example
+     * // Create many WalletTransactions
+     * const walletTransaction = await prisma.walletTransaction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WalletTransactions and only return the `id`
+     * const walletTransactionWithIdOnly = await prisma.walletTransaction.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WalletTransactionCreateManyAndReturnArgs>(args?: SelectSubset<T, WalletTransactionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a WalletTransaction.
+     * @param {WalletTransactionDeleteArgs} args - Arguments to delete one WalletTransaction.
+     * @example
+     * // Delete one WalletTransaction
+     * const WalletTransaction = await prisma.walletTransaction.delete({
+     *   where: {
+     *     // ... filter to delete one WalletTransaction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WalletTransactionDeleteArgs>(args: SelectSubset<T, WalletTransactionDeleteArgs<ExtArgs>>): Prisma__WalletTransactionClient<$Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one WalletTransaction.
+     * @param {WalletTransactionUpdateArgs} args - Arguments to update one WalletTransaction.
+     * @example
+     * // Update one WalletTransaction
+     * const walletTransaction = await prisma.walletTransaction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WalletTransactionUpdateArgs>(args: SelectSubset<T, WalletTransactionUpdateArgs<ExtArgs>>): Prisma__WalletTransactionClient<$Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more WalletTransactions.
+     * @param {WalletTransactionDeleteManyArgs} args - Arguments to filter WalletTransactions to delete.
+     * @example
+     * // Delete a few WalletTransactions
+     * const { count } = await prisma.walletTransaction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WalletTransactionDeleteManyArgs>(args?: SelectSubset<T, WalletTransactionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WalletTransactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WalletTransactionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WalletTransactions
+     * const walletTransaction = await prisma.walletTransaction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WalletTransactionUpdateManyArgs>(args: SelectSubset<T, WalletTransactionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one WalletTransaction.
+     * @param {WalletTransactionUpsertArgs} args - Arguments to update or create a WalletTransaction.
+     * @example
+     * // Update or create a WalletTransaction
+     * const walletTransaction = await prisma.walletTransaction.upsert({
+     *   create: {
+     *     // ... data to create a WalletTransaction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WalletTransaction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WalletTransactionUpsertArgs>(args: SelectSubset<T, WalletTransactionUpsertArgs<ExtArgs>>): Prisma__WalletTransactionClient<$Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of WalletTransactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WalletTransactionCountArgs} args - Arguments to filter WalletTransactions to count.
+     * @example
+     * // Count the number of WalletTransactions
+     * const count = await prisma.walletTransaction.count({
+     *   where: {
+     *     // ... the filter for the WalletTransactions we want to count
+     *   }
+     * })
+    **/
+    count<T extends WalletTransactionCountArgs>(
+      args?: Subset<T, WalletTransactionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WalletTransactionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WalletTransaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WalletTransactionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WalletTransactionAggregateArgs>(args: Subset<T, WalletTransactionAggregateArgs>): Prisma.PrismaPromise<GetWalletTransactionAggregateType<T>>
+
+    /**
+     * Group by WalletTransaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WalletTransactionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WalletTransactionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WalletTransactionGroupByArgs['orderBy'] }
+        : { orderBy?: WalletTransactionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WalletTransactionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWalletTransactionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WalletTransaction model
+   */
+  readonly fields: WalletTransactionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WalletTransaction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WalletTransactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WalletTransaction model
+   */ 
+  interface WalletTransactionFieldRefs {
+    readonly id: FieldRef<"WalletTransaction", 'String'>
+    readonly userId: FieldRef<"WalletTransaction", 'String'>
+    readonly type: FieldRef<"WalletTransaction", 'WalletTransactionType'>
+    readonly amount: FieldRef<"WalletTransaction", 'Float'>
+    readonly reason: FieldRef<"WalletTransaction", 'WalletTransactionReason'>
+    readonly orderId: FieldRef<"WalletTransaction", 'String'>
+    readonly refundId: FieldRef<"WalletTransaction", 'String'>
+    readonly note: FieldRef<"WalletTransaction", 'String'>
+    readonly createdBy: FieldRef<"WalletTransaction", 'String'>
+    readonly balanceAfter: FieldRef<"WalletTransaction", 'Float'>
+    readonly createdAt: FieldRef<"WalletTransaction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WalletTransaction findUnique
+   */
+  export type WalletTransactionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WalletTransaction
+     */
+    select?: WalletTransactionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WalletTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which WalletTransaction to fetch.
+     */
+    where: WalletTransactionWhereUniqueInput
+  }
+
+  /**
+   * WalletTransaction findUniqueOrThrow
+   */
+  export type WalletTransactionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WalletTransaction
+     */
+    select?: WalletTransactionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WalletTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which WalletTransaction to fetch.
+     */
+    where: WalletTransactionWhereUniqueInput
+  }
+
+  /**
+   * WalletTransaction findFirst
+   */
+  export type WalletTransactionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WalletTransaction
+     */
+    select?: WalletTransactionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WalletTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which WalletTransaction to fetch.
+     */
+    where?: WalletTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WalletTransactions to fetch.
+     */
+    orderBy?: WalletTransactionOrderByWithRelationInput | WalletTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WalletTransactions.
+     */
+    cursor?: WalletTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WalletTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WalletTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WalletTransactions.
+     */
+    distinct?: WalletTransactionScalarFieldEnum | WalletTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * WalletTransaction findFirstOrThrow
+   */
+  export type WalletTransactionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WalletTransaction
+     */
+    select?: WalletTransactionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WalletTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which WalletTransaction to fetch.
+     */
+    where?: WalletTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WalletTransactions to fetch.
+     */
+    orderBy?: WalletTransactionOrderByWithRelationInput | WalletTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WalletTransactions.
+     */
+    cursor?: WalletTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WalletTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WalletTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WalletTransactions.
+     */
+    distinct?: WalletTransactionScalarFieldEnum | WalletTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * WalletTransaction findMany
+   */
+  export type WalletTransactionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WalletTransaction
+     */
+    select?: WalletTransactionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WalletTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which WalletTransactions to fetch.
+     */
+    where?: WalletTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WalletTransactions to fetch.
+     */
+    orderBy?: WalletTransactionOrderByWithRelationInput | WalletTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WalletTransactions.
+     */
+    cursor?: WalletTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WalletTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WalletTransactions.
+     */
+    skip?: number
+    distinct?: WalletTransactionScalarFieldEnum | WalletTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * WalletTransaction create
+   */
+  export type WalletTransactionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WalletTransaction
+     */
+    select?: WalletTransactionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WalletTransactionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WalletTransaction.
+     */
+    data: XOR<WalletTransactionCreateInput, WalletTransactionUncheckedCreateInput>
+  }
+
+  /**
+   * WalletTransaction createMany
+   */
+  export type WalletTransactionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WalletTransactions.
+     */
+    data: WalletTransactionCreateManyInput | WalletTransactionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WalletTransaction createManyAndReturn
+   */
+  export type WalletTransactionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WalletTransaction
+     */
+    select?: WalletTransactionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many WalletTransactions.
+     */
+    data: WalletTransactionCreateManyInput | WalletTransactionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WalletTransactionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WalletTransaction update
+   */
+  export type WalletTransactionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WalletTransaction
+     */
+    select?: WalletTransactionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WalletTransactionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WalletTransaction.
+     */
+    data: XOR<WalletTransactionUpdateInput, WalletTransactionUncheckedUpdateInput>
+    /**
+     * Choose, which WalletTransaction to update.
+     */
+    where: WalletTransactionWhereUniqueInput
+  }
+
+  /**
+   * WalletTransaction updateMany
+   */
+  export type WalletTransactionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WalletTransactions.
+     */
+    data: XOR<WalletTransactionUpdateManyMutationInput, WalletTransactionUncheckedUpdateManyInput>
+    /**
+     * Filter which WalletTransactions to update
+     */
+    where?: WalletTransactionWhereInput
+  }
+
+  /**
+   * WalletTransaction upsert
+   */
+  export type WalletTransactionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WalletTransaction
+     */
+    select?: WalletTransactionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WalletTransactionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WalletTransaction to update in case it exists.
+     */
+    where: WalletTransactionWhereUniqueInput
+    /**
+     * In case the WalletTransaction found by the `where` argument doesn't exist, create a new WalletTransaction with this data.
+     */
+    create: XOR<WalletTransactionCreateInput, WalletTransactionUncheckedCreateInput>
+    /**
+     * In case the WalletTransaction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WalletTransactionUpdateInput, WalletTransactionUncheckedUpdateInput>
+  }
+
+  /**
+   * WalletTransaction delete
+   */
+  export type WalletTransactionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WalletTransaction
+     */
+    select?: WalletTransactionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WalletTransactionInclude<ExtArgs> | null
+    /**
+     * Filter which WalletTransaction to delete.
+     */
+    where: WalletTransactionWhereUniqueInput
+  }
+
+  /**
+   * WalletTransaction deleteMany
+   */
+  export type WalletTransactionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WalletTransactions to delete
+     */
+    where?: WalletTransactionWhereInput
+  }
+
+  /**
+   * WalletTransaction without action
+   */
+  export type WalletTransactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WalletTransaction
+     */
+    select?: WalletTransactionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WalletTransactionInclude<ExtArgs> | null
   }
 
 
@@ -46316,6 +48946,8 @@ export namespace Prisma {
     codFee: number | null
     prepaidDiscountPercent: number | null
     commissionReturnDays: number | null
+    walletBonusPercent: number | null
+    walletCreditExpiryDays: number | null
   }
 
   export type SiteSettingsSumAggregateOutputType = {
@@ -46323,6 +48955,8 @@ export namespace Prisma {
     codFee: number | null
     prepaidDiscountPercent: number | null
     commissionReturnDays: number | null
+    walletBonusPercent: number | null
+    walletCreditExpiryDays: number | null
   }
 
   export type SiteSettingsMinAggregateOutputType = {
@@ -46340,6 +48974,10 @@ export namespace Prisma {
     codFee: number | null
     prepaidDiscountPercent: number | null
     commissionReturnDays: number | null
+    refundSpeed: string | null
+    walletBonusPercent: number | null
+    walletCreditExpiryDays: number | null
+    walletTermsText: string | null
     updatedAt: Date | null
   }
 
@@ -46358,6 +48996,10 @@ export namespace Prisma {
     codFee: number | null
     prepaidDiscountPercent: number | null
     commissionReturnDays: number | null
+    refundSpeed: string | null
+    walletBonusPercent: number | null
+    walletCreditExpiryDays: number | null
+    walletTermsText: string | null
     updatedAt: Date | null
   }
 
@@ -46378,6 +49020,10 @@ export namespace Prisma {
     codFee: number
     prepaidDiscountPercent: number
     commissionReturnDays: number
+    refundSpeed: number
+    walletBonusPercent: number
+    walletCreditExpiryDays: number
+    walletTermsText: number
     updatedAt: number
     _all: number
   }
@@ -46388,6 +49034,8 @@ export namespace Prisma {
     codFee?: true
     prepaidDiscountPercent?: true
     commissionReturnDays?: true
+    walletBonusPercent?: true
+    walletCreditExpiryDays?: true
   }
 
   export type SiteSettingsSumAggregateInputType = {
@@ -46395,6 +49043,8 @@ export namespace Prisma {
     codFee?: true
     prepaidDiscountPercent?: true
     commissionReturnDays?: true
+    walletBonusPercent?: true
+    walletCreditExpiryDays?: true
   }
 
   export type SiteSettingsMinAggregateInputType = {
@@ -46412,6 +49062,10 @@ export namespace Prisma {
     codFee?: true
     prepaidDiscountPercent?: true
     commissionReturnDays?: true
+    refundSpeed?: true
+    walletBonusPercent?: true
+    walletCreditExpiryDays?: true
+    walletTermsText?: true
     updatedAt?: true
   }
 
@@ -46430,6 +49084,10 @@ export namespace Prisma {
     codFee?: true
     prepaidDiscountPercent?: true
     commissionReturnDays?: true
+    refundSpeed?: true
+    walletBonusPercent?: true
+    walletCreditExpiryDays?: true
+    walletTermsText?: true
     updatedAt?: true
   }
 
@@ -46450,6 +49108,10 @@ export namespace Prisma {
     codFee?: true
     prepaidDiscountPercent?: true
     commissionReturnDays?: true
+    refundSpeed?: true
+    walletBonusPercent?: true
+    walletCreditExpiryDays?: true
+    walletTermsText?: true
     updatedAt?: true
     _all?: true
   }
@@ -46557,6 +49219,10 @@ export namespace Prisma {
     codFee: number
     prepaidDiscountPercent: number
     commissionReturnDays: number
+    refundSpeed: string
+    walletBonusPercent: number
+    walletCreditExpiryDays: number | null
+    walletTermsText: string
     updatedAt: Date
     _count: SiteSettingsCountAggregateOutputType | null
     _avg: SiteSettingsAvgAggregateOutputType | null
@@ -46596,6 +49262,10 @@ export namespace Prisma {
     codFee?: boolean
     prepaidDiscountPercent?: boolean
     commissionReturnDays?: boolean
+    refundSpeed?: boolean
+    walletBonusPercent?: boolean
+    walletCreditExpiryDays?: boolean
+    walletTermsText?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["siteSettings"]>
 
@@ -46616,6 +49286,10 @@ export namespace Prisma {
     codFee?: boolean
     prepaidDiscountPercent?: boolean
     commissionReturnDays?: boolean
+    refundSpeed?: boolean
+    walletBonusPercent?: boolean
+    walletCreditExpiryDays?: boolean
+    walletTermsText?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["siteSettings"]>
 
@@ -46636,6 +49310,10 @@ export namespace Prisma {
     codFee?: boolean
     prepaidDiscountPercent?: boolean
     commissionReturnDays?: boolean
+    refundSpeed?: boolean
+    walletBonusPercent?: boolean
+    walletCreditExpiryDays?: boolean
+    walletTermsText?: boolean
     updatedAt?: boolean
   }
 
@@ -46660,6 +49338,10 @@ export namespace Prisma {
       codFee: number
       prepaidDiscountPercent: number
       commissionReturnDays: number
+      refundSpeed: string
+      walletBonusPercent: number
+      walletCreditExpiryDays: number | null
+      walletTermsText: string
       updatedAt: Date
     }, ExtArgs["result"]["siteSettings"]>
     composites: {}
@@ -47070,6 +49752,10 @@ export namespace Prisma {
     readonly codFee: FieldRef<"SiteSettings", 'Float'>
     readonly prepaidDiscountPercent: FieldRef<"SiteSettings", 'Float'>
     readonly commissionReturnDays: FieldRef<"SiteSettings", 'Int'>
+    readonly refundSpeed: FieldRef<"SiteSettings", 'String'>
+    readonly walletBonusPercent: FieldRef<"SiteSettings", 'Float'>
+    readonly walletCreditExpiryDays: FieldRef<"SiteSettings", 'Int'>
+    readonly walletTermsText: FieldRef<"SiteSettings", 'String'>
     readonly updatedAt: FieldRef<"SiteSettings", 'DateTime'>
   }
     
@@ -55528,6 +58214,7 @@ export namespace Prisma {
     skinType: 'skinType',
     marketingConsent: 'marketingConsent',
     isBlocked: 'isBlocked',
+    walletBalance: 'walletBalance',
     lastLoginAt: 'lastLoginAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -55737,6 +58424,10 @@ export namespace Prisma {
     isTest: 'isTest',
     deliveredAt: 'deliveredAt',
     returnedAmount: 'returnedAmount',
+    refundStatus: 'refundStatus',
+    cancelledAt: 'cancelledAt',
+    cancelReason: 'cancelReason',
+    cancelledBy: 'cancelledBy',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -55760,6 +58451,7 @@ export namespace Prisma {
   export const PaymentScalarFieldEnum: {
     id: 'id',
     orderId: 'orderId',
+    method: 'method',
     gateway: 'gateway',
     gatewayOrderId: 'gatewayOrderId',
     gatewayPaymentId: 'gatewayPaymentId',
@@ -55774,6 +58466,44 @@ export namespace Prisma {
   };
 
   export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
+
+
+  export const RefundScalarFieldEnum: {
+    id: 'id',
+    orderId: 'orderId',
+    paymentId: 'paymentId',
+    razorpayRefundId: 'razorpayRefundId',
+    activeOrderId: 'activeOrderId',
+    destination: 'destination',
+    amount: 'amount',
+    status: 'status',
+    speedRequested: 'speedRequested',
+    speedProcessed: 'speedProcessed',
+    reason: 'reason',
+    failureReason: 'failureReason',
+    createdBy: 'createdBy',
+    createdAt: 'createdAt',
+    processedAt: 'processedAt'
+  };
+
+  export type RefundScalarFieldEnum = (typeof RefundScalarFieldEnum)[keyof typeof RefundScalarFieldEnum]
+
+
+  export const WalletTransactionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    type: 'type',
+    amount: 'amount',
+    reason: 'reason',
+    orderId: 'orderId',
+    refundId: 'refundId',
+    note: 'note',
+    createdBy: 'createdBy',
+    balanceAfter: 'balanceAfter',
+    createdAt: 'createdAt'
+  };
+
+  export type WalletTransactionScalarFieldEnum = (typeof WalletTransactionScalarFieldEnum)[keyof typeof WalletTransactionScalarFieldEnum]
 
 
   export const PaymentEventScalarFieldEnum: {
@@ -56157,6 +58887,10 @@ export namespace Prisma {
     codFee: 'codFee',
     prepaidDiscountPercent: 'prepaidDiscountPercent',
     commissionReturnDays: 'commissionReturnDays',
+    refundSpeed: 'refundSpeed',
+    walletBonusPercent: 'walletBonusPercent',
+    walletCreditExpiryDays: 'walletCreditExpiryDays',
+    walletTermsText: 'walletTermsText',
     updatedAt: 'updatedAt'
   };
 
@@ -56355,6 +59089,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -56397,20 +59145,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Float'
-   */
-  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-  /**
-   * Reference to a field of type 'Float[]'
-   */
-  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
-
-
-  /**
    * Reference to a field of type 'OrderStatus'
    */
   export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
@@ -56439,6 +59173,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'OrderRefundStatus'
+   */
+  export type EnumOrderRefundStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderRefundStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'OrderRefundStatus[]'
+   */
+  export type ListEnumOrderRefundStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderRefundStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentMethod'
+   */
+  export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentMethod[]'
+   */
+  export type ListEnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod[]'>
+    
+
+
+  /**
    * Reference to a field of type 'PaymentStatus'
    */
   export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus'>
@@ -56456,6 +59218,62 @@ export namespace Prisma {
    * Reference to a field of type 'Json'
    */
   export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'RefundDestination'
+   */
+  export type EnumRefundDestinationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RefundDestination'>
+    
+
+
+  /**
+   * Reference to a field of type 'RefundDestination[]'
+   */
+  export type ListEnumRefundDestinationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RefundDestination[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'RefundStatus'
+   */
+  export type EnumRefundStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RefundStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'RefundStatus[]'
+   */
+  export type ListEnumRefundStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RefundStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'WalletTransactionType'
+   */
+  export type EnumWalletTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WalletTransactionType'>
+    
+
+
+  /**
+   * Reference to a field of type 'WalletTransactionType[]'
+   */
+  export type ListEnumWalletTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WalletTransactionType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'WalletTransactionReason'
+   */
+  export type EnumWalletTransactionReasonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WalletTransactionReason'>
+    
+
+
+  /**
+   * Reference to a field of type 'WalletTransactionReason[]'
+   */
+  export type ListEnumWalletTransactionReasonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WalletTransactionReason[]'>
     
 
 
@@ -56574,6 +59392,7 @@ export namespace Prisma {
     skinType?: StringNullableFilter<"User"> | string | null
     marketingConsent?: BoolFilter<"User"> | boolean
     isBlocked?: BoolFilter<"User"> | boolean
+    walletBalance?: FloatFilter<"User"> | number
     lastLoginAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -56584,6 +59403,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryListRelationFilter
     influencer?: XOR<InfluencerNullableRelationFilter, InfluencerWhereInput> | null
     notifications?: NotificationListRelationFilter
+    walletTransactions?: WalletTransactionListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -56597,6 +59417,7 @@ export namespace Prisma {
     skinType?: SortOrderInput | SortOrder
     marketingConsent?: SortOrder
     isBlocked?: SortOrder
+    walletBalance?: SortOrder
     lastLoginAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -56607,6 +59428,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryOrderByRelationAggregateInput
     influencer?: InfluencerOrderByWithRelationInput
     notifications?: NotificationOrderByRelationAggregateInput
+    walletTransactions?: WalletTransactionOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -56623,6 +59445,7 @@ export namespace Prisma {
     skinType?: StringNullableFilter<"User"> | string | null
     marketingConsent?: BoolFilter<"User"> | boolean
     isBlocked?: BoolFilter<"User"> | boolean
+    walletBalance?: FloatFilter<"User"> | number
     lastLoginAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -56633,6 +59456,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryListRelationFilter
     influencer?: XOR<InfluencerNullableRelationFilter, InfluencerWhereInput> | null
     notifications?: NotificationListRelationFilter
+    walletTransactions?: WalletTransactionListRelationFilter
   }, "id" | "email" | "phone">
 
   export type UserOrderByWithAggregationInput = {
@@ -56646,12 +59470,15 @@ export namespace Prisma {
     skinType?: SortOrderInput | SortOrder
     marketingConsent?: SortOrder
     isBlocked?: SortOrder
+    walletBalance?: SortOrder
     lastLoginAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
+    _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
     _min?: UserMinOrderByAggregateInput
+    _sum?: UserSumOrderByAggregateInput
   }
 
   export type UserScalarWhereWithAggregatesInput = {
@@ -56668,6 +59495,7 @@ export namespace Prisma {
     skinType?: StringNullableWithAggregatesFilter<"User"> | string | null
     marketingConsent?: BoolWithAggregatesFilter<"User"> | boolean
     isBlocked?: BoolWithAggregatesFilter<"User"> | boolean
+    walletBalance?: FloatWithAggregatesFilter<"User"> | number
     lastLoginAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -57673,13 +60501,18 @@ export namespace Prisma {
     isTest?: BoolFilter<"Order"> | boolean
     deliveredAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     returnedAmount?: FloatFilter<"Order"> | number
+    refundStatus?: EnumOrderRefundStatusFilter<"Order"> | $Enums.OrderRefundStatus
+    cancelledAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    cancelReason?: StringNullableFilter<"Order"> | string | null
+    cancelledBy?: StringNullableFilter<"Order"> | string | null
     createdAt?: DateTimeFilter<"Order"> | Date | string
     updatedAt?: DateTimeFilter<"Order"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
     address?: XOR<AddressRelationFilter, AddressWhereInput>
     coupon?: XOR<CouponNullableRelationFilter, CouponWhereInput> | null
     items?: OrderItemListRelationFilter
-    payment?: XOR<PaymentNullableRelationFilter, PaymentWhereInput> | null
+    payments?: PaymentListRelationFilter
+    refunds?: RefundListRelationFilter
     shipment?: XOR<ShipmentNullableRelationFilter, ShipmentWhereInput> | null
     stockMovements?: StockMovementListRelationFilter
     timeline?: OrderTimelineListRelationFilter
@@ -57705,13 +60538,18 @@ export namespace Prisma {
     isTest?: SortOrder
     deliveredAt?: SortOrderInput | SortOrder
     returnedAmount?: SortOrder
+    refundStatus?: SortOrder
+    cancelledAt?: SortOrderInput | SortOrder
+    cancelReason?: SortOrderInput | SortOrder
+    cancelledBy?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
     address?: AddressOrderByWithRelationInput
     coupon?: CouponOrderByWithRelationInput
     items?: OrderItemOrderByRelationAggregateInput
-    payment?: PaymentOrderByWithRelationInput
+    payments?: PaymentOrderByRelationAggregateInput
+    refunds?: RefundOrderByRelationAggregateInput
     shipment?: ShipmentOrderByWithRelationInput
     stockMovements?: StockMovementOrderByRelationAggregateInput
     timeline?: OrderTimelineOrderByRelationAggregateInput
@@ -57740,13 +60578,18 @@ export namespace Prisma {
     isTest?: BoolFilter<"Order"> | boolean
     deliveredAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     returnedAmount?: FloatFilter<"Order"> | number
+    refundStatus?: EnumOrderRefundStatusFilter<"Order"> | $Enums.OrderRefundStatus
+    cancelledAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    cancelReason?: StringNullableFilter<"Order"> | string | null
+    cancelledBy?: StringNullableFilter<"Order"> | string | null
     createdAt?: DateTimeFilter<"Order"> | Date | string
     updatedAt?: DateTimeFilter<"Order"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
     address?: XOR<AddressRelationFilter, AddressWhereInput>
     coupon?: XOR<CouponNullableRelationFilter, CouponWhereInput> | null
     items?: OrderItemListRelationFilter
-    payment?: XOR<PaymentNullableRelationFilter, PaymentWhereInput> | null
+    payments?: PaymentListRelationFilter
+    refunds?: RefundListRelationFilter
     shipment?: XOR<ShipmentNullableRelationFilter, ShipmentWhereInput> | null
     stockMovements?: StockMovementListRelationFilter
     timeline?: OrderTimelineListRelationFilter
@@ -57772,6 +60615,10 @@ export namespace Prisma {
     isTest?: SortOrder
     deliveredAt?: SortOrderInput | SortOrder
     returnedAmount?: SortOrder
+    refundStatus?: SortOrder
+    cancelledAt?: SortOrderInput | SortOrder
+    cancelReason?: SortOrderInput | SortOrder
+    cancelledBy?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: OrderCountOrderByAggregateInput
@@ -57802,6 +60649,10 @@ export namespace Prisma {
     isTest?: BoolWithAggregatesFilter<"Order"> | boolean
     deliveredAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
     returnedAmount?: FloatWithAggregatesFilter<"Order"> | number
+    refundStatus?: EnumOrderRefundStatusWithAggregatesFilter<"Order"> | $Enums.OrderRefundStatus
+    cancelledAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
+    cancelReason?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    cancelledBy?: StringNullableWithAggregatesFilter<"Order"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Order"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Order"> | Date | string
   }
@@ -57882,6 +60733,7 @@ export namespace Prisma {
     NOT?: PaymentWhereInput | PaymentWhereInput[]
     id?: StringFilter<"Payment"> | string
     orderId?: StringFilter<"Payment"> | string
+    method?: EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
     gateway?: StringFilter<"Payment"> | string
     gatewayOrderId?: StringNullableFilter<"Payment"> | string | null
     gatewayPaymentId?: StringNullableFilter<"Payment"> | string | null
@@ -57894,11 +60746,13 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Payment"> | Date | string
     updatedAt?: DateTimeFilter<"Payment"> | Date | string
     order?: XOR<OrderRelationFilter, OrderWhereInput>
+    refunds?: RefundListRelationFilter
   }
 
   export type PaymentOrderByWithRelationInput = {
     id?: SortOrder
     orderId?: SortOrder
+    method?: SortOrder
     gateway?: SortOrder
     gatewayOrderId?: SortOrderInput | SortOrder
     gatewayPaymentId?: SortOrderInput | SortOrder
@@ -57911,14 +60765,16 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     order?: OrderOrderByWithRelationInput
+    refunds?: RefundOrderByRelationAggregateInput
   }
 
   export type PaymentWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    orderId?: string
     AND?: PaymentWhereInput | PaymentWhereInput[]
     OR?: PaymentWhereInput[]
     NOT?: PaymentWhereInput | PaymentWhereInput[]
+    orderId?: StringFilter<"Payment"> | string
+    method?: EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
     gateway?: StringFilter<"Payment"> | string
     gatewayOrderId?: StringNullableFilter<"Payment"> | string | null
     gatewayPaymentId?: StringNullableFilter<"Payment"> | string | null
@@ -57931,11 +60787,13 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Payment"> | Date | string
     updatedAt?: DateTimeFilter<"Payment"> | Date | string
     order?: XOR<OrderRelationFilter, OrderWhereInput>
-  }, "id" | "orderId">
+    refunds?: RefundListRelationFilter
+  }, "id">
 
   export type PaymentOrderByWithAggregationInput = {
     id?: SortOrder
     orderId?: SortOrder
+    method?: SortOrder
     gateway?: SortOrder
     gatewayOrderId?: SortOrderInput | SortOrder
     gatewayPaymentId?: SortOrderInput | SortOrder
@@ -57960,6 +60818,7 @@ export namespace Prisma {
     NOT?: PaymentScalarWhereWithAggregatesInput | PaymentScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Payment"> | string
     orderId?: StringWithAggregatesFilter<"Payment"> | string
+    method?: EnumPaymentMethodWithAggregatesFilter<"Payment"> | $Enums.PaymentMethod
     gateway?: StringWithAggregatesFilter<"Payment"> | string
     gatewayOrderId?: StringNullableWithAggregatesFilter<"Payment"> | string | null
     gatewayPaymentId?: StringNullableWithAggregatesFilter<"Payment"> | string | null
@@ -57971,6 +60830,203 @@ export namespace Prisma {
     rawPayload?: JsonNullableWithAggregatesFilter<"Payment">
     createdAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
+  }
+
+  export type RefundWhereInput = {
+    AND?: RefundWhereInput | RefundWhereInput[]
+    OR?: RefundWhereInput[]
+    NOT?: RefundWhereInput | RefundWhereInput[]
+    id?: StringFilter<"Refund"> | string
+    orderId?: StringFilter<"Refund"> | string
+    paymentId?: StringFilter<"Refund"> | string
+    razorpayRefundId?: StringNullableFilter<"Refund"> | string | null
+    activeOrderId?: StringNullableFilter<"Refund"> | string | null
+    destination?: EnumRefundDestinationFilter<"Refund"> | $Enums.RefundDestination
+    amount?: FloatFilter<"Refund"> | number
+    status?: EnumRefundStatusFilter<"Refund"> | $Enums.RefundStatus
+    speedRequested?: StringFilter<"Refund"> | string
+    speedProcessed?: StringNullableFilter<"Refund"> | string | null
+    reason?: StringNullableFilter<"Refund"> | string | null
+    failureReason?: StringNullableFilter<"Refund"> | string | null
+    createdBy?: StringFilter<"Refund"> | string
+    createdAt?: DateTimeFilter<"Refund"> | Date | string
+    processedAt?: DateTimeNullableFilter<"Refund"> | Date | string | null
+    order?: XOR<OrderRelationFilter, OrderWhereInput>
+    payment?: XOR<PaymentRelationFilter, PaymentWhereInput>
+  }
+
+  export type RefundOrderByWithRelationInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    paymentId?: SortOrder
+    razorpayRefundId?: SortOrderInput | SortOrder
+    activeOrderId?: SortOrderInput | SortOrder
+    destination?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    speedRequested?: SortOrder
+    speedProcessed?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    failureReason?: SortOrderInput | SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    processedAt?: SortOrderInput | SortOrder
+    order?: OrderOrderByWithRelationInput
+    payment?: PaymentOrderByWithRelationInput
+  }
+
+  export type RefundWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    razorpayRefundId?: string
+    activeOrderId?: string
+    AND?: RefundWhereInput | RefundWhereInput[]
+    OR?: RefundWhereInput[]
+    NOT?: RefundWhereInput | RefundWhereInput[]
+    orderId?: StringFilter<"Refund"> | string
+    paymentId?: StringFilter<"Refund"> | string
+    destination?: EnumRefundDestinationFilter<"Refund"> | $Enums.RefundDestination
+    amount?: FloatFilter<"Refund"> | number
+    status?: EnumRefundStatusFilter<"Refund"> | $Enums.RefundStatus
+    speedRequested?: StringFilter<"Refund"> | string
+    speedProcessed?: StringNullableFilter<"Refund"> | string | null
+    reason?: StringNullableFilter<"Refund"> | string | null
+    failureReason?: StringNullableFilter<"Refund"> | string | null
+    createdBy?: StringFilter<"Refund"> | string
+    createdAt?: DateTimeFilter<"Refund"> | Date | string
+    processedAt?: DateTimeNullableFilter<"Refund"> | Date | string | null
+    order?: XOR<OrderRelationFilter, OrderWhereInput>
+    payment?: XOR<PaymentRelationFilter, PaymentWhereInput>
+  }, "id" | "razorpayRefundId" | "activeOrderId">
+
+  export type RefundOrderByWithAggregationInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    paymentId?: SortOrder
+    razorpayRefundId?: SortOrderInput | SortOrder
+    activeOrderId?: SortOrderInput | SortOrder
+    destination?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    speedRequested?: SortOrder
+    speedProcessed?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    failureReason?: SortOrderInput | SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    processedAt?: SortOrderInput | SortOrder
+    _count?: RefundCountOrderByAggregateInput
+    _avg?: RefundAvgOrderByAggregateInput
+    _max?: RefundMaxOrderByAggregateInput
+    _min?: RefundMinOrderByAggregateInput
+    _sum?: RefundSumOrderByAggregateInput
+  }
+
+  export type RefundScalarWhereWithAggregatesInput = {
+    AND?: RefundScalarWhereWithAggregatesInput | RefundScalarWhereWithAggregatesInput[]
+    OR?: RefundScalarWhereWithAggregatesInput[]
+    NOT?: RefundScalarWhereWithAggregatesInput | RefundScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Refund"> | string
+    orderId?: StringWithAggregatesFilter<"Refund"> | string
+    paymentId?: StringWithAggregatesFilter<"Refund"> | string
+    razorpayRefundId?: StringNullableWithAggregatesFilter<"Refund"> | string | null
+    activeOrderId?: StringNullableWithAggregatesFilter<"Refund"> | string | null
+    destination?: EnumRefundDestinationWithAggregatesFilter<"Refund"> | $Enums.RefundDestination
+    amount?: FloatWithAggregatesFilter<"Refund"> | number
+    status?: EnumRefundStatusWithAggregatesFilter<"Refund"> | $Enums.RefundStatus
+    speedRequested?: StringWithAggregatesFilter<"Refund"> | string
+    speedProcessed?: StringNullableWithAggregatesFilter<"Refund"> | string | null
+    reason?: StringNullableWithAggregatesFilter<"Refund"> | string | null
+    failureReason?: StringNullableWithAggregatesFilter<"Refund"> | string | null
+    createdBy?: StringWithAggregatesFilter<"Refund"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Refund"> | Date | string
+    processedAt?: DateTimeNullableWithAggregatesFilter<"Refund"> | Date | string | null
+  }
+
+  export type WalletTransactionWhereInput = {
+    AND?: WalletTransactionWhereInput | WalletTransactionWhereInput[]
+    OR?: WalletTransactionWhereInput[]
+    NOT?: WalletTransactionWhereInput | WalletTransactionWhereInput[]
+    id?: StringFilter<"WalletTransaction"> | string
+    userId?: StringFilter<"WalletTransaction"> | string
+    type?: EnumWalletTransactionTypeFilter<"WalletTransaction"> | $Enums.WalletTransactionType
+    amount?: FloatFilter<"WalletTransaction"> | number
+    reason?: EnumWalletTransactionReasonFilter<"WalletTransaction"> | $Enums.WalletTransactionReason
+    orderId?: StringNullableFilter<"WalletTransaction"> | string | null
+    refundId?: StringNullableFilter<"WalletTransaction"> | string | null
+    note?: StringFilter<"WalletTransaction"> | string
+    createdBy?: StringFilter<"WalletTransaction"> | string
+    balanceAfter?: FloatFilter<"WalletTransaction"> | number
+    createdAt?: DateTimeFilter<"WalletTransaction"> | Date | string
+    user?: XOR<UserRelationFilter, UserWhereInput>
+  }
+
+  export type WalletTransactionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    amount?: SortOrder
+    reason?: SortOrder
+    orderId?: SortOrderInput | SortOrder
+    refundId?: SortOrderInput | SortOrder
+    note?: SortOrder
+    createdBy?: SortOrder
+    balanceAfter?: SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type WalletTransactionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: WalletTransactionWhereInput | WalletTransactionWhereInput[]
+    OR?: WalletTransactionWhereInput[]
+    NOT?: WalletTransactionWhereInput | WalletTransactionWhereInput[]
+    userId?: StringFilter<"WalletTransaction"> | string
+    type?: EnumWalletTransactionTypeFilter<"WalletTransaction"> | $Enums.WalletTransactionType
+    amount?: FloatFilter<"WalletTransaction"> | number
+    reason?: EnumWalletTransactionReasonFilter<"WalletTransaction"> | $Enums.WalletTransactionReason
+    orderId?: StringNullableFilter<"WalletTransaction"> | string | null
+    refundId?: StringNullableFilter<"WalletTransaction"> | string | null
+    note?: StringFilter<"WalletTransaction"> | string
+    createdBy?: StringFilter<"WalletTransaction"> | string
+    balanceAfter?: FloatFilter<"WalletTransaction"> | number
+    createdAt?: DateTimeFilter<"WalletTransaction"> | Date | string
+    user?: XOR<UserRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type WalletTransactionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    amount?: SortOrder
+    reason?: SortOrder
+    orderId?: SortOrderInput | SortOrder
+    refundId?: SortOrderInput | SortOrder
+    note?: SortOrder
+    createdBy?: SortOrder
+    balanceAfter?: SortOrder
+    createdAt?: SortOrder
+    _count?: WalletTransactionCountOrderByAggregateInput
+    _avg?: WalletTransactionAvgOrderByAggregateInput
+    _max?: WalletTransactionMaxOrderByAggregateInput
+    _min?: WalletTransactionMinOrderByAggregateInput
+    _sum?: WalletTransactionSumOrderByAggregateInput
+  }
+
+  export type WalletTransactionScalarWhereWithAggregatesInput = {
+    AND?: WalletTransactionScalarWhereWithAggregatesInput | WalletTransactionScalarWhereWithAggregatesInput[]
+    OR?: WalletTransactionScalarWhereWithAggregatesInput[]
+    NOT?: WalletTransactionScalarWhereWithAggregatesInput | WalletTransactionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"WalletTransaction"> | string
+    userId?: StringWithAggregatesFilter<"WalletTransaction"> | string
+    type?: EnumWalletTransactionTypeWithAggregatesFilter<"WalletTransaction"> | $Enums.WalletTransactionType
+    amount?: FloatWithAggregatesFilter<"WalletTransaction"> | number
+    reason?: EnumWalletTransactionReasonWithAggregatesFilter<"WalletTransaction"> | $Enums.WalletTransactionReason
+    orderId?: StringNullableWithAggregatesFilter<"WalletTransaction"> | string | null
+    refundId?: StringNullableWithAggregatesFilter<"WalletTransaction"> | string | null
+    note?: StringWithAggregatesFilter<"WalletTransaction"> | string
+    createdBy?: StringWithAggregatesFilter<"WalletTransaction"> | string
+    balanceAfter?: FloatWithAggregatesFilter<"WalletTransaction"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"WalletTransaction"> | Date | string
   }
 
   export type PaymentEventWhereInput = {
@@ -59816,6 +62872,10 @@ export namespace Prisma {
     codFee?: FloatFilter<"SiteSettings"> | number
     prepaidDiscountPercent?: FloatFilter<"SiteSettings"> | number
     commissionReturnDays?: IntFilter<"SiteSettings"> | number
+    refundSpeed?: StringFilter<"SiteSettings"> | string
+    walletBonusPercent?: FloatFilter<"SiteSettings"> | number
+    walletCreditExpiryDays?: IntNullableFilter<"SiteSettings"> | number | null
+    walletTermsText?: StringFilter<"SiteSettings"> | string
     updatedAt?: DateTimeFilter<"SiteSettings"> | Date | string
   }
 
@@ -59836,6 +62896,10 @@ export namespace Prisma {
     codFee?: SortOrder
     prepaidDiscountPercent?: SortOrder
     commissionReturnDays?: SortOrder
+    refundSpeed?: SortOrder
+    walletBonusPercent?: SortOrder
+    walletCreditExpiryDays?: SortOrderInput | SortOrder
+    walletTermsText?: SortOrder
     updatedAt?: SortOrder
   }
 
@@ -59859,6 +62923,10 @@ export namespace Prisma {
     codFee?: FloatFilter<"SiteSettings"> | number
     prepaidDiscountPercent?: FloatFilter<"SiteSettings"> | number
     commissionReturnDays?: IntFilter<"SiteSettings"> | number
+    refundSpeed?: StringFilter<"SiteSettings"> | string
+    walletBonusPercent?: FloatFilter<"SiteSettings"> | number
+    walletCreditExpiryDays?: IntNullableFilter<"SiteSettings"> | number | null
+    walletTermsText?: StringFilter<"SiteSettings"> | string
     updatedAt?: DateTimeFilter<"SiteSettings"> | Date | string
   }, "id">
 
@@ -59879,6 +62947,10 @@ export namespace Prisma {
     codFee?: SortOrder
     prepaidDiscountPercent?: SortOrder
     commissionReturnDays?: SortOrder
+    refundSpeed?: SortOrder
+    walletBonusPercent?: SortOrder
+    walletCreditExpiryDays?: SortOrderInput | SortOrder
+    walletTermsText?: SortOrder
     updatedAt?: SortOrder
     _count?: SiteSettingsCountOrderByAggregateInput
     _avg?: SiteSettingsAvgOrderByAggregateInput
@@ -59907,6 +62979,10 @@ export namespace Prisma {
     codFee?: FloatWithAggregatesFilter<"SiteSettings"> | number
     prepaidDiscountPercent?: FloatWithAggregatesFilter<"SiteSettings"> | number
     commissionReturnDays?: IntWithAggregatesFilter<"SiteSettings"> | number
+    refundSpeed?: StringWithAggregatesFilter<"SiteSettings"> | string
+    walletBonusPercent?: FloatWithAggregatesFilter<"SiteSettings"> | number
+    walletCreditExpiryDays?: IntNullableWithAggregatesFilter<"SiteSettings"> | number | null
+    walletTermsText?: StringWithAggregatesFilter<"SiteSettings"> | string
     updatedAt?: DateTimeWithAggregatesFilter<"SiteSettings"> | Date | string
   }
 
@@ -60548,6 +63624,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -60558,6 +63635,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
     influencer?: InfluencerCreateNestedOneWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -60571,6 +63649,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -60581,6 +63660,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -60594,6 +63674,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -60604,6 +63685,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUpdateOneWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -60617,6 +63699,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -60627,6 +63710,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -60640,6 +63724,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -60656,6 +63741,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -60672,6 +63758,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -61768,13 +64855,18 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
     address: AddressCreateNestedOneWithoutOrdersInput
     coupon?: CouponCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
-    payment?: PaymentCreateNestedOneWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    refunds?: RefundCreateNestedManyWithoutOrderInput
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
@@ -61800,10 +64892,15 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
-    payment?: PaymentUncheckedCreateNestedOneWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    refunds?: RefundUncheckedCreateNestedManyWithoutOrderInput
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
@@ -61826,13 +64923,18 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
     coupon?: CouponUpdateOneWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
@@ -61858,10 +64960,15 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUncheckedUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUncheckedUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
@@ -61887,6 +64994,10 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -61906,6 +65017,10 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -61928,6 +65043,10 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -62002,6 +65121,7 @@ export namespace Prisma {
 
   export type PaymentCreateInput = {
     id?: string
+    method?: $Enums.PaymentMethod
     gateway?: string
     gatewayOrderId?: string | null
     gatewayPaymentId?: string | null
@@ -62013,12 +65133,14 @@ export namespace Prisma {
     rawPayload?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
-    order: OrderCreateNestedOneWithoutPaymentInput
+    order: OrderCreateNestedOneWithoutPaymentsInput
+    refunds?: RefundCreateNestedManyWithoutPaymentInput
   }
 
   export type PaymentUncheckedCreateInput = {
     id?: string
     orderId: string
+    method?: $Enums.PaymentMethod
     gateway?: string
     gatewayOrderId?: string | null
     gatewayPaymentId?: string | null
@@ -62030,10 +65152,12 @@ export namespace Prisma {
     rawPayload?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    refunds?: RefundUncheckedCreateNestedManyWithoutPaymentInput
   }
 
   export type PaymentUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     gateway?: StringFieldUpdateOperationsInput | string
     gatewayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62045,12 +65169,14 @@ export namespace Prisma {
     rawPayload?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    order?: OrderUpdateOneRequiredWithoutPaymentNestedInput
+    order?: OrderUpdateOneRequiredWithoutPaymentsNestedInput
+    refunds?: RefundUpdateManyWithoutPaymentNestedInput
   }
 
   export type PaymentUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     orderId?: StringFieldUpdateOperationsInput | string
+    method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     gateway?: StringFieldUpdateOperationsInput | string
     gatewayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62062,11 +65188,13 @@ export namespace Prisma {
     rawPayload?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    refunds?: RefundUncheckedUpdateManyWithoutPaymentNestedInput
   }
 
   export type PaymentCreateManyInput = {
     id?: string
     orderId: string
+    method?: $Enums.PaymentMethod
     gateway?: string
     gatewayOrderId?: string | null
     gatewayPaymentId?: string | null
@@ -62082,6 +65210,7 @@ export namespace Prisma {
 
   export type PaymentUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     gateway?: StringFieldUpdateOperationsInput | string
     gatewayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62098,6 +65227,7 @@ export namespace Prisma {
   export type PaymentUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     orderId?: StringFieldUpdateOperationsInput | string
+    method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     gateway?: StringFieldUpdateOperationsInput | string
     gatewayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62109,6 +65239,227 @@ export namespace Prisma {
     rawPayload?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RefundCreateInput = {
+    id?: string
+    razorpayRefundId?: string | null
+    activeOrderId?: string | null
+    destination: $Enums.RefundDestination
+    amount: number
+    status?: $Enums.RefundStatus
+    speedRequested?: string
+    speedProcessed?: string | null
+    reason?: string | null
+    failureReason?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    processedAt?: Date | string | null
+    order: OrderCreateNestedOneWithoutRefundsInput
+    payment: PaymentCreateNestedOneWithoutRefundsInput
+  }
+
+  export type RefundUncheckedCreateInput = {
+    id?: string
+    orderId: string
+    paymentId: string
+    razorpayRefundId?: string | null
+    activeOrderId?: string | null
+    destination: $Enums.RefundDestination
+    amount: number
+    status?: $Enums.RefundStatus
+    speedRequested?: string
+    speedProcessed?: string | null
+    reason?: string | null
+    failureReason?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    processedAt?: Date | string | null
+  }
+
+  export type RefundUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    razorpayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    activeOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: EnumRefundDestinationFieldUpdateOperationsInput | $Enums.RefundDestination
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+    speedRequested?: StringFieldUpdateOperationsInput | string
+    speedProcessed?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: OrderUpdateOneRequiredWithoutRefundsNestedInput
+    payment?: PaymentUpdateOneRequiredWithoutRefundsNestedInput
+  }
+
+  export type RefundUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    paymentId?: StringFieldUpdateOperationsInput | string
+    razorpayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    activeOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: EnumRefundDestinationFieldUpdateOperationsInput | $Enums.RefundDestination
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+    speedRequested?: StringFieldUpdateOperationsInput | string
+    speedProcessed?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type RefundCreateManyInput = {
+    id?: string
+    orderId: string
+    paymentId: string
+    razorpayRefundId?: string | null
+    activeOrderId?: string | null
+    destination: $Enums.RefundDestination
+    amount: number
+    status?: $Enums.RefundStatus
+    speedRequested?: string
+    speedProcessed?: string | null
+    reason?: string | null
+    failureReason?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    processedAt?: Date | string | null
+  }
+
+  export type RefundUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    razorpayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    activeOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: EnumRefundDestinationFieldUpdateOperationsInput | $Enums.RefundDestination
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+    speedRequested?: StringFieldUpdateOperationsInput | string
+    speedProcessed?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type RefundUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    paymentId?: StringFieldUpdateOperationsInput | string
+    razorpayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    activeOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: EnumRefundDestinationFieldUpdateOperationsInput | $Enums.RefundDestination
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+    speedRequested?: StringFieldUpdateOperationsInput | string
+    speedProcessed?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type WalletTransactionCreateInput = {
+    id?: string
+    type: $Enums.WalletTransactionType
+    amount: number
+    reason: $Enums.WalletTransactionReason
+    orderId?: string | null
+    refundId?: string | null
+    note: string
+    createdBy: string
+    balanceAfter: number
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutWalletTransactionsInput
+  }
+
+  export type WalletTransactionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    type: $Enums.WalletTransactionType
+    amount: number
+    reason: $Enums.WalletTransactionReason
+    orderId?: string | null
+    refundId?: string | null
+    note: string
+    createdBy: string
+    balanceAfter: number
+    createdAt?: Date | string
+  }
+
+  export type WalletTransactionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumWalletTransactionTypeFieldUpdateOperationsInput | $Enums.WalletTransactionType
+    amount?: FloatFieldUpdateOperationsInput | number
+    reason?: EnumWalletTransactionReasonFieldUpdateOperationsInput | $Enums.WalletTransactionReason
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundId?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    balanceAfter?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutWalletTransactionsNestedInput
+  }
+
+  export type WalletTransactionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    type?: EnumWalletTransactionTypeFieldUpdateOperationsInput | $Enums.WalletTransactionType
+    amount?: FloatFieldUpdateOperationsInput | number
+    reason?: EnumWalletTransactionReasonFieldUpdateOperationsInput | $Enums.WalletTransactionReason
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundId?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    balanceAfter?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WalletTransactionCreateManyInput = {
+    id?: string
+    userId: string
+    type: $Enums.WalletTransactionType
+    amount: number
+    reason: $Enums.WalletTransactionReason
+    orderId?: string | null
+    refundId?: string | null
+    note: string
+    createdBy: string
+    balanceAfter: number
+    createdAt?: Date | string
+  }
+
+  export type WalletTransactionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumWalletTransactionTypeFieldUpdateOperationsInput | $Enums.WalletTransactionType
+    amount?: FloatFieldUpdateOperationsInput | number
+    reason?: EnumWalletTransactionReasonFieldUpdateOperationsInput | $Enums.WalletTransactionReason
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundId?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    balanceAfter?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WalletTransactionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    type?: EnumWalletTransactionTypeFieldUpdateOperationsInput | $Enums.WalletTransactionType
+    amount?: FloatFieldUpdateOperationsInput | number
+    reason?: EnumWalletTransactionReasonFieldUpdateOperationsInput | $Enums.WalletTransactionReason
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundId?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    balanceAfter?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PaymentEventCreateInput = {
@@ -64185,6 +67536,10 @@ export namespace Prisma {
     codFee?: number
     prepaidDiscountPercent?: number
     commissionReturnDays?: number
+    refundSpeed?: string
+    walletBonusPercent?: number
+    walletCreditExpiryDays?: number | null
+    walletTermsText?: string
     updatedAt?: Date | string
   }
 
@@ -64205,6 +67560,10 @@ export namespace Prisma {
     codFee?: number
     prepaidDiscountPercent?: number
     commissionReturnDays?: number
+    refundSpeed?: string
+    walletBonusPercent?: number
+    walletCreditExpiryDays?: number | null
+    walletTermsText?: string
     updatedAt?: Date | string
   }
 
@@ -64225,6 +67584,10 @@ export namespace Prisma {
     codFee?: FloatFieldUpdateOperationsInput | number
     prepaidDiscountPercent?: FloatFieldUpdateOperationsInput | number
     commissionReturnDays?: IntFieldUpdateOperationsInput | number
+    refundSpeed?: StringFieldUpdateOperationsInput | string
+    walletBonusPercent?: FloatFieldUpdateOperationsInput | number
+    walletCreditExpiryDays?: NullableIntFieldUpdateOperationsInput | number | null
+    walletTermsText?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -64245,6 +67608,10 @@ export namespace Prisma {
     codFee?: FloatFieldUpdateOperationsInput | number
     prepaidDiscountPercent?: FloatFieldUpdateOperationsInput | number
     commissionReturnDays?: IntFieldUpdateOperationsInput | number
+    refundSpeed?: StringFieldUpdateOperationsInput | string
+    walletBonusPercent?: FloatFieldUpdateOperationsInput | number
+    walletCreditExpiryDays?: NullableIntFieldUpdateOperationsInput | number | null
+    walletTermsText?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -64265,6 +67632,10 @@ export namespace Prisma {
     codFee?: number
     prepaidDiscountPercent?: number
     commissionReturnDays?: number
+    refundSpeed?: string
+    walletBonusPercent?: number
+    walletCreditExpiryDays?: number | null
+    walletTermsText?: string
     updatedAt?: Date | string
   }
 
@@ -64285,6 +67656,10 @@ export namespace Prisma {
     codFee?: FloatFieldUpdateOperationsInput | number
     prepaidDiscountPercent?: FloatFieldUpdateOperationsInput | number
     commissionReturnDays?: IntFieldUpdateOperationsInput | number
+    refundSpeed?: StringFieldUpdateOperationsInput | string
+    walletBonusPercent?: FloatFieldUpdateOperationsInput | number
+    walletCreditExpiryDays?: NullableIntFieldUpdateOperationsInput | number | null
+    walletTermsText?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -64305,6 +67680,10 @@ export namespace Prisma {
     codFee?: FloatFieldUpdateOperationsInput | number
     prepaidDiscountPercent?: FloatFieldUpdateOperationsInput | number
     commissionReturnDays?: IntFieldUpdateOperationsInput | number
+    refundSpeed?: StringFieldUpdateOperationsInput | string
+    walletBonusPercent?: FloatFieldUpdateOperationsInput | number
+    walletCreditExpiryDays?: NullableIntFieldUpdateOperationsInput | number | null
+    walletTermsText?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -65010,6 +68389,17 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -65072,6 +68462,12 @@ export namespace Prisma {
     none?: NotificationWhereInput
   }
 
+  export type WalletTransactionListRelationFilter = {
+    every?: WalletTransactionWhereInput
+    some?: WalletTransactionWhereInput
+    none?: WalletTransactionWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -65097,6 +68493,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type WalletTransactionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -65108,9 +68508,14 @@ export namespace Prisma {
     skinType?: SortOrder
     marketingConsent?: SortOrder
     isBlocked?: SortOrder
+    walletBalance?: SortOrder
     lastLoginAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type UserAvgOrderByAggregateInput = {
+    walletBalance?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -65124,6 +68529,7 @@ export namespace Prisma {
     skinType?: SortOrder
     marketingConsent?: SortOrder
     isBlocked?: SortOrder
+    walletBalance?: SortOrder
     lastLoginAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -65140,9 +68546,14 @@ export namespace Prisma {
     skinType?: SortOrder
     marketingConsent?: SortOrder
     isBlocked?: SortOrder
+    walletBalance?: SortOrder
     lastLoginAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type UserSumOrderByAggregateInput = {
+    walletBalance?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -65187,6 +68598,22 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -65519,17 +68946,6 @@ export namespace Prisma {
     order?: SortOrder
   }
 
-  export type FloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     has?: string | StringFieldRefInput<$PrismaModel> | null
@@ -65668,22 +69084,6 @@ export namespace Prisma {
     mrp?: SortOrder
     stock?: SortOrder
     lowStockThreshold?: SortOrder
-  }
-
-  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type ProductRelationFilter = {
@@ -65970,6 +69370,13 @@ export namespace Prisma {
     not?: NestedEnumPaymentModeFilter<$PrismaModel> | $Enums.PaymentMode
   }
 
+  export type EnumOrderRefundStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrderRefundStatus | EnumOrderRefundStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OrderRefundStatus[] | ListEnumOrderRefundStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrderRefundStatus[] | ListEnumOrderRefundStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrderRefundStatusFilter<$PrismaModel> | $Enums.OrderRefundStatus
+  }
+
   export type AddressRelationFilter = {
     is?: AddressWhereInput
     isNot?: AddressWhereInput
@@ -65980,9 +69387,16 @@ export namespace Prisma {
     isNot?: CouponWhereInput | null
   }
 
-  export type PaymentNullableRelationFilter = {
-    is?: PaymentWhereInput | null
-    isNot?: PaymentWhereInput | null
+  export type PaymentListRelationFilter = {
+    every?: PaymentWhereInput
+    some?: PaymentWhereInput
+    none?: PaymentWhereInput
+  }
+
+  export type RefundListRelationFilter = {
+    every?: RefundWhereInput
+    some?: RefundWhereInput
+    none?: RefundWhereInput
   }
 
   export type ShipmentNullableRelationFilter = {
@@ -66005,6 +69419,14 @@ export namespace Prisma {
   export type InfluencerOrderNullableRelationFilter = {
     is?: InfluencerOrderWhereInput | null
     isNot?: InfluencerOrderWhereInput | null
+  }
+
+  export type PaymentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RefundOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type OrderTimelineOrderByRelationAggregateInput = {
@@ -66033,6 +69455,10 @@ export namespace Prisma {
     isTest?: SortOrder
     deliveredAt?: SortOrder
     returnedAmount?: SortOrder
+    refundStatus?: SortOrder
+    cancelledAt?: SortOrder
+    cancelReason?: SortOrder
+    cancelledBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -66062,6 +69488,10 @@ export namespace Prisma {
     isTest?: SortOrder
     deliveredAt?: SortOrder
     returnedAmount?: SortOrder
+    refundStatus?: SortOrder
+    cancelledAt?: SortOrder
+    cancelReason?: SortOrder
+    cancelledBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -66084,6 +69514,10 @@ export namespace Prisma {
     isTest?: SortOrder
     deliveredAt?: SortOrder
     returnedAmount?: SortOrder
+    refundStatus?: SortOrder
+    cancelledAt?: SortOrder
+    cancelReason?: SortOrder
+    cancelledBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -66113,6 +69547,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentModeFilter<$PrismaModel>
     _max?: NestedEnumPaymentModeFilter<$PrismaModel>
+  }
+
+  export type EnumOrderRefundStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrderRefundStatus | EnumOrderRefundStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OrderRefundStatus[] | ListEnumOrderRefundStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrderRefundStatus[] | ListEnumOrderRefundStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrderRefundStatusWithAggregatesFilter<$PrismaModel> | $Enums.OrderRefundStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOrderRefundStatusFilter<$PrismaModel>
+    _max?: NestedEnumOrderRefundStatusFilter<$PrismaModel>
   }
 
   export type OrderRelationFilter = {
@@ -66162,6 +69606,13 @@ export namespace Prisma {
     mrp?: SortOrder
   }
 
+  export type EnumPaymentMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodFilter<$PrismaModel> | $Enums.PaymentMethod
+  }
+
   export type EnumPaymentStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentStatus | EnumPaymentStatusFieldRefInput<$PrismaModel>
     in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
@@ -66194,6 +69645,7 @@ export namespace Prisma {
   export type PaymentCountOrderByAggregateInput = {
     id?: SortOrder
     orderId?: SortOrder
+    method?: SortOrder
     gateway?: SortOrder
     gatewayOrderId?: SortOrder
     gatewayPaymentId?: SortOrder
@@ -66214,6 +69666,7 @@ export namespace Prisma {
   export type PaymentMaxOrderByAggregateInput = {
     id?: SortOrder
     orderId?: SortOrder
+    method?: SortOrder
     gateway?: SortOrder
     gatewayOrderId?: SortOrder
     gatewayPaymentId?: SortOrder
@@ -66229,6 +69682,7 @@ export namespace Prisma {
   export type PaymentMinOrderByAggregateInput = {
     id?: SortOrder
     orderId?: SortOrder
+    method?: SortOrder
     gateway?: SortOrder
     gatewayOrderId?: SortOrder
     gatewayPaymentId?: SortOrder
@@ -66243,6 +69697,16 @@ export namespace Prisma {
 
   export type PaymentSumOrderByAggregateInput = {
     amount?: SortOrder
+  }
+
+  export type EnumPaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodWithAggregatesFilter<$PrismaModel> | $Enums.PaymentMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentMethodFilter<$PrismaModel>
+    _max?: NestedEnumPaymentMethodFilter<$PrismaModel>
   }
 
   export type EnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -66278,6 +69742,193 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedJsonNullableFilter<$PrismaModel>
     _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type EnumRefundDestinationFilter<$PrismaModel = never> = {
+    equals?: $Enums.RefundDestination | EnumRefundDestinationFieldRefInput<$PrismaModel>
+    in?: $Enums.RefundDestination[] | ListEnumRefundDestinationFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RefundDestination[] | ListEnumRefundDestinationFieldRefInput<$PrismaModel>
+    not?: NestedEnumRefundDestinationFilter<$PrismaModel> | $Enums.RefundDestination
+  }
+
+  export type EnumRefundStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.RefundStatus | EnumRefundStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.RefundStatus[] | ListEnumRefundStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RefundStatus[] | ListEnumRefundStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumRefundStatusFilter<$PrismaModel> | $Enums.RefundStatus
+  }
+
+  export type PaymentRelationFilter = {
+    is?: PaymentWhereInput
+    isNot?: PaymentWhereInput
+  }
+
+  export type RefundCountOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    paymentId?: SortOrder
+    razorpayRefundId?: SortOrder
+    activeOrderId?: SortOrder
+    destination?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    speedRequested?: SortOrder
+    speedProcessed?: SortOrder
+    reason?: SortOrder
+    failureReason?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type RefundAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type RefundMaxOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    paymentId?: SortOrder
+    razorpayRefundId?: SortOrder
+    activeOrderId?: SortOrder
+    destination?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    speedRequested?: SortOrder
+    speedProcessed?: SortOrder
+    reason?: SortOrder
+    failureReason?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type RefundMinOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    paymentId?: SortOrder
+    razorpayRefundId?: SortOrder
+    activeOrderId?: SortOrder
+    destination?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    speedRequested?: SortOrder
+    speedProcessed?: SortOrder
+    reason?: SortOrder
+    failureReason?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type RefundSumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type EnumRefundDestinationWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RefundDestination | EnumRefundDestinationFieldRefInput<$PrismaModel>
+    in?: $Enums.RefundDestination[] | ListEnumRefundDestinationFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RefundDestination[] | ListEnumRefundDestinationFieldRefInput<$PrismaModel>
+    not?: NestedEnumRefundDestinationWithAggregatesFilter<$PrismaModel> | $Enums.RefundDestination
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRefundDestinationFilter<$PrismaModel>
+    _max?: NestedEnumRefundDestinationFilter<$PrismaModel>
+  }
+
+  export type EnumRefundStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RefundStatus | EnumRefundStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.RefundStatus[] | ListEnumRefundStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RefundStatus[] | ListEnumRefundStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumRefundStatusWithAggregatesFilter<$PrismaModel> | $Enums.RefundStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRefundStatusFilter<$PrismaModel>
+    _max?: NestedEnumRefundStatusFilter<$PrismaModel>
+  }
+
+  export type EnumWalletTransactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.WalletTransactionType | EnumWalletTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.WalletTransactionType[] | ListEnumWalletTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WalletTransactionType[] | ListEnumWalletTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumWalletTransactionTypeFilter<$PrismaModel> | $Enums.WalletTransactionType
+  }
+
+  export type EnumWalletTransactionReasonFilter<$PrismaModel = never> = {
+    equals?: $Enums.WalletTransactionReason | EnumWalletTransactionReasonFieldRefInput<$PrismaModel>
+    in?: $Enums.WalletTransactionReason[] | ListEnumWalletTransactionReasonFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WalletTransactionReason[] | ListEnumWalletTransactionReasonFieldRefInput<$PrismaModel>
+    not?: NestedEnumWalletTransactionReasonFilter<$PrismaModel> | $Enums.WalletTransactionReason
+  }
+
+  export type WalletTransactionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    amount?: SortOrder
+    reason?: SortOrder
+    orderId?: SortOrder
+    refundId?: SortOrder
+    note?: SortOrder
+    createdBy?: SortOrder
+    balanceAfter?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WalletTransactionAvgOrderByAggregateInput = {
+    amount?: SortOrder
+    balanceAfter?: SortOrder
+  }
+
+  export type WalletTransactionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    amount?: SortOrder
+    reason?: SortOrder
+    orderId?: SortOrder
+    refundId?: SortOrder
+    note?: SortOrder
+    createdBy?: SortOrder
+    balanceAfter?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WalletTransactionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    amount?: SortOrder
+    reason?: SortOrder
+    orderId?: SortOrder
+    refundId?: SortOrder
+    note?: SortOrder
+    createdBy?: SortOrder
+    balanceAfter?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WalletTransactionSumOrderByAggregateInput = {
+    amount?: SortOrder
+    balanceAfter?: SortOrder
+  }
+
+  export type EnumWalletTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WalletTransactionType | EnumWalletTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.WalletTransactionType[] | ListEnumWalletTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WalletTransactionType[] | ListEnumWalletTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumWalletTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.WalletTransactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWalletTransactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumWalletTransactionTypeFilter<$PrismaModel>
+  }
+
+  export type EnumWalletTransactionReasonWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WalletTransactionReason | EnumWalletTransactionReasonFieldRefInput<$PrismaModel>
+    in?: $Enums.WalletTransactionReason[] | ListEnumWalletTransactionReasonFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WalletTransactionReason[] | ListEnumWalletTransactionReasonFieldRefInput<$PrismaModel>
+    not?: NestedEnumWalletTransactionReasonWithAggregatesFilter<$PrismaModel> | $Enums.WalletTransactionReason
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWalletTransactionReasonFilter<$PrismaModel>
+    _max?: NestedEnumWalletTransactionReasonFilter<$PrismaModel>
   }
 
   export type PaymentEventCountOrderByAggregateInput = {
@@ -67546,6 +71197,10 @@ export namespace Prisma {
     codFee?: SortOrder
     prepaidDiscountPercent?: SortOrder
     commissionReturnDays?: SortOrder
+    refundSpeed?: SortOrder
+    walletBonusPercent?: SortOrder
+    walletCreditExpiryDays?: SortOrder
+    walletTermsText?: SortOrder
     updatedAt?: SortOrder
   }
 
@@ -67554,6 +71209,8 @@ export namespace Prisma {
     codFee?: SortOrder
     prepaidDiscountPercent?: SortOrder
     commissionReturnDays?: SortOrder
+    walletBonusPercent?: SortOrder
+    walletCreditExpiryDays?: SortOrder
   }
 
   export type SiteSettingsMaxOrderByAggregateInput = {
@@ -67571,6 +71228,10 @@ export namespace Prisma {
     codFee?: SortOrder
     prepaidDiscountPercent?: SortOrder
     commissionReturnDays?: SortOrder
+    refundSpeed?: SortOrder
+    walletBonusPercent?: SortOrder
+    walletCreditExpiryDays?: SortOrder
+    walletTermsText?: SortOrder
     updatedAt?: SortOrder
   }
 
@@ -67589,6 +71250,10 @@ export namespace Prisma {
     codFee?: SortOrder
     prepaidDiscountPercent?: SortOrder
     commissionReturnDays?: SortOrder
+    refundSpeed?: SortOrder
+    walletBonusPercent?: SortOrder
+    walletCreditExpiryDays?: SortOrder
+    walletTermsText?: SortOrder
     updatedAt?: SortOrder
   }
 
@@ -67597,6 +71262,8 @@ export namespace Prisma {
     codFee?: SortOrder
     prepaidDiscountPercent?: SortOrder
     commissionReturnDays?: SortOrder
+    walletBonusPercent?: SortOrder
+    walletCreditExpiryDays?: SortOrder
   }
 
   export type InfluencerCodeListRelationFilter = {
@@ -68055,6 +71722,13 @@ export namespace Prisma {
     connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
   }
 
+  export type WalletTransactionCreateNestedManyWithoutUserInput = {
+    create?: XOR<WalletTransactionCreateWithoutUserInput, WalletTransactionUncheckedCreateWithoutUserInput> | WalletTransactionCreateWithoutUserInput[] | WalletTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WalletTransactionCreateOrConnectWithoutUserInput | WalletTransactionCreateOrConnectWithoutUserInput[]
+    createMany?: WalletTransactionCreateManyUserInputEnvelope
+    connect?: WalletTransactionWhereUniqueInput | WalletTransactionWhereUniqueInput[]
+  }
+
   export type AddressUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AddressCreateWithoutUserInput, AddressUncheckedCreateWithoutUserInput> | AddressCreateWithoutUserInput[] | AddressUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AddressCreateOrConnectWithoutUserInput | AddressCreateOrConnectWithoutUserInput[]
@@ -68102,6 +71776,13 @@ export namespace Prisma {
     connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
   }
 
+  export type WalletTransactionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<WalletTransactionCreateWithoutUserInput, WalletTransactionUncheckedCreateWithoutUserInput> | WalletTransactionCreateWithoutUserInput[] | WalletTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WalletTransactionCreateOrConnectWithoutUserInput | WalletTransactionCreateOrConnectWithoutUserInput[]
+    createMany?: WalletTransactionCreateManyUserInputEnvelope
+    connect?: WalletTransactionWhereUniqueInput | WalletTransactionWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -68112,6 +71793,14 @@ export namespace Prisma {
 
   export type BoolFieldUpdateOperationsInput = {
     set?: boolean
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -68212,6 +71901,20 @@ export namespace Prisma {
     deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
   }
 
+  export type WalletTransactionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<WalletTransactionCreateWithoutUserInput, WalletTransactionUncheckedCreateWithoutUserInput> | WalletTransactionCreateWithoutUserInput[] | WalletTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WalletTransactionCreateOrConnectWithoutUserInput | WalletTransactionCreateOrConnectWithoutUserInput[]
+    upsert?: WalletTransactionUpsertWithWhereUniqueWithoutUserInput | WalletTransactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: WalletTransactionCreateManyUserInputEnvelope
+    set?: WalletTransactionWhereUniqueInput | WalletTransactionWhereUniqueInput[]
+    disconnect?: WalletTransactionWhereUniqueInput | WalletTransactionWhereUniqueInput[]
+    delete?: WalletTransactionWhereUniqueInput | WalletTransactionWhereUniqueInput[]
+    connect?: WalletTransactionWhereUniqueInput | WalletTransactionWhereUniqueInput[]
+    update?: WalletTransactionUpdateWithWhereUniqueWithoutUserInput | WalletTransactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: WalletTransactionUpdateManyWithWhereWithoutUserInput | WalletTransactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: WalletTransactionScalarWhereInput | WalletTransactionScalarWhereInput[]
+  }
+
   export type AddressUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AddressCreateWithoutUserInput, AddressUncheckedCreateWithoutUserInput> | AddressCreateWithoutUserInput[] | AddressUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AddressCreateOrConnectWithoutUserInput | AddressCreateOrConnectWithoutUserInput[]
@@ -68300,6 +72003,20 @@ export namespace Prisma {
     update?: NotificationUpdateWithWhereUniqueWithoutUserInput | NotificationUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: NotificationUpdateManyWithWhereWithoutUserInput | NotificationUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type WalletTransactionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<WalletTransactionCreateWithoutUserInput, WalletTransactionUncheckedCreateWithoutUserInput> | WalletTransactionCreateWithoutUserInput[] | WalletTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WalletTransactionCreateOrConnectWithoutUserInput | WalletTransactionCreateOrConnectWithoutUserInput[]
+    upsert?: WalletTransactionUpsertWithWhereUniqueWithoutUserInput | WalletTransactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: WalletTransactionCreateManyUserInputEnvelope
+    set?: WalletTransactionWhereUniqueInput | WalletTransactionWhereUniqueInput[]
+    disconnect?: WalletTransactionWhereUniqueInput | WalletTransactionWhereUniqueInput[]
+    delete?: WalletTransactionWhereUniqueInput | WalletTransactionWhereUniqueInput[]
+    connect?: WalletTransactionWhereUniqueInput | WalletTransactionWhereUniqueInput[]
+    update?: WalletTransactionUpdateWithWhereUniqueWithoutUserInput | WalletTransactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: WalletTransactionUpdateManyWithWhereWithoutUserInput | WalletTransactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: WalletTransactionScalarWhereInput | WalletTransactionScalarWhereInput[]
   }
 
   export type AdminLoginHistoryCreateNestedManyWithoutAdminInput = {
@@ -68692,14 +72409,6 @@ export namespace Prisma {
     connectOrCreate?: WishlistCreateOrConnectWithoutProductInput | WishlistCreateOrConnectWithoutProductInput[]
     createMany?: WishlistCreateManyProductInputEnvelope
     connect?: WishlistWhereUniqueInput | WishlistWhereUniqueInput[]
-  }
-
-  export type FloatFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type ProductUpdatetagsInput = {
@@ -69179,10 +72888,18 @@ export namespace Prisma {
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
   }
 
-  export type PaymentCreateNestedOneWithoutOrderInput = {
-    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput>
-    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput
-    connect?: PaymentWhereUniqueInput
+  export type PaymentCreateNestedManyWithoutOrderInput = {
+    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput> | PaymentCreateWithoutOrderInput[] | PaymentUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput | PaymentCreateOrConnectWithoutOrderInput[]
+    createMany?: PaymentCreateManyOrderInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
+  export type RefundCreateNestedManyWithoutOrderInput = {
+    create?: XOR<RefundCreateWithoutOrderInput, RefundUncheckedCreateWithoutOrderInput> | RefundCreateWithoutOrderInput[] | RefundUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: RefundCreateOrConnectWithoutOrderInput | RefundCreateOrConnectWithoutOrderInput[]
+    createMany?: RefundCreateManyOrderInputEnvelope
+    connect?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
   }
 
   export type ShipmentCreateNestedOneWithoutOrderInput = {
@@ -69225,10 +72942,18 @@ export namespace Prisma {
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
   }
 
-  export type PaymentUncheckedCreateNestedOneWithoutOrderInput = {
-    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput>
-    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput
-    connect?: PaymentWhereUniqueInput
+  export type PaymentUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput> | PaymentCreateWithoutOrderInput[] | PaymentUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput | PaymentCreateOrConnectWithoutOrderInput[]
+    createMany?: PaymentCreateManyOrderInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
+  export type RefundUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<RefundCreateWithoutOrderInput, RefundUncheckedCreateWithoutOrderInput> | RefundCreateWithoutOrderInput[] | RefundUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: RefundCreateOrConnectWithoutOrderInput | RefundCreateOrConnectWithoutOrderInput[]
+    createMany?: RefundCreateManyOrderInputEnvelope
+    connect?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
   }
 
   export type ShipmentUncheckedCreateNestedOneWithoutOrderInput = {
@@ -69272,6 +72997,10 @@ export namespace Prisma {
     set?: $Enums.PaymentMode
   }
 
+  export type EnumOrderRefundStatusFieldUpdateOperationsInput = {
+    set?: $Enums.OrderRefundStatus
+  }
+
   export type UserUpdateOneRequiredWithoutOrdersNestedInput = {
     create?: XOR<UserCreateWithoutOrdersInput, UserUncheckedCreateWithoutOrdersInput>
     connectOrCreate?: UserCreateOrConnectWithoutOrdersInput
@@ -69312,14 +73041,32 @@ export namespace Prisma {
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
   }
 
-  export type PaymentUpdateOneWithoutOrderNestedInput = {
-    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput>
-    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput
-    upsert?: PaymentUpsertWithoutOrderInput
-    disconnect?: PaymentWhereInput | boolean
-    delete?: PaymentWhereInput | boolean
-    connect?: PaymentWhereUniqueInput
-    update?: XOR<XOR<PaymentUpdateToOneWithWhereWithoutOrderInput, PaymentUpdateWithoutOrderInput>, PaymentUncheckedUpdateWithoutOrderInput>
+  export type PaymentUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput> | PaymentCreateWithoutOrderInput[] | PaymentUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput | PaymentCreateOrConnectWithoutOrderInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutOrderInput | PaymentUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: PaymentCreateManyOrderInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutOrderInput | PaymentUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutOrderInput | PaymentUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
+  export type RefundUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<RefundCreateWithoutOrderInput, RefundUncheckedCreateWithoutOrderInput> | RefundCreateWithoutOrderInput[] | RefundUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: RefundCreateOrConnectWithoutOrderInput | RefundCreateOrConnectWithoutOrderInput[]
+    upsert?: RefundUpsertWithWhereUniqueWithoutOrderInput | RefundUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: RefundCreateManyOrderInputEnvelope
+    set?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    disconnect?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    delete?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    connect?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    update?: RefundUpdateWithWhereUniqueWithoutOrderInput | RefundUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: RefundUpdateManyWithWhereWithoutOrderInput | RefundUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: RefundScalarWhereInput | RefundScalarWhereInput[]
   }
 
   export type ShipmentUpdateOneWithoutOrderNestedInput = {
@@ -69398,14 +73145,32 @@ export namespace Prisma {
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
   }
 
-  export type PaymentUncheckedUpdateOneWithoutOrderNestedInput = {
-    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput>
-    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput
-    upsert?: PaymentUpsertWithoutOrderInput
-    disconnect?: PaymentWhereInput | boolean
-    delete?: PaymentWhereInput | boolean
-    connect?: PaymentWhereUniqueInput
-    update?: XOR<XOR<PaymentUpdateToOneWithWhereWithoutOrderInput, PaymentUpdateWithoutOrderInput>, PaymentUncheckedUpdateWithoutOrderInput>
+  export type PaymentUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput> | PaymentCreateWithoutOrderInput[] | PaymentUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput | PaymentCreateOrConnectWithoutOrderInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutOrderInput | PaymentUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: PaymentCreateManyOrderInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutOrderInput | PaymentUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutOrderInput | PaymentUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
+  export type RefundUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<RefundCreateWithoutOrderInput, RefundUncheckedCreateWithoutOrderInput> | RefundCreateWithoutOrderInput[] | RefundUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: RefundCreateOrConnectWithoutOrderInput | RefundCreateOrConnectWithoutOrderInput[]
+    upsert?: RefundUpsertWithWhereUniqueWithoutOrderInput | RefundUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: RefundCreateManyOrderInputEnvelope
+    set?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    disconnect?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    delete?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    connect?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    update?: RefundUpdateWithWhereUniqueWithoutOrderInput | RefundUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: RefundUpdateManyWithWhereWithoutOrderInput | RefundUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: RefundScalarWhereInput | RefundScalarWhereInput[]
   }
 
   export type ShipmentUncheckedUpdateOneWithoutOrderNestedInput = {
@@ -69498,22 +73263,126 @@ export namespace Prisma {
     update?: XOR<XOR<ProductVariantUpdateToOneWithWhereWithoutOrderItemsInput, ProductVariantUpdateWithoutOrderItemsInput>, ProductVariantUncheckedUpdateWithoutOrderItemsInput>
   }
 
-  export type OrderCreateNestedOneWithoutPaymentInput = {
-    create?: XOR<OrderCreateWithoutPaymentInput, OrderUncheckedCreateWithoutPaymentInput>
-    connectOrCreate?: OrderCreateOrConnectWithoutPaymentInput
+  export type OrderCreateNestedOneWithoutPaymentsInput = {
+    create?: XOR<OrderCreateWithoutPaymentsInput, OrderUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutPaymentsInput
     connect?: OrderWhereUniqueInput
+  }
+
+  export type RefundCreateNestedManyWithoutPaymentInput = {
+    create?: XOR<RefundCreateWithoutPaymentInput, RefundUncheckedCreateWithoutPaymentInput> | RefundCreateWithoutPaymentInput[] | RefundUncheckedCreateWithoutPaymentInput[]
+    connectOrCreate?: RefundCreateOrConnectWithoutPaymentInput | RefundCreateOrConnectWithoutPaymentInput[]
+    createMany?: RefundCreateManyPaymentInputEnvelope
+    connect?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+  }
+
+  export type RefundUncheckedCreateNestedManyWithoutPaymentInput = {
+    create?: XOR<RefundCreateWithoutPaymentInput, RefundUncheckedCreateWithoutPaymentInput> | RefundCreateWithoutPaymentInput[] | RefundUncheckedCreateWithoutPaymentInput[]
+    connectOrCreate?: RefundCreateOrConnectWithoutPaymentInput | RefundCreateOrConnectWithoutPaymentInput[]
+    createMany?: RefundCreateManyPaymentInputEnvelope
+    connect?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+  }
+
+  export type EnumPaymentMethodFieldUpdateOperationsInput = {
+    set?: $Enums.PaymentMethod
   }
 
   export type EnumPaymentStatusFieldUpdateOperationsInput = {
     set?: $Enums.PaymentStatus
   }
 
-  export type OrderUpdateOneRequiredWithoutPaymentNestedInput = {
-    create?: XOR<OrderCreateWithoutPaymentInput, OrderUncheckedCreateWithoutPaymentInput>
-    connectOrCreate?: OrderCreateOrConnectWithoutPaymentInput
-    upsert?: OrderUpsertWithoutPaymentInput
+  export type OrderUpdateOneRequiredWithoutPaymentsNestedInput = {
+    create?: XOR<OrderCreateWithoutPaymentsInput, OrderUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutPaymentsInput
+    upsert?: OrderUpsertWithoutPaymentsInput
     connect?: OrderWhereUniqueInput
-    update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutPaymentInput, OrderUpdateWithoutPaymentInput>, OrderUncheckedUpdateWithoutPaymentInput>
+    update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutPaymentsInput, OrderUpdateWithoutPaymentsInput>, OrderUncheckedUpdateWithoutPaymentsInput>
+  }
+
+  export type RefundUpdateManyWithoutPaymentNestedInput = {
+    create?: XOR<RefundCreateWithoutPaymentInput, RefundUncheckedCreateWithoutPaymentInput> | RefundCreateWithoutPaymentInput[] | RefundUncheckedCreateWithoutPaymentInput[]
+    connectOrCreate?: RefundCreateOrConnectWithoutPaymentInput | RefundCreateOrConnectWithoutPaymentInput[]
+    upsert?: RefundUpsertWithWhereUniqueWithoutPaymentInput | RefundUpsertWithWhereUniqueWithoutPaymentInput[]
+    createMany?: RefundCreateManyPaymentInputEnvelope
+    set?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    disconnect?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    delete?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    connect?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    update?: RefundUpdateWithWhereUniqueWithoutPaymentInput | RefundUpdateWithWhereUniqueWithoutPaymentInput[]
+    updateMany?: RefundUpdateManyWithWhereWithoutPaymentInput | RefundUpdateManyWithWhereWithoutPaymentInput[]
+    deleteMany?: RefundScalarWhereInput | RefundScalarWhereInput[]
+  }
+
+  export type RefundUncheckedUpdateManyWithoutPaymentNestedInput = {
+    create?: XOR<RefundCreateWithoutPaymentInput, RefundUncheckedCreateWithoutPaymentInput> | RefundCreateWithoutPaymentInput[] | RefundUncheckedCreateWithoutPaymentInput[]
+    connectOrCreate?: RefundCreateOrConnectWithoutPaymentInput | RefundCreateOrConnectWithoutPaymentInput[]
+    upsert?: RefundUpsertWithWhereUniqueWithoutPaymentInput | RefundUpsertWithWhereUniqueWithoutPaymentInput[]
+    createMany?: RefundCreateManyPaymentInputEnvelope
+    set?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    disconnect?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    delete?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    connect?: RefundWhereUniqueInput | RefundWhereUniqueInput[]
+    update?: RefundUpdateWithWhereUniqueWithoutPaymentInput | RefundUpdateWithWhereUniqueWithoutPaymentInput[]
+    updateMany?: RefundUpdateManyWithWhereWithoutPaymentInput | RefundUpdateManyWithWhereWithoutPaymentInput[]
+    deleteMany?: RefundScalarWhereInput | RefundScalarWhereInput[]
+  }
+
+  export type OrderCreateNestedOneWithoutRefundsInput = {
+    create?: XOR<OrderCreateWithoutRefundsInput, OrderUncheckedCreateWithoutRefundsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutRefundsInput
+    connect?: OrderWhereUniqueInput
+  }
+
+  export type PaymentCreateNestedOneWithoutRefundsInput = {
+    create?: XOR<PaymentCreateWithoutRefundsInput, PaymentUncheckedCreateWithoutRefundsInput>
+    connectOrCreate?: PaymentCreateOrConnectWithoutRefundsInput
+    connect?: PaymentWhereUniqueInput
+  }
+
+  export type EnumRefundDestinationFieldUpdateOperationsInput = {
+    set?: $Enums.RefundDestination
+  }
+
+  export type EnumRefundStatusFieldUpdateOperationsInput = {
+    set?: $Enums.RefundStatus
+  }
+
+  export type OrderUpdateOneRequiredWithoutRefundsNestedInput = {
+    create?: XOR<OrderCreateWithoutRefundsInput, OrderUncheckedCreateWithoutRefundsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutRefundsInput
+    upsert?: OrderUpsertWithoutRefundsInput
+    connect?: OrderWhereUniqueInput
+    update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutRefundsInput, OrderUpdateWithoutRefundsInput>, OrderUncheckedUpdateWithoutRefundsInput>
+  }
+
+  export type PaymentUpdateOneRequiredWithoutRefundsNestedInput = {
+    create?: XOR<PaymentCreateWithoutRefundsInput, PaymentUncheckedCreateWithoutRefundsInput>
+    connectOrCreate?: PaymentCreateOrConnectWithoutRefundsInput
+    upsert?: PaymentUpsertWithoutRefundsInput
+    connect?: PaymentWhereUniqueInput
+    update?: XOR<XOR<PaymentUpdateToOneWithWhereWithoutRefundsInput, PaymentUpdateWithoutRefundsInput>, PaymentUncheckedUpdateWithoutRefundsInput>
+  }
+
+  export type UserCreateNestedOneWithoutWalletTransactionsInput = {
+    create?: XOR<UserCreateWithoutWalletTransactionsInput, UserUncheckedCreateWithoutWalletTransactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutWalletTransactionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumWalletTransactionTypeFieldUpdateOperationsInput = {
+    set?: $Enums.WalletTransactionType
+  }
+
+  export type EnumWalletTransactionReasonFieldUpdateOperationsInput = {
+    set?: $Enums.WalletTransactionReason
+  }
+
+  export type UserUpdateOneRequiredWithoutWalletTransactionsNestedInput = {
+    create?: XOR<UserCreateWithoutWalletTransactionsInput, UserUncheckedCreateWithoutWalletTransactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutWalletTransactionsInput
+    upsert?: UserUpsertWithoutWalletTransactionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutWalletTransactionsInput, UserUpdateWithoutWalletTransactionsInput>, UserUncheckedUpdateWithoutWalletTransactionsInput>
   }
 
   export type OrderCreateNestedOneWithoutShipmentInput = {
@@ -70457,6 +74326,17 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -70543,6 +74423,22 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -70604,33 +74500,6 @@ export namespace Prisma {
     _max?: NestedIntFilter<$PrismaModel>
   }
 
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
-  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
-  }
-
   export type NestedEnumOrderStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
     in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
@@ -70643,6 +74512,13 @@ export namespace Prisma {
     in?: $Enums.PaymentMode[] | ListEnumPaymentModeFieldRefInput<$PrismaModel>
     notIn?: $Enums.PaymentMode[] | ListEnumPaymentModeFieldRefInput<$PrismaModel>
     not?: NestedEnumPaymentModeFilter<$PrismaModel> | $Enums.PaymentMode
+  }
+
+  export type NestedEnumOrderRefundStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrderRefundStatus | EnumOrderRefundStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OrderRefundStatus[] | ListEnumOrderRefundStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrderRefundStatus[] | ListEnumOrderRefundStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrderRefundStatusFilter<$PrismaModel> | $Enums.OrderRefundStatus
   }
 
   export type NestedEnumOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -70665,11 +74541,38 @@ export namespace Prisma {
     _max?: NestedEnumPaymentModeFilter<$PrismaModel>
   }
 
+  export type NestedEnumOrderRefundStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrderRefundStatus | EnumOrderRefundStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OrderRefundStatus[] | ListEnumOrderRefundStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrderRefundStatus[] | ListEnumOrderRefundStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrderRefundStatusWithAggregatesFilter<$PrismaModel> | $Enums.OrderRefundStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOrderRefundStatusFilter<$PrismaModel>
+    _max?: NestedEnumOrderRefundStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPaymentMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodFilter<$PrismaModel> | $Enums.PaymentMethod
+  }
+
   export type NestedEnumPaymentStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentStatus | EnumPaymentStatusFieldRefInput<$PrismaModel>
     in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
+  }
+
+  export type NestedEnumPaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodWithAggregatesFilter<$PrismaModel> | $Enums.PaymentMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentMethodFilter<$PrismaModel>
+    _max?: NestedEnumPaymentMethodFilter<$PrismaModel>
   }
 
   export type NestedEnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -70702,6 +74605,74 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumRefundDestinationFilter<$PrismaModel = never> = {
+    equals?: $Enums.RefundDestination | EnumRefundDestinationFieldRefInput<$PrismaModel>
+    in?: $Enums.RefundDestination[] | ListEnumRefundDestinationFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RefundDestination[] | ListEnumRefundDestinationFieldRefInput<$PrismaModel>
+    not?: NestedEnumRefundDestinationFilter<$PrismaModel> | $Enums.RefundDestination
+  }
+
+  export type NestedEnumRefundStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.RefundStatus | EnumRefundStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.RefundStatus[] | ListEnumRefundStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RefundStatus[] | ListEnumRefundStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumRefundStatusFilter<$PrismaModel> | $Enums.RefundStatus
+  }
+
+  export type NestedEnumRefundDestinationWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RefundDestination | EnumRefundDestinationFieldRefInput<$PrismaModel>
+    in?: $Enums.RefundDestination[] | ListEnumRefundDestinationFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RefundDestination[] | ListEnumRefundDestinationFieldRefInput<$PrismaModel>
+    not?: NestedEnumRefundDestinationWithAggregatesFilter<$PrismaModel> | $Enums.RefundDestination
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRefundDestinationFilter<$PrismaModel>
+    _max?: NestedEnumRefundDestinationFilter<$PrismaModel>
+  }
+
+  export type NestedEnumRefundStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RefundStatus | EnumRefundStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.RefundStatus[] | ListEnumRefundStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RefundStatus[] | ListEnumRefundStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumRefundStatusWithAggregatesFilter<$PrismaModel> | $Enums.RefundStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRefundStatusFilter<$PrismaModel>
+    _max?: NestedEnumRefundStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumWalletTransactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.WalletTransactionType | EnumWalletTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.WalletTransactionType[] | ListEnumWalletTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WalletTransactionType[] | ListEnumWalletTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumWalletTransactionTypeFilter<$PrismaModel> | $Enums.WalletTransactionType
+  }
+
+  export type NestedEnumWalletTransactionReasonFilter<$PrismaModel = never> = {
+    equals?: $Enums.WalletTransactionReason | EnumWalletTransactionReasonFieldRefInput<$PrismaModel>
+    in?: $Enums.WalletTransactionReason[] | ListEnumWalletTransactionReasonFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WalletTransactionReason[] | ListEnumWalletTransactionReasonFieldRefInput<$PrismaModel>
+    not?: NestedEnumWalletTransactionReasonFilter<$PrismaModel> | $Enums.WalletTransactionReason
+  }
+
+  export type NestedEnumWalletTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WalletTransactionType | EnumWalletTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.WalletTransactionType[] | ListEnumWalletTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WalletTransactionType[] | ListEnumWalletTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumWalletTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.WalletTransactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWalletTransactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumWalletTransactionTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumWalletTransactionReasonWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WalletTransactionReason | EnumWalletTransactionReasonFieldRefInput<$PrismaModel>
+    in?: $Enums.WalletTransactionReason[] | ListEnumWalletTransactionReasonFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WalletTransactionReason[] | ListEnumWalletTransactionReasonFieldRefInput<$PrismaModel>
+    not?: NestedEnumWalletTransactionReasonWithAggregatesFilter<$PrismaModel> | $Enums.WalletTransactionReason
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWalletTransactionReasonFilter<$PrismaModel>
+    _max?: NestedEnumWalletTransactionReasonFilter<$PrismaModel>
   }
 
   export type NestedEnumCouponTypeFilter<$PrismaModel = never> = {
@@ -70943,12 +74914,17 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     address: AddressCreateNestedOneWithoutOrdersInput
     coupon?: CouponCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
-    payment?: PaymentCreateNestedOneWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    refunds?: RefundCreateNestedManyWithoutOrderInput
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
@@ -70973,10 +74949,15 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
-    payment?: PaymentUncheckedCreateNestedOneWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    refunds?: RefundUncheckedCreateNestedManyWithoutOrderInput
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
@@ -71124,6 +75105,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type WalletTransactionCreateWithoutUserInput = {
+    id?: string
+    type: $Enums.WalletTransactionType
+    amount: number
+    reason: $Enums.WalletTransactionReason
+    orderId?: string | null
+    refundId?: string | null
+    note: string
+    createdBy: string
+    balanceAfter: number
+    createdAt?: Date | string
+  }
+
+  export type WalletTransactionUncheckedCreateWithoutUserInput = {
+    id?: string
+    type: $Enums.WalletTransactionType
+    amount: number
+    reason: $Enums.WalletTransactionReason
+    orderId?: string | null
+    refundId?: string | null
+    note: string
+    createdBy: string
+    balanceAfter: number
+    createdAt?: Date | string
+  }
+
+  export type WalletTransactionCreateOrConnectWithoutUserInput = {
+    where: WalletTransactionWhereUniqueInput
+    create: XOR<WalletTransactionCreateWithoutUserInput, WalletTransactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type WalletTransactionCreateManyUserInputEnvelope = {
+    data: WalletTransactionCreateManyUserInput | WalletTransactionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AddressUpsertWithWhereUniqueWithoutUserInput = {
     where: AddressWhereUniqueInput
     update: XOR<AddressUpdateWithoutUserInput, AddressUncheckedUpdateWithoutUserInput>
@@ -71195,6 +75212,10 @@ export namespace Prisma {
     isTest?: BoolFilter<"Order"> | boolean
     deliveredAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     returnedAmount?: FloatFilter<"Order"> | number
+    refundStatus?: EnumOrderRefundStatusFilter<"Order"> | $Enums.OrderRefundStatus
+    cancelledAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    cancelReason?: StringNullableFilter<"Order"> | string | null
+    cancelledBy?: StringNullableFilter<"Order"> | string | null
     createdAt?: DateTimeFilter<"Order"> | Date | string
     updatedAt?: DateTimeFilter<"Order"> | Date | string
   }
@@ -71347,6 +75368,39 @@ export namespace Prisma {
     link?: StringNullableFilter<"Notification"> | string | null
     readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
     createdAt?: DateTimeFilter<"Notification"> | Date | string
+  }
+
+  export type WalletTransactionUpsertWithWhereUniqueWithoutUserInput = {
+    where: WalletTransactionWhereUniqueInput
+    update: XOR<WalletTransactionUpdateWithoutUserInput, WalletTransactionUncheckedUpdateWithoutUserInput>
+    create: XOR<WalletTransactionCreateWithoutUserInput, WalletTransactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type WalletTransactionUpdateWithWhereUniqueWithoutUserInput = {
+    where: WalletTransactionWhereUniqueInput
+    data: XOR<WalletTransactionUpdateWithoutUserInput, WalletTransactionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type WalletTransactionUpdateManyWithWhereWithoutUserInput = {
+    where: WalletTransactionScalarWhereInput
+    data: XOR<WalletTransactionUpdateManyMutationInput, WalletTransactionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type WalletTransactionScalarWhereInput = {
+    AND?: WalletTransactionScalarWhereInput | WalletTransactionScalarWhereInput[]
+    OR?: WalletTransactionScalarWhereInput[]
+    NOT?: WalletTransactionScalarWhereInput | WalletTransactionScalarWhereInput[]
+    id?: StringFilter<"WalletTransaction"> | string
+    userId?: StringFilter<"WalletTransaction"> | string
+    type?: EnumWalletTransactionTypeFilter<"WalletTransaction"> | $Enums.WalletTransactionType
+    amount?: FloatFilter<"WalletTransaction"> | number
+    reason?: EnumWalletTransactionReasonFilter<"WalletTransaction"> | $Enums.WalletTransactionReason
+    orderId?: StringNullableFilter<"WalletTransaction"> | string | null
+    refundId?: StringNullableFilter<"WalletTransaction"> | string | null
+    note?: StringFilter<"WalletTransaction"> | string
+    createdBy?: StringFilter<"WalletTransaction"> | string
+    balanceAfter?: FloatFilter<"WalletTransaction"> | number
+    createdAt?: DateTimeFilter<"WalletTransaction"> | Date | string
   }
 
   export type AdminLoginHistoryCreateWithoutAdminInput = {
@@ -71588,6 +75642,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -71597,6 +75652,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
     influencer?: InfluencerCreateNestedOneWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAddressesInput = {
@@ -71610,6 +75666,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -71619,6 +75676,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAddressesInput = {
@@ -71641,12 +75699,17 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
     coupon?: CouponCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
-    payment?: PaymentCreateNestedOneWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    refunds?: RefundCreateNestedManyWithoutOrderInput
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
@@ -71671,10 +75734,15 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
-    payment?: PaymentUncheckedCreateNestedOneWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    refunds?: RefundUncheckedCreateNestedManyWithoutOrderInput
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
@@ -71714,6 +75782,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -71723,6 +75792,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUpdateOneWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAddressesInput = {
@@ -71736,6 +75806,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -71745,6 +75816,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderUpsertWithWhereUniqueWithoutAddressInput = {
@@ -73152,6 +77224,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -73161,6 +77234,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
     influencer?: InfluencerCreateNestedOneWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCartInput = {
@@ -73174,6 +77248,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -73183,6 +77258,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCartInput = {
@@ -73238,6 +77314,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -73247,6 +77324,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUpdateOneWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCartInput = {
@@ -73260,6 +77338,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -73269,6 +77348,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CartItemUpsertWithWhereUniqueWithoutCartInput = {
@@ -73438,6 +77518,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -73447,6 +77528,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
     influencer?: InfluencerCreateNestedOneWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutWishlistInput = {
@@ -73460,6 +77542,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -73469,6 +77552,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutWishlistInput = {
@@ -73569,6 +77653,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -73578,6 +77663,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUpdateOneWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutWishlistInput = {
@@ -73591,6 +77677,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -73600,6 +77687,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProductUpsertWithoutWishlistItemsInput = {
@@ -73690,6 +77778,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -73699,6 +77788,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
     influencer?: InfluencerCreateNestedOneWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOrdersInput = {
@@ -73712,6 +77802,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -73721,6 +77812,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOrdersInput = {
@@ -73840,6 +77932,7 @@ export namespace Prisma {
 
   export type PaymentCreateWithoutOrderInput = {
     id?: string
+    method?: $Enums.PaymentMethod
     gateway?: string
     gatewayOrderId?: string | null
     gatewayPaymentId?: string | null
@@ -73851,10 +77944,12 @@ export namespace Prisma {
     rawPayload?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    refunds?: RefundCreateNestedManyWithoutPaymentInput
   }
 
   export type PaymentUncheckedCreateWithoutOrderInput = {
     id?: string
+    method?: $Enums.PaymentMethod
     gateway?: string
     gatewayOrderId?: string | null
     gatewayPaymentId?: string | null
@@ -73866,11 +77961,61 @@ export namespace Prisma {
     rawPayload?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    refunds?: RefundUncheckedCreateNestedManyWithoutPaymentInput
   }
 
   export type PaymentCreateOrConnectWithoutOrderInput = {
     where: PaymentWhereUniqueInput
     create: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput>
+  }
+
+  export type PaymentCreateManyOrderInputEnvelope = {
+    data: PaymentCreateManyOrderInput | PaymentCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RefundCreateWithoutOrderInput = {
+    id?: string
+    razorpayRefundId?: string | null
+    activeOrderId?: string | null
+    destination: $Enums.RefundDestination
+    amount: number
+    status?: $Enums.RefundStatus
+    speedRequested?: string
+    speedProcessed?: string | null
+    reason?: string | null
+    failureReason?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    processedAt?: Date | string | null
+    payment: PaymentCreateNestedOneWithoutRefundsInput
+  }
+
+  export type RefundUncheckedCreateWithoutOrderInput = {
+    id?: string
+    paymentId: string
+    razorpayRefundId?: string | null
+    activeOrderId?: string | null
+    destination: $Enums.RefundDestination
+    amount: number
+    status?: $Enums.RefundStatus
+    speedRequested?: string
+    speedProcessed?: string | null
+    reason?: string | null
+    failureReason?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    processedAt?: Date | string | null
+  }
+
+  export type RefundCreateOrConnectWithoutOrderInput = {
+    where: RefundWhereUniqueInput
+    create: XOR<RefundCreateWithoutOrderInput, RefundUncheckedCreateWithoutOrderInput>
+  }
+
+  export type RefundCreateManyOrderInputEnvelope = {
+    data: RefundCreateManyOrderInput | RefundCreateManyOrderInput[]
+    skipDuplicates?: boolean
   }
 
   export type ShipmentCreateWithoutOrderInput = {
@@ -74037,6 +78182,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -74046,6 +78192,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUpdateOneWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -74059,6 +78206,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -74068,6 +78216,7 @@ export namespace Prisma {
     loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AddressUpsertWithoutOrdersInput = {
@@ -74180,45 +78329,77 @@ export namespace Prisma {
     data: XOR<OrderItemUpdateManyMutationInput, OrderItemUncheckedUpdateManyWithoutOrderInput>
   }
 
-  export type PaymentUpsertWithoutOrderInput = {
+  export type PaymentUpsertWithWhereUniqueWithoutOrderInput = {
+    where: PaymentWhereUniqueInput
     update: XOR<PaymentUpdateWithoutOrderInput, PaymentUncheckedUpdateWithoutOrderInput>
     create: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput>
-    where?: PaymentWhereInput
   }
 
-  export type PaymentUpdateToOneWithWhereWithoutOrderInput = {
-    where?: PaymentWhereInput
+  export type PaymentUpdateWithWhereUniqueWithoutOrderInput = {
+    where: PaymentWhereUniqueInput
     data: XOR<PaymentUpdateWithoutOrderInput, PaymentUncheckedUpdateWithoutOrderInput>
   }
 
-  export type PaymentUpdateWithoutOrderInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    gateway?: StringFieldUpdateOperationsInput | string
-    gatewayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
-    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
-    razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-    amount?: FloatFieldUpdateOperationsInput | number
-    rawPayload?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  export type PaymentUpdateManyWithWhereWithoutOrderInput = {
+    where: PaymentScalarWhereInput
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyWithoutOrderInput>
   }
 
-  export type PaymentUncheckedUpdateWithoutOrderInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    gateway?: StringFieldUpdateOperationsInput | string
-    gatewayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
-    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
-    razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-    amount?: FloatFieldUpdateOperationsInput | number
-    rawPayload?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  export type PaymentScalarWhereInput = {
+    AND?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+    OR?: PaymentScalarWhereInput[]
+    NOT?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+    id?: StringFilter<"Payment"> | string
+    orderId?: StringFilter<"Payment"> | string
+    method?: EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
+    gateway?: StringFilter<"Payment"> | string
+    gatewayOrderId?: StringNullableFilter<"Payment"> | string | null
+    gatewayPaymentId?: StringNullableFilter<"Payment"> | string | null
+    razorpayPaymentId?: StringNullableFilter<"Payment"> | string | null
+    razorpayOrderId?: StringNullableFilter<"Payment"> | string | null
+    razorpaySignature?: StringNullableFilter<"Payment"> | string | null
+    status?: EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
+    amount?: FloatFilter<"Payment"> | number
+    rawPayload?: JsonNullableFilter<"Payment">
+    createdAt?: DateTimeFilter<"Payment"> | Date | string
+    updatedAt?: DateTimeFilter<"Payment"> | Date | string
+  }
+
+  export type RefundUpsertWithWhereUniqueWithoutOrderInput = {
+    where: RefundWhereUniqueInput
+    update: XOR<RefundUpdateWithoutOrderInput, RefundUncheckedUpdateWithoutOrderInput>
+    create: XOR<RefundCreateWithoutOrderInput, RefundUncheckedCreateWithoutOrderInput>
+  }
+
+  export type RefundUpdateWithWhereUniqueWithoutOrderInput = {
+    where: RefundWhereUniqueInput
+    data: XOR<RefundUpdateWithoutOrderInput, RefundUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type RefundUpdateManyWithWhereWithoutOrderInput = {
+    where: RefundScalarWhereInput
+    data: XOR<RefundUpdateManyMutationInput, RefundUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type RefundScalarWhereInput = {
+    AND?: RefundScalarWhereInput | RefundScalarWhereInput[]
+    OR?: RefundScalarWhereInput[]
+    NOT?: RefundScalarWhereInput | RefundScalarWhereInput[]
+    id?: StringFilter<"Refund"> | string
+    orderId?: StringFilter<"Refund"> | string
+    paymentId?: StringFilter<"Refund"> | string
+    razorpayRefundId?: StringNullableFilter<"Refund"> | string | null
+    activeOrderId?: StringNullableFilter<"Refund"> | string | null
+    destination?: EnumRefundDestinationFilter<"Refund"> | $Enums.RefundDestination
+    amount?: FloatFilter<"Refund"> | number
+    status?: EnumRefundStatusFilter<"Refund"> | $Enums.RefundStatus
+    speedRequested?: StringFilter<"Refund"> | string
+    speedProcessed?: StringNullableFilter<"Refund"> | string | null
+    reason?: StringNullableFilter<"Refund"> | string | null
+    failureReason?: StringNullableFilter<"Refund"> | string | null
+    createdBy?: StringFilter<"Refund"> | string
+    createdAt?: DateTimeFilter<"Refund"> | Date | string
+    processedAt?: DateTimeNullableFilter<"Refund"> | Date | string | null
   }
 
   export type ShipmentUpsertWithoutOrderInput = {
@@ -74383,12 +78564,17 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
     address: AddressCreateNestedOneWithoutOrdersInput
     coupon?: CouponCreateNestedOneWithoutOrdersInput
-    payment?: PaymentCreateNestedOneWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    refunds?: RefundCreateNestedManyWithoutOrderInput
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
@@ -74414,9 +78600,14 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    payment?: PaymentUncheckedCreateNestedOneWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    refunds?: RefundUncheckedCreateNestedManyWithoutOrderInput
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
@@ -74492,12 +78683,17 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
     coupon?: CouponUpdateOneWithoutOrdersNestedInput
-    payment?: PaymentUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
@@ -74523,9 +78719,14 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    payment?: PaymentUncheckedUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUncheckedUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
@@ -74576,7 +78777,7 @@ export namespace Prisma {
     stockMovements?: StockMovementUncheckedUpdateManyWithoutVariantNestedInput
   }
 
-  export type OrderCreateWithoutPaymentInput = {
+  export type OrderCreateWithoutPaymentsInput = {
     id?: string
     orderNumber: string
     status?: $Enums.OrderStatus
@@ -74591,12 +78792,17 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
     address: AddressCreateNestedOneWithoutOrdersInput
     coupon?: CouponCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
+    refunds?: RefundCreateNestedManyWithoutOrderInput
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
@@ -74604,7 +78810,7 @@ export namespace Prisma {
     influencerOrder?: InfluencerOrderCreateNestedOneWithoutOrderInput
   }
 
-  export type OrderUncheckedCreateWithoutPaymentInput = {
+  export type OrderUncheckedCreateWithoutPaymentsInput = {
     id?: string
     orderNumber: string
     userId: string
@@ -74622,9 +78828,14 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    refunds?: RefundUncheckedCreateNestedManyWithoutOrderInput
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
@@ -74632,23 +78843,67 @@ export namespace Prisma {
     influencerOrder?: InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput
   }
 
-  export type OrderCreateOrConnectWithoutPaymentInput = {
+  export type OrderCreateOrConnectWithoutPaymentsInput = {
     where: OrderWhereUniqueInput
-    create: XOR<OrderCreateWithoutPaymentInput, OrderUncheckedCreateWithoutPaymentInput>
+    create: XOR<OrderCreateWithoutPaymentsInput, OrderUncheckedCreateWithoutPaymentsInput>
   }
 
-  export type OrderUpsertWithoutPaymentInput = {
-    update: XOR<OrderUpdateWithoutPaymentInput, OrderUncheckedUpdateWithoutPaymentInput>
-    create: XOR<OrderCreateWithoutPaymentInput, OrderUncheckedCreateWithoutPaymentInput>
+  export type RefundCreateWithoutPaymentInput = {
+    id?: string
+    razorpayRefundId?: string | null
+    activeOrderId?: string | null
+    destination: $Enums.RefundDestination
+    amount: number
+    status?: $Enums.RefundStatus
+    speedRequested?: string
+    speedProcessed?: string | null
+    reason?: string | null
+    failureReason?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    processedAt?: Date | string | null
+    order: OrderCreateNestedOneWithoutRefundsInput
+  }
+
+  export type RefundUncheckedCreateWithoutPaymentInput = {
+    id?: string
+    orderId: string
+    razorpayRefundId?: string | null
+    activeOrderId?: string | null
+    destination: $Enums.RefundDestination
+    amount: number
+    status?: $Enums.RefundStatus
+    speedRequested?: string
+    speedProcessed?: string | null
+    reason?: string | null
+    failureReason?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    processedAt?: Date | string | null
+  }
+
+  export type RefundCreateOrConnectWithoutPaymentInput = {
+    where: RefundWhereUniqueInput
+    create: XOR<RefundCreateWithoutPaymentInput, RefundUncheckedCreateWithoutPaymentInput>
+  }
+
+  export type RefundCreateManyPaymentInputEnvelope = {
+    data: RefundCreateManyPaymentInput | RefundCreateManyPaymentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrderUpsertWithoutPaymentsInput = {
+    update: XOR<OrderUpdateWithoutPaymentsInput, OrderUncheckedUpdateWithoutPaymentsInput>
+    create: XOR<OrderCreateWithoutPaymentsInput, OrderUncheckedCreateWithoutPaymentsInput>
     where?: OrderWhereInput
   }
 
-  export type OrderUpdateToOneWithWhereWithoutPaymentInput = {
+  export type OrderUpdateToOneWithWhereWithoutPaymentsInput = {
     where?: OrderWhereInput
-    data: XOR<OrderUpdateWithoutPaymentInput, OrderUncheckedUpdateWithoutPaymentInput>
+    data: XOR<OrderUpdateWithoutPaymentsInput, OrderUncheckedUpdateWithoutPaymentsInput>
   }
 
-  export type OrderUpdateWithoutPaymentInput = {
+  export type OrderUpdateWithoutPaymentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -74663,12 +78918,17 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
     coupon?: CouponUpdateOneWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
@@ -74676,7 +78936,7 @@ export namespace Prisma {
     influencerOrder?: InfluencerOrderUpdateOneWithoutOrderNestedInput
   }
 
-  export type OrderUncheckedUpdateWithoutPaymentInput = {
+  export type OrderUncheckedUpdateWithoutPaymentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
@@ -74694,14 +78954,379 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUncheckedUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
     influencerOrder?: InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput
+  }
+
+  export type RefundUpsertWithWhereUniqueWithoutPaymentInput = {
+    where: RefundWhereUniqueInput
+    update: XOR<RefundUpdateWithoutPaymentInput, RefundUncheckedUpdateWithoutPaymentInput>
+    create: XOR<RefundCreateWithoutPaymentInput, RefundUncheckedCreateWithoutPaymentInput>
+  }
+
+  export type RefundUpdateWithWhereUniqueWithoutPaymentInput = {
+    where: RefundWhereUniqueInput
+    data: XOR<RefundUpdateWithoutPaymentInput, RefundUncheckedUpdateWithoutPaymentInput>
+  }
+
+  export type RefundUpdateManyWithWhereWithoutPaymentInput = {
+    where: RefundScalarWhereInput
+    data: XOR<RefundUpdateManyMutationInput, RefundUncheckedUpdateManyWithoutPaymentInput>
+  }
+
+  export type OrderCreateWithoutRefundsInput = {
+    id?: string
+    orderNumber: string
+    status?: $Enums.OrderStatus
+    paymentMode?: $Enums.PaymentMode
+    subtotal: number
+    discount?: number
+    total: number
+    awb?: string | null
+    courier?: string | null
+    trackingUrl?: string | null
+    adminNotes?: string | null
+    isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOrdersInput
+    address: AddressCreateNestedOneWithoutOrdersInput
+    coupon?: CouponCreateNestedOneWithoutOrdersInput
+    items?: OrderItemCreateNestedManyWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    shipment?: ShipmentCreateNestedOneWithoutOrderInput
+    stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
+    timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
+    statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderCreateNestedOneWithoutOrderInput
+  }
+
+  export type OrderUncheckedCreateWithoutRefundsInput = {
+    id?: string
+    orderNumber: string
+    userId: string
+    addressId: string
+    status?: $Enums.OrderStatus
+    paymentMode?: $Enums.PaymentMode
+    subtotal: number
+    discount?: number
+    total: number
+    couponId?: string | null
+    awb?: string | null
+    courier?: string | null
+    trackingUrl?: string | null
+    adminNotes?: string | null
+    isTest?: boolean
+    deliveredAt?: Date | string | null
+    returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
+    stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
+    timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
+    statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
+    influencerOrder?: InfluencerOrderUncheckedCreateNestedOneWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutRefundsInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutRefundsInput, OrderUncheckedCreateWithoutRefundsInput>
+  }
+
+  export type PaymentCreateWithoutRefundsInput = {
+    id?: string
+    method?: $Enums.PaymentMethod
+    gateway?: string
+    gatewayOrderId?: string | null
+    gatewayPaymentId?: string | null
+    razorpayPaymentId?: string | null
+    razorpayOrderId?: string | null
+    razorpaySignature?: string | null
+    status?: $Enums.PaymentStatus
+    amount: number
+    rawPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OrderCreateNestedOneWithoutPaymentsInput
+  }
+
+  export type PaymentUncheckedCreateWithoutRefundsInput = {
+    id?: string
+    orderId: string
+    method?: $Enums.PaymentMethod
+    gateway?: string
+    gatewayOrderId?: string | null
+    gatewayPaymentId?: string | null
+    razorpayPaymentId?: string | null
+    razorpayOrderId?: string | null
+    razorpaySignature?: string | null
+    status?: $Enums.PaymentStatus
+    amount: number
+    rawPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentCreateOrConnectWithoutRefundsInput = {
+    where: PaymentWhereUniqueInput
+    create: XOR<PaymentCreateWithoutRefundsInput, PaymentUncheckedCreateWithoutRefundsInput>
+  }
+
+  export type OrderUpsertWithoutRefundsInput = {
+    update: XOR<OrderUpdateWithoutRefundsInput, OrderUncheckedUpdateWithoutRefundsInput>
+    create: XOR<OrderCreateWithoutRefundsInput, OrderUncheckedCreateWithoutRefundsInput>
+    where?: OrderWhereInput
+  }
+
+  export type OrderUpdateToOneWithWhereWithoutRefundsInput = {
+    where?: OrderWhereInput
+    data: XOR<OrderUpdateWithoutRefundsInput, OrderUncheckedUpdateWithoutRefundsInput>
+  }
+
+  export type OrderUpdateWithoutRefundsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    paymentMode?: EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+    subtotal?: FloatFieldUpdateOperationsInput | number
+    discount?: FloatFieldUpdateOperationsInput | number
+    total?: FloatFieldUpdateOperationsInput | number
+    awb?: NullableStringFieldUpdateOperationsInput | string | null
+    courier?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOrdersNestedInput
+    address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
+    coupon?: CouponUpdateOneWithoutOrdersNestedInput
+    items?: OrderItemUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    shipment?: ShipmentUpdateOneWithoutOrderNestedInput
+    stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
+    timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
+    statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUpdateOneWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutRefundsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderNumber?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    addressId?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    paymentMode?: EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+    subtotal?: FloatFieldUpdateOperationsInput | number
+    discount?: FloatFieldUpdateOperationsInput | number
+    total?: FloatFieldUpdateOperationsInput | number
+    couponId?: NullableStringFieldUpdateOperationsInput | string | null
+    awb?: NullableStringFieldUpdateOperationsInput | string | null
+    courier?: NullableStringFieldUpdateOperationsInput | string | null
+    trackingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    adminNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    isTest?: BoolFieldUpdateOperationsInput | boolean
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
+    stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
+    timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
+    statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
+    influencerOrder?: InfluencerOrderUncheckedUpdateOneWithoutOrderNestedInput
+  }
+
+  export type PaymentUpsertWithoutRefundsInput = {
+    update: XOR<PaymentUpdateWithoutRefundsInput, PaymentUncheckedUpdateWithoutRefundsInput>
+    create: XOR<PaymentCreateWithoutRefundsInput, PaymentUncheckedCreateWithoutRefundsInput>
+    where?: PaymentWhereInput
+  }
+
+  export type PaymentUpdateToOneWithWhereWithoutRefundsInput = {
+    where?: PaymentWhereInput
+    data: XOR<PaymentUpdateWithoutRefundsInput, PaymentUncheckedUpdateWithoutRefundsInput>
+  }
+
+  export type PaymentUpdateWithoutRefundsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    gateway?: StringFieldUpdateOperationsInput | string
+    gatewayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    amount?: FloatFieldUpdateOperationsInput | number
+    rawPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OrderUpdateOneRequiredWithoutPaymentsNestedInput
+  }
+
+  export type PaymentUncheckedUpdateWithoutRefundsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    gateway?: StringFieldUpdateOperationsInput | string
+    gatewayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    amount?: FloatFieldUpdateOperationsInput | number
+    rawPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreateWithoutWalletTransactionsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    phone?: string | null
+    password?: string | null
+    gender?: string | null
+    dob?: string | null
+    skinType?: string | null
+    marketingConsent?: boolean
+    isBlocked?: boolean
+    walletBalance?: number
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    addresses?: AddressCreateNestedManyWithoutUserInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    cart?: CartCreateNestedOneWithoutUserInput
+    wishlist?: WishlistCreateNestedManyWithoutUserInput
+    loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
+    influencer?: InfluencerCreateNestedOneWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutWalletTransactionsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    phone?: string | null
+    password?: string | null
+    gender?: string | null
+    dob?: string | null
+    skinType?: string | null
+    marketingConsent?: boolean
+    isBlocked?: boolean
+    walletBalance?: number
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    cart?: CartUncheckedCreateNestedOneWithoutUserInput
+    wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
+    loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutWalletTransactionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutWalletTransactionsInput, UserUncheckedCreateWithoutWalletTransactionsInput>
+  }
+
+  export type UserUpsertWithoutWalletTransactionsInput = {
+    update: XOR<UserUpdateWithoutWalletTransactionsInput, UserUncheckedUpdateWithoutWalletTransactionsInput>
+    create: XOR<UserCreateWithoutWalletTransactionsInput, UserUncheckedCreateWithoutWalletTransactionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutWalletTransactionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutWalletTransactionsInput, UserUncheckedUpdateWithoutWalletTransactionsInput>
+  }
+
+  export type UserUpdateWithoutWalletTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    skinType?: NullableStringFieldUpdateOperationsInput | string | null
+    marketingConsent?: BoolFieldUpdateOperationsInput | boolean
+    isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    addresses?: AddressUpdateManyWithoutUserNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    cart?: CartUpdateOneWithoutUserNestedInput
+    wishlist?: WishlistUpdateManyWithoutUserNestedInput
+    loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutWalletTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    skinType?: NullableStringFieldUpdateOperationsInput | string | null
+    marketingConsent?: BoolFieldUpdateOperationsInput | boolean
+    isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    cart?: CartUncheckedUpdateOneWithoutUserNestedInput
+    wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
+    loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderCreateWithoutShipmentInput = {
@@ -74719,13 +79344,18 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
     address: AddressCreateNestedOneWithoutOrdersInput
     coupon?: CouponCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
-    payment?: PaymentCreateNestedOneWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    refunds?: RefundCreateNestedManyWithoutOrderInput
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
@@ -74750,10 +79380,15 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
-    payment?: PaymentUncheckedCreateNestedOneWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    refunds?: RefundUncheckedCreateNestedManyWithoutOrderInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
@@ -74791,13 +79426,18 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
     coupon?: CouponUpdateOneWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUpdateManyWithoutOrderNestedInput
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
@@ -74822,10 +79462,15 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUncheckedUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUncheckedUpdateManyWithoutOrderNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
@@ -74847,12 +79492,17 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
     address: AddressCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
-    payment?: PaymentCreateNestedOneWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    refunds?: RefundCreateNestedManyWithoutOrderInput
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
@@ -74877,10 +79527,15 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
-    payment?: PaymentUncheckedCreateNestedOneWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    refunds?: RefundUncheckedCreateNestedManyWithoutOrderInput
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
@@ -75074,13 +79729,18 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
     address: AddressCreateNestedOneWithoutOrdersInput
     coupon?: CouponCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
-    payment?: PaymentCreateNestedOneWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    refunds?: RefundCreateNestedManyWithoutOrderInput
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
@@ -75105,10 +79765,15 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
-    payment?: PaymentUncheckedCreateNestedOneWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    refunds?: RefundUncheckedCreateNestedManyWithoutOrderInput
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
@@ -75189,13 +79854,18 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
     coupon?: CouponUpdateOneWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
@@ -75220,10 +79890,15 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUncheckedUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUncheckedUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
@@ -75507,6 +80182,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -75516,6 +80192,7 @@ export namespace Prisma {
     wishlist?: WishlistCreateNestedManyWithoutUserInput
     influencer?: InfluencerCreateNestedOneWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutLoginHistoriesInput = {
@@ -75529,6 +80206,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -75538,6 +80216,7 @@ export namespace Prisma {
     wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
     influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutLoginHistoriesInput = {
@@ -75567,6 +80246,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -75576,6 +80256,7 @@ export namespace Prisma {
     wishlist?: WishlistUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUpdateOneWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLoginHistoriesInput = {
@@ -75589,6 +80270,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -75598,6 +80280,7 @@ export namespace Prisma {
     wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderCreateWithoutTimelineInput = {
@@ -75615,13 +80298,18 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
     address: AddressCreateNestedOneWithoutOrdersInput
     coupon?: CouponCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
-    payment?: PaymentCreateNestedOneWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    refunds?: RefundCreateNestedManyWithoutOrderInput
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogCreateNestedManyWithoutOrderInput
@@ -75646,10 +80334,15 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
-    payment?: PaymentUncheckedCreateNestedOneWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    refunds?: RefundUncheckedCreateNestedManyWithoutOrderInput
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     statusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutOrderInput
@@ -75687,13 +80380,18 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
     coupon?: CouponUpdateOneWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUpdateManyWithoutOrderNestedInput
@@ -75718,10 +80416,15 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUncheckedUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUncheckedUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     statusLogs?: OrderStatusLogUncheckedUpdateManyWithoutOrderNestedInput
@@ -75743,13 +80446,18 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
     address: AddressCreateNestedOneWithoutOrdersInput
     coupon?: CouponCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
-    payment?: PaymentCreateNestedOneWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    refunds?: RefundCreateNestedManyWithoutOrderInput
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
@@ -75774,10 +80482,15 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
-    payment?: PaymentUncheckedCreateNestedOneWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    refunds?: RefundUncheckedCreateNestedManyWithoutOrderInput
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
@@ -75815,13 +80528,18 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
     coupon?: CouponUpdateOneWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
@@ -75846,10 +80564,15 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUncheckedUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUncheckedUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
@@ -76237,6 +80960,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -76246,6 +80970,7 @@ export namespace Prisma {
     wishlist?: WishlistCreateNestedManyWithoutUserInput
     loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutInfluencerInput = {
@@ -76259,6 +80984,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -76268,6 +80994,7 @@ export namespace Prisma {
     wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
     loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    walletTransactions?: WalletTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInfluencerInput = {
@@ -76451,6 +81178,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -76460,6 +81188,7 @@ export namespace Prisma {
     wishlist?: WishlistUpdateManyWithoutUserNestedInput
     loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInfluencerInput = {
@@ -76473,6 +81202,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -76482,6 +81212,7 @@ export namespace Prisma {
     wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
     loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type InfluencerCodeUpsertWithWhereUniqueWithoutInfluencerInput = {
@@ -77147,13 +81878,18 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
     address: AddressCreateNestedOneWithoutOrdersInput
     coupon?: CouponCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
-    payment?: PaymentCreateNestedOneWithoutOrderInput
+    payments?: PaymentCreateNestedManyWithoutOrderInput
+    refunds?: RefundCreateNestedManyWithoutOrderInput
     shipment?: ShipmentCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineCreateNestedManyWithoutOrderInput
@@ -77178,10 +81914,15 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
-    payment?: PaymentUncheckedCreateNestedOneWithoutOrderInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    refunds?: RefundUncheckedCreateNestedManyWithoutOrderInput
     shipment?: ShipmentUncheckedCreateNestedOneWithoutOrderInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutOrderInput
     timeline?: OrderTimelineUncheckedCreateNestedManyWithoutOrderInput
@@ -77338,13 +82079,18 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
     coupon?: CouponUpdateOneWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
@@ -77369,10 +82115,15 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUncheckedUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUncheckedUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
@@ -77543,6 +82294,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77552,6 +82304,7 @@ export namespace Prisma {
     wishlist?: WishlistCreateNestedManyWithoutUserInput
     loginHistories?: LoginHistoryCreateNestedManyWithoutUserInput
     influencer?: InfluencerCreateNestedOneWithoutUserInput
+    walletTransactions?: WalletTransactionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -77565,6 +82318,7 @@ export namespace Prisma {
     skinType?: string | null
     marketingConsent?: boolean
     isBlocked?: boolean
+    walletBalance?: number
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77574,6 +82328,7 @@ export namespace Prisma {
     wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
     loginHistories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     influencer?: InfluencerUncheckedCreateNestedOneWithoutUserInput
+    walletTransactions?: WalletTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -77603,6 +82358,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77612,6 +82368,7 @@ export namespace Prisma {
     wishlist?: WishlistUpdateManyWithoutUserNestedInput
     loginHistories?: LoginHistoryUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUpdateOneWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -77625,6 +82382,7 @@ export namespace Prisma {
     skinType?: NullableStringFieldUpdateOperationsInput | string | null
     marketingConsent?: BoolFieldUpdateOperationsInput | boolean
     isBlocked?: BoolFieldUpdateOperationsInput | boolean
+    walletBalance?: FloatFieldUpdateOperationsInput | number
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77634,6 +82392,7 @@ export namespace Prisma {
     wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
     loginHistories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     influencer?: InfluencerUncheckedUpdateOneWithoutUserNestedInput
+    walletTransactions?: WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AdminUserCreateWithoutPagePermissionsInput = {
@@ -77739,6 +82498,10 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -77762,6 +82525,19 @@ export namespace Prisma {
     body: string
     link?: string | null
     readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type WalletTransactionCreateManyUserInput = {
+    id?: string
+    type: $Enums.WalletTransactionType
+    amount: number
+    reason: $Enums.WalletTransactionReason
+    orderId?: string | null
+    refundId?: string | null
+    note: string
+    createdBy: string
+    balanceAfter: number
     createdAt?: Date | string
   }
 
@@ -77824,12 +82600,17 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
     coupon?: CouponUpdateOneWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
@@ -77854,10 +82635,15 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUncheckedUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUncheckedUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
@@ -77882,6 +82668,10 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -77949,6 +82739,45 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     link?: NullableStringFieldUpdateOperationsInput | string | null
     readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WalletTransactionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumWalletTransactionTypeFieldUpdateOperationsInput | $Enums.WalletTransactionType
+    amount?: FloatFieldUpdateOperationsInput | number
+    reason?: EnumWalletTransactionReasonFieldUpdateOperationsInput | $Enums.WalletTransactionReason
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundId?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    balanceAfter?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WalletTransactionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumWalletTransactionTypeFieldUpdateOperationsInput | $Enums.WalletTransactionType
+    amount?: FloatFieldUpdateOperationsInput | number
+    reason?: EnumWalletTransactionReasonFieldUpdateOperationsInput | $Enums.WalletTransactionReason
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundId?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    balanceAfter?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WalletTransactionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumWalletTransactionTypeFieldUpdateOperationsInput | $Enums.WalletTransactionType
+    amount?: FloatFieldUpdateOperationsInput | number
+    reason?: EnumWalletTransactionReasonFieldUpdateOperationsInput | $Enums.WalletTransactionReason
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundId?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    balanceAfter?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -78057,6 +82886,10 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -78076,12 +82909,17 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     coupon?: CouponUpdateOneWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
@@ -78106,10 +82944,15 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUncheckedUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUncheckedUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
@@ -78134,6 +82977,10 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -78635,6 +83482,39 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type PaymentCreateManyOrderInput = {
+    id?: string
+    method?: $Enums.PaymentMethod
+    gateway?: string
+    gatewayOrderId?: string | null
+    gatewayPaymentId?: string | null
+    razorpayPaymentId?: string | null
+    razorpayOrderId?: string | null
+    razorpaySignature?: string | null
+    status?: $Enums.PaymentStatus
+    amount: number
+    rawPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RefundCreateManyOrderInput = {
+    id?: string
+    paymentId: string
+    razorpayRefundId?: string | null
+    activeOrderId?: string | null
+    destination: $Enums.RefundDestination
+    amount: number
+    status?: $Enums.RefundStatus
+    speedRequested?: string
+    speedProcessed?: string | null
+    reason?: string | null
+    failureReason?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    processedAt?: Date | string | null
+  }
+
   export type StockMovementCreateManyOrderInput = {
     id?: string
     variantId: string
@@ -78685,6 +83565,107 @@ export namespace Prisma {
     price?: FloatFieldUpdateOperationsInput | number
     mrp?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    gateway?: StringFieldUpdateOperationsInput | string
+    gatewayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    amount?: FloatFieldUpdateOperationsInput | number
+    rawPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    refunds?: RefundUpdateManyWithoutPaymentNestedInput
+  }
+
+  export type PaymentUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    gateway?: StringFieldUpdateOperationsInput | string
+    gatewayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    amount?: FloatFieldUpdateOperationsInput | number
+    rawPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    refunds?: RefundUncheckedUpdateManyWithoutPaymentNestedInput
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    gateway?: StringFieldUpdateOperationsInput | string
+    gatewayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    amount?: FloatFieldUpdateOperationsInput | number
+    rawPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RefundUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    razorpayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    activeOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: EnumRefundDestinationFieldUpdateOperationsInput | $Enums.RefundDestination
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+    speedRequested?: StringFieldUpdateOperationsInput | string
+    speedProcessed?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payment?: PaymentUpdateOneRequiredWithoutRefundsNestedInput
+  }
+
+  export type RefundUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    paymentId?: StringFieldUpdateOperationsInput | string
+    razorpayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    activeOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: EnumRefundDestinationFieldUpdateOperationsInput | $Enums.RefundDestination
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+    speedRequested?: StringFieldUpdateOperationsInput | string
+    speedProcessed?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type RefundUncheckedUpdateManyWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    paymentId?: StringFieldUpdateOperationsInput | string
+    razorpayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    activeOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: EnumRefundDestinationFieldUpdateOperationsInput | $Enums.RefundDestination
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+    speedRequested?: StringFieldUpdateOperationsInput | string
+    speedProcessed?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type StockMovementUpdateWithoutOrderInput = {
@@ -78762,6 +83743,74 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type RefundCreateManyPaymentInput = {
+    id?: string
+    orderId: string
+    razorpayRefundId?: string | null
+    activeOrderId?: string | null
+    destination: $Enums.RefundDestination
+    amount: number
+    status?: $Enums.RefundStatus
+    speedRequested?: string
+    speedProcessed?: string | null
+    reason?: string | null
+    failureReason?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    processedAt?: Date | string | null
+  }
+
+  export type RefundUpdateWithoutPaymentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    razorpayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    activeOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: EnumRefundDestinationFieldUpdateOperationsInput | $Enums.RefundDestination
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+    speedRequested?: StringFieldUpdateOperationsInput | string
+    speedProcessed?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: OrderUpdateOneRequiredWithoutRefundsNestedInput
+  }
+
+  export type RefundUncheckedUpdateWithoutPaymentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    razorpayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    activeOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: EnumRefundDestinationFieldUpdateOperationsInput | $Enums.RefundDestination
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+    speedRequested?: StringFieldUpdateOperationsInput | string
+    speedProcessed?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type RefundUncheckedUpdateManyWithoutPaymentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    razorpayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    activeOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: EnumRefundDestinationFieldUpdateOperationsInput | $Enums.RefundDestination
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: EnumRefundStatusFieldUpdateOperationsInput | $Enums.RefundStatus
+    speedRequested?: StringFieldUpdateOperationsInput | string
+    speedProcessed?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type OrderCreateManyCouponInput = {
     id?: string
     orderNumber: string
@@ -78779,6 +83828,10 @@ export namespace Prisma {
     isTest?: boolean
     deliveredAt?: Date | string | null
     returnedAmount?: number
+    refundStatus?: $Enums.OrderRefundStatus
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    cancelledBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -78798,12 +83851,17 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     address?: AddressUpdateOneRequiredWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUpdateManyWithoutOrderNestedInput
@@ -78828,10 +83886,15 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
-    payment?: PaymentUncheckedUpdateOneWithoutOrderNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    refunds?: RefundUncheckedUpdateManyWithoutOrderNestedInput
     shipment?: ShipmentUncheckedUpdateOneWithoutOrderNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutOrderNestedInput
     timeline?: OrderTimelineUncheckedUpdateManyWithoutOrderNestedInput
@@ -78856,6 +83919,10 @@ export namespace Prisma {
     isTest?: BoolFieldUpdateOperationsInput | boolean
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnedAmount?: FloatFieldUpdateOperationsInput | number
+    refundStatus?: EnumOrderRefundStatusFieldUpdateOperationsInput | $Enums.OrderRefundStatus
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelledBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -79442,6 +84509,10 @@ export namespace Prisma {
      */
     export type OrderCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = OrderCountOutputTypeDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use PaymentCountOutputTypeDefaultArgs instead
+     */
+    export type PaymentCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PaymentCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use CouponCountOutputTypeDefaultArgs instead
      */
     export type CouponCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CouponCountOutputTypeDefaultArgs<ExtArgs>
@@ -79533,6 +84604,14 @@ export namespace Prisma {
      * @deprecated Use PaymentDefaultArgs instead
      */
     export type PaymentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PaymentDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use RefundDefaultArgs instead
+     */
+    export type RefundArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = RefundDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use WalletTransactionDefaultArgs instead
+     */
+    export type WalletTransactionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = WalletTransactionDefaultArgs<ExtArgs>
     /**
      * @deprecated Use PaymentEventDefaultArgs instead
      */

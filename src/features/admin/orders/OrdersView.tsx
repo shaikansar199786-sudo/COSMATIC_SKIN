@@ -147,23 +147,6 @@ export function OrdersView() {
     }
   };
 
-  // Quick Courier Simulator helper
-  const handleCourierSimulate = async (awb: string, status: string) => {
-    try {
-      const res = await fetch("/api/webhooks/shipping", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ awb, status }),
-      });
-      if (res.ok) {
-        alert(`Courier update simulated: ${status}`);
-        fetchOrders();
-      }
-    } catch (e) {
-      alert("Simulation failed.");
-    }
-  };
-
   // Columns definition
   const columns: Column<any>[] = [
     {

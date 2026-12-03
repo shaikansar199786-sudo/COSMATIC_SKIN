@@ -7,14 +7,26 @@ import { useToast } from "@/components/ui/Toast";
 
 interface StickyBottomBarProps {
   onAddToCart: () => void;
+  onToggleWishlist?: () => void;
+  isWishlisted?: boolean;
   price: number;
   isSoldOut?: boolean;
 }
 
-export function StickyBottomBar({ onAddToCart, price, isSoldOut }: StickyBottomBarProps) {
+export function StickyBottomBar({
+  onAddToCart,
+  onToggleWishlist,
+  isWishlisted = false,
+  price,
+  isSoldOut,
+}: StickyBottomBarProps) {
   const { success } = useToast();
 
   const handleWishlist = () => {
+    if (onToggleWishlist) {
+      onToggleWishlist();
+      return;
+    }
     success("Saved to your wishlist");
   };
 
@@ -28,10 +40,10 @@ export function StickyBottomBar({ onAddToCart, price, isSoldOut }: StickyBottomB
       <div className="flex items-center gap-2">
         <button
           onClick={handleWishlist}
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-canvas text-ink hover:text-brand active:scale-95 transition-all"
-          aria-label="Add to wishlist"
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-canvas text-ink hover:text-sale active:scale-95 transition-all"
+          aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
         >
-          <Heart className="h-5 w-5" />
+          <Heart className={`h-5 w-5 ${isWishlisted ? "fill-sale text-sale" : ""}`} />
         </button>
 
         <Button

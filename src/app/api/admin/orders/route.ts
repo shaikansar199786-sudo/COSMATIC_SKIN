@@ -5,7 +5,8 @@ import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
 import { getDateRange } from "@/lib/admin/dateRange";
 import { db } from "@/lib/db";
 import { syncInfluencerOrderOnStatusChange } from "@/lib/influencers/attribution";
-import { OrderStatus, PaymentStatus, PaymentMode } from "@/generated/client";
+import { OrderStatus, PaymentStatus, PaymentMode } from "@/generated/client2";
+import { getPrimaryPayment } from "@/lib/payments/helpers";
 import {
   sendOrderShippedNotification,
   sendOutForDeliveryNotification,
@@ -45,8 +46,10 @@ export async function GET(req: Request) {
     }
 
     if (paymentStatus && paymentStatus !== "ALL") {
-      where.payment = {
-        status: paymentStatus as PaymentStatus,
+      where.payments = {
+        some: {
+          status: paymentStatus as PaymentStatus,
+        },
       };
     }
 
@@ -84,7 +87,7 @@ export async function GET(req: Request) {
           },
         },
         address: true,
-        payment: true,
+        payments: true,
         shipment: true,
         items: {
           include: {
@@ -103,7 +106,12 @@ export async function GET(req: Request) {
       orderBy: { createdAt: "desc" },
     });
 
-    return NextResponse.json({ orders });
+    return NextResponse.json({
+      orders: orders.map((o) => ({
+        ...o,
+        payment: getPrimaryPayment(o.payments),
+      })),
+    });
   } catch (error) {
     console.error("Admin orders GET error:", error);
     return NextResponse.json({ error: "Failed to fetch orders" }, { status: 500 });
@@ -138,7 +146,7 @@ export async function PATCH(req: Request) {
       include: {
         user: true,
         address: true,
-        payment: true,
+        payments: true,
         items: {
           include: { variant: true },
         },

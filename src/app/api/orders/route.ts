@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { verifySessionToken } from "@/lib/auth/session";
 import { calculateOrderPricing } from "@/lib/pricing";
 import { getStorePricingSettings } from "@/lib/pricing-server";
+import { getPrimaryPayment } from "@/lib/payments/helpers";
 import { attributeOrderToInfluencer } from "@/lib/influencers/attribution";
 
 // Verified master price list for OZELIS catalog items (Server-side price verification)
@@ -57,7 +58,7 @@ export async function GET(request: Request) {
             },
           },
         },
-        payment: true,
+        payments: true,
         shipment: true,
         timeline: {
           orderBy: { at: "desc" },
@@ -69,7 +70,10 @@ export async function GET(request: Request) {
     });
 
     return NextResponse.json({
-      orders,
+      orders: orders.map((o) => ({
+        ...o,
+        payment: getPrimaryPayment(o.payments),
+      })),
       pagination: {
         total,
         page,

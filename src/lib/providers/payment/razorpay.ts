@@ -29,6 +29,7 @@ export class RazorpayPaymentProvider implements PaymentProvider {
         currency: params.currency || "INR",
         receipt: params.receipt,
         notes: params.notes,
+        payment_capture: 1,
       }),
     });
 
@@ -74,6 +75,71 @@ export class RazorpayPaymentProvider implements PaymentProvider {
       console.error("[RazorpayPaymentProvider] verifyWebhookSignature error:", err);
       return false;
     }
+  }
+
+  async getPayment(paymentId: string): Promise<{
+    id: string;
+    status: string;
+    amount: number;
+    currency: string;
+    captured: boolean;
+  }> {
+    if (!this.keyId || !this.keySecret) {
+      throw new Error("Razorpay credentials are not configured on the server.");
+    }
+    const authHeader = Buffer.from(`${this.keyId}:${this.keySecret}`).toString("base64");
+    const response = await fetch(
+      `https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`,
+      {
+        method: "GET",
+        headers: { Authorization: `Basic ${authHeader}` },
+      }
+    );
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data?.error?.description || "Failed to fetch Razorpay payment details.");
+    }
+    return data;
+  }
+
+  async createRefund(params: {
+    paymentId: string;
+    amountPaise: number;
+    speed?: "normal" | "optimum";
+    receipt?: string;
+    notes?: Record<string, string>;
+  }): Promise<{
+    id: string;
+    amount: number;
+    status: string;
+    speed_requested?: string;
+    speed_processed?: string;
+  }> {
+    if (!this.keyId || !this.keySecret) {
+      throw new Error("Razorpay credentials are not configured on the server.");
+    }
+    const authHeader = Buffer.from(`${this.keyId}:${this.keySecret}`).toString("base64");
+    const response = await fetch(
+      `https://api.razorpay.com/v1/payments/${encodeURIComponent(params.paymentId)}/refund`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Basic ${authHeader}`,
+        },
+        body: JSON.stringify({
+          amount: params.amountPaise,
+          speed: params.speed || "normal",
+          receipt: params.receipt,
+          notes: params.notes,
+        }),
+      }
+    );
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data?.error?.description || "Razorpay refund request failed.");
+    }
+    return data;
   }
 }
 

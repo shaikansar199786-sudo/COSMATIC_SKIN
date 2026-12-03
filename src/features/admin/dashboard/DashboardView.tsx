@@ -201,6 +201,43 @@ export function DashboardView({ initialData }: DashboardViewProps) {
         </div>
       )}
 
+      {/* Needs Attention: Refunds & Wallet Alerts + Wallet Period Cards */}
+      {(data.attention.failedRefunds > 0 ||
+        data.attention.pendingOriginalRefundsOver7Days > 0 ||
+        data.attention.autoWalletInsufficientCancelled > 0) && (
+        <section className="rounded-xl border border-rose-200 bg-rose-50/70 p-4 space-y-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-rose-800">
+            Needs Attention — Refunds &amp; Wallet
+          </p>
+          <div className="flex flex-wrap gap-3 text-xs">
+            {data.attention.failedRefunds > 0 && (
+              <Link
+                href="/admin/orders?status=CANCELLED"
+                className="rounded-lg bg-white border border-rose-200 px-3 py-2 font-semibold text-rose-800 hover:bg-rose-100"
+              >
+                {data.attention.failedRefunds} Failed Refunds
+              </Link>
+            )}
+            {data.attention.pendingOriginalRefundsOver7Days > 0 && (
+              <Link
+                href="/admin/orders?status=CANCELLED"
+                className="rounded-lg bg-white border border-amber-200 px-3 py-2 font-semibold text-amber-800 hover:bg-amber-50"
+              >
+                {data.attention.pendingOriginalRefundsOver7Days} Original Refunds Pending &gt; 7 Days
+              </Link>
+            )}
+            {data.attention.autoWalletInsufficientCancelled > 0 && (
+              <Link
+                href="/admin/orders?status=CANCELLED"
+                className="rounded-lg bg-white border border-rose-200 px-3 py-2 font-semibold text-rose-800 hover:bg-rose-100"
+              >
+                {data.attention.autoWalletInsufficientCancelled} Auto-Cancelled (Wallet Changed)
+              </Link>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* C. Stat Cards */}
       <section aria-label="Key store metrics" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {/* 1. Sales (after discounts) */}
@@ -381,6 +418,23 @@ export function DashboardView({ initialData }: DashboardViewProps) {
             ) : (
               "All creator codes configured and healthy"
             )}
+          </p>
+        </Link>
+
+        {/* 11. Wallet Credit Issued & Used */}
+        <Link
+          href="/admin/customers"
+          className="rounded-xl border border-[#E8E2D9] bg-white p-5 shadow-sm hover:border-[#C9A24B] transition-colors"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-gray-600">Wallet credit issued / used</span>
+            <InfoTooltip text="Store credit issued (refunds & adjustments) vs redeemed in the selected period." />
+          </div>
+          <p className="mt-2 text-2xl font-bold text-[#0F2A1D] tabular-nums">
+            {formatPrice(data.kpis.wallet?.creditIssued || 0)}
+          </p>
+          <p className="mt-0.5 text-xs text-gray-500">
+            Issued · {formatPrice(data.kpis.wallet?.creditUsed || 0)} used in period
           </p>
         </Link>
       </section>

@@ -23,6 +23,10 @@ interface SiteSettingsData {
   freeDeliveryLimit: number;
   codFee: number;
   prepaidDiscountPercent: number;
+  refundSpeed?: "NORMAL" | "INSTANT";
+  walletBonusPercent?: number;
+  walletCreditExpiryDays?: number | null;
+  walletTermsText?: string;
 }
 
 export function SiteSettingsView({ initial }: { initial: SiteSettingsData }) {
@@ -184,6 +188,84 @@ export function SiteSettingsView({ initial }: { initial: SiteSettingsData }) {
         </div>
       </div>
 
+      {/* Refunds & Store Wallet */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+        <div>
+          <h2 className="text-sm font-bold text-[#0F2A1D]">Refunds &amp; Store Wallet</h2>
+          <p className="text-[11px] text-slate-600 mt-0.5">
+            Note: Instant refunds are a paid Razorpay add-on and need to be enabled with Razorpay first.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <label className="space-y-1">
+            <span className="font-semibold text-[#0F2A1D]">Razorpay Refund Speed</span>
+            <select
+              value={form.refundSpeed || "NORMAL"}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  refundSpeed: e.target.value as "NORMAL" | "INSTANT",
+                })
+              }
+              className="w-full min-h-[42px] rounded-xl border border-slate-200 px-3 bg-white"
+            >
+              <option value="NORMAL">Normal (5–7 business days)</option>
+              <option value="INSTANT">Instant (Paid Razorpay add-on)</option>
+            </select>
+          </label>
+
+          <label className="space-y-1">
+            <span className="font-semibold text-[#0F2A1D]">Wallet Refund Bonus (%)</span>
+            <input
+              type="number"
+              min={0}
+              max={50}
+              value={form.walletBonusPercent ?? 0}
+              onChange={(e) =>
+                setForm({ ...form, walletBonusPercent: Number(e.target.value) })
+              }
+              className="w-full min-h-[42px] rounded-xl border border-slate-200 px-3"
+            />
+          </label>
+
+          <label className="space-y-1">
+            <span className="font-semibold text-[#0F2A1D]">
+              Wallet Credit Expiry (Days, blank = never)
+            </span>
+            <input
+              type="number"
+              min={1}
+              max={3650}
+              value={form.walletCreditExpiryDays ?? ""}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  walletCreditExpiryDays:
+                    e.target.value === "" ? null : Number(e.target.value),
+                })
+              }
+              placeholder="Never expires"
+              className="w-full min-h-[42px] rounded-xl border border-slate-200 px-3"
+            />
+          </label>
+        </div>
+
+        <label className="block space-y-1 text-xs">
+          <span className="font-semibold text-[#0F2A1D]">Wallet Terms Text</span>
+          <textarea
+            rows={2}
+            value={
+              form.walletTermsText ||
+              "Store credit is valid for future OZELIS orders only and cannot be withdrawn to bank/UPI."
+            }
+            onChange={(e) =>
+              setForm({ ...form, walletTermsText: e.target.value })
+            }
+            className="w-full rounded-xl border border-slate-200 p-3"
+          />
+        </label>
+      </div>
+
       {/* Pricing & Welcome Offer */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
         <h2 className="text-sm font-bold text-[#0F2A1D]">Checkout & Offer Rules</h2>
@@ -235,6 +317,84 @@ export function SiteSettingsView({ initial }: { initial: SiteSettingsData }) {
             />
           </label>
         </div>
+      </div>
+
+      {/* Refunds & Store Wallet */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+        <div>
+          <h2 className="text-sm font-bold text-[#0F2A1D]">Refunds &amp; Store Wallet</h2>
+          <p className="text-[11px] text-slate-600 mt-0.5">
+            Note: Instant refunds are a paid Razorpay add-on and need to be enabled with Razorpay first.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <label className="space-y-1">
+            <span className="font-semibold text-[#0F2A1D]">Razorpay Refund Speed</span>
+            <select
+              value={form.refundSpeed || "NORMAL"}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  refundSpeed: e.target.value as "NORMAL" | "INSTANT",
+                })
+              }
+              className="w-full min-h-[42px] rounded-xl border border-slate-200 px-3 bg-white"
+            >
+              <option value="NORMAL">Normal (5–7 business days)</option>
+              <option value="INSTANT">Instant (Paid Razorpay add-on)</option>
+            </select>
+          </label>
+
+          <label className="space-y-1">
+            <span className="font-semibold text-[#0F2A1D]">Wallet Refund Bonus (%)</span>
+            <input
+              type="number"
+              min={0}
+              max={50}
+              value={form.walletBonusPercent ?? 0}
+              onChange={(e) =>
+                setForm({ ...form, walletBonusPercent: Number(e.target.value) })
+              }
+              className="w-full min-h-[42px] rounded-xl border border-slate-200 px-3"
+            />
+          </label>
+
+          <label className="space-y-1">
+            <span className="font-semibold text-[#0F2A1D]">
+              Wallet Credit Expiry (Days, blank = never)
+            </span>
+            <input
+              type="number"
+              min={1}
+              max={3650}
+              value={form.walletCreditExpiryDays ?? ""}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  walletCreditExpiryDays:
+                    e.target.value === "" ? null : Number(e.target.value),
+                })
+              }
+              placeholder="Never expires"
+              className="w-full min-h-[42px] rounded-xl border border-slate-200 px-3"
+            />
+          </label>
+        </div>
+
+        <label className="block space-y-1 text-xs">
+          <span className="font-semibold text-[#0F2A1D]">Wallet Terms Text</span>
+          <textarea
+            rows={2}
+            value={
+              form.walletTermsText ||
+              "Store credit is valid for future OZELIS orders only and cannot be withdrawn to bank/UPI."
+            }
+            onChange={(e) =>
+              setForm({ ...form, walletTermsText: e.target.value })
+            }
+            className="w-full rounded-xl border border-slate-200 p-3"
+          />
+        </label>
       </div>
 
       {/* Announcements */}

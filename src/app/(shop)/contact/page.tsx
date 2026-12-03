@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, MessageSquare, HelpCircle } from "lucide-react";
 import { siteConfig } from "@/lib/site";
+import { usePublicSettings } from "@/context/PublicSettingsContext";
 import { BLUR_DATA_URL } from "@/lib/utils";
 
 export default function ContactPage() {
+  const { siteSettings } = usePublicSettings();
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -18,24 +20,13 @@ export default function ContactPage() {
     message: "",
   });
 
-  const [company, setCompany] = useState(siteConfig.company);
-
-  useEffect(() => {
-    fetch("/api/settings/public")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.siteSettings) {
-          setCompany((prev) => ({
-            ...prev,
-            email: data.siteSettings.supportEmail || prev.email,
-            phone: data.siteSettings.helplinePhone || prev.phone,
-            supportHours: data.siteSettings.supportHours || prev.supportHours,
-            address: data.siteSettings.address || prev.address,
-          }));
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const company = {
+    ...siteConfig.company,
+    email: siteSettings.supportEmail || siteConfig.company.email,
+    phone: siteSettings.helplinePhone || siteConfig.company.phone,
+    supportHours: siteSettings.supportHours || siteConfig.company.supportHours,
+    address: siteSettings.address || siteConfig.company.address,
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

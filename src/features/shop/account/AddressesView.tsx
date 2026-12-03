@@ -31,7 +31,7 @@ interface Address {
 }
 
 export function AddressesView() {
-  const { user, refreshUser } = useAuth();
+  const { user, refreshUser, ensureFullProfile } = useAuth();
   const { success, error: toastError } = useToast();
 
   const [addresses, setAddresses] = useState<Address[]>([]);
@@ -72,31 +72,42 @@ export function AddressesView() {
 
   useEffect(() => {
     if (user) {
+      if (user.addresses === undefined) {
+        ensureFullProfile();
+      }
       fetchAddresses();
     }
-  }, [user]);
+  }, [user, ensureFullProfile]);
 
-  // Handle Pincode Auto-Fill
-  const handlePincodeChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Handle Pincode Auto-Fill (400ms debounced, 6 digits only)
+  const pincodeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const handlePincodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/\D/g, "").slice(0, 6);
     setPostalCode(val);
     setPincodeSuccess(false);
 
+    if (pincodeTimerRef.current) {
+      clearTimeout(pincodeTimerRef.current);
+      pincodeTimerRef.current = null;
+    }
+
     if (val.length === 6) {
-      setPincodeLoading(true);
-      try {
-        const res = await fetch(`/api/pincode/${val}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.city) setCity(data.city);
-          if (data.state) setState(data.state);
-          setPincodeSuccess(true);
+      pincodeTimerRef.current = setTimeout(async () => {
+        setPincodeLoading(true);
+        try {
+          const res = await fetch(`/api/pincode/${val}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.city) setCity(data.city);
+            if (data.state) setState(data.state);
+            setPincodeSuccess(true);
+          }
+        } catch (err) {
+          console.warn("Pincode lookup error:", err);
+        } finally {
+          setPincodeLoading(false);
         }
-      } catch (err) {
-        console.warn("Pincode lookup error:", err);
-      } finally {
-        setPincodeLoading(false);
-      }
+      }, 400);
     }
   };
 

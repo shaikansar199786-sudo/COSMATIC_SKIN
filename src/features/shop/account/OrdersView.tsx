@@ -18,6 +18,7 @@ import { useAuth } from "@/context/AuthContext";
 import { cn, formatPrice } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
+import { CancelOrderModal } from "@/features/shop/account/CancelOrderModal";
 
 type FilterTab =
   | "ALL"
@@ -97,31 +98,6 @@ export function OrdersView() {
   const [sortBy, setSortBy] = useState<SortOption>("LATEST");
   const [trackingOrder, setTrackingOrder] = useState<any | null>(null);
   const [cancellingOrder, setCancellingOrder] = useState<any | null>(null);
-  const [cancelLoading, setCancelLoading] = useState(false);
-
-  const handleConfirmCancelOrder = async () => {
-    if (!cancellingOrder || cancelLoading) return;
-    try {
-      setCancelLoading(true);
-      const res = await fetch(`/api/orders/${cancellingOrder.id}/cancel`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reason: "Customer cancelled from My Orders" }),
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        success(data.message || `Order #${cancellingOrder.orderNumber} cancelled.`);
-        setCancellingOrder(null);
-        fetchOrders(page);
-      } else {
-        toastError(data.error || "Failed to cancel order.");
-      }
-    } catch {
-      toastError("Error cancelling order. Please try again.");
-    } finally {
-      setCancelLoading(false);
-    }
-  };
 
   const fetchOrders = async (pageNum: number) => {
     try {
@@ -436,7 +412,9 @@ export function OrdersView() {
                 0
               ) || 0;
 
-            const isCancellable = ["PLACED", "CONFIRMED"].includes(order.status);
+            const isCancellable =
+              ["PLACED", "CONFIRMED", "PACKED"].includes(order.status) &&
+              !(order.shipment?.awb || order.awb);
             const isTrackable = ["SHIPPED", "OUT_FOR_DELIVERY"].includes(order.status);
 
             return (
@@ -755,59 +733,15 @@ export function OrdersView() {
           </div>
         );
       })()}
-      {/* Cancel Order Confirmation Popup */}
-      {cancellingOrder && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cancel-modal-title"
-          onClick={() => !cancelLoading && setCancellingOrder(null)}
-        >
-          <div
-            className="w-full max-w-sm rounded-xl border border-[#E5E7EB] bg-white p-6 shadow-xl space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-[#F3F4F6] pb-3">
-              <h3 id="cancel-modal-title" className="text-base font-semibold text-[#111111]">
-                Cancel Order #{cancellingOrder.orderNumber}?
-              </h3>
-              <button
-                type="button"
-                disabled={cancelLoading}
-                onClick={() => setCancellingOrder(null)}
-                aria-label="Close popup"
-                className="h-7 w-7 flex items-center justify-center rounded-lg text-[#6B7280] hover:bg-gray-100 hover:text-[#111111]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <p className="text-xs text-[#6B7280] leading-relaxed">
-              Are you sure you want to cancel this order? This action cannot be undone and your items will be returned to inventory.
-            </p>
-
-            <div className="flex items-center justify-end gap-2.5 pt-2">
-              <button
-                type="button"
-                disabled={cancelLoading}
-                onClick={() => setCancellingOrder(null)}
-                className="h-9 px-4 rounded-md border border-[#D1D5DB] bg-white text-xs font-medium text-[#111111] hover:bg-gray-50 disabled:opacity-50"
-              >
-                No, Keep Order
-              </button>
-              <Button
-                type="button"
-                isLoading={cancelLoading}
-                onClick={handleConfirmCancelOrder}
-                className="h-9 px-4 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium"
-              >
-                OK, Cancel Order
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Cancel Order Modal with Refund Destination Options */}
+      <CancelOrderModal
+        order={cancellingOrder}
+        onClose={() => setCancellingOrder(null)}
+        onCancelled={() => {
+          setCancellingOrder(null);
+          fetchOrders(page);
+        }}
+      />
     </div>
   );
 }

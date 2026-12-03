@@ -14,6 +14,7 @@ import {
   DollarSign,
   Smartphone,
   Calendar,
+  Wallet,
 } from "lucide-react";
 import { formatPrice, cn } from "@/lib/utils";
 import { ConfirmDialog } from "@/features/admin/shared";
@@ -28,6 +29,45 @@ export function CustomerDetailView({ customerId }: CustomerDetailViewProps) {
   const [loading, setLoading] = useState(true);
   const [blockModalOpen, setBlockModalOpen] = useState(false);
   const [blockingLoading, setBlockingLoading] = useState(false);
+  const [walletModalOpen, setWalletModalOpen] = useState(false);
+  const [walletAdjustType, setWalletAdjustType] = useState<"CREDIT" | "DEBIT">("CREDIT");
+  const [walletAdjustAmount, setWalletAdjustAmount] = useState("");
+  const [walletAdjustReason, setWalletAdjustReason] = useState("");
+  const [walletAdjustLoading, setWalletAdjustLoading] = useState(false);
+
+  const handleWalletAdjust = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const amt = Number(walletAdjustAmount);
+    if (!Number.isFinite(amt) || amt <= 0 || walletAdjustReason.trim().length < 3) {
+      alert("Please enter a valid positive amount and reason (min 3 characters).");
+      return;
+    }
+    setWalletAdjustLoading(true);
+    try {
+      const res = await fetch(`/api/admin/customers/${customerId}/wallet`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: walletAdjustType,
+          amount: amt,
+          reason: walletAdjustReason.trim(),
+        }),
+      });
+      const json = await res.json();
+      if (res.ok) {
+        setWalletModalOpen(false);
+        setWalletAdjustAmount("");
+        setWalletAdjustReason("");
+        fetchCustomer();
+      } else {
+        alert(json.error || "Failed to update wallet.");
+      }
+    } catch {
+      alert("Network error updating wallet.");
+    } finally {
+      setWalletAdjustLoading(false);
+    }
+  };
 
   const fetchCustomer = async () => {
     setLoading(true);
@@ -265,6 +305,26 @@ export function CustomerDetailView({ customerId }: CustomerDetailViewProps) {
               )}
             </div>
           </div>
+
+          {/* Wallet Balance & Adjust */}
+          <div className="rounded-xl border border-[#E8E2D9] bg-white p-5 shadow-sm space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Wallet className="h-4 w-4 text-[#C9A24B]" />
+                <h2 className="text-sm font-bold text-[#0F2A1D]">Store Wallet</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setWalletModalOpen(true)}
+                className="min-h-[36px] rounded-lg border border-[#E8E2D9] bg-[#FAF7F2] px-3 py-1.5 text-[11px] font-semibold text-[#0F2A1D] hover:border-[#C9A24B]"
+              >
+                Add or remove credit
+              </button>
+            </div>
+            <p className="text-2xl font-bold text-[#0F2A1D] tabular-nums">
+              {formatPrice(Number(customer.walletBalance || 0))}
+            </p>
+          </div>
         </div>
 
         {/* Right Column: Order History & Login History (2 cols) */}
@@ -341,6 +401,68 @@ export function CustomerDetailView({ customerId }: CustomerDetailViewProps) {
             </div>
           </div>
 
+          {/* Wallet Ledger */}
+          <div className="rounded-xl border border-[#E8E2D9] bg-white p-5 shadow-sm">
+            <div className="mb-4 flex items-center gap-2">
+              <Wallet className="h-4 w-4 text-[#C9A24B]" />
+              <h2 className="text-sm font-bold text-[#0F2A1D]">
+                Wallet Ledger ({customer.walletTransactions?.length || 0})
+              </h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-[#E8E2D9] bg-[#FAF7F2] text-gray-600">
+                  <tr>
+                    <th className="py-2.5 px-3 font-semibold">Date (IST)</th>
+                    <th className="py-2.5 px-3 font-semibold">Type</th>
+                    <th className="py-2.5 px-3 font-semibold">Reason &amp; Note</th>
+                    <th className="py-2.5 px-3 font-semibold text-right">Amount</th>
+                    <th className="py-2.5 px-3 font-semibold text-right">Balance</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {customer.walletTransactions?.length ? (
+                    customer.walletTransactions.map((tx: any) => (
+                      <tr key={tx.id}>
+                        <td className="py-2.5 px-3 text-gray-500 whitespace-nowrap">
+                          {formatISTDateTime(tx.createdAt)}
+                        </td>
+                        <td className="py-2.5 px-3 font-semibold">
+                          <span
+                            className={
+                              tx.type === "CREDIT"
+                                ? "text-emerald-700"
+                                : "text-rose-700"
+                            }
+                          >
+                            {tx.type}
+                          </span>
+                        </td>
+                        <td className="py-2.5 px-3">
+                          <p className="font-medium text-[#0F2A1D]">{tx.reason}</p>
+                          <p className="text-[11px] text-gray-500">{tx.note}</p>
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-semibold tabular-nums">
+                          {tx.type === "CREDIT" ? "+" : "-"}
+                          {formatPrice(tx.amount)}
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-medium tabular-nums">
+                          {formatPrice(tx.balanceAfter)}
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={5} className="py-6 text-center text-gray-400">
+                        No wallet transactions yet.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           {/* Login History Table */}
           <div className="rounded-xl border border-[#E8E2D9] bg-white p-5 shadow-sm">
             <div className="mb-4 flex items-center gap-2">
@@ -385,6 +507,68 @@ export function CustomerDetailView({ customerId }: CustomerDetailViewProps) {
               </table>
             </div>
           </div>
+
+          {/* Wallet Ledger */}
+          <div className="rounded-xl border border-[#E8E2D9] bg-white p-5 shadow-sm">
+            <div className="mb-4 flex items-center gap-2">
+              <Wallet className="h-4 w-4 text-[#C9A24B]" />
+              <h2 className="text-sm font-bold text-[#0F2A1D]">
+                Wallet Ledger ({customer.walletTransactions?.length || 0})
+              </h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-[#E8E2D9] bg-[#FAF7F2] text-gray-600">
+                  <tr>
+                    <th className="py-2.5 px-3 font-semibold">Date (IST)</th>
+                    <th className="py-2.5 px-3 font-semibold">Type</th>
+                    <th className="py-2.5 px-3 font-semibold">Reason &amp; Note</th>
+                    <th className="py-2.5 px-3 font-semibold text-right">Amount</th>
+                    <th className="py-2.5 px-3 font-semibold text-right">Balance</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {customer.walletTransactions?.length ? (
+                    customer.walletTransactions.map((tx: any) => (
+                      <tr key={tx.id}>
+                        <td className="py-2.5 px-3 text-gray-500 whitespace-nowrap">
+                          {formatISTDateTime(tx.createdAt)}
+                        </td>
+                        <td className="py-2.5 px-3 font-semibold">
+                          <span
+                            className={
+                              tx.type === "CREDIT"
+                                ? "text-emerald-700"
+                                : "text-rose-700"
+                            }
+                          >
+                            {tx.type}
+                          </span>
+                        </td>
+                        <td className="py-2.5 px-3">
+                          <p className="font-medium text-[#0F2A1D]">{tx.reason}</p>
+                          <p className="text-[11px] text-gray-500">{tx.note}</p>
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-semibold tabular-nums">
+                          {tx.type === "CREDIT" ? "+" : "-"}
+                          {formatPrice(tx.amount)}
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-medium tabular-nums">
+                          {formatPrice(tx.balanceAfter)}
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={5} className="py-6 text-center text-gray-400">
+                        No wallet transactions yet.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -403,6 +587,103 @@ export function CustomerDetailView({ customerId }: CustomerDetailViewProps) {
         onConfirm={handleToggleBlock}
         onClose={() => setBlockModalOpen(false)}
       />
+
+      {/* Wallet Credit / Debit Modal */}
+      {walletModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
+          <div className="w-full max-w-md rounded-2xl border border-[#E8E2D9] bg-white p-6 shadow-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E8E2D9] pb-3">
+              <h3 className="text-base font-bold text-[#0F2A1D]">
+                Add or remove store credit
+              </h3>
+              <button
+                type="button"
+                onClick={() => setWalletModalOpen(false)}
+                className="min-h-[36px] min-w-[36px] text-gray-500 hover:text-[#0F2A1D] font-semibold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleWalletAdjust} className="space-y-3 text-xs">
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setWalletAdjustType("CREDIT")}
+                  className={cn(
+                    "min-h-[44px] flex-1 rounded-lg border font-semibold",
+                    walletAdjustType === "CREDIT"
+                      ? "border-[#0F2A1D] bg-[#0F2A1D] text-white"
+                      : "border-[#E8E2D9] bg-white text-[#0F2A1D]"
+                  )}
+                >
+                  Add Credit (+)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWalletAdjustType("DEBIT")}
+                  className={cn(
+                    "min-h-[44px] flex-1 rounded-lg border font-semibold",
+                    walletAdjustType === "DEBIT"
+                      ? "border-rose-700 bg-rose-700 text-white"
+                      : "border-[#E8E2D9] bg-white text-[#0F2A1D]"
+                  )}
+                >
+                  Remove Credit (-)
+                </button>
+              </div>
+
+              <div>
+                <label className="block font-semibold text-[#0F2A1D] mb-1">
+                  Amount (₹) *
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  step="0.01"
+                  required
+                  value={walletAdjustAmount}
+                  onChange={(e) => setWalletAdjustAmount(e.target.value)}
+                  className="w-full min-h-[44px] rounded-lg border border-[#E8E2D9] px-3 text-xs"
+                  placeholder="e.g. 250"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-[#0F2A1D] mb-1">
+                  Reason *
+                </label>
+                <input
+                  type="text"
+                  required
+                  minLength={3}
+                  value={walletAdjustReason}
+                  onChange={(e) => setWalletAdjustReason(e.target.value)}
+                  className="w-full min-h-[44px] rounded-lg border border-[#E8E2D9] px-3 text-xs"
+                  placeholder="e.g. Goodwill credit for delayed delivery"
+                />
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setWalletModalOpen(false)}
+                  className="min-h-[44px] rounded-lg border border-[#E8E2D9] px-4 text-xs font-semibold text-[#0F2A1D]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={walletAdjustLoading}
+                  className="min-h-[44px] rounded-lg bg-[#0F2A1D] px-4 text-xs font-semibold text-white disabled:opacity-50"
+                >
+                  {walletAdjustLoading ? "Saving..." : "Save Adjustment"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

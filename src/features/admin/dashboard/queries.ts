@@ -10,6 +10,9 @@ export interface AttentionCounts {
   returnRtoRequests: number;
   outOfStockProducts: number;
   newMessages: number;
+  failedRefunds: number;
+  pendingOriginalRefundsOver7Days: number;
+  autoWalletInsufficientCancelled: number;
 }
 
 const VALID_EXCLUDED_STATUSES = ["CANCELLED", "RTO", "RETURNED"] as const;
@@ -76,11 +79,20 @@ export async function getDashboardData(
     rangeCouponsUsed,
     allInfluencers,
     expiringCodesCount,
+    failedRefunds,
+    pendingOriginalRefundsOver7Days,
+    autoWalletInsufficientCancelled,
+    walletIssuedAgg,
+    walletUsedAgg,
   ] = await Promise.all([
     db.order.findMany({
       where: {
         isTest: false,
         createdAt: { gte: range.start, lte: range.end },
+        OR: [
+          { paymentMode: "COD" },
+          { payments: { some: { status: { in: ["COMPLETED", "REFUNDED"] } } } },
+        ],
       },
       select: {
         id: true,
@@ -97,6 +109,10 @@ export async function getDashboardData(
       where: {
         isTest: false,
         createdAt: { gte: prevStart, lte: prevEnd },
+        OR: [
+          { paymentMode: "COD" },
+          { payments: { some: { status: { in: ["COMPLETED", "REFUNDED"] } } } },
+        ],
       },
       select: {
         id: true,
@@ -200,7 +216,10 @@ export async function getDashboardData(
         isTest: false,
         paymentMode: "COD",
         status: { in: ["SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"] },
-        OR: [{ payment: null }, { payment: { status: { not: "COMPLETED" } } }],
+        OR: [
+          { payments: { none: {} } },
+          { payments: { some: { status: { not: "COMPLETED" } } } },
+        ],
       },
       take: 8,
       orderBy: { createdAt: "desc" },
@@ -269,6 +288,38 @@ export async function getDashboardData(
           lte: new Date(Date.now() + 3 * 86400000),
         },
       },
+    }),
+    db.refund.count({
+      where: { status: "FAILED", order: { isTest: false } },
+    }),
+    db.refund.count({
+      where: {
+        destination: "ORIGINAL",
+        status: "PENDING",
+        createdAt: { lt: new Date(Date.now() - 7 * 86400000) },
+        order: { isTest: false },
+      },
+    }),
+    db.order.count({
+      where: {
+        isTest: false,
+        cancelledBy: "SYSTEM",
+        cancelReason: { contains: "Wallet balance changed" },
+      },
+    }),
+    db.walletTransaction.aggregate({
+      where: {
+        type: "CREDIT",
+        createdAt: { gte: range.start, lte: range.end },
+      },
+      _sum: { amount: true },
+    }),
+    db.walletTransaction.aggregate({
+      where: {
+        type: "DEBIT",
+        createdAt: { gte: range.start, lte: range.end },
+      },
+      _sum: { amount: true },
     }),
   ]);
 
@@ -423,6 +474,9 @@ export async function getDashboardData(
       returnRtoRequests,
       outOfStockProducts,
       newMessages,
+      failedRefunds,
+      pendingOriginalRefundsOver7Days,
+      autoWalletInsufficientCancelled,
     } satisfies AttentionCounts,
     kpis: {
       salesNet: {
@@ -461,6 +515,10 @@ export async function getDashboardData(
         totalCount: allInfluencers.length,
         notSetUpCount: allInfluencers.filter((i) => i._count.codes === 0).length,
         expiringIn3DaysCount: expiringCodesCount,
+      },
+      wallet: {
+        creditIssued: Number(walletIssuedAgg._sum.amount || 0),
+        creditUsed: Number(walletUsedAgg._sum.amount || 0),
       },
     },
     salesBreakdown: {

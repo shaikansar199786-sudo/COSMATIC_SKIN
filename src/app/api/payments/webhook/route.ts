@@ -58,12 +58,14 @@ export async function POST(request: Request) {
         });
 
         if (paymentRecord && paymentRecord.status !== "COMPLETED") {
-          // Update Payment
+          // Update Payment (ensure razorpayPaymentId is always saved for refunds)
           await db.payment.update({
             where: { id: paymentRecord.id },
             data: {
               status: "COMPLETED",
               gatewayPaymentId: gatewayPaymentId || paymentRecord.gatewayPaymentId,
+              razorpayPaymentId: gatewayPaymentId || paymentRecord.razorpayPaymentId,
+              razorpayOrderId: gatewayOrderId || paymentRecord.razorpayOrderId,
               rawPayload: event,
             },
           });

@@ -1,7 +1,9 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
-import { DEFAULT_PRICING_SETTINGS } from "@/lib/pricing";
+import { usePathname } from "next/navigation";
+import { usePublicSettings } from "@/context/PublicSettingsContext";
+import { useAuth } from "@/context/AuthContext";
 
 export interface CartItem {
   id: string;
@@ -52,15 +54,18 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const { pricingSettings } = usePublicSettings();
+  const { user } = useAuth();
   const [items, setItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
   const [couponError, setCouponError] = useState<string | null>(null);
   const [isInitialized, setIsInitialized] = useState(false);
-  const [freeShippingThreshold, setFreeShippingThreshold] = useState(
-    DEFAULT_PRICING_SETTINGS.freeDeliveryThreshold
-  );
+  const freeShippingThreshold = pricingSettings.freeDeliveryThreshold;
   const hasSyncedRef = React.useRef(false);
+  const prevUserIdRef = React.useRef<string | null>(null);
+  const skipNextPutRef = React.useRef(false);
 
   // Load from localStorage on mount
   useEffect(() => {
@@ -81,15 +86,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setIsInitialized(true);
     }
-
-    fetch("/api/settings/public")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && typeof data.freeDeliveryThreshold === "number") {
-          setFreeShippingThreshold(data.freeDeliveryThreshold);
-        }
-      })
-      .catch(() => {});
   }, []);
 
   // Save to localStorage and sync to server whenever items change
@@ -97,6 +93,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (!isInitialized) return;
     try {
       localStorage.setItem("store_cart", JSON.stringify(items));
+      if (!user && items.length > 0) {
+        localStorage.setItem("ozelis_guest_cart_dirty", "1");
+      }
       if (coupon) {
         localStorage.setItem("store_coupon", JSON.stringify(coupon));
       } else {
@@ -107,7 +106,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       console.error("Failed to save cart to localStorage", e);
     }
 
-    if (!hasSyncedRef.current) return;
+    if (!hasSyncedRef.current || !user) return;
+    if (skipNextPutRef.current) {
+      skipNextPutRef.current = false;
+      return;
+    }
 
     const timer = setTimeout(() => {
       fetch("/api/cart", {
@@ -118,7 +121,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }, 250);
 
     return () => clearTimeout(timer);
-  }, [items, coupon, isInitialized]);
+  }, [items, coupon, isInitialized, user]);
 
   // Listen to external window storage / auth_logout events
   useEffect(() => {
@@ -137,8 +140,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     };
 
     const handleAuthLogout = () => {
+      hasSyncedRef.current = false;
+      prevUserIdRef.current = null;
       setItems([]);
       setCoupon(null);
+      try {
+        sessionStorage.removeItem("ozelis_cart_loaded_user");
+        localStorage.removeItem("ozelis_guest_cart_dirty");
+      } catch {}
     };
 
     window.addEventListener("storage", handleStorageChange);
@@ -313,42 +322,59 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const syncWithServer = useCallback(async () => {
+    if (!user) return;
     try {
-      const res = await fetch("/api/cart");
+      const res = await fetch("/api/cart", { cache: "no-store" });
       if (!res.ok) return;
       const data = await res.json();
       const serverItems: CartItem[] = Array.isArray(data.items) ? data.items : [];
       const isGuest = Boolean(data.guest);
+      if (isGuest) {
+        hasSyncedRef.current = false;
+        return;
+      }
+
+      let hasGuestDirty = false;
+      try {
+        hasGuestDirty = localStorage.getItem("ozelis_guest_cart_dirty") === "1";
+      } catch {}
 
       let mergedToSync: CartItem[] | null = null;
 
       setItems((localItems) => {
-        const itemMap = new Map<string, CartItem>();
-
-        for (const item of serverItems) {
-          const key = `${item.productId}-${item.size || "default"}`;
-          itemMap.set(key, item);
-        }
-
-        for (const item of localItems) {
-          const key = `${item.productId}-${item.size || "default"}`;
-          if (itemMap.has(key)) {
-            const existing = itemMap.get(key)!;
-            itemMap.set(key, {
-              ...existing,
-              quantity: Math.max(existing.quantity, item.quantity),
-            });
-          } else {
+        // One-time merge ONLY when guest items were added before logging in
+        if (hasGuestDirty && localItems.length > 0) {
+          const itemMap = new Map<string, CartItem>();
+          for (const item of serverItems) {
+            const key = `${item.productId}-${item.size || "default"}`;
             itemMap.set(key, item);
           }
+          for (const item of localItems) {
+            const key = `${item.productId}-${item.size || "default"}`;
+            if (itemMap.has(key)) {
+              const existing = itemMap.get(key)!;
+              itemMap.set(key, {
+                ...existing,
+                quantity: existing.quantity + item.quantity,
+              });
+            } else {
+              itemMap.set(key, item);
+            }
+          }
+          mergedToSync = Array.from(itemMap.values());
+          return mergedToSync;
         }
 
-        const merged = Array.from(itemMap.values());
-        if (!isGuest && localItems.length > 0) {
-          mergedToSync = merged;
-        }
-        return merged;
+        // Otherwise server cart is the strict source of truth (no redundant PUT)
+        skipNextPutRef.current = true;
+        return serverItems;
       });
+
+      if (hasGuestDirty) {
+        try {
+          localStorage.removeItem("ozelis_guest_cart_dirty");
+        } catch {}
+      }
 
       if (mergedToSync) {
         fetch("/api/cart", {
@@ -357,19 +383,41 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           body: JSON.stringify({ items: mergedToSync }),
         }).catch(() => {});
       }
-      hasSyncedRef.current = !isGuest;
+
+      try {
+        sessionStorage.setItem("ozelis_cart_loaded_user", user.id);
+      } catch {}
+      hasSyncedRef.current = true;
     } catch (e) {
       hasSyncedRef.current = false;
       console.warn("Cart sync with server skipped:", e);
     }
-  }, []);
+  }, [user]);
 
-  // Sync with server on initial mount
+  // Fetch server cart once per browser session (even if first page is /account/*),
+  // and skip on subsequent /account/* navigations once loaded.
   useEffect(() => {
-    if (isInitialized) {
+    if (!isInitialized || !user) return;
+
+    const userChanged = prevUserIdRef.current !== user.id;
+    prevUserIdRef.current = user.id;
+
+    let loadedForUser = false;
+    let hasGuestDirty = false;
+    try {
+      loadedForUser = sessionStorage.getItem("ozelis_cart_loaded_user") === user.id;
+      hasGuestDirty = localStorage.getItem("ozelis_guest_cart_dirty") === "1";
+    } catch {}
+
+    if (pathname?.startsWith("/account") && loadedForUser && !hasGuestDirty) {
+      hasSyncedRef.current = true;
+      return;
+    }
+
+    if (!hasSyncedRef.current || userChanged || hasGuestDirty) {
       syncWithServer();
     }
-  }, [isInitialized, syncWithServer]);
+  }, [isInitialized, user, pathname, syncWithServer]);
 
   return (
     <CartContext.Provider

@@ -38,14 +38,12 @@ function mapWebhookToOrderStatus(statusId?: number, statusText?: string): OrderS
 export async function POST(request: Request) {
   try {
     const expectedToken = process.env.SHIPROCKET_WEBHOOK_TOKEN;
-    if (expectedToken) {
-      const provided =
-        request.headers.get("x-api-key") ||
-        request.headers.get("anx-api-key") ||
-        "";
-      if (provided && provided !== expectedToken) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-      }
+    const provided =
+      request.headers.get("x-api-key") ||
+      request.headers.get("anx-api-key") ||
+      "";
+    if (!expectedToken || provided !== expectedToken) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     const body = await request.json();

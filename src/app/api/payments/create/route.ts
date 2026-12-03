@@ -6,6 +6,9 @@ import { paymentProvider } from "@/lib/providers/payment";
 import { calculateOrderPricing } from "@/lib/pricing";
 import { getStorePricingSettings } from "@/lib/pricing-server";
 import { attributeOrderToInfluencer } from "@/lib/influencers/attribution";
+import { debitWalletInTx } from "@/lib/wallet/ledger";
+import { rupeesToPaise } from "@/lib/payments/currency";
+import { sendOrderConfirmedNotification } from "@/lib/notifications";
 
 const VERIFIED_PRICES: Record<string, { price: number; mrp: number; name: string }> = {
   "rice-water-amino-acid-face-wash": { price: 549, mrp: 749, name: "Rice Water & Amino Acid Face Wash" },
@@ -38,7 +41,13 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { items, address, paymentMode = "PREPAID", couponCode } = body;
+    const {
+      items,
+      address,
+      paymentMode = "PREPAID",
+      couponCode,
+      useWallet = false,
+    } = body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       return NextResponse.json({ error: "Cart is empty." }, { status: 400 });
@@ -82,6 +91,13 @@ export async function POST(request: Request) {
           mrp = dbVariant.mrp;
           name = dbVariant.product.name;
           variantId = dbVariant.id;
+          const requestedQty = Math.max(1, Math.min(20, Number(item.quantity) || 1));
+          if (dbVariant.stock < requestedQty) {
+            return NextResponse.json(
+              { error: `${dbVariant.product.name} is out of stock (only ${dbVariant.stock} left).` },
+              { status: 400 }
+            );
+          }
         } else {
           price = Number(item.price) > 0 ? Number(item.price) : 549;
           mrp = Number(item.mrp) > price ? Number(item.mrp) : price * 1.3;
@@ -169,8 +185,27 @@ export async function POST(request: Request) {
     // 9. Create Order + Transactional Coupon / Influencer Attribution
     const affCookieCode = cookies().get("aff")?.value || null;
     const cleanCouponCode = couponCode ? String(couponCode).trim().toUpperCase() : null;
+    const wantWallet = Boolean(isPrepaid && useWallet);
 
-    const order = await db.$transaction(async (tx) => {
+    const txResult = await db.$transaction(async (tx) => {
+      let walletApplied = 0;
+      if (wantWallet) {
+        const locked = await tx.$queryRaw<Array<{ walletBalance: number }>>`
+          SELECT "walletBalance" FROM "User" WHERE "id" = ${user.id} FOR UPDATE
+        `;
+        const availableBalance = Math.max(
+          0,
+          Math.round(Number(locked[0]?.walletBalance ?? 0) * 100) / 100
+        );
+        walletApplied = Math.min(finalTotal, availableBalance);
+      }
+
+      const remainingOnline = Math.max(
+        0,
+        Math.round((finalTotal - walletApplied) * 100) / 100
+      );
+      const paidFullyByWallet = isPrepaid && walletApplied > 0 && remainingOnline === 0;
+
       const ord = await tx.order.create({
         data: {
           orderNumber,
@@ -186,15 +221,35 @@ export async function POST(request: Request) {
       });
 
       for (const item of verifiedOrderItems) {
+        const vId = item.variantId || fallbackVariant?.id || "";
         await tx.orderItem.create({
           data: {
             orderId: ord.id,
-            variantId: item.variantId || fallbackVariant?.id || "",
+            variantId: vId,
             quantity: item.quantity,
             price: item.unitPrice,
             mrp: item.mrp,
           },
         });
+
+        // Decrement stock immediately for 100% wallet-paid or COD orders
+        if ((paidFullyByWallet || !isPrepaid) && vId) {
+          const dec = await tx.productVariant.updateMany({
+            where: { id: vId, stock: { gte: item.quantity } },
+            data: { stock: { decrement: item.quantity } },
+          });
+          if (dec.count === 0) {
+            throw new Error(`Insufficient stock for ${item.name}`);
+          }
+          await tx.stockMovement.create({
+            data: {
+              variantId: vId,
+              change: -item.quantity,
+              reason: `${paidFullyByWallet ? "Wallet" : "COD"} order #${orderNumber}`,
+              orderId: ord.id,
+            },
+          });
+        }
       }
 
       if (appliedCouponId) {
@@ -215,14 +270,68 @@ export async function POST(request: Request) {
         orderTotal: finalTotal,
       });
 
-      return ord;
+      if (paidFullyByWallet) {
+        await debitWalletInTx(tx, {
+          userId: user.id,
+          amount: walletApplied,
+          reason: "ORDER_PAYMENT",
+          orderId: ord.id,
+          note: `Paid for order #${orderNumber} using OZELIS Wallet`,
+          createdBy: "CUSTOMER",
+        });
+
+        await tx.payment.create({
+          data: {
+            orderId: ord.id,
+            method: "WALLET",
+            gateway: "WALLET",
+            status: "COMPLETED",
+            amount: walletApplied,
+          },
+        });
+      } else if (isPrepaid && walletApplied > 0) {
+        // Part-wallet, part-Razorpay: wallet row stays PENDING until Razorpay verifies
+        await tx.payment.create({
+          data: {
+            orderId: ord.id,
+            method: "WALLET",
+            gateway: "WALLET",
+            status: "PENDING",
+            amount: walletApplied,
+          },
+        });
+      }
+
+      return { ord, walletApplied, remainingOnline, paidFullyByWallet };
     });
+
+    const { ord: order, walletApplied, remainingOnline, paidFullyByWallet } = txResult;
+
+    // 100% WALLET FLOW: Skip Razorpay completely
+    if (paidFullyByWallet) {
+      await db.cart.updateMany({
+        where: { userId: user.id },
+        data: { itemsJson: "[]", recoveredAt: new Date() },
+      }).catch(() => {});
+
+      await sendOrderConfirmedNotification(order.id).catch(() => {});
+
+      return NextResponse.json({
+        success: true,
+        paidByWallet: true,
+        orderId: order.id,
+        orderNumber: order.orderNumber,
+        total: finalTotal,
+        walletApplied,
+      });
+    }
 
     // COD FLOW: Instant completion without gateway
     if (!isPrepaid) {
       await db.payment.create({
         data: {
           orderId: order.id,
+          method: "COD",
           amount: finalTotal,
           status: "COD_PENDING",
           gateway: "COD",
@@ -244,9 +353,9 @@ export async function POST(request: Request) {
       });
     }
 
-    // PREPAID FLOW: Create Gateway Order
+    // PREPAID FLOW: Create Gateway Order for remainingOnline amount ONLY
     const gatewayOrder = await paymentProvider.createOrder({
-      amount: Math.round(finalTotal * 100), // paise
+      amount: rupeesToPaise(remainingOnline),
       currency: "INR",
       receipt: order.orderNumber,
       notes: { orderId: order.id, orderNumber: order.orderNumber },
@@ -255,9 +364,10 @@ export async function POST(request: Request) {
     await db.payment.create({
       data: {
         orderId: order.id,
-        amount: finalTotal,
+        method: paymentProvider.isMock ? "MOCK" : "RAZORPAY",
+        amount: remainingOnline,
         status: "PENDING",
-        gateway: "RAZORPAY",
+        gateway: paymentProvider.isMock ? "MOCK" : "RAZORPAY",
         gatewayOrderId: gatewayOrder.id,
         razorpayOrderId: gatewayOrder.id,
       },
@@ -272,11 +382,12 @@ export async function POST(request: Request) {
       isCod: false,
       isMock,
       gatewayOrderId: gatewayOrder.id,
-      amount: finalTotal,
+      amount: remainingOnline,
+      walletApplied,
       currency: "INR",
       keyId: gatewayOrder.keyId || "rzp_mock_test_key",
       mockPaymentUrl: isMock
-        ? `/mock-payment?orderId=${order.id}&orderNumber=${order.orderNumber}&gatewayOrderId=${gatewayOrder.id}&amount=${finalTotal}`
+        ? `/mock-payment?orderId=${order.id}&orderNumber=${order.orderNumber}&gatewayOrderId=${gatewayOrder.id}&amount=${remainingOnline}`
         : undefined,
     });
   } catch (error: any) {

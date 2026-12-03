@@ -114,30 +114,40 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
         .catch(console.error)
         .finally(() => setLoading(false));
     } else {
-      // New product: load categories & available products for bundling
-      fetch("/api/admin/products")
+      // New product: load categories only (bundle product list is lazy-loaded when bundle picker is opened)
+      fetch("/api/admin/categories")
         .then((res) => res.json())
         .then((data) => {
           if (data.categories) {
             setCategories(data.categories);
             if (data.categories[0]) setCategoryId(data.categories[0].id);
           }
-          if (data.products) {
-            setAllProducts(
-              data.products
-                .filter((p: any) => !p.isBundle)
-                .map((p: any) => ({
-                  id: p.id,
-                  name: p.name,
-                  price: p.price,
-                  mrp: p.mrp,
-                }))
-            );
-          }
         })
         .catch(console.error);
     }
   }, [productId]);
+
+  // Lazy-load available products for the bundle picker only when opened
+  useEffect(() => {
+    if (!isBundle || allProducts.length > 0) return;
+    fetch("/api/admin/products")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.products) {
+          setAllProducts(
+            data.products
+              .filter((p: any) => !p.isBundle && p.id !== productId)
+              .map((p: any) => ({
+                id: p.id,
+                name: p.name,
+                price: p.price,
+                mrp: p.mrp,
+              }))
+          );
+        }
+      })
+      .catch(console.error);
+  }, [isBundle, allProducts.length, productId]);
 
   // Auto generate slug from name
   const handleAutoSlug = () => {

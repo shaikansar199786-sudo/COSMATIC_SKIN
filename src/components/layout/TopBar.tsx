@@ -23,6 +23,7 @@ import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
+import { usePublicSettings } from "@/context/PublicSettingsContext";
 import { NotificationBell } from "./NotificationBell";
 
 export const NAV_ITEMS = [
@@ -38,39 +39,16 @@ export function TopBar() {
   const pathname = usePathname();
   const router = useRouter();
   const { itemCount, openCart } = useCart();
-  const { user, openLoginModal, logout } = useAuth();
+  const { user, isInfluencer, openLoginModal, logout } = useAuth();
+  const { siteSettings } = usePublicSettings();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
-  const [isInfluencer, setIsInfluencer] = useState(false);
-  const [announcements, setAnnouncements] = useState<string[]>(ANNOUNCEMENT_OFFERS);
+  const announcements =
+    Array.isArray(siteSettings.announcementMessages) && siteSettings.announcementMessages.length > 0
+      ? siteSettings.announcementMessages
+      : ANNOUNCEMENT_OFFERS;
   const accountMenuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!user) {
-      setIsInfluencer(false);
-      return;
-    }
-    fetch("/api/account/notifications", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (typeof data?.isInfluencer === "boolean") {
-          setIsInfluencer(data.isInfluencer);
-        }
-      })
-      .catch(() => {});
-  }, [user]);
-
-  useEffect(() => {
-    fetch("/api/settings/public")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (Array.isArray(data?.siteSettings?.announcementMessages) && data.siteSettings.announcementMessages.length > 0) {
-          setAnnouncements(data.siteSettings.announcementMessages);
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   // Close account dropdown on outside click
   useEffect(() => {

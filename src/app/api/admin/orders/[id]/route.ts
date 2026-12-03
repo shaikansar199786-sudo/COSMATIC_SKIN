@@ -3,7 +3,9 @@ import { z } from "zod";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { syncInfluencerOrderOnStatusChange } from "@/lib/influencers/attribution";
-import { OrderStatus, PaymentStatus } from "@/generated/client";
+import { OrderStatus, PaymentStatus } from "@/generated/client2";
+import { getPrimaryPayment } from "@/lib/payments/helpers";
+import { cancelOrderWithRefund } from "@/lib/orders/cancel";
 
 export async function GET(
   req: Request,
@@ -29,7 +31,10 @@ export async function GET(
           },
         },
         address: true,
-        payment: true,
+        payments: true,
+        refunds: {
+          orderBy: { createdAt: "desc" },
+        },
         shipment: true,
         coupon: true,
         items: {
@@ -58,7 +63,12 @@ export async function GET(
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ order });
+    return NextResponse.json({
+      order: {
+        ...order,
+        payment: getPrimaryPayment(order.payments),
+      },
+    });
   } catch (error) {
     console.error("Order detail GET error:", error);
     return NextResponse.json({ error: "Failed to fetch order detail." }, { status: 500 });
@@ -152,7 +162,7 @@ export async function POST(
       where: { id: params.id },
       include: {
         items: true,
-        payment: true,
+        payments: true,
       },
     });
 
@@ -161,79 +171,51 @@ export async function POST(
     }
 
     if (action === "CANCEL") {
-      if (order.status === "CANCELLED") {
-        return NextResponse.json({ error: "Order is already cancelled." }, { status: 400 });
+      const cancelResult = await cancelOrderWithRefund({
+        orderIdOrNumber: params.id,
+        actorType: "ADMIN",
+        actorId: guard.user.id,
+        actorLabel: guard.user.name || guard.user.email || "ADMIN",
+        reason: reason || "Order cancelled by administrator.",
+        destination: body.destination === "WALLET" ? "WALLET" : "ORIGINAL",
+      });
+
+      if (!cancelResult.ok) {
+        return NextResponse.json(
+          { error: cancelResult.error },
+          { status: cancelResult.statusCode }
+        );
       }
-
-      await db.$transaction(async (tx) => {
-        // 1. Restore stock
-        for (const item of order.items) {
-          await tx.productVariant.update({
-            where: { id: item.variantId },
-            data: { stock: { increment: item.quantity } },
-          });
-
-          await tx.stockMovement.create({
-            data: {
-              variantId: item.variantId,
-              change: item.quantity,
-              reason: `Admin cancellation of order #${order.orderNumber}`,
-              orderId: order.id,
-            },
-          });
-        }
-
-        // 2. Update order status
-        await tx.order.update({
-          where: { id: order.id },
-          data: { status: OrderStatus.CANCELLED },
-        });
-
-        // 3. Record timeline & status log
-        await tx.orderTimeline.create({
-          data: {
-            orderId: order.id,
-            status: OrderStatus.CANCELLED,
-            note: reason || "Order cancelled by admin. Stock restored to inventory.",
-            by: guard.user.name || "ADMIN",
-          },
-        });
-
-        await tx.orderStatusLog.create({
-          data: {
-            orderId: order.id,
-            from: order.status,
-            to: OrderStatus.CANCELLED,
-            changedBy: guard.user.name || guard.user.email || "ADMIN",
-            note: reason || "Order cancelled by admin",
-          },
-        });
-      });
-
-      await syncInfluencerOrderOnStatusChange({
-        orderId: order.id,
-        newStatus: OrderStatus.CANCELLED,
-      });
 
       await logAdminActivity({
         adminId: guard.user.id,
         action: "CANCEL_ORDER",
         targetType: "ORDER",
         targetId: order.id,
-        details: { reason },
+        details: {
+          reason,
+          destination: body.destination || "ORIGINAL",
+          refund: cancelResult.refund,
+        },
       });
 
-      return NextResponse.json({ success: true, message: "Order cancelled and stock restored." });
+      return NextResponse.json({
+        success: true,
+        message: cancelResult.message || "Order cancelled and stock restored.",
+        refund: cancelResult.refund,
+      });
     }
 
+    const primaryPayment = getPrimaryPayment(order.payments);
+
     if (action === "MARK_COD_PAID") {
-      if (!order.payment) {
+      if (!primaryPayment) {
         return NextResponse.json({ error: "Payment record not found." }, { status: 404 });
       }
 
       await db.$transaction(async (tx) => {
         await tx.payment.update({
-          where: { id: order.payment!.id },
+          where: { id: primaryPayment.id },
           data: { status: PaymentStatus.COMPLETED },
         });
 
@@ -251,20 +233,26 @@ export async function POST(
         adminId: guard.user.id,
         action: "MARK_COD_PAID",
         targetType: "PAYMENT",
-        targetId: order.payment.id,
+        targetId: primaryPayment.id,
       });
 
       return NextResponse.json({ success: true, message: "COD payment marked as completed." });
     }
 
     if (action === "REFUND") {
-      if (!order.payment) {
+      if (guard.user.role !== "ADMIN") {
+        return NextResponse.json(
+          { error: "Forbidden: Only ADMIN can process refunds." },
+          { status: 403 }
+        );
+      }
+      if (!primaryPayment) {
         return NextResponse.json({ error: "Payment record not found." }, { status: 404 });
       }
 
       await db.$transaction(async (tx) => {
         await tx.payment.update({
-          where: { id: order.payment!.id },
+          where: { id: primaryPayment.id },
           data: { status: PaymentStatus.REFUNDED },
         });
 
@@ -282,7 +270,7 @@ export async function POST(
         adminId: guard.user.id,
         action: "REFUND_ORDER",
         targetType: "PAYMENT",
-        targetId: order.payment.id,
+        targetId: primaryPayment.id,
         details: { reason },
       });
 

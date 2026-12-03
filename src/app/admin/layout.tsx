@@ -65,14 +65,12 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
       { href: "/admin/products", label: "Products", icon: Package },
       { href: "/admin/stock", label: "Stock", icon: Layers },
       { href: "/admin/categories", label: "Categories", icon: FolderTree },
-      { href: "/admin/homepage", label: "Homepage", icon: Home },
     ],
   },
   {
     title: "Marketing",
     items: [
       { href: "/admin/coupons", label: "Coupons", icon: Tag },
-      { href: "/admin/offers", label: "Offers", icon: Sparkles },
       { href: "/admin/reviews", label: "Reviews", icon: Star },
       { href: "/admin/influencers", label: "Influencers", icon: Users, adminOnly: true },
     ],
@@ -113,6 +111,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }, [pathname]);
 
   useEffect(() => {
+    if (pathname === "/admin/login" || adminUser) return;
     fetch("/api/admin/auth/session")
       .then((res) => res.json())
       .then((data) => {
@@ -121,7 +120,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         }
       })
       .catch(() => {});
-  }, []);
+  }, [pathname, adminUser]);
 
   const handleLogout = async () => {
     try {
