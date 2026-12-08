@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { notifyStorefrontChange } from "@/lib/liveSync";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin/guard";
 import { sanitizeRichHtml } from "@/features/admin/pages/schemas";
@@ -55,6 +56,7 @@ export async function PUT(req: Request) {
 
     revalidateTag("pages");
     revalidatePath(`/${slug}`);
+    notifyStorefrontChange("pages:update");
     return NextResponse.json({ success: true, page: updated, message: "Page saved successfully!" });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });

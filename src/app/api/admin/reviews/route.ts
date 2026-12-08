@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { notifyStorefrontChange } from "@/lib/liveSync";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
@@ -65,6 +66,7 @@ export async function PATCH(req: Request) {
 
     revalidateTag("products");
     revalidatePath("/", "layout");
+    notifyStorefrontChange("reviews:update");
     return NextResponse.json({ success: true, review: updated });
   } catch (error: any) {
     return NextResponse.json(

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin/guard";
+import { notifyStorefrontChange } from "@/lib/liveSync";
 
 export async function GET(req: Request) {
   const guard = await requireAdmin(req);
@@ -35,6 +36,7 @@ export async function PATCH(req: Request) {
       }
       revalidateTag("homepage");
       revalidatePath("/", "layout");
+      notifyStorefrontChange("homepage:reorder");
       return NextResponse.json({ success: true, message: "Sections reordered successfully" });
     }
 
@@ -46,6 +48,7 @@ export async function PATCH(req: Request) {
       });
       revalidateTag("homepage");
       revalidatePath("/", "layout");
+      notifyStorefrontChange("homepage:visibility");
       return NextResponse.json({ success: true, section: updated });
     }
 
@@ -71,6 +74,7 @@ export async function PATCH(req: Request) {
       });
       revalidateTag("homepage");
       revalidatePath("/", "layout");
+      notifyStorefrontChange("homepage:publish");
       return NextResponse.json({ success: true, section: updated, message: "Section published live" });
     }
 

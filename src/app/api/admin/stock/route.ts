@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
+import { revalidateProductStorefront } from "@/lib/liveSync";
 
 export async function GET(req: Request) {
   const guard = await requireAdmin(req);
@@ -133,15 +133,8 @@ export async function PATCH(req: Request) {
       }
     });
 
-    // Revalidate customer storefront
-    try {
-      revalidateTag("products");
-      revalidateTag("homepage");
-      revalidateTag(`product-${variant.product.slug}`);
-      revalidatePath("/");
-      revalidatePath("/products");
-      revalidatePath(`/products/${variant.product.slug}`);
-    } catch (e) {}
+    // Revalidate customer storefront & notify live clients
+    revalidateProductStorefront(variant.product.slug, "stock:update");
 
     await logAdminActivity({
       adminId: guard.user.id,

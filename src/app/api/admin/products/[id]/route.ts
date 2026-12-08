@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
+import { revalidateProductStorefront } from "@/lib/liveSync";
 
 export async function GET(
   req: Request,
@@ -224,15 +224,8 @@ export async function PUT(
       return prod;
     });
 
-    // Revalidate storefront cache immediately
-    try {
-      revalidateTag("products");
-      revalidateTag("homepage");
-      revalidateTag(`product-${updated.slug}`);
-      revalidatePath("/");
-      revalidatePath("/products");
-      revalidatePath(`/products/${updated.slug}`);
-    } catch (e) {}
+    // Revalidate storefront cache immediately & notify live clients
+    revalidateProductStorefront(updated.slug, "product:update");
 
     await logAdminActivity({
       adminId: guard.user.id,
@@ -281,14 +274,7 @@ export async function DELETE(
       },
     });
 
-    try {
-      revalidateTag("products");
-      revalidateTag("homepage");
-      revalidateTag(`product-${updated.slug}`);
-      revalidatePath("/");
-      revalidatePath("/products");
-      revalidatePath(`/products/${updated.slug}`);
-    } catch (e) {}
+    revalidateProductStorefront(updated.slug, "product:delete");
 
     await logAdminActivity({
       adminId: guard.user.id,

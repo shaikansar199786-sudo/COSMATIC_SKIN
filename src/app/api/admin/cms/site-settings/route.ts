@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { notifyStorefrontChange } from "@/lib/liveSync";
 import { db } from "@/lib/db";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
 import { ensureCmsSeeded, getPublishedSiteSettings } from "@/lib/cms/queries";
@@ -112,6 +113,7 @@ export async function PUT(req: Request) {
       revalidateTag("settings");
       revalidatePath("/", "layout");
     } catch {}
+    notifyStorefrontChange("cms:site-settings");
 
     return NextResponse.json({ success: true, settings: updated });
   } catch (error: any) {

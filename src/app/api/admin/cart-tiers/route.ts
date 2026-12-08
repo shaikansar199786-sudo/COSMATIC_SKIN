@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { notifyStorefrontChange } from "@/lib/liveSync";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
@@ -118,6 +119,7 @@ export async function PUT(req: Request) {
     revalidateTag("settings");
     revalidateTag("cms-settings");
     revalidatePath("/", "layout");
+    notifyStorefrontChange("cart-tiers:update");
 
     return NextResponse.json({ success: true, config: normalized });
   } catch (error: any) {

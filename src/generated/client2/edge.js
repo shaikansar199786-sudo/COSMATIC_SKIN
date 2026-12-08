@@ -947,7 +947,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "E:\\Skincom\\src\\generated\\client2",
+      "value": "D:\\N OFFICE\\Skin Care\\COSMATIC_SKIN\\src\\generated\\client2",
       "fromEnvVar": null
     },
     "config": {
@@ -961,7 +961,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "E:\\Skincom\\prisma\\schema.prisma",
+    "sourceFilePath": "D:\\N OFFICE\\Skin Care\\COSMATIC_SKIN\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {

@@ -240,6 +240,7 @@ model Product {
   ingredients       String? // Key ingredients and bio-actives
   howToUse          String? // Application ritual
   benefits          String? // Key clinical and skin benefits
+  detailSections    Json? // Custom accordion sections: [{ id, title, content }]
   tags              String[]            @default([]) // e.g. ["Best Seller", "New"]
   seoTitle          String?
   seoDescription    String?

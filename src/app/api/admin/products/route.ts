@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
+import { revalidateProductStorefront } from "@/lib/liveSync";
 
 export async function GET(req: Request) {
   const guard = await requireAdmin(req);
@@ -197,15 +197,8 @@ export async function POST(req: Request) {
       return prod;
     });
 
-    // Revalidate storefront paths
-    try {
-      revalidateTag("products");
-      revalidateTag("homepage");
-      revalidateTag(`product-${product.slug}`);
-      revalidatePath("/");
-      revalidatePath("/products");
-      revalidatePath(`/products/${product.slug}`);
-    } catch (e) {}
+    // Revalidate storefront paths & notify live clients
+    revalidateProductStorefront(product.slug, "product:create");
 
     await logAdminActivity({
       adminId: guard.user.id,
@@ -247,14 +240,7 @@ export async function PATCH(req: Request) {
         data: { isActive: Boolean(isActive) },
       });
 
-      try {
-        revalidateTag("products");
-        revalidateTag("homepage");
-        revalidateTag(`product-${updated.slug}`);
-        revalidatePath("/");
-        revalidatePath("/products");
-        revalidatePath(`/products/${updated.slug}`);
-      } catch (e) {}
+      revalidateProductStorefront(updated.slug, "product:toggle");
 
       return NextResponse.json({ success: true, product: updated });
     }
@@ -344,6 +330,7 @@ export async function PATCH(req: Request) {
         return prod;
       });
 
+      revalidateProductStorefront(duplicated.slug, "product:duplicate");
       return NextResponse.json({ success: true, product: duplicated });
     }
 
@@ -356,14 +343,7 @@ export async function PATCH(req: Request) {
         },
       });
 
-      try {
-        revalidateTag("products");
-        revalidateTag("homepage");
-        revalidateTag(`product-${updated.slug}`);
-        revalidatePath("/");
-        revalidatePath("/products");
-        revalidatePath(`/products/${updated.slug}`);
-      } catch (e) {}
+      revalidateProductStorefront(updated.slug, "product:delete");
 
       return NextResponse.json({ success: true, message: "Product moved to trash." });
     }

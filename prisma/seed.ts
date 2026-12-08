@@ -1,4 +1,4 @@
-import { PrismaClient } from "../src/generated/client";
+import { PrismaClient } from "../src/generated/client2";
 
 const prisma = new PrismaClient();
 
@@ -10,14 +10,12 @@ async function main() {
     where: { email: "admin@ozelis.in" },
     update: {
       phone: "9999999999",
-      role: "ADMIN",
       name: "OZELIS Admin",
     },
     create: {
       name: "OZELIS Admin",
       email: "admin@ozelis.in",
       phone: "9999999999",
-      role: "ADMIN",
     },
   });
   console.log(`👤 Admin user ready: ${admin.email} (Phone: ${admin.phone})`);

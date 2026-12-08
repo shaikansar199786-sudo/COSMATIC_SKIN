@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
+import { notifyStorefrontChange } from "@/lib/liveSync";
 
 export async function GET(req: Request) {
   const guard = await requireAdmin(req);
@@ -55,6 +56,7 @@ export async function POST(req: Request) {
       revalidatePath("/");
       revalidatePath("/products");
     } catch (e) {}
+    notifyStorefrontChange("category:create");
 
     await logAdminActivity({
       adminId: guard.user.id,
@@ -98,6 +100,7 @@ export async function PATCH(req: Request) {
         revalidateTag("homepage");
         revalidatePath("/");
       } catch (e) {}
+      notifyStorefrontChange("category:reorder");
 
       return NextResponse.json({ success: true, message: "Order updated." });
     }
@@ -113,6 +116,7 @@ export async function PATCH(req: Request) {
         revalidateTag("homepage");
         revalidatePath("/");
       } catch (e) {}
+      notifyStorefrontChange("category:visibility");
 
       return NextResponse.json({ success: true, category: updated });
     }
