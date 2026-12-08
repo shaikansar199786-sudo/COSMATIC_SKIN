@@ -1,6 +1,5 @@
 import React from "react";
 import dynamic from "next/dynamic";
-import { cookies } from "next/headers";
 import { ShopLayoutShell } from "@/components/layout/ShopLayoutShell";
 import { AuthProvider } from "@/context/AuthContext";
 import { CartProvider } from "@/context/CartContext";
@@ -34,8 +33,6 @@ export default async function ShopLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const hasSessionCookie = cookies().has("ozelis_session");
-
   const [pricingSettings, siteSettings] = await Promise.all([
     getStorePricingSettings().catch(() => DEFAULT_PRICING_SETTINGS),
     getPublishedSiteSettings().catch(() => DEFAULT_SITE_SETTINGS),
@@ -46,7 +43,7 @@ export default async function ShopLayout({
       pricingSettings={pricingSettings}
       siteSettings={siteSettings as PublicSiteSettings}
     >
-      <AuthProvider hasSessionCookie={hasSessionCookie}>
+      <AuthProvider>
         <CartProvider>
           <WishlistProvider>
             <ShopLayoutShell footer={<Footer />}>{children}</ShopLayoutShell>

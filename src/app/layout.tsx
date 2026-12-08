@@ -17,13 +17,6 @@ const cormorant = localFont({
   variable: "--font-cormorant",
 });
 
-const inter = localFont({
-  src: "../fonts/inter-latin.woff2",
-  weight: "400 700",
-  display: "swap",
-  variable: "--font-inter",
-});
-
 export const metadata: Metadata = {
   title: "OZELIS | Luxury Botanical Skincare",
   description:
@@ -36,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${cormorant.variable} ${inter.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${cormorant.variable}`}>
       <body className="min-h-screen bg-white font-sans text-ink antialiased">
         <ToastProvider>{children}</ToastProvider>
       </body>

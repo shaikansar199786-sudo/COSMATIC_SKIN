@@ -214,6 +214,26 @@ export async function POST(request: Request) {
               where: { id: paymentRecord.orderId },
               data: { status: "PLACED" },
             });
+
+            // Decrement stock + record StockMovement if not already decremented
+            for (const item of paymentRecord.order.items) {
+              if (item.variantId) {
+                const dec = await tx.productVariant.updateMany({
+                  where: { id: item.variantId, stock: { gte: item.quantity } },
+                  data: { stock: { decrement: item.quantity } },
+                });
+                if (dec.count > 0) {
+                  await tx.stockMovement.create({
+                    data: {
+                      variantId: item.variantId,
+                      change: -item.quantity,
+                      reason: `Webhook payment for order #${paymentRecord.order.orderNumber}`,
+                      orderId: paymentRecord.orderId,
+                    },
+                  });
+                }
+              }
+            }
           });
           await sendOrderConfirmedNotification(paymentRecord.orderId).catch(() => {});
         } else if (paymentRecord && gatewayPaymentId && !paymentRecord.razorpayPaymentId) {

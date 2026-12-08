@@ -530,15 +530,23 @@ export function ProductVideos({ content }: { content?: any } = {}) {
                 </div>
 
                 {/* Rating & Fast Indian Climate Fit */}
-                <div className="flex items-center gap-3 text-xs text-muted pt-1">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted pt-1">
                   <div className="flex items-center gap-1 text-gold-dark font-semibold">
                     <Star className="h-3.5 w-3.5 fill-gold text-gold" />
                     <span>{activeReel.rating}</span>
                     <span className="text-muted">({activeReel.reviewsCount} reviews)</span>
                   </div>
                   <span>•</span>
-                  <span className="text-moss font-medium">Non-comedogenic & pH 5.5</span>
+                  <span className="text-moss font-medium">
+                    {(activeReel as any).badgeText || "Non-comedogenic & pH 5.5"}
+                  </span>
                 </div>
+
+                {((activeReel as any).description || activeReel.highlight) && (
+                  <p className="text-xs text-muted leading-relaxed">
+                    {(activeReel as any).description || activeReel.highlight}
+                  </p>
+                )}
               </div>
 
               {/* VARIANT / OPTION PILLS SELECTOR (Image 2 Style: "Color" / "Option") */}
@@ -586,29 +594,7 @@ export function ProductVideos({ content }: { content?: any } = {}) {
                 </div>
               </div>
 
-              {/* SWITCH BESTSELLER REEL DIRECTLY INSIDE POPUP */}
-              <div className="space-y-1.5 pt-1 border-t border-line">
-                <span className="text-[11px] font-semibold text-muted block">Switch Bestseller Video:</span>
-                <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-                  {reels.map((r: any) => (
-                    <button
-                      key={r.id}
-                      type="button"
-                      onClick={() => setActiveReel(r)}
-                      className={cn(
-                        "shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border",
-                        activeReel.id === r.id
-                          ? "bg-moss text-white border-moss"
-                          : "bg-canvas text-muted border-line hover:border-moss"
-                      )}
-                    >
-                      {r.step}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* BOTTOM ACTION BAR: Quantity + Add to Bag + Details Link */}
+              {/* BOTTOM ACTION BAR: Quantity + Add to Bag */}
               <div className="pt-3 border-t border-line space-y-2.5">
                 <div className="flex items-center gap-3">
                   {/* Quantity Stepper */}
@@ -652,21 +638,6 @@ export function ProductVideos({ content }: { content?: any } = {}) {
                       </>
                     )}
                   </button>
-                </div>
-
-                <div className="flex items-center justify-between text-[11px] text-muted pt-1">
-                  <div className="flex items-center gap-1.5 text-moss font-semibold">
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    <span>Free Shipping & COD Available</span>
-                  </div>
-                  <Link
-                    href={`/products/${activeReel.slug}`}
-                    onClick={() => setActiveReel(null)}
-                    className="font-bold text-ink hover:text-moss underline flex items-center gap-0.5"
-                  >
-                    <span>Full Specs</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
                 </div>
               </div>
             </div>

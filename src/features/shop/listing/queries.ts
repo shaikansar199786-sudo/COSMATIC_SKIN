@@ -37,11 +37,19 @@ async function fetchListingData(params: ProductFilterParams) {
   }
 
   if (params.search) {
-    where.OR = [
-      { name: { contains: params.search, mode: "insensitive" } },
-      { description: { contains: params.search, mode: "insensitive" } },
-      { brand: { contains: params.search, mode: "insensitive" } },
-    ];
+    const q = params.search.trim();
+    if (q) {
+      where.OR = [
+        { name: { contains: q, mode: "insensitive" } },
+        { description: { contains: q, mode: "insensitive" } },
+        { brand: { contains: q, mode: "insensitive" } },
+        { ingredients: { contains: q, mode: "insensitive" } },
+        { benefits: { contains: q, mode: "insensitive" } },
+        { stepLabel: { contains: q, mode: "insensitive" } },
+        { slug: { contains: q, mode: "insensitive" } },
+        { category: { name: { contains: q, mode: "insensitive" } } },
+      ];
+    }
   }
 
   if (params.minPrice || params.maxPrice || params.size || params.color) {

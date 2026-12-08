@@ -153,12 +153,22 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(redirectUrl);
     }
 
-    // Role-based access control: STAFF role can access Orders only
+    // Role-based access control: STAFF role can access Orders and assigned CMS Pages
     if (adminPayload.role === "STAFF") {
       const isOrdersPage = pathname === "/admin/orders" || pathname.startsWith("/admin/orders/");
       const isOrdersApi = pathname === "/api/admin/orders" || pathname.startsWith("/api/admin/orders/");
+      const isCmsPage =
+        pathname === "/admin/pages" ||
+        (pathname.startsWith("/admin/pages/") &&
+          !pathname.startsWith("/admin/pages/site-settings") &&
+          !pathname.startsWith("/admin/pages/permissions"));
+      const isCmsApi =
+        pathname === "/api/admin/cms/pages" ||
+        pathname.startsWith("/api/admin/cms/pages/") ||
+        pathname === "/api/admin/upload" ||
+        pathname === "/api/admin/media";
 
-      if (!isOrdersPage && !isOrdersApi) {
+      if (!isOrdersPage && !isOrdersApi && !isCmsPage && !isCmsApi) {
         if (pathname.startsWith("/api/admin")) {
           return NextResponse.json(
             { error: "Forbidden: Staff accounts can access orders only." },

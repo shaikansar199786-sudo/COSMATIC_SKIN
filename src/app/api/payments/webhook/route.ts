@@ -58,36 +58,48 @@ export async function POST(request: Request) {
         });
 
         if (paymentRecord && paymentRecord.status !== "COMPLETED") {
-          // Update Payment (ensure razorpayPaymentId is always saved for refunds)
-          await db.payment.update({
-            where: { id: paymentRecord.id },
-            data: {
-              status: "COMPLETED",
-              gatewayPaymentId: gatewayPaymentId || paymentRecord.gatewayPaymentId,
-              razorpayPaymentId: gatewayPaymentId || paymentRecord.razorpayPaymentId,
-              razorpayOrderId: gatewayOrderId || paymentRecord.razorpayOrderId,
-              rawPayload: event,
-            },
-          });
+          const updated = await db.$transaction(async (tx) => {
+            const claimed = await tx.payment.updateMany({
+              where: { id: paymentRecord.id, status: "PENDING" },
+              data: {
+                status: "COMPLETED",
+                gatewayPaymentId: gatewayPaymentId || paymentRecord.gatewayPaymentId,
+                razorpayPaymentId: gatewayPaymentId || paymentRecord.razorpayPaymentId,
+                razorpayOrderId: gatewayOrderId || paymentRecord.razorpayOrderId,
+                rawPayload: event,
+              },
+            });
+            if (claimed.count === 0) return false;
 
-          // Update Order
-          await db.order.update({
-            where: { id: paymentRecord.orderId },
-            data: { status: "PLACED" },
-          });
+            await tx.order.update({
+              where: { id: paymentRecord.orderId },
+              data: { status: "PLACED" },
+            });
 
-          // Decrement Stock
-          for (const item of paymentRecord.order.items) {
-            if (item.variantId) {
-              await db.productVariant.update({
-                where: { id: item.variantId },
-                data: { stock: { decrement: item.quantity } },
-              }).catch(() => {});
+            for (const item of paymentRecord.order.items) {
+              if (item.variantId) {
+                const dec = await tx.productVariant.updateMany({
+                  where: { id: item.variantId, stock: { gte: item.quantity } },
+                  data: { stock: { decrement: item.quantity } },
+                });
+                if (dec.count > 0) {
+                  await tx.stockMovement.create({
+                    data: {
+                      variantId: item.variantId,
+                      change: -item.quantity,
+                      reason: `Webhook payment for order #${paymentRecord.orderId}`,
+                      orderId: paymentRecord.orderId,
+                    },
+                  });
+                }
+              }
             }
-          }
+            return true;
+          });
 
-          // Trigger Notifications
-          await sendOrderConfirmedNotification(paymentRecord.orderId);
+          if (updated) {
+            await sendOrderConfirmedNotification(paymentRecord.orderId);
+          }
         }
       }
     }

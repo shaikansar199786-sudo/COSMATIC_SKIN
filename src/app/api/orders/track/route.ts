@@ -14,8 +14,14 @@ export async function GET(request: Request) {
       );
     }
 
-    // Clean phone number (extract last 10 digits)
+    // Clean phone number (require 10 digits to prevent substring IDOR)
     const cleanPhone = phone.replace(/\D/g, "").slice(-10);
+    if (cleanPhone.length !== 10) {
+      return NextResponse.json(
+        { error: "Please enter a valid 10-digit Mobile Number" },
+        { status: 400 }
+      );
+    }
 
     const order = await db.order.findFirst({
       where: {

@@ -4,9 +4,24 @@ import React, { useState } from "react";
 import { Mail, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 
-export function VipPerkNewsletter() {
+interface VipPerkNewsletterProps {
+  content?: {
+    heading?: string;
+    subheading?: string;
+    buttonText?: string;
+    perkText?: string;
+  };
+}
+
+export function VipPerkNewsletter({ content }: VipPerkNewsletterProps = {}) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+
+  const heading = content?.heading || "Get 10% Off Your First Order";
+  const subheading =
+    content?.subheading ||
+    "Subscribe for private sales, new Korean skincare drops, and personalized routine tips.";
+  const buttonText = content?.buttonText || "Claim 10% Off";
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,10 +44,10 @@ export function VipPerkNewsletter() {
               Exclusive VIP Perk
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-white">
-              Get 10% Off Your First Order
+              {heading}
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-mist/90 leading-relaxed font-normal">
-              Subscribe for private sales, new Korean skincare drops, and personalized routine tips.
+              {subheading}
             </p>
           </div>
 
@@ -64,7 +79,7 @@ export function VipPerkNewsletter() {
                   type="submit"
                   className="shrink-0 rounded-full bg-gold px-7 py-3.5 text-xs sm:text-sm font-bold text-moss-dark shadow-md hover:bg-gold-light active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>Claim 10% Off</span>
+                  <span>{buttonText}</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </form>

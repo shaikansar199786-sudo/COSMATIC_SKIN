@@ -88,6 +88,7 @@ export async function POST(req: Request) {
       ingredients,
       howToUse,
       benefits,
+      detailSections,
       tags = [],
       seoTitle,
       seoDescription,
@@ -130,6 +131,15 @@ export async function POST(req: Request) {
           ingredients: ingredients || null,
           howToUse: howToUse || null,
           benefits: benefits || null,
+          detailSections: Array.isArray(detailSections)
+            ? detailSections
+                .filter((s: any) => s && (String(s.title || "").trim() || String(s.content || "").trim()))
+                .map((s: any, idx: number) => ({
+                  id: String(s.id || `sec-${idx + 1}`),
+                  title: String(s.title || "").trim(),
+                  content: String(s.content || "").trim(),
+                }))
+            : undefined,
           tags: Array.isArray(tags) ? tags : [],
           seoTitle: seoTitle || name,
           seoDescription: seoDescription || description,

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site";
+import { CmsPolicyOverride } from "@/components/shop/CmsPolicyOverride";
 import Link from "next/link";
 import { ShieldCheck, ArrowLeft } from "lucide-react";
 
@@ -35,7 +36,10 @@ export default function PrivacyPolicyPage() {
           <p className="text-xs text-[#0F2A1D]/60 mt-1">Last Updated: November 2026</p>
         </div>
 
-        <div className="space-y-6 text-sm text-[#0F2A1D]/80 leading-relaxed">
+        <CmsPolicyOverride
+          sectionKey="policies.privacy"
+          fallback={
+            <div className="space-y-6 text-sm text-[#0F2A1D]/80 leading-relaxed">
           <section>
             <h2 className="font-serif text-lg font-bold text-[#0F2A1D] mb-2">1. Introduction</h2>
             <p>
@@ -82,6 +86,8 @@ export default function PrivacyPolicyPage() {
             </div>
           </section>
         </div>
+          }
+        />
       </div>
     </div>
   );

@@ -196,7 +196,7 @@ export async function PATCH(req: Request) {
       revalidatePath("/account");
       revalidatePath("/account/orders");
       revalidatePath(`/account/orders/${orderId}`);
-      revalidatePath("/orders/track");
+      revalidatePath("/track-order");
     } catch (e) {}
 
     // Send notifications based on new status

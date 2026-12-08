@@ -54,6 +54,15 @@ export async function ensureCmsSeeded(): Promise<void> {
               updatedBy: "SYSTEM_SEED",
             },
           });
+
+          // Keep unedited SYSTEM_SEED sections aligned with current defaults
+          await db.pageSection.updateMany({
+            where: { key: sec.key, updatedBy: "SYSTEM_SEED" },
+            data: {
+              draftData: sec.data,
+              publishedData: sec.data,
+            },
+          });
         }
       }
     } catch (err) {

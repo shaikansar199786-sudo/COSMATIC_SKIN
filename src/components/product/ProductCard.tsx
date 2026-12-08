@@ -225,12 +225,12 @@ export function ProductCard({
             onClick={handleAddToCart}
             disabled={isSoldOut}
             className={cn(
-              "w-full min-h-[34px] sm:min-h-[36px] flex items-center justify-center gap-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all duration-300 shadow-xs",
+              "group/btn w-full min-h-[34px] sm:min-h-[36px] flex items-center justify-center gap-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all duration-300",
               isSoldOut
                 ? "bg-muted/20 text-muted border border-muted/30 cursor-not-allowed opacity-80"
                 : isAdded
-                ? "bg-gold text-ink border border-gold-dark shadow-gold font-extrabold active:scale-95 cursor-pointer"
-                : "bg-[#122418] text-white border border-gold/40 hover:bg-gold hover:text-ink hover:border-gold-dark hover:shadow-gold active:scale-95 cursor-pointer"
+                ? "bg-gold text-ink border border-gold-dark font-extrabold active:scale-95 cursor-pointer"
+                : "bg-[#122418] text-gold-light border border-gold/40 hover:bg-gold hover:text-ink hover:border-gold-dark active:scale-95 cursor-pointer"
             )}
             aria-label={isSoldOut ? `${name} is sold out` : `Add ${name} to shopping bag`}
           >
@@ -243,7 +243,7 @@ export function ProductCard({
               </>
             ) : (
               <>
-                <ShoppingBag className="h-3.5 w-3.5 text-gold-light" />
+                <ShoppingBag className="h-3.5 w-3.5 transition-colors" />
                 <span>Add to Bag</span>
               </>
             )}

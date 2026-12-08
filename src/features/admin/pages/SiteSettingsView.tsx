@@ -68,8 +68,8 @@ export function SiteSettingsView({ initial }: { initial: SiteSettingsData }) {
             <Globe className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="font-heading text-2xl font-bold text-[#0F2A1D]">Site Settings</h1>
-            <p className="text-xs text-slate-500">
+            <h1 className="font-heading text-lg font-bold text-[#0F2A1D]">Site Settings</h1>
+            <p className="text-[11px] text-slate-500">
               Single source of truth for brand details, support contact, delivery rules, and announcements.
             </p>
           </div>
@@ -77,9 +77,9 @@ export function SiteSettingsView({ initial }: { initial: SiteSettingsData }) {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0F2A1D] px-5 text-xs font-semibold text-white hover:bg-black disabled:opacity-50"
+          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#0F2A1D] px-3.5 text-[11px] font-semibold text-white hover:bg-black disabled:opacity-50"
         >
-          <Save className="h-4 w-4" />
+          <Save className="h-3 w-3" />
           <span>{saving ? "Saving..." : "Save & Publish"}</span>
         </button>
       </div>

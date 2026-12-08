@@ -77,7 +77,13 @@ const DEFAULT_COMBOS: ComboItem[] = [
   },
 ];
 
-export function ComboCollection({ combos }: { combos?: ComboItem[] } = {}) {
+export function ComboCollection({
+  combos,
+  heading,
+}: {
+  combos?: ComboItem[];
+  heading?: string;
+} = {}) {
   const displayCombos = combos && combos.length > 0 ? combos : DEFAULT_COMBOS;
   const { addItem } = useCart();
   const { success } = useToast();
@@ -108,7 +114,7 @@ export function ComboCollection({ combos }: { combos?: ComboItem[] } = {}) {
       {/* Section Header matching Our Products */}
       <div className="text-center">
         <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-ink uppercase">
-          COMBO COLLECTION
+          {heading || "COMBO COLLECTION"}
         </h2>
       </div>
 

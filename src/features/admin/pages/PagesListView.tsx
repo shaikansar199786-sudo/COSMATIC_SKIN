@@ -72,10 +72,10 @@ export function PagesListView() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-gold/20 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <FileText className="h-6 w-6 text-gold-dark" />
-            <h1 className="font-heading text-2xl font-bold text-ink">Content & Policy Pages</h1>
+            <FileText className="h-5 w-5 text-gold-dark" />
+            <h1 className="font-heading text-lg font-bold text-ink">Content & Policy Pages</h1>
           </div>
-          <p className="text-xs text-muted mt-1">
+          <p className="text-[11px] text-muted mt-1">
             Manage About, Contact, Privacy, Terms, Shipping & Refund policy pages.
           </p>
         </div>

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site";
+import { CmsPolicyOverride } from "@/components/shop/CmsPolicyOverride";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
@@ -35,7 +36,10 @@ export default function TermsPage() {
           <p className="text-xs text-[#0F2A1D]/60 mt-1">Effective Date: November 2026</p>
         </div>
 
-        <div className="space-y-6 text-sm text-[#0F2A1D]/80 leading-relaxed">
+        <CmsPolicyOverride
+          sectionKey="policies.terms"
+          fallback={
+            <div className="space-y-6 text-sm text-[#0F2A1D]/80 leading-relaxed">
           <section>
             <h2 className="font-serif text-lg font-bold text-[#0F2A1D] mb-2">1. Agreement to Terms</h2>
             <p>
@@ -76,6 +80,8 @@ export default function TermsPage() {
             <p className="mt-1"><strong>Concierge Support:</strong> {company.email} | {company.phone}</p>
           </section>
         </div>
+          }
+        />
       </div>
     </div>
   );

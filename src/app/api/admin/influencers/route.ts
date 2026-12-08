@@ -43,7 +43,7 @@ export async function GET(req: Request) {
       include: {
         user: { select: { id: true, name: true, phone: true, email: true } },
         codes: { orderBy: { createdAt: "desc" } },
-        clicks: { select: { id: true } },
+        _count: { select: { clicks: true } },
         orders: {
           where: { order: { isTest: false } },
           select: {
@@ -86,7 +86,7 @@ export async function GET(req: Request) {
           activeCode: activeCodeObj?.code || null,
           endsAt: activeCodeObj?.endsAt ? activeCodeObj.endsAt.toISOString() : null,
           codesCount: inf.codes.length,
-          clicks: inf.clicks.length,
+          clicks: inf._count.clicks,
           ordersCount: validOrders.length,
           sales,
           waitingCommission,

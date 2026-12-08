@@ -146,21 +146,30 @@ export async function POST(
       );
     }
 
-    // Lock activeOrderId = orderId while retrying
-    await db.$transaction(async (tx) => {
-      await tx.refund.update({
-        where: { id: refund.id },
+    // Atomically lock FAILED -> PENDING inside a transaction so concurrent retries cannot double-refund
+    const locked = await db.$transaction(async (tx) => {
+      const claim = await tx.refund.updateMany({
+        where: { id: refund.id, status: "FAILED" },
         data: {
           status: "PENDING",
           activeOrderId: refund.orderId,
           failureReason: null,
         },
       });
+      if (claim.count === 0) return false;
       await tx.order.update({
         where: { id: refund.orderId },
         data: { refundStatus: "PENDING" },
       });
+      return true;
     });
+
+    if (!locked) {
+      return NextResponse.json(
+        { error: "Refund retry is already in progress or completed." },
+        { status: 409 }
+      );
+    }
 
     try {
       const razorpay = new RazorpayPaymentProvider();

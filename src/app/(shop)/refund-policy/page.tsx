@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site";
+import { CmsPolicyOverride } from "@/components/shop/CmsPolicyOverride";
 import Link from "next/link";
 import { ArrowLeft, RefreshCw, CheckCircle2 } from "lucide-react";
 
@@ -33,7 +34,10 @@ export default function RefundPolicyPage() {
           <p className="text-xs text-[#0F2A1D]/60 mt-1">Hassle-free 7-day replacement or refund for damaged items</p>
         </div>
 
-        <div className="space-y-6 text-sm text-[#0F2A1D]/80 leading-relaxed">
+        <CmsPolicyOverride
+          sectionKey="policies.returns"
+          fallback={
+            <div className="space-y-6 text-sm text-[#0F2A1D]/80 leading-relaxed">
           <section>
             <h2 className="font-serif text-lg font-bold text-[#0F2A1D] mb-2">1. Skincare Hygiene Standards</h2>
             <p>
@@ -76,6 +80,8 @@ export default function RefundPolicyPage() {
             <p>Concierge Assistance: <a href={`mailto:${company.email}`} className="text-[#C9A24B] underline font-bold">{company.email}</a> | {company.phone}</p>
           </section>
         </div>
+          }
+        />
       </div>
     </div>
   );

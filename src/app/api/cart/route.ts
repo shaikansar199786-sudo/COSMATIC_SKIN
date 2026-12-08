@@ -8,19 +8,24 @@ export async function GET() {
   try {
     const token = cookies().get("ozelis_session")?.value;
     if (!token) {
-      return NextResponse.json({ items: [] });
+      return NextResponse.json({ guest: true, items: [] });
     }
 
     const payload = verifySessionToken(token);
     if (!payload?.userId) {
-      return NextResponse.json({ items: [] });
+      return NextResponse.json({ guest: true, items: [] });
     }
 
-    // Verify user exists in DB to prevent orphan / foreign key errors
-    const userExists = await db.user.findUnique({
-      where: { id: payload.userId },
-      select: { id: true },
-    });
+    const [userExists, cart] = await Promise.all([
+      db.user.findUnique({
+        where: { id: payload.userId },
+        select: { id: true },
+      }),
+      db.cart.findUnique({
+        where: { userId: payload.userId },
+        select: { itemsJson: true },
+      }),
+    ]);
 
     if (!userExists) {
       try {
@@ -28,10 +33,6 @@ export async function GET() {
       } catch (e) {}
       return NextResponse.json({ items: [] });
     }
-
-    const cart = await db.cart.findUnique({
-      where: { userId: payload.userId },
-    });
 
     let items: any[] = [];
     if (cart?.itemsJson) {

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site";
+import { CmsPolicyOverride } from "@/components/shop/CmsPolicyOverride";
 import Link from "next/link";
 import { ArrowLeft, Truck, Clock, ShieldAlert } from "lucide-react";
 
@@ -33,7 +34,10 @@ export default function ShippingPolicyPage() {
           <p className="text-xs text-[#0F2A1D]/60 mt-1">Carefully packaged and air-dispatched across India</p>
         </div>
 
-        <div className="space-y-6 text-sm text-[#0F2A1D]/80 leading-relaxed">
+        <CmsPolicyOverride
+          sectionKey="policies.shipping"
+          fallback={
+            <div className="space-y-6 text-sm text-[#0F2A1D]/80 leading-relaxed">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
             <div className="bg-[#FAF7F0] p-5 rounded-xl border border-[#ECE6DA]">
               <Truck className="h-5 w-5 text-[#C9A24B] mb-2" />
@@ -76,6 +80,8 @@ export default function ShippingPolicyPage() {
             <p>Have questions about your delivery status? Contact our concierge at <a href={`mailto:${company.email}`} className="text-[#C9A24B] underline font-bold">{company.email}</a>.</p>
           </section>
         </div>
+          }
+        />
       </div>
     </div>
   );

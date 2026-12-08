@@ -62,6 +62,7 @@ export function CheckoutView() {
     items,
     itemCount,
     subtotal,
+    bundleDiscount,
     coupon,
     applyCoupon,
     removeCoupon,
@@ -205,9 +206,10 @@ export function CheckoutView() {
     }
   }, []);
 
-  // Centralized Pricing Calculations (reads settings from DB; coupon + prepaid stack per policy)
+  // Centralized Pricing Calculations (reads settings from DB; bundle + coupon + prepaid stack per policy)
   const pricing = calculateOrderPricing({
     subtotal,
+    offerDiscount: bundleDiscount,
     couponDiscount: coupon ? coupon.discountAmount : 0,
     paymentMode,
     settings: pricingSettings,

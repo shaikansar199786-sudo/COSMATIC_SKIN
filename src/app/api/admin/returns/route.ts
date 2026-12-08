@@ -63,6 +63,13 @@ export async function PATCH(req: Request) {
       );
     }
 
+    if (parsed.data.action === "MARK_REFUNDED" && guard.user.role !== "ADMIN") {
+      return NextResponse.json(
+        { success: false, error: "Forbidden: Only ADMIN can mark orders refunded." },
+        { status: 403 }
+      );
+    }
+
     const { orderId, action, note } = parsed.data;
     const order = await db.order.findUnique({
       where: { id: orderId },

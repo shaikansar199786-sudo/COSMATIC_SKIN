@@ -9,8 +9,16 @@ import {
   Upload,
   X,
   Star,
+  Plus,
+  ArrowUp,
+  ArrowDown,
+  Trash2,
 } from "lucide-react";
 import { formatPrice, cn } from "@/lib/utils";
+import {
+  DEFAULT_PRODUCT_DETAIL_SECTIONS,
+  type ProductDetailSection,
+} from "@/features/shop/product-detail/components/ProductAccordion";
 
 interface ProductFormViewProps {
   productId?: string;
@@ -39,6 +47,9 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
   const [description, setDescription] = useState("");
   const [categoryId, setCategoryId] = useState("");
   const [stepLabel, setStepLabel] = useState("01 Cleanse");
+  const [stepPresets, setStepPresets] = useState<string[]>(STEP_PRESETS);
+  const [addingStep, setAddingStep] = useState(false);
+  const [newStepInput, setNewStepInput] = useState("");
   const [size, setSize] = useState("100 ml");
   const [price, setPrice] = useState(549);
   const [mrp, setMrp] = useState(749);
@@ -49,6 +60,9 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
   const [ingredients, setIngredients] = useState("");
   const [howToUse, setHowToUse] = useState("");
   const [benefits, setBenefits] = useState("");
+  const [detailSections, setDetailSections] = useState<ProductDetailSection[]>(
+    DEFAULT_PRODUCT_DETAIL_SECTIONS
+  );
   const [tags, setTags] = useState<string[]>(["Best Seller"]);
   const [seoTitle, setSeoTitle] = useState("");
   const [seoDescription, setSeoDescription] = useState("");
@@ -60,7 +74,6 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
 
   // Images state
   const [images, setImages] = useState<{ url: string; alt?: string; isPrimary?: boolean }[]>([]);
-  const [newImageUrl, setNewImageUrl] = useState("");
   const [uploadingImage, setUploadingImage] = useState(false);
   const [uploadingPng, setUploadingPng] = useState(false);
 
@@ -77,7 +90,11 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
             setDescription(p.description || "");
             setCategoryId(p.categoryId || "");
             const v0 = p.variants?.[0];
-            setStepLabel(p.stepLabel || "");
+            const loadedStep = p.stepLabel || "";
+            setStepLabel(loadedStep);
+            if (loadedStep && !STEP_PRESETS.includes(loadedStep)) {
+              setStepPresets((prev) => (prev.includes(loadedStep) ? prev : [...prev, loadedStep]));
+            }
             setSize(p.size || v0?.size || "");
             setPrice(p.price > 0 ? p.price : (v0?.price ?? 0));
             setMrp(p.mrp > 0 ? p.mrp : (v0?.mrp ?? 0));
@@ -88,6 +105,11 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
             setIngredients(p.ingredients || "");
             setHowToUse(p.howToUse || "");
             setBenefits(p.benefits || "");
+            setDetailSections(
+              Array.isArray(p.detailSections) && p.detailSections.length > 0
+                ? p.detailSections
+                : DEFAULT_PRODUCT_DETAIL_SECTIONS
+            );
             setTags(p.tags || []);
             setSeoTitle(p.seoTitle || "");
             setSeoDescription(p.seoDescription || "");
@@ -171,6 +193,7 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
     try {
       const formData = new FormData();
       formData.append("file", file);
+      formData.append("folder", "products");
 
       const res = await fetch("/api/admin/upload", {
         method: "POST",
@@ -188,7 +211,8 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
           ]);
         }
       } else {
-        alert("Image upload failed.");
+        const errData = await res.json().catch(() => ({}));
+        alert(errData.error || "Image upload failed.");
       }
     } catch (err) {
       alert("Error uploading image.");
@@ -198,14 +222,23 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
     }
   };
 
-  // Add Image URL
-  const handleAddImageUrl = () => {
-    if (!newImageUrl.trim()) return;
-    setImages((prev) => [
-      ...prev,
-      { url: newImageUrl.trim(), alt: name || "Product image", isPrimary: prev.length === 0 },
-    ]);
-    setNewImageUrl("");
+  // Add / Remove Routine Step Presets
+  const handleAddStepPreset = () => {
+    const trimmed = newStepInput.trim();
+    if (!trimmed) return;
+    if (!stepPresets.includes(trimmed)) {
+      setStepPresets((prev) => [...prev, trimmed]);
+    }
+    setStepLabel(trimmed);
+    setNewStepInput("");
+    setAddingStep(false);
+  };
+
+  const handleRemoveStepPreset = (st: string) => {
+    setStepPresets((prev) => prev.filter((item) => item !== st));
+    if (stepLabel === st) {
+      setStepLabel("");
+    }
   };
 
   // Move image order
@@ -278,6 +311,7 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
       ingredients,
       howToUse,
       benefits,
+      detailSections,
       tags,
       seoTitle,
       seoDescription,
@@ -300,8 +334,11 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
       const data = await res.json();
       if (res.ok) {
         alert(isEdit ? "Product updated successfully!" : "Product created successfully!");
-        router.push("/admin/products");
-        router.refresh();
+        if (!isEdit && data.product?.id) {
+          router.push(`/admin/products/${data.product.id}`);
+        } else {
+          router.refresh();
+        }
       } else {
         alert(data.error || "Failed to save product.");
       }
@@ -382,7 +419,7 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
             </h2>
 
             <div>
-              <label className="block text-xs font-medium text-[#374151] mb-1.5">
+              <label className="block text-xs font-bold text-[#111111] mb-1.5">
                 Product Name *
               </label>
               <input
@@ -398,7 +435,7 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-medium text-[#374151]">URL Slug *</label>
+                  <label className="text-xs font-bold text-[#111111]">URL Slug *</label>
                   <button
                     type="button"
                     onClick={handleAutoSlug}
@@ -418,7 +455,7 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                <label className="block text-xs font-bold text-[#111111] mb-1.5">
                   Category *
                 </label>
                 <select
@@ -437,25 +474,92 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
 
             {/* Routine Step */}
             <div>
-              <label className="block text-xs font-medium text-[#374151] mb-1.5">
+              <label className="block text-xs font-bold text-[#111111] mb-1.5">
                 Routine Step
               </label>
               <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                {STEP_PRESETS.map((st) => (
-                  <button
+                {stepPresets.map((st) => (
+                  <div
                     key={st}
-                    type="button"
-                    onClick={() => setStepLabel(st)}
                     className={cn(
-                      "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
+                      "inline-flex items-center gap-1 rounded-md border pl-2.5 pr-1.5 py-1 text-xs font-medium transition-colors",
                       stepLabel === st
                         ? "border-[#111111] bg-[#111111] text-white"
                         : "border-[#E5E7EB] bg-[#F9FAFB] text-[#4B5563] hover:border-[#9CA3AF]"
                     )}
                   >
-                    {st}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => setStepLabel(st)}
+                      className="text-left"
+                    >
+                      {st}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveStepPreset(st)}
+                      title={`Remove ${st}`}
+                      aria-label={`Remove ${st}`}
+                      className={cn(
+                        "rounded p-0.5 transition-colors",
+                        stepLabel === st
+                          ? "text-white/75 hover:bg-white/20 hover:text-white"
+                          : "text-[#9CA3AF] hover:bg-gray-200 hover:text-[#111111]"
+                      )}
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
                 ))}
+
+                {!addingStep ? (
+                  <button
+                    type="button"
+                    onClick={() => setAddingStep(true)}
+                    className="inline-flex items-center gap-1 rounded-md border border-dashed border-[#D1D5DB] bg-white px-2.5 py-1 text-xs font-medium text-[#111111] hover:border-[#111111] hover:bg-[#F9FAFB] transition-colors"
+                  >
+                    <Plus className="h-3 w-3" />
+                    Add New
+                  </button>
+                ) : (
+                  <div className="inline-flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      value={newStepInput}
+                      onChange={(e) => setNewStepInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          handleAddStepPreset();
+                        } else if (e.key === "Escape") {
+                          setAddingStep(false);
+                          setNewStepInput("");
+                        }
+                      }}
+                      placeholder="e.g. 05 Night Repair"
+                      autoFocus
+                      className="h-7 w-40 rounded-md border border-[#D1D5DB] bg-white px-2 text-xs text-[#111111] placeholder:text-[#9CA3AF] focus:border-[#111111] focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleAddStepPreset}
+                      className="h-7 rounded-md bg-[#111111] px-2.5 text-xs font-medium text-white hover:bg-[#333333] transition-colors"
+                    >
+                      Add
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAddingStep(false);
+                        setNewStepInput("");
+                      }}
+                      aria-label="Cancel adding routine step"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#D1D5DB] bg-white text-[#6B7280] hover:text-[#111111]"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                )}
               </div>
               <input
                 type="text"
@@ -467,7 +571,7 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#374151] mb-1.5">
+              <label className="block text-xs font-bold text-[#111111] mb-1.5">
                 Description
               </label>
               <textarea
@@ -498,7 +602,7 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                <label className="block text-xs font-bold text-[#111111] mb-1.5">
                   Selling Price (₹) *
                 </label>
                 <input
@@ -512,7 +616,7 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                <label className="block text-xs font-bold text-[#111111] mb-1.5">
                   MRP (₹)
                 </label>
                 <input
@@ -525,7 +629,7 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                <label className="block text-xs font-bold text-[#111111] mb-1.5">
                   Size / Volume
                 </label>
                 <input
@@ -538,7 +642,7 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                <label className="block text-xs font-bold text-[#111111] mb-1.5">
                   SKU
                 </label>
                 <input
@@ -551,7 +655,7 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                <label className="block text-xs font-bold text-[#111111] mb-1.5">
                   Stock Quantity *
                 </label>
                 <input
@@ -564,7 +668,7 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                <label className="block text-xs font-bold text-[#111111] mb-1.5">
                   Low-Stock Alert
                 </label>
                 <input
@@ -589,25 +693,8 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
                 Product Images ({images.length})
               </h2>
               <p className="text-[11px] text-[#6B7280] mt-0.5">
-                Upload gallery images or paste an image URL. Click × to remove an image.
+                Upload gallery images. Click × to remove an image.
               </p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <input
-                type="text"
-                value={newImageUrl}
-                onChange={(e) => setNewImageUrl(e.target.value)}
-                placeholder="Paste image URL..."
-                className="w-48 sm:w-56 h-9 rounded-lg border border-[#D1D5DB] bg-white px-3 text-xs text-[#111111] placeholder:text-[#9CA3AF] focus:border-[#111111] focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={handleAddImageUrl}
-                className="h-9 rounded-lg border border-[#D1D5DB] bg-white px-3 text-xs font-medium text-[#111111] hover:bg-gray-50 transition-colors"
-              >
-                Add URL
-              </button>
             </div>
           </div>
 
@@ -669,6 +756,139 @@ export function ProductFormView({ productId }: ProductFormViewProps) {
                 onChange={(e) => handleFileUpload(e, false)}
               />
             </label>
+          </div>
+        </div>
+
+        {/* Card 4: Product Detail Accordion Sections */}
+        <div className="rounded-xl border border-[#E5E7EB] bg-white p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F3F4F6] pb-3">
+            <div>
+              <h2
+                className="text-sm font-semibold text-[#111111]"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                Product Details &amp; Accordion ({detailSections.length})
+              </h2>
+              <p className="text-[11px] text-[#6B7280] mt-0.5">
+                Edit detailed sections shown on the product page (e.g. Key Actives, How to Use, Clean Standards, Delivery &amp; Returns).
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                setDetailSections((prev) => [
+                  ...prev,
+                  { id: `sec-${Date.now()}`, title: "", content: "" },
+                ])
+              }
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#111111] px-3.5 text-xs font-semibold text-white hover:bg-[#333333] transition-colors shrink-0"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              Add New
+            </button>
+          </div>
+
+          <div className="space-y-3">
+            {detailSections.map((sec, idx) => (
+              <div
+                key={sec.id || idx}
+                className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB]/60 p-4 space-y-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#111111]">
+                    Section #{idx + 1}
+                  </span>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (idx === 0) return;
+                        setDetailSections((prev) => {
+                          const next = [...prev];
+                          [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+                          return next;
+                        });
+                      }}
+                      disabled={idx === 0}
+                      title="Move up"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#D1D5DB] bg-white text-[#374151] hover:bg-gray-50 disabled:opacity-30"
+                    >
+                      <ArrowUp className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (idx === detailSections.length - 1) return;
+                        setDetailSections((prev) => {
+                          const next = [...prev];
+                          [next[idx], next[idx + 1]] = [next[idx + 1], next[idx]];
+                          return next;
+                        });
+                      }}
+                      disabled={idx === detailSections.length - 1}
+                      title="Move down"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#D1D5DB] bg-white text-[#374151] hover:bg-gray-50 disabled:opacity-30"
+                    >
+                      <ArrowDown className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDetailSections((prev) => prev.filter((_, i) => i !== idx))
+                      }
+                      title="Remove section"
+                      aria-label="Remove section"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-rose-200 bg-white text-rose-600 hover:bg-rose-50"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#111111] mb-1.5">
+                    Heading Title
+                  </label>
+                  <input
+                    type="text"
+                    value={sec.title}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setDetailSections((prev) =>
+                        prev.map((item, i) => (i === idx ? { ...item, title: val } : item))
+                      );
+                    }}
+                    placeholder="e.g. Key Actives & Botanical Formula"
+                    className="w-full h-10 rounded-lg border border-[#D1D5DB] bg-white px-3.5 text-sm text-[#111111] placeholder:text-[#9CA3AF] focus:border-[#111111] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#111111] mb-1.5">
+                    Detailed Content
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={sec.content}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setDetailSections((prev) =>
+                        prev.map((item, i) => (i === idx ? { ...item, content: val } : item))
+                      );
+                    }}
+                    placeholder="Enter detailed information..."
+                    className="w-full rounded-lg border border-[#D1D5DB] bg-white p-3 text-sm text-[#111111] placeholder:text-[#9CA3AF] focus:border-[#111111] focus:outline-none leading-relaxed"
+                  />
+                </div>
+              </div>
+            ))}
+
+            {detailSections.length === 0 && (
+              <p className="text-xs text-[#6B7280] py-2">
+                No detail sections added. Click &ldquo;Add New&rdquo; to add a section.
+              </p>
+            )}
           </div>
         </div>
       </div>

@@ -80,35 +80,56 @@ export function Hero({ content }: { content?: any } = {}) {
           className="flex w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
           style={{ transform: `translateX(-${currentSlide * 100}%)` }}
         >
-          {banners.map((banner: any, index: number) => (
-            <div
-              key={banner.id || banner._id || banner.image || banner.desktopImage || `hero-banner-${index}`}
-              className="w-full shrink-0 relative aspect-[3/1] max-h-[560px] overflow-hidden bg-[#FAF7F2]"
-            >
-              {/* Full Banner Image */}
-              <Image
-                src={banner.desktopImage || banner.image || "/images/ozelis-cloud-cream-banner.webp"}
-                alt={banner.headline || "OZELIS Luxury Skincare"}
-                fill
-                priority={index === 0}
-                loading={index === 0 ? "eager" : "lazy"}
-                quality={75}
-                placeholder="blur"
-                blurDataURL={BLUR_DATA_URL}
-                sizes="100vw"
-                className="object-cover object-center w-full h-full"
-              />
+          {banners.map((banner: any, index: number) => {
+            const mediaSrc =
+              banner.desktopImage || banner.image || "/images/ozelis-cloud-cream-banner.webp";
+            const isVideo = /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(mediaSrc);
 
-              {/* Entire Banner Clickable Link */}
-              <Link
-                href={banner.buttonLink || banner.link || "/products"}
-                className="absolute inset-0 z-10 cursor-pointer"
-                aria-label={banner.headline || "Explore Collection"}
+            return (
+              <div
+                key={banner.id || banner._id || banner.image || banner.desktopImage || `hero-banner-${index}`}
+                className="w-full shrink-0 relative aspect-[3/1] max-h-[560px] overflow-hidden bg-[#FAF7F2]"
               >
-                <span className="sr-only">Shop {banner.headline}</span>
-              </Link>
-            </div>
-          ))}
+                {/* Full Banner Media (Video or Image) */}
+                {isVideo ? (
+                  <video
+                    src={mediaSrc}
+                    poster={banner.posterUrl || "/images/ozelis-cloud-cream-banner.webp"}
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    onMouseEnter={(e) => {
+                      e.currentTarget.play().catch(() => {});
+                    }}
+                    className="object-cover object-center w-full h-full"
+                  />
+                ) : (
+                  <Image
+                    src={mediaSrc}
+                    alt={banner.headline || banner.desktopAlt || "OZELIS Luxury Skincare"}
+                    fill
+                    priority={index === 0}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    quality={75}
+                    placeholder="blur"
+                    blurDataURL={BLUR_DATA_URL}
+                    sizes="100vw"
+                    className="object-cover object-center w-full h-full"
+                  />
+                )}
+
+                {/* Entire Banner Clickable Link */}
+                <Link
+                  href={banner.buttonLink || banner.link || "/products"}
+                  className="absolute inset-0 z-10 cursor-pointer"
+                  aria-label={banner.headline || "Explore Collection"}
+                >
+                  <span className="sr-only">Shop {banner.headline}</span>
+                </Link>
+              </div>
+            );
+          })}
         </div>
 
         {/* Previous & Next Arrows (Only if multiple slides) */}

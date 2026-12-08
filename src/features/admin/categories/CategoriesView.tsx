@@ -86,6 +86,7 @@ export function CategoriesView() {
     try {
       const formData = new FormData();
       formData.append("file", file);
+      formData.append("folder", "banners");
 
       const res = await fetch("/api/admin/upload", {
         method: "POST",
@@ -96,12 +97,14 @@ export function CategoriesView() {
         const data = await res.json();
         setFormImage(data.url);
       } else {
-        alert("Image upload failed.");
+        const err = await res.json().catch(() => ({}));
+        alert(err.error || "Image upload failed.");
       }
     } catch (err) {
       alert("Error uploading image.");
     } finally {
       setUploading(false);
+      e.target.value = "";
     }
   };
 
@@ -488,13 +491,33 @@ export function CategoriesView() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0F2A1D] mb-1">
+                <label className="block text-xs font-bold text-[#0F2A1D] mb-1.5">
                   Card Image (Transparent PNG Cutout)
                 </label>
+
+                {formImage && (
+                  <div className="mb-2.5 relative inline-flex h-24 w-24 items-center justify-center rounded-xl border border-[#E8E2D9] bg-[#FAF7F2] p-2 overflow-hidden">
+                    <img
+                      src={formImage}
+                      alt={formName || "Category image"}
+                      className="h-full w-full object-contain"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setFormImage("")}
+                      title="Remove image"
+                      aria-label="Remove image"
+                      className="absolute top-1 right-1 flex h-5 w-5 items-center justify-center rounded-full bg-white/95 text-[#0F2A1D] border border-[#E8E2D9] shadow-sm hover:bg-rose-600 hover:text-white hover:border-rose-600 transition-colors"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                )}
+
                 <div className="flex items-center gap-2">
                   <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF7F2] px-3 py-1.5 text-xs font-semibold text-[#0F2A1D] hover:border-[#C9A24B]">
                     <Upload className="h-3.5 w-3.5 text-[#C9A24B]" />
-                    <span>{uploading ? "Uploading..." : "Upload File"}</span>
+                    <span>{uploading ? "Uploading..." : formImage ? "Replace Image" : "Upload Image"}</span>
                     <input
                       type="file"
                       accept="image/*"

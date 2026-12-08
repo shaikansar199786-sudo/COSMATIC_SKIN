@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { verifySessionToken } from "@/lib/auth/session";
 import { paymentProvider } from "@/lib/providers/payment";
-import { calculateOrderPricing } from "@/lib/pricing";
+import { calculateOrderPricing, evaluateCartBundleTier } from "@/lib/pricing";
 import { getStorePricingSettings } from "@/lib/pricing-server";
 import { attributeOrderToInfluencer } from "@/lib/influencers/attribution";
 import { debitWalletInTx } from "@/lib/wallet/ledger";
@@ -61,6 +61,7 @@ export async function POST(request: Request) {
     let calculatedSubtotal = 0;
     const verifiedOrderItems: Array<{
       variantId?: string;
+      productId?: string;
       name: string;
       quantity: number;
       unitPrice: number;
@@ -69,47 +70,45 @@ export async function POST(request: Request) {
 
     for (const item of items) {
       const slugKey = item.slug || (item.name ? item.name.toLowerCase().replace(/\s+/g, "-") : "");
-      let price = VERIFIED_PRICES[slugKey]?.price;
-      let mrp = VERIFIED_PRICES[slugKey]?.mrp;
-      let name = VERIFIED_PRICES[slugKey]?.name || item.name;
-      let variantId = item.variantId;
+      const requestedQty = Math.max(1, Math.min(20, Number(item.quantity) || 1));
 
-      if (!price) {
-        const dbVariant = await db.productVariant.findFirst({
-          where: {
-            OR: [
-              { id: item.id },
-              { productId: item.productId },
-              { product: { slug: slugKey } },
-            ],
-          },
-          include: { product: true },
-        });
+      const dbVariant = await db.productVariant.findFirst({
+        where: {
+          OR: [
+            { id: item.variantId || item.id },
+            { productId: item.productId },
+            { product: { slug: slugKey } },
+          ],
+        },
+        include: { product: true },
+      });
 
-        if (dbVariant) {
-          price = dbVariant.price;
-          mrp = dbVariant.mrp;
-          name = dbVariant.product.name;
-          variantId = dbVariant.id;
-          const requestedQty = Math.max(1, Math.min(20, Number(item.quantity) || 1));
-          if (dbVariant.stock < requestedQty) {
-            return NextResponse.json(
-              { error: `${dbVariant.product.name} is out of stock (only ${dbVariant.stock} left).` },
-              { status: 400 }
-            );
-          }
-        } else {
-          price = Number(item.price) > 0 ? Number(item.price) : 549;
-          mrp = Number(item.mrp) > price ? Number(item.mrp) : price * 1.3;
-        }
+      const staticEntry = VERIFIED_PRICES[slugKey];
+      const price = dbVariant?.price ?? staticEntry?.price;
+      const mrp = dbVariant?.mrp ?? staticEntry?.mrp ?? price;
+      const name = dbVariant?.product.name ?? staticEntry?.name;
+      const variantId = dbVariant?.id;
+
+      if (!price || price <= 0 || !name) {
+        return NextResponse.json(
+          { error: `Invalid or unavailable product: ${item.name || slugKey || "unknown"}` },
+          { status: 400 }
+        );
       }
 
-      const qty = Math.max(1, Math.min(20, Number(item.quantity) || 1));
-      calculatedSubtotal += price * qty;
+      if (dbVariant && dbVariant.stock < requestedQty) {
+        return NextResponse.json(
+          { error: `${name} is out of stock (only ${dbVariant.stock} left).` },
+          { status: 400 }
+        );
+      }
+
+      calculatedSubtotal += price * requestedQty;
       verifiedOrderItems.push({
         variantId,
+        productId: dbVariant?.productId || item.productId,
         name,
-        quantity: qty,
+        quantity: requestedQty,
         unitPrice: price,
         mrp: mrp || price,
       });
@@ -118,6 +117,7 @@ export async function POST(request: Request) {
     // 2. Validate Coupon & Discount
     let couponDiscount = 0;
     let appliedCouponId: string | undefined = undefined;
+    let appliedCouponUsageLimit: number | null = null;
 
     if (couponCode) {
       const cleanCode = couponCode.trim().toUpperCase();
@@ -129,8 +129,17 @@ export async function POST(request: Request) {
         const validMinOrder = !dbCoupon.minOrder || calculatedSubtotal >= dbCoupon.minOrder;
         const validLimit = !dbCoupon.usageLimit || dbCoupon.usedCount < dbCoupon.usageLimit;
 
-        if (validDates && validMinOrder && validLimit) {
+        let validPerUser = true;
+        if (dbCoupon.perUserLimit) {
+          const userUsage = await db.order.count({
+            where: { userId: user.id, couponId: dbCoupon.id, status: { not: "CANCELLED" } },
+          });
+          validPerUser = userUsage < dbCoupon.perUserLimit;
+        }
+
+        if (validDates && validMinOrder && validLimit && validPerUser) {
           appliedCouponId = dbCoupon.id;
+          appliedCouponUsageLimit = dbCoupon.usageLimit;
           if (dbCoupon.type === "PERCENT") {
             const rawDiscount = (calculatedSubtotal * dbCoupon.value) / 100;
             couponDiscount = dbCoupon.maxDiscount ? Math.min(rawDiscount, dbCoupon.maxDiscount) : rawDiscount;
@@ -145,8 +154,20 @@ export async function POST(request: Request) {
     // 3. Centralized Pricing & Fees (server-side enforcement from SiteSetting)
     const isPrepaid = paymentMode === "PREPAID";
     const settings = await getStorePricingSettings();
+    const totalVerifiedQty = verifiedOrderItems.reduce((sum, i) => sum + i.quantity, 0);
+    const bundleEval = evaluateCartBundleTier(
+      totalVerifiedQty,
+      calculatedSubtotal,
+      settings.cartBundleConfig,
+      verifiedOrderItems.map((i) => ({
+        productId: i.productId,
+        quantity: i.quantity,
+        price: i.unitPrice,
+      }))
+    );
     const pricing = calculateOrderPricing({
       subtotal: calculatedSubtotal,
+      offerDiscount: bundleEval.bundleDiscount,
       couponDiscount,
       paymentMode: isPrepaid ? "PREPAID" : "COD",
       settings,
@@ -253,10 +274,18 @@ export async function POST(request: Request) {
       }
 
       if (appliedCouponId) {
-        await tx.coupon.update({
-          where: { id: appliedCouponId },
+        const couponUpdated = await tx.coupon.updateMany({
+          where: {
+            id: appliedCouponId,
+            ...(appliedCouponUsageLimit !== null
+              ? { usedCount: { lt: appliedCouponUsageLimit } }
+              : {}),
+          },
           data: { usedCount: { increment: 1 } },
         });
+        if (couponUpdated.count === 0) {
+          throw new Error("Coupon usage limit reached.");
+        }
       }
 
       await attributeOrderToInfluencer({

@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { verifySessionToken } from "@/lib/auth/session";
-import { calculateOrderPricing } from "@/lib/pricing";
+import { calculateOrderPricing, evaluateCartBundleTier } from "@/lib/pricing";
 import { getStorePricingSettings } from "@/lib/pricing-server";
 import { getPrimaryPayment } from "@/lib/payments/helpers";
 import { attributeOrderToInfluencer } from "@/lib/influencers/attribution";
@@ -127,6 +127,13 @@ export async function POST(request: Request) {
     }
 
     // 1. Server-Side Price Recalculation (Never trust client prices)
+    if (paymentMode === "PREPAID") {
+      return NextResponse.json(
+        { error: "Prepaid orders must be initiated via /api/payments/create." },
+        { status: 400 }
+      );
+    }
+
     let calculatedSubtotal = 0;
     const verifiedOrderItems: Array<{
       productId?: string;
@@ -140,50 +147,54 @@ export async function POST(request: Request) {
 
     for (const item of items) {
       const slugKey = item.slug || (item.name ? item.name.toLowerCase().replace(/\s+/g, "-") : "");
-      let price = VERIFIED_PRICES[slugKey]?.price;
-      let mrp = VERIFIED_PRICES[slugKey]?.mrp;
-      let name = VERIFIED_PRICES[slugKey]?.name || item.name;
+      const qty = Math.max(1, Math.min(20, Number(item.quantity) || 1));
 
-      // If not in static verified dictionary, query DB variant
-      if (!price) {
-        const dbVariant = await db.productVariant.findFirst({
-          where: {
-            OR: [
-              { id: item.id },
-              { productId: item.productId },
-              { product: { slug: slugKey } },
-            ],
-          },
-          include: { product: true },
-        });
+      const dbVariant = await db.productVariant.findFirst({
+        where: {
+          OR: [
+            { id: item.variantId || item.id },
+            { productId: item.productId },
+            { product: { slug: slugKey } },
+          ],
+        },
+        include: { product: true },
+      });
 
-        if (dbVariant) {
-          price = dbVariant.price;
-          mrp = dbVariant.mrp;
-          name = dbVariant.product.name;
-        } else {
-          // Fallback to safe positive price from item if positive
-          price = Number(item.price) > 0 ? Number(item.price) : 549;
-          mrp = Number(item.mrp) > price ? Number(item.mrp) : price * 1.3;
-        }
+      const staticEntry = VERIFIED_PRICES[slugKey];
+      const price = dbVariant?.price ?? staticEntry?.price;
+      const mrp = dbVariant?.mrp ?? staticEntry?.mrp ?? price;
+      const name = dbVariant?.product.name ?? staticEntry?.name;
+
+      if (!price || price <= 0 || !name) {
+        return NextResponse.json(
+          { error: `Invalid or unavailable product: ${item.name || slugKey || "unknown"}` },
+          { status: 400 }
+        );
       }
 
-      const qty = Math.max(1, Math.min(20, Number(item.quantity) || 1));
+      if (dbVariant && dbVariant.stock < qty) {
+        return NextResponse.json(
+          { error: `${name} is out of stock (only ${dbVariant.stock} left).` },
+          { status: 400 }
+        );
+      }
+
       calculatedSubtotal += price * qty;
 
       verifiedOrderItems.push({
-        productId: item.productId,
+        productId: dbVariant?.productId || item.productId,
         slug: slugKey,
-        name: name || "OZELIS Skincare Formulation",
+        name,
         quantity: qty,
         unitPrice: price,
         mrp: mrp || price,
-        size: item.size || "Standard",
+        size: dbVariant?.size || item.size || "Standard",
       });
     }
 
     // 2. Coupon Validation & Discount Calculation (verified against Coupon table)
     let couponDiscount = 0;
+    let appliedCouponId: string | undefined = undefined;
     const cleanCoupon = (couponCode || "").trim().toUpperCase();
     if (cleanCoupon) {
       const dbCoupon = await db.coupon.findUnique({ where: { code: cleanCoupon } });
@@ -195,7 +206,16 @@ export async function POST(request: Request) {
         const validMinOrder = !dbCoupon.minOrder || calculatedSubtotal >= dbCoupon.minOrder;
         const validLimit = !dbCoupon.usageLimit || dbCoupon.usedCount < dbCoupon.usageLimit;
 
-        if (validDates && validMinOrder && validLimit) {
+        let validPerUser = true;
+        if (dbCoupon.perUserLimit) {
+          const userUsage = await db.order.count({
+            where: { userId: user.id, couponId: dbCoupon.id, status: { not: "CANCELLED" } },
+          });
+          validPerUser = userUsage < dbCoupon.perUserLimit;
+        }
+
+        if (validDates && validMinOrder && validLimit && validPerUser) {
+          appliedCouponId = dbCoupon.id;
           if (dbCoupon.type === "PERCENT") {
             const rawDiscount = (calculatedSubtotal * dbCoupon.value) / 100;
             couponDiscount = dbCoupon.maxDiscount
@@ -212,8 +232,20 @@ export async function POST(request: Request) {
     // 3. Centralized Pricing & Fees (server-side enforcement from SiteSetting)
     const isPrepaid = paymentMode === "PREPAID";
     const settings = await getStorePricingSettings();
+    const totalVerifiedQty = verifiedOrderItems.reduce((sum, i) => sum + i.quantity, 0);
+    const bundleEval = evaluateCartBundleTier(
+      totalVerifiedQty,
+      calculatedSubtotal,
+      settings.cartBundleConfig,
+      verifiedOrderItems.map((i) => ({
+        productId: i.productId,
+        quantity: i.quantity,
+        price: i.unitPrice,
+      }))
+    );
     const pricing = calculateOrderPricing({
       subtotal: calculatedSubtotal,
+      offerDiscount: bundleEval.bundleDiscount,
       couponDiscount,
       paymentMode: isPrepaid ? "PREPAID" : "COD",
       settings,
@@ -379,14 +411,14 @@ export async function POST(request: Request) {
       },
     });
 
-    // 12. Create Payment Record
+    // 12. Create Payment Record (COD always starts PENDING)
     await db.payment.create({
       data: {
         orderId: order.id,
         amount: finalTotal,
-        status: isPrepaid ? "COMPLETED" : "PENDING",
-        razorpayPaymentId: isPrepaid ? `pay_sim_${Date.now()}` : null,
-        razorpayOrderId: isPrepaid ? `order_sim_${order.orderNumber}` : null,
+        status: "PENDING",
+        method: "COD",
+        gateway: "COD",
       },
     });
 

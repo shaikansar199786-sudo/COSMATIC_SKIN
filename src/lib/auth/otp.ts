@@ -77,8 +77,8 @@ export async function generateAndSaveOtp(phone: string): Promise<{
     }
   }
 
-  // 3. Generate 6-digit random code
-  const code = Math.floor(100000 + Math.random() * 900000).toString();
+  // 3. Generate 6-digit cryptographically random code
+  const code = crypto.randomInt(100000, 1000000).toString();
   const codeHash = hashOtp(code);
   const expiresAt = new Date(now.getTime() + OTP_EXPIRY_MS);
 

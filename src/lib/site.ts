@@ -71,13 +71,9 @@ export const siteConfig = {
   codFee: 40,
   prepaidDiscountPercent: 10,
   lowStockDefault: 5,
-  announcement: "Free delivery above ₹499 • Use code FIRST10 for 10% off • Cash on delivery available",
+  announcement: "Use code FIRST10 for 10% off",
   announcements: [
-    "FREE DELIVERY ABOVE ₹499",
-    "USE CODE: FIRST10 FOR EXTRA 10% OFF",
-    "CASH ON DELIVERY (COD) AVAILABLE",
-    "DERMATOLOGIST TESTED • 100% CLEAN BOTANICALS",
-    "SAVE ON THE COMPLETE RITUAL BOX",
+    "USE CODE: FIRST10 FOR 10% OFF",
   ],
   logo: "/images/ozelis-logo.webp",
 

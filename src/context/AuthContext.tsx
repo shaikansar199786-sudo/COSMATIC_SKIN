@@ -59,14 +59,14 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({
   children,
-  hasSessionCookie = false,
+  hasSessionCookie,
 }: {
   children: React.ReactNode;
   hasSessionCookie?: boolean;
 }) {
   const router = useRouter();
   const [user, setUserState] = useState<UserProfile | null>(null);
-  const [isLoading, setIsLoading] = useState(hasSessionCookie);
+  const [isLoading, setIsLoading] = useState(Boolean(hasSessionCookie));
   const [isInfluencer, setIsInfluencer] = useState(false);
   const [unreadNotificationCount, setUnreadNotificationCount] = useState(0);
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
@@ -147,10 +147,15 @@ export function AuthProvider({
 
   // Only call /api/bootstrap on mount when a session cookie exists
   useEffect(() => {
-    if (!hasSessionCookie) {
+    const hasHintCookie =
+      typeof document !== "undefined" &&
+      document.cookie.split("; ").some((c) => c.startsWith("ozelis_logged_in=1"));
+    const shouldBootstrap = hasSessionCookie ?? hasHintCookie;
+    if (!shouldBootstrap) {
       setIsLoading(false);
       return;
     }
+    setIsLoading(true);
     refreshBootstrap();
   }, [hasSessionCookie, refreshBootstrap]);
 
@@ -169,6 +174,7 @@ export function AuthProvider({
       await fetch("/api/auth/logout", { method: "POST" });
     } catch {}
     try {
+      document.cookie = "ozelis_logged_in=; path=/; max-age=0; samesite=lax";
       localStorage.removeItem("store_cart");
       localStorage.removeItem("store_coupon");
       window.dispatchEvent(new Event("auth_logout"));

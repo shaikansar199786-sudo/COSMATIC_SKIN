@@ -24,11 +24,14 @@ import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { usePublicSettings } from "@/context/PublicSettingsContext";
+import { searchAction } from "@/features/shop/search/actions";
 import { NotificationBell } from "./NotificationBell";
 
 export const NAV_ITEMS = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
+  { label: "Offers", href: "/offers" },
+  { label: "Blog", href: "/blog" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -44,13 +47,22 @@ export function TopBar() {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
-  const announcements =
-    Array.isArray(siteSettings.announcementMessages) && siteSettings.announcementMessages.length > 0
-      ? siteSettings.announcementMessages
-      : ANNOUNCEMENT_OFFERS;
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<{
+    products: any[];
+    categories: any[];
+  }>({ products: [], categories: [] });
+  const [isSearching, setIsSearching] = useState(false);
+  const [searchDropdownOpen, setSearchDropdownOpen] = useState(false);
+  const announcements = Array.isArray(siteSettings.announcementMessages)
+    ? siteSettings.announcementMessages.filter((m) => typeof m === "string" && m.trim().length > 0)
+    : ANNOUNCEMENT_OFFERS;
   const accountMenuRef = useRef<HTMLDivElement>(null);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+  const mobileSearchRef = useRef<HTMLDivElement>(null);
 
-  // Close account dropdown on outside click
+  // Close account & search dropdowns on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -59,16 +71,59 @@ export function TopBar() {
       ) {
         setAccountMenuOpen(false);
       }
+      const inDesktopSearch = searchContainerRef.current?.contains(event.target as Node);
+      const inMobileSearch = mobileSearchRef.current?.contains(event.target as Node);
+      if (!inDesktopSearch && !inMobileSearch) {
+        setSearchDropdownOpen(false);
+      }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Close mobile drawer and account menu on route navigation
+  // Close mobile drawer, search dropdown, and account menu on route navigation
   useEffect(() => {
     setMobileMenuOpen(false);
     setAccountMenuOpen(false);
+    setSearchDropdownOpen(false);
+    setMobileSearchOpen(false);
   }, [pathname]);
+
+  // Debounced live header search
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (!trimmed) {
+      setSearchResults({ products: [], categories: [] });
+      setIsSearching(false);
+      return;
+    }
+
+    setIsSearching(true);
+    const timer = setTimeout(async () => {
+      try {
+        const res = await searchAction(trimmed);
+        setSearchResults(res);
+      } catch {
+        setSearchResults({ products: [], categories: [] });
+      } finally {
+        setIsSearching(false);
+      }
+    }, 220);
+
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  const handleHeaderSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    if (!trimmed) {
+      router.push("/search");
+      return;
+    }
+    setSearchDropdownOpen(false);
+    setMobileSearchOpen(false);
+    router.push(`/products?search=${encodeURIComponent(trimmed)}`);
+  };
 
   // Lock scroll when mobile menu is open
   useEffect(() => {
@@ -98,34 +153,42 @@ export function TopBar() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-surface shadow-soft border-b border-line">
-        {/* 1. Deep Emerald Scrolling Offer Marquee Ticker */}
-        <div
-          className="relative w-full bg-moss text-gold-light text-[11px] sm:text-xs font-medium py-1.5 border-b border-gold/20 overflow-hidden select-none"
-          aria-label="Current Offers and Announcements"
-        >
-          <div className="animate-marquee items-center gap-6 sm:gap-8">
-            {/* Sequence 1 */}
-            {announcements.map((offer, idx) => (
-              <span
-                key={`offer-1-${idx}`}
-                className="inline-flex items-center gap-3 sm:gap-4 shrink-0 tracking-wider"
-              >
-                <span>{offer}</span>
-                <span className="text-gold/60 text-[10px]">✦</span>
-              </span>
-            ))}
-            {/* Duplicate sequence for smooth 100% infinite marquee loop */}
-            {announcements.map((offer, idx) => (
-              <span
-                key={`offer-2-${idx}`}
-                className="inline-flex items-center gap-3 sm:gap-4 shrink-0 tracking-wider"
-              >
-                <span>{offer}</span>
-                <span className="text-gold/60 text-[10px]">✦</span>
-              </span>
-            ))}
+        {/* 1. Deep Emerald Offer / Announcement Bar */}
+        {announcements.length > 0 && (
+          <div
+            className="relative w-full bg-moss text-gold-light text-[11px] sm:text-xs font-medium py-1.5 border-b border-gold/20 overflow-hidden select-none"
+            aria-label="Current Offers and Announcements"
+          >
+            {announcements.length === 1 ? (
+              <div className="px-4 text-center tracking-wider truncate">
+                {announcements[0]}
+              </div>
+            ) : (
+              <div className="animate-marquee items-center gap-6 sm:gap-8">
+                {/* Sequence 1 */}
+                {announcements.map((offer, idx) => (
+                  <span
+                    key={`offer-1-${idx}`}
+                    className="inline-flex items-center gap-3 sm:gap-4 shrink-0 tracking-wider"
+                  >
+                    <span>{offer}</span>
+                    <span className="text-gold/60 text-[10px]">✦</span>
+                  </span>
+                ))}
+                {/* Duplicate sequence for smooth 100% infinite marquee loop */}
+                {announcements.map((offer, idx) => (
+                  <span
+                    key={`offer-2-${idx}`}
+                    className="inline-flex items-center gap-3 sm:gap-4 shrink-0 tracking-wider"
+                  >
+                    <span>{offer}</span>
+                    <span className="text-gold/60 text-[10px]">✦</span>
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
-        </div>
+        )}
 
         {/* 2. Main Navigation Bar */}
         <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -196,13 +259,140 @@ export function TopBar() {
 
           {/* Right side: Search, Account & Bag */}
           <div className="flex items-center gap-1 sm:gap-2">
-            <Link
-              href="/search"
-              className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink hover:bg-canvas hover:text-moss active:scale-95 transition-all"
+            {/* Desktop Inline Header Search Bar */}
+            <div ref={searchContainerRef} className="relative hidden lg:block">
+              <form onSubmit={handleHeaderSearchSubmit} className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted pointer-events-none" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onFocus={() => setSearchDropdownOpen(true)}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setSearchDropdownOpen(true);
+                  }}
+                  placeholder="Search skincare..."
+                  aria-label="Search skincare products"
+                  className="w-52 xl:w-64 rounded-full border border-line bg-beige-50/70 pl-9 pr-8 py-2 text-xs text-ink placeholder:text-muted outline-none transition-all focus:w-64 xl:focus:w-72 focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/20"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setSearchResults({ products: [], categories: [] });
+                    }}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink"
+                    aria-label="Clear search"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </form>
+
+              {/* Desktop Live Search Results Dropdown */}
+              {searchDropdownOpen && searchQuery.trim().length > 0 && (
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white p-3 shadow-card border border-line z-50">
+                  {isSearching ? (
+                    <p className="py-4 text-center text-xs text-muted">Searching...</p>
+                  ) : searchResults.products.length === 0 && searchResults.categories.length === 0 ? (
+                    <div className="py-4 text-center space-y-2">
+                      <p className="text-xs font-medium text-muted">
+                        No matches for &ldquo;{searchQuery.trim()}&rdquo;
+                      </p>
+                      <Link
+                        href="/products"
+                        onClick={() => setSearchDropdownOpen(false)}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-moss hover:underline"
+                      >
+                        <span>Browse all products</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="space-y-3 max-h-80 overflow-y-auto">
+                      {searchResults.categories.length > 0 && (
+                        <div>
+                          <p className="px-2 text-[10px] font-bold uppercase tracking-wider text-muted mb-1">
+                            Categories
+                          </p>
+                          <div className="space-y-0.5">
+                            {searchResults.categories.map((c) => (
+                              <Link
+                                key={c.id}
+                                href={`/products?category=${c.slug}`}
+                                onClick={() => setSearchDropdownOpen(false)}
+                                className="flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-beige-50 hover:text-moss transition-colors"
+                              >
+                                <span>{c.name}</span>
+                                <ArrowRight className="h-3.5 w-3.5 text-muted" />
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {searchResults.products.length > 0 && (
+                        <div>
+                          <p className="px-2 text-[10px] font-bold uppercase tracking-wider text-muted mb-1">
+                            Products
+                          </p>
+                          <div className="space-y-1">
+                            {searchResults.products.map((p) => (
+                              <Link
+                                key={p.id}
+                                href={`/products/${p.slug}`}
+                                onClick={() => setSearchDropdownOpen(false)}
+                                className="flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-beige-50 transition-colors"
+                              >
+                                <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-line bg-beige-50">
+                                  <Image
+                                    src={p.images?.[0]?.url || "/images/products/p-1.webp"}
+                                    alt={p.name}
+                                    fill
+                                    sizes="40px"
+                                    className="object-cover"
+                                  />
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                  <p className="text-xs font-semibold text-ink truncate">{p.name}</p>
+                                  <p className="text-[11px] font-bold text-moss tabular-nums">
+                                    ₹{p.price || p.variants?.[0]?.price || 0}
+                                  </p>
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      <Link
+                        href={`/products?search=${encodeURIComponent(searchQuery.trim())}`}
+                        onClick={() => setSearchDropdownOpen(false)}
+                        className="flex items-center justify-center gap-1.5 rounded-xl bg-beige-50 py-2 text-xs font-bold text-moss hover:bg-gold/15 transition-colors"
+                      >
+                        <span>View all results for &ldquo;{searchQuery.trim()}&rdquo;</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Mobile/Tablet Search Toggle Button */}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileSearchOpen((prev) => !prev);
+                setSearchDropdownOpen(true);
+              }}
+              className="lg:hidden flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink hover:bg-canvas hover:text-moss active:scale-95 transition-all"
               aria-label="Search skincare products"
+              aria-expanded={mobileSearchOpen}
             >
-              <Search className="h-5 w-5" />
-            </Link>
+              {mobileSearchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
+            </button>
 
             {/* Account Icon / Dropdown */}
             <div className="relative" ref={accountMenuRef}>
@@ -306,6 +496,95 @@ export function TopBar() {
             </button>
           </div>
         </div>
+
+        {/* Expandable Mobile/Tablet Search Bar */}
+        {mobileSearchOpen && (
+          <div
+            ref={mobileSearchRef}
+            className="lg:hidden border-t border-line bg-surface px-4 py-3"
+          >
+            <form onSubmit={handleHeaderSearchSubmit} className="relative">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted pointer-events-none" />
+              <input
+                type="search"
+                autoFocus
+                value={searchQuery}
+                onFocus={() => setSearchDropdownOpen(true)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setSearchDropdownOpen(true);
+                }}
+                placeholder="Search cleansers, serums, sunscreen..."
+                aria-label="Search skincare products"
+                className="w-full rounded-full border border-line bg-beige-50/70 pl-10 pr-20 py-2.5 text-xs text-ink placeholder:text-muted outline-none focus:border-gold focus:bg-white"
+              />
+              <button
+                type="submit"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-moss px-3.5 py-1.5 text-[11px] font-bold text-gold-light hover:bg-moss-dark transition-colors"
+              >
+                Search
+              </button>
+            </form>
+
+            {searchDropdownOpen && searchQuery.trim().length > 0 && (
+              <div className="mt-2.5 rounded-2xl border border-line bg-white p-2.5 shadow-card max-h-72 overflow-y-auto space-y-2">
+                {isSearching ? (
+                  <p className="py-3 text-center text-xs text-muted">Searching...</p>
+                ) : searchResults.products.length === 0 && searchResults.categories.length === 0 ? (
+                  <p className="py-3 text-center text-xs text-muted">
+                    No matches for &ldquo;{searchQuery.trim()}&rdquo;
+                  </p>
+                ) : (
+                  <>
+                    {searchResults.categories.map((c) => (
+                      <Link
+                        key={c.id}
+                        href={`/products?category=${c.slug}`}
+                        onClick={() => setMobileSearchOpen(false)}
+                        className="flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-beige-50"
+                      >
+                        <span>Category: {c.name}</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-muted" />
+                      </Link>
+                    ))}
+                    {searchResults.products.map((p) => (
+                      <Link
+                        key={p.id}
+                        href={`/products/${p.slug}`}
+                        onClick={() => setMobileSearchOpen(false)}
+                        className="flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-beige-50"
+                      >
+                        <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-line bg-beige-50">
+                          <Image
+                            src={p.images?.[0]?.url || "/images/products/p-1.webp"}
+                            alt={p.name}
+                            fill
+                            sizes="36px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-semibold text-ink truncate">{p.name}</p>
+                          <p className="text-[11px] font-bold text-moss tabular-nums">
+                            ₹{p.price || p.variants?.[0]?.price || 0}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                    <Link
+                      href={`/products?search=${encodeURIComponent(searchQuery.trim())}`}
+                      onClick={() => setMobileSearchOpen(false)}
+                      className="flex items-center justify-center gap-1.5 rounded-xl bg-beige-50 py-2 text-xs font-bold text-moss"
+                    >
+                      <span>View all results</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </header>
 
       {/* 3. Mobile Navigation Drawer Overlay */}

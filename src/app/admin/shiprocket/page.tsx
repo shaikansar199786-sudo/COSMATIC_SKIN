@@ -22,8 +22,8 @@ export default function AdminShiprocketPage() {
   const [syncing, setSyncing] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
+  const loadData = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     try {
       const res = await fetch("/api/admin/shiprocket", { cache: "no-store" });
       if (res.ok) {
@@ -31,12 +31,18 @@ export default function AdminShiprocketPage() {
         setData(json);
       }
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
     loadData();
+    const interval = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        loadData(true);
+      }
+    }, 30000);
+    return () => clearInterval(interval);
   }, [loadData]);
 
   const handleCreateShipment = async (orderId: string, orderNumber: string) => {

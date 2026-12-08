@@ -10,7 +10,12 @@ export default function ProductsPage({
 }) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-canvas" />}>
-      <ListingView searchParams={searchParams} />
+      <ListingView
+        searchParams={{
+          ...searchParams,
+          search: searchParams.search || searchParams.q,
+        }}
+      />
     </Suspense>
   );
 }

@@ -45,7 +45,17 @@ export default async function AdminPageDetailRoute({
     }),
     db.product.findMany({
       where: { isActive: true, isSoftDeleted: false },
-      select: { id: true, name: true, slug: true, price: true },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        price: true,
+        images: {
+          orderBy: [{ isPrimary: "desc" }, { order: "asc" }],
+          take: 1,
+          select: { url: true },
+        },
+      },
       orderBy: { name: "asc" },
     }),
   ]);
@@ -73,6 +83,14 @@ export default async function AdminPageDetailRoute({
     })),
   };
 
-  return <PageSectionsView initialPage={serializedPage} products={products} />;
+  const serializedProducts = products.map((p) => ({
+    id: p.id,
+    name: p.name,
+    slug: p.slug,
+    price: p.price,
+    image: p.images?.[0]?.url || "",
+  }));
+
+  return <PageSectionsView initialPage={serializedPage} products={serializedProducts} />;
 }
 

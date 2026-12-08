@@ -95,22 +95,21 @@ export function BrandStoryVideo({ content }: { content?: any } = {}) {
 
                 {/* Benefit Checkpoints with Gold Checks */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs text-ink/90 font-medium">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-gold-dark shrink-0" />
-                    <span className="text-ink">100% Vegan & Cruelty-Free</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-gold-dark shrink-0" />
-                    <span className="text-ink">Non-Comedogenic & pH 5.5</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-gold-dark shrink-0" />
-                    <span className="text-ink">Rice Water & Multi-Peptides</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-gold-dark shrink-0" />
-                    <span className="text-ink">Zero White Cast Sun Fluid</span>
-                  </div>
+                  {(
+                    Array.isArray(content?.highlights) && content.highlights.length > 0
+                      ? content.highlights.filter((item: unknown): item is string => typeof item === "string" && item.trim().length > 0)
+                      : [
+                          "100% Vegan & Cruelty-Free",
+                          "Non-Comedogenic & pH 5.5",
+                          "Rice Water & Multi-Peptides",
+                          "Zero White Cast Sun Fluid",
+                        ]
+                  ).map((point: string, idx: number) => (
+                    <div key={`${point}-${idx}`} className="flex items-center gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-gold-dark shrink-0" />
+                      <span className="text-ink">{point}</span>
+                    </div>
+                  ))}
                 </div>
 
                 <div className="pt-2">

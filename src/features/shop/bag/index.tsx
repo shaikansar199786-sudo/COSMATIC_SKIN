@@ -10,13 +10,17 @@ import { useCart } from "@/context/CartContext";
 import { usePublicSettings } from "@/context/PublicSettingsContext";
 import { calculateOrderPricing } from "@/lib/pricing";
 import { siteConfig } from "@/lib/site";
+import { CartTierProgress } from "@/components/cart/CartTierProgress";
 
 export function BagView() {
   const { success, error } = useToast();
   const { pricingSettings } = usePublicSettings();
   const {
     items,
+    itemCount,
     subtotal,
+    bundleDiscount,
+    bundleEvaluation,
     coupon,
     couponError,
     updateQuantity,
@@ -35,12 +39,13 @@ export function BagView() {
 
   const pricing = calculateOrderPricing({
     subtotal,
+    offerDiscount: bundleDiscount,
     couponDiscount: coupon ? coupon.discountAmount : 0,
     paymentMode: "PREPAID",
     settings: pricingSettings,
   });
 
-  const totalSavings = mrpDiscount + pricing.couponDiscount;
+  const totalSavings = mrpDiscount + pricing.offerDiscount + pricing.couponDiscount;
 
   const handleApplyCoupon = async (code: string) => {
     const clean = code.trim().toUpperCase();
@@ -76,6 +81,12 @@ export function BagView() {
       <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink mb-6">
         Shopping Bag ({items.length} {items.length === 1 ? "Item" : "Items"})
       </h1>
+
+      {bundleEvaluation.active && (
+        <div className="mb-6">
+          <CartTierProgress evaluation={bundleEvaluation} itemCount={itemCount} />
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* Left Column: Items List */}

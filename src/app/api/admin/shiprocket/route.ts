@@ -42,13 +42,29 @@ export async function GET(req: Request) {
     const [orders, deliveredTodayCount] = await Promise.all([
       db.order.findMany({
         where: { isTest: false },
-        include: {
-          user: { select: { name: true, phone: true, email: true } },
-          address: true,
-          shipment: true,
-          items: {
-            include: {
-              variant: { include: { product: { select: { name: true } } } },
+        select: {
+          id: true,
+          orderNumber: true,
+          status: true,
+          awb: true,
+          courier: true,
+          trackingUrl: true,
+          total: true,
+          paymentMode: true,
+          createdAt: true,
+          user: { select: { name: true } },
+          address: {
+            select: {
+              fullName: true,
+              city: true,
+              state: true,
+              postalCode: true,
+            },
+          },
+          shipment: {
+            select: {
+              shipmentId: true,
+              trackingStatus: true,
             },
           },
         },

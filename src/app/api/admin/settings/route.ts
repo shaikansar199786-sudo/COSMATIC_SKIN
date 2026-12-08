@@ -21,10 +21,38 @@ export async function GET(req: Request) {
         isActive: true,
         lastLoginAt: true,
         createdAt: true,
+        pagePermissions: {
+          select: { pageKey: true },
+        },
       },
       orderBy: { createdAt: "desc" },
     });
-    return NextResponse.json({ success: true, settings, admins });
+    const teamRolesRow = settings.find((s) => s.key === "admin_team_roles");
+    const memberDeptsRow = settings.find((s) => s.key === "admin_member_departments");
+
+    let teamRoles = ["Sales", "Accountant", "Production Team"];
+    if (teamRolesRow?.value) {
+      try {
+        const parsed = JSON.parse(teamRolesRow.value);
+        if (Array.isArray(parsed)) teamRoles = parsed;
+      } catch {}
+    }
+
+    let memberDepartments: Record<string, string> = {};
+    if (memberDeptsRow?.value) {
+      try {
+        const parsed = JSON.parse(memberDeptsRow.value);
+        if (parsed && typeof parsed === "object") memberDepartments = parsed;
+      } catch {}
+    }
+
+    return NextResponse.json({
+      success: true,
+      settings,
+      admins,
+      teamRoles,
+      memberDepartments,
+    });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
   }

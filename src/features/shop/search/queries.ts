@@ -26,7 +26,7 @@ export async function getTrendingSearches() {
 
 export async function getSearchSuggestions(query: string) {
   if (!query || query.trim().length === 0) {
-    return { products: [], categories: [], keywords: [] };
+    return { products: [], categories: [] };
   }
 
   const cleanQuery = query.trim();
@@ -35,23 +35,39 @@ export async function getSearchSuggestions(query: string) {
     db.product.findMany({
       where: {
         isActive: true,
+        isSoftDeleted: false,
         OR: [
           { name: { contains: cleanQuery, mode: "insensitive" } },
           { description: { contains: cleanQuery, mode: "insensitive" } },
           { brand: { contains: cleanQuery, mode: "insensitive" } },
+          { ingredients: { contains: cleanQuery, mode: "insensitive" } },
+          { benefits: { contains: cleanQuery, mode: "insensitive" } },
+          { stepLabel: { contains: cleanQuery, mode: "insensitive" } },
+          { slug: { contains: cleanQuery, mode: "insensitive" } },
+          { category: { name: { contains: cleanQuery, mode: "insensitive" } } },
         ],
       },
       select: {
         id: true,
         name: true,
         slug: true,
-        images: { take: 1, select: { url: true } },
-        variants: { take: 1, select: { price: true } },
+        price: true,
+        images: {
+          orderBy: [{ isPrimary: "desc" }, { order: "asc" }],
+          take: 1,
+          select: { url: true },
+        },
+        variants: {
+          orderBy: { price: "asc" },
+          take: 1,
+          select: { price: true },
+        },
       },
       take: 6,
     }),
     db.category.findMany({
       where: {
+        isVisible: true,
         name: { contains: cleanQuery, mode: "insensitive" },
       },
       select: {
@@ -64,7 +80,10 @@ export async function getSearchSuggestions(query: string) {
   ]);
 
   return {
-    products,
+    products: products.map((p) => ({
+      ...p,
+      price: p.price > 0 ? p.price : p.variants[0]?.price || 0,
+    })),
     categories,
   };
 }

@@ -5,9 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Heart, ShoppingBag, Plus } from "lucide-react";
 import { ImageGallery } from "./ImageGallery";
-import { SizeSelectorWithChart } from "./SizeSelectorWithChart";
 import { PincodeChecker } from "./PincodeChecker";
-import { OffersCard } from "./OffersCard";
 import { ProductAccordion } from "./ProductAccordion";
 import { StickyBottomBar } from "./StickyBottomBar";
 import { PriceTag } from "@/components/ui/PriceTag";
@@ -169,15 +167,6 @@ export function ProductDetailClientView({
             </p>
           </div>
 
-          {/* Size Chips: only displayed if product genuinely has multiple volume variants */}
-          {sizes.length > 1 && (
-            <SizeSelectorWithChart
-              sizes={sizes}
-              selectedSize={selectedSize}
-              onSelectSize={setSelectedSize}
-            />
-          )}
-
           {/* Desktop Add to Bag & Wishlist Buttons */}
           <div className="hidden md:flex gap-3 pt-2">
             <Button
@@ -201,11 +190,8 @@ export function ProductDetailClientView({
           {/* Pincode Delivery Check */}
           <PincodeChecker />
 
-          {/* Offers for you card */}
-          <OffersCard coupons={coupons} />
-
           {/* Accordion (Details, Shipping, Care) */}
-          <ProductAccordion />
+          <ProductAccordion sections={product.detailSections} />
         </div>
       </div>
 

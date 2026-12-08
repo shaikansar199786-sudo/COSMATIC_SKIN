@@ -7,6 +7,7 @@ import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, MessageSquare, HelpCirc
 import { siteConfig } from "@/lib/site";
 import { usePublicSettings } from "@/context/PublicSettingsContext";
 import { BLUR_DATA_URL } from "@/lib/utils";
+import { ServiceHighlights } from "./ServiceHighlights";
 
 export default function ContactPage() {
   const { siteSettings } = usePublicSettings();
@@ -294,6 +295,9 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* 3. Service Highlights */}
+      <ServiceHighlights />
     </div>
   );
 }

@@ -16,11 +16,17 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "recharts"],
-    serverComponentsExternalPackages: ["sharp", "ffmpeg-static", "jimp"],
+    serverComponentsExternalPackages: [
+      "sharp",
+      "ffmpeg-static",
+      "jimp",
+      "@prisma/client",
+    ],
     outputFileTracingExcludes: {
       "*": [
         "public/**",
         "src/generated/client/**",
+        "src/generated/prisma-client/**",
         "node_modules/ffmpeg-static/**",
         "node_modules/jimp/**",
         "node_modules/sharp/**",
@@ -29,6 +35,7 @@ const nextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: "https",
@@ -37,6 +44,22 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "res.cloudinary.com",
+      },
+      {
+        protocol: "https",
+        hostname: "*.s3.ap-south-1.amazonaws.com",
+      },
+      {
+        protocol: "https",
+        hostname: "*.s3.ap-south-2.amazonaws.com",
+      },
+      {
+        protocol: "https",
+        hostname: "*.s3.ap-southeast-2.amazonaws.com",
+      },
+      {
+        protocol: "https",
+        hostname: "*.s3.amazonaws.com",
       },
     ],
   },

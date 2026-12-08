@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import {
-  X,
+  ArrowLeft,
   Plus,
   Trash2,
   Copy,
@@ -11,7 +12,14 @@ import {
   History,
   Save,
   Send,
+  ChevronDown,
+  ChevronRight,
+  Calendar,
+  Star,
+  ExternalLink,
+  Package,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { ImageUploadField } from "./ImageUploadField";
 import { formatISTDateTime } from "@/lib/admin/dateRange";
 
@@ -44,11 +52,13 @@ interface ProductOption {
   name: string;
   slug: string;
   price: number;
+  image?: string;
 }
 
 interface SectionEditorDrawerProps {
   section: CmsSectionRecord | null;
   pageKey: string;
+  pageTitle?: string;
   products: ProductOption[];
   onClose: () => void;
   onSaved: () => Promise<void>;
@@ -74,22 +84,22 @@ function TextInput({
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between gap-2">
-        <label className="text-xs font-semibold text-[#0F2A1D]">{label}</label>
+        <label className="text-[11px] font-bold text-[#0F2A1D]">{label}</label>
         {maxLength && (
-          <span className="text-[10px] text-slate-400 tabular-nums">
+          <span className="text-[9px] text-slate-400 tabular-nums">
             {(value || "").length}/{maxLength}
           </span>
         )}
       </div>
-      {helper && <p className="text-[11px] text-slate-500">{helper}</p>}
+      {helper && <p className="text-[10px] text-slate-500">{helper}</p>}
       {multiline ? (
         <textarea
-          rows={4}
+          rows={3}
           maxLength={maxLength}
           value={value || ""}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs text-[#0F2A1D] focus:border-[#0F2A1D] focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-[11px] text-[#0F2A1D] focus:border-[#0F2A1D] focus:outline-none"
         />
       ) : (
         <input
@@ -98,9 +108,116 @@ function TextInput({
           value={value || ""}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-white px-3 text-xs text-[#0F2A1D] focus:border-[#0F2A1D] focus:outline-none"
+          className="w-full min-h-[36px] rounded-xl border border-slate-200 bg-white px-3 text-[11px] text-[#0F2A1D] focus:border-[#0F2A1D] focus:outline-none"
         />
       )}
+    </div>
+  );
+}
+
+function CollapsibleItemCard({
+  title,
+  subtitle,
+  thumbnail,
+  badge,
+  isOpen,
+  onToggle,
+  onMoveUp,
+  onMoveDown,
+  onDuplicate,
+  onRemove,
+  canRemove = true,
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  thumbnail?: string;
+  badge?: string;
+  isOpen: boolean;
+  onToggle: () => void;
+  onMoveUp: () => void;
+  onMoveDown: () => void;
+  onDuplicate: () => void;
+  onRemove: () => void;
+  canRemove?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs">
+      <div
+        onClick={onToggle}
+        className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 bg-[#FAF9F7] hover:bg-slate-100/70 transition-colors"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          {isOpen ? (
+            <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" />
+          ) : (
+            <ChevronRight className="h-4 w-4 shrink-0 text-slate-500" />
+          )}
+          {thumbnail && (
+            <img
+              src={thumbnail}
+              alt={title}
+              className="h-9 w-9 shrink-0 rounded-lg border border-slate-200 bg-white object-cover"
+            />
+          )}
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="truncate text-xs font-bold text-[#0F2A1D]">{title}</span>
+              {badge && (
+                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-bold text-emerald-800">
+                  {badge}
+                </span>
+              )}
+            </div>
+            {subtitle && (
+              <p className="truncate text-[11px] text-slate-500">{subtitle}</p>
+            )}
+          </div>
+        </div>
+
+        <div
+          className="flex items-center gap-0.5 shrink-0"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <button
+            type="button"
+            onClick={onMoveUp}
+            title="Move up"
+            className="p-1.5 rounded-lg text-slate-400 hover:bg-white hover:text-[#0F2A1D]"
+          >
+            <ArrowUp className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={onMoveDown}
+            title="Move down"
+            className="p-1.5 rounded-lg text-slate-400 hover:bg-white hover:text-[#0F2A1D]"
+          >
+            <ArrowDown className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={onDuplicate}
+            title="Duplicate"
+            className="p-1.5 rounded-lg text-slate-400 hover:bg-white hover:text-[#0F2A1D]"
+          >
+            <Copy className="h-3.5 w-3.5" />
+          </button>
+          {canRemove && (
+            <button
+              type="button"
+              onClick={onRemove}
+              title="Delete"
+              className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {isOpen && <div className="p-4 space-y-3 border-t border-slate-100">{children}</div>}
     </div>
   );
 }
@@ -108,6 +225,7 @@ function TextInput({
 export function SectionEditorDrawer({
   section,
   pageKey,
+  pageTitle,
   products,
   onClose,
   onSaved,
@@ -118,18 +236,30 @@ export function SectionEditorDrawer({
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [savedMsg, setSavedMsg] = useState<string | null>(null);
   const [showVersions, setShowVersions] = useState(false);
+  const [showSchedule, setShowSchedule] = useState(false);
+  const [openIndex, setOpenIndex] = useState<number>(-1);
 
   useEffect(() => {
     if (section) {
-      setFormData(structuredClone(section.draftData || {}));
+      const data = structuredClone(section.draftData || {});
+      setFormData(data);
       setStartsAt(section.startsAt ? section.startsAt.slice(0, 16) : "");
       setEndsAt(section.endsAt ? section.endsAt.slice(0, 16) : "");
       setDirty(false);
       setErrorMsg(null);
+      setSavedMsg(null);
       setShowVersions(false);
+      setShowSchedule(false);
+      const shouldOpenFirst =
+        section.type === "announcement" ||
+        section.type === "hero" ||
+        (Array.isArray(data.items) && data.items.length === 1);
+      setOpenIndex(shouldOpenFirst ? 0 : -1);
     }
-  }, [section]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [section?.id]);
 
   useEffect(() => {
     const handler = (e: BeforeUnloadEvent) => {
@@ -160,10 +290,12 @@ export function SectionEditorDrawer({
 
   const addListItem = (listKey: string, template: any) => {
     setDirty(true);
+    const nextIdx = (formData[listKey] || []).length;
     setFormData((prev) => ({
       ...prev,
       [listKey]: [...(prev[listKey] || []), { ...template, id: `item-${Date.now()}` }],
     }));
+    setOpenIndex(nextIdx);
   };
 
   const removeListItem = (listKey: string, idx: number) => {
@@ -182,6 +314,7 @@ export function SectionEditorDrawer({
       arr.splice(idx + 1, 0, copy);
       return { ...prev, [listKey]: arr };
     });
+    setOpenIndex(idx + 1);
   };
 
   const moveListItem = (listKey: string, idx: number, dir: -1 | 1) => {
@@ -203,6 +336,7 @@ export function SectionEditorDrawer({
   const handleSave = async (andPublish: boolean) => {
     setSaving(true);
     setErrorMsg(null);
+    setSavedMsg(null);
     try {
       const res = await fetch(`/api/admin/cms/pages/${pageKey}`, {
         method: "PATCH",
@@ -239,8 +373,12 @@ export function SectionEditorDrawer({
       }
 
       setDirty(false);
+      setSavedMsg(
+        andPublish
+          ? "Saved & published to the live website."
+          : "Draft saved."
+      );
       await onSaved();
-      onClose();
     } catch {
       setErrorMsg("Network error saving section.");
     } finally {
@@ -272,49 +410,23 @@ export function SectionEditorDrawer({
     }
   };
 
-  const renderLivePreview = () => {
-    if (section.type === "hero" && Array.isArray(formData.banners) && formData.banners[0]) {
-      const b = formData.banners[0];
-      return (
-        <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-[#0F2A1D] text-white p-5">
-          {b.desktopImage && (
-            <img
-              src={b.desktopImage}
-              alt={b.desktopAlt || b.title}
-              className="absolute inset-0 h-full w-full object-cover opacity-35"
-            />
-          )}
-          <div className="relative z-10 space-y-2 max-w-md">
-            {b.badge && (
-              <span className="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-semibold">
-                {b.badge}
-              </span>
-            )}
-            <p className="text-lg font-bold leading-snug">{b.title || "Banner Title"}</p>
-            <p className="text-xs text-white/85">{b.subtitle}</p>
-            <span className="inline-block rounded-lg bg-white px-3 py-1.5 text-[11px] font-bold text-[#0F2A1D]">
-              {b.buttonText || "Shop Now"}
-            </span>
-          </div>
-        </div>
-      );
+  const getRecommendedImageSize = (fieldName?: string) => {
+    if (section.type === "hero") {
+      if (fieldName?.toLowerCase().includes("mobile")) {
+        return "800×1000 px (4:5 Portrait) · WebP/JPG";
+      }
+      return "1600×700 px (Wide Banner) · WebP/JPG";
     }
-
-    return (
-      <div className="rounded-xl border border-slate-200 bg-[#F7F5F3] p-4 space-y-1">
-        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-          Live Preview
-        </p>
-        <p className="text-sm font-bold text-[#0F2A1D]">
-          {formData.heading || section.title}
-        </p>
-        {(formData.subheading || formData.intro || formData.introText || formData.tagline) && (
-          <p className="text-xs text-slate-600">
-            {formData.subheading || formData.intro || formData.introText || formData.tagline}
-          </p>
-        )}
-      </div>
-    );
+    if (section.type === "categories") {
+      return "600×600 px (1:1 Square) · WebP/PNG/JPG";
+    }
+    if (section.type === "routine") {
+      return "800×800 px (1:1 Square) · WebP/JPG";
+    }
+    if (section.type === "story") {
+      return "800×1000 px (4:5 Portrait) · WebP/JPG";
+    }
+    return "800×1000 px · WebP or JPG";
   };
 
   const renderFormFields = () => {
@@ -325,34 +437,37 @@ export function SectionEditorDrawer({
       return (
         <div className="space-y-3">
           {items.map((item: any, idx: number) => (
-            <div key={item.id || idx} className="rounded-xl border border-slate-200 p-3 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#0F2A1D]">Message #{idx + 1}</span>
-                <div className="flex items-center gap-1">
-                  <button type="button" onClick={() => moveListItem("messages", idx, -1)} className="p-2 text-slate-500"><ArrowUp className="h-3.5 w-3.5" /></button>
-                  <button type="button" onClick={() => moveListItem("messages", idx, 1)} className="p-2 text-slate-500"><ArrowDown className="h-3.5 w-3.5" /></button>
-                  <button type="button" onClick={() => duplicateListItem("messages", idx)} className="p-2 text-slate-500"><Copy className="h-3.5 w-3.5" /></button>
-                  <button type="button" onClick={() => removeListItem("messages", idx)} className="p-2 text-rose-600"><Trash2 className="h-3.5 w-3.5" /></button>
-                </div>
-              </div>
+            <CollapsibleItemCard
+              key={item.id || idx}
+              title={`Message #${idx + 1}`}
+              subtitle={item.text}
+              isOpen={openIndex === idx}
+              onToggle={() => setOpenIndex(openIndex === idx ? -1 : idx)}
+              onMoveUp={() => moveListItem("messages", idx, -1)}
+              onMoveDown={() => moveListItem("messages", idx, 1)}
+              onDuplicate={() => duplicateListItem("messages", idx)}
+              onRemove={() => removeListItem("messages", idx)}
+            >
               <TextInput
-                label="Announcement text (shown at top of site)"
+                label="Message text"
+                helper="Shown in the top announcement bar across the store"
                 maxLength={160}
                 value={item.text}
                 onChange={(v) => updateListItem("messages", idx, { text: v })}
               />
               <TextInput
-                label="Optional link URL"
+                label="Link when clicked (optional)"
+                placeholder="/products"
                 maxLength={300}
                 value={item.link || ""}
                 onChange={(v) => updateListItem("messages", idx, { link: v })}
               />
-            </div>
+            </CollapsibleItemCard>
           ))}
           <button
             type="button"
             onClick={() => addListItem("messages", { text: "New offer announcement", link: "/products" })}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 px-4 text-xs font-semibold text-[#0F2A1D]"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
           >
             <Plus className="h-4 w-4" /> Add Announcement
           </button>
@@ -363,62 +478,65 @@ export function SectionEditorDrawer({
     if (t === "hero") {
       const banners = formData.banners || [];
       return (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {banners.map((b: any, idx: number) => (
-            <div key={b.id || idx} className="rounded-xl border border-slate-200 p-4 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#0F2A1D]">Banner #{idx + 1}</span>
-                <div className="flex items-center gap-1">
-                  <button type="button" onClick={() => moveListItem("banners", idx, -1)} className="p-2 text-slate-500"><ArrowUp className="h-3.5 w-3.5" /></button>
-                  <button type="button" onClick={() => moveListItem("banners", idx, 1)} className="p-2 text-slate-500"><ArrowDown className="h-3.5 w-3.5" /></button>
-                  <button type="button" onClick={() => duplicateListItem("banners", idx)} className="p-2 text-slate-500"><Copy className="h-3.5 w-3.5" /></button>
-                  {banners.length > 1 && (
-                    <button type="button" onClick={() => removeListItem("banners", idx)} className="p-2 text-rose-600"><Trash2 className="h-3.5 w-3.5" /></button>
-                  )}
-                </div>
-              </div>
-              <TextInput label="Banner title" maxLength={120} value={b.title} onChange={(v) => updateListItem("banners", idx, { title: v })} />
-              <TextInput label="Subtitle" maxLength={260} value={b.subtitle} onChange={(v) => updateListItem("banners", idx, { subtitle: v })} multiline />
+            <CollapsibleItemCard
+              key={b.id || idx}
+              title={`Slide #${idx + 1}${b.title ? `: ${b.title}` : ""}`}
+              subtitle={b.link || "/products"}
+              thumbnail={b.desktopImage}
+              isOpen={openIndex === idx}
+              onToggle={() => setOpenIndex(openIndex === idx ? -1 : idx)}
+              onMoveUp={() => moveListItem("banners", idx, -1)}
+              onMoveDown={() => moveListItem("banners", idx, 1)}
+              onDuplicate={() => duplicateListItem("banners", idx)}
+              onRemove={() => removeListItem("banners", idx)}
+              canRemove={banners.length > 1}
+            >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <TextInput label="Button text (shown on the banner)" maxLength={40} value={b.buttonText} onChange={(v) => updateListItem("banners", idx, { buttonText: v })} />
-                <TextInput label="Button link" maxLength={300} value={b.link} onChange={(v) => updateListItem("banners", idx, { link: v })} />
+                <TextInput label="Banner Label (optional)" placeholder="e.g. Cloud Cream Banner" maxLength={120} value={b.title || ""} onChange={(v) => updateListItem("banners", idx, { title: v })} />
+                <TextInput label="Banner Click Link" placeholder="/products" maxLength={300} value={b.link || ""} onChange={(v) => updateListItem("banners", idx, { link: v })} />
               </div>
               <ImageUploadField
-                label="Desktop Banner Image"
-                hint="Upload 1600×700 px, WebP or JPG"
+                label="Desktop Banner (Image or Video)"
+                recommendedSize="1600×700 px · Any Image or Video"
+                uploadFolder="banners"
+                accept="image/*,video/*"
                 value={b.desktopImage || ""}
                 altValue={b.desktopAlt || ""}
                 onChangeUrl={(url) => updateListItem("banners", idx, { desktopImage: url })}
                 onChangeAlt={(alt) => updateListItem("banners", idx, { desktopAlt: alt })}
               />
               <ImageUploadField
-                label="Mobile Banner Image (optional)"
-                hint="Upload 800×1000 px, WebP or JPG"
+                label="Mobile Banner (Image or Video, optional)"
+                recommendedSize="800×1000 px · Any Image or Video"
+                uploadFolder="banners"
+                accept="image/*,video/*"
                 value={b.mobileImage || ""}
                 altValue={b.mobileAlt || ""}
                 requiredAlt={false}
                 onChangeUrl={(url) => updateListItem("banners", idx, { mobileImage: url })}
                 onChangeAlt={(alt) => updateListItem("banners", idx, { mobileAlt: alt })}
               />
-            </div>
+            </CollapsibleItemCard>
           ))}
           <button
             type="button"
             onClick={() =>
               addListItem("banners", {
-                title: "New Seasonal Ritual",
-                subtitle: "Botanical care crafted for daily balance.",
-                badge: "New",
-                buttonText: "Shop Now",
+                title: "",
+                subtitle: "",
+                badge: "",
+                buttonText: "",
                 link: "/products",
-                desktopImage: "/images/hero/ozelis-hero-desktop.webp",
+                desktopImage: "/images/ozelis-cloud-cream-banner.webp",
                 desktopAlt: "OZELIS skincare banner",
                 mobileImage: "",
                 mobileAlt: "",
                 sortOrder: banners.length,
               })
             }
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 px-4 text-xs font-semibold text-[#0F2A1D]"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
           >
             <Plus className="h-4 w-4" /> Add Banner Slide
           </button>
@@ -426,46 +544,726 @@ export function SectionEditorDrawer({
       );
     }
 
-    if (t === "products" || t === "combo" || t === "bestsellers") {
-      const selectedSlugs: string[] = formData.productSlugs || [];
+    if (t === "categories") {
+      const items = formData.items || [];
       return (
         <div className="space-y-4">
-          <TextInput label="Section heading" maxLength={100} value={formData.heading} onChange={(v) => updateField("heading", v)} />
-          <TextInput label="Subheading" maxLength={240} value={formData.subheading} onChange={(v) => updateField("subheading", v)} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <TextInput label="Button text" maxLength={50} value={formData.ctaLabel} onChange={(v) => updateField("ctaLabel", v)} />
-            <TextInput label="Button link" maxLength={300} value={formData.ctaLink} onChange={(v) => updateField("ctaLink", v)} />
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <p className="text-[11px] font-bold text-[#0F2A1D]">Section Title</p>
+            <TextInput label="Heading" maxLength={100} value={formData.heading || ""} onChange={(v) => updateField("heading", v)} />
+            <TextInput label="Subheading" maxLength={200} value={formData.subheading || ""} onChange={(v) => updateField("subheading", v)} />
           </div>
-          <div className="space-y-2 rounded-xl border border-slate-200 p-3">
-            <label className="text-xs font-semibold text-[#0F2A1D]">Which products appear?</label>
+
+          <div className="space-y-2.5">
+            <p className="text-[11px] font-bold text-[#0F2A1D]">Category Cards ({items.length})</p>
+            {items.map((cat: any, idx: number) => (
+              <CollapsibleItemCard
+                key={cat.id || idx}
+                title={`${String(idx + 1).padStart(2, "0")} · ${cat.label || "Category"}`}
+                subtitle={cat.link}
+                thumbnail={cat.image}
+                badge={cat.badge}
+                isOpen={openIndex === idx}
+                onToggle={() => setOpenIndex(openIndex === idx ? -1 : idx)}
+                onMoveUp={() => moveListItem("items", idx, -1)}
+                onMoveDown={() => moveListItem("items", idx, 1)}
+                onDuplicate={() => duplicateListItem("items", idx)}
+                onRemove={() => removeListItem("items", idx)}
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <TextInput label="Category Name" maxLength={50} value={cat.label || ""} onChange={(v) => updateListItem("items", idx, { label: v })} />
+                  <TextInput label="Badge (optional)" placeholder="e.g. Bestseller" maxLength={30} value={cat.badge || ""} onChange={(v) => updateListItem("items", idx, { badge: v })} />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <TextInput label="Link URL" placeholder="/products?category=cleanse" value={cat.link || ""} onChange={(v) => updateListItem("items", idx, { link: v })} />
+                  <TextInput label="Category Slug" placeholder="cleanse" value={cat.categorySlug || ""} onChange={(v) => updateListItem("items", idx, { categorySlug: v })} />
+                </div>
+                <ImageUploadField
+                  label="Category Thumbnail"
+                  recommendedSize={getRecommendedImageSize("categories")}
+                  value={cat.image || ""}
+                  altValue={cat.alt || ""}
+                  onChangeUrl={(u) => updateListItem("items", idx, { image: u })}
+                  onChangeAlt={(a) => updateListItem("items", idx, { alt: a })}
+                />
+              </CollapsibleItemCard>
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                addListItem("items", {
+                  label: "New Category",
+                  categorySlug: "skincare",
+                  link: "/products",
+                  badge: "",
+                  image: "",
+                  alt: "",
+                  sortOrder: items.length,
+                })
+              }
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
+            >
+              <Plus className="h-4 w-4" /> Add Category Card
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    if (t === "story") {
+      const storyHighlights: string[] = Array.isArray(formData.highlights)
+        ? formData.highlights
+        : [
+            "100% Vegan & Cruelty-Free",
+            "Non-Comedogenic & pH 5.5",
+            "Rice Water & Multi-Peptides",
+            "Zero White Cast Sun Fluid",
+          ];
+
+      const updateHighlight = (idx: number, val: string) => {
+        const next = [...storyHighlights];
+        next[idx] = val;
+        updateField("highlights", next);
+      };
+
+      const addHighlight = () => {
+        updateField("highlights", [...storyHighlights, ""]);
+      };
+
+      const removeHighlight = (idx: number) => {
+        updateField(
+          "highlights",
+          storyHighlights.filter((_, i) => i !== idx)
+        );
+      };
+
+      const moveHighlight = (idx: number, dir: -1 | 1) => {
+        const nextIdx = idx + dir;
+        if (nextIdx < 0 || nextIdx >= storyHighlights.length) return;
+        const next = [...storyHighlights];
+        [next[idx], next[nextIdx]] = [next[nextIdx], next[idx]];
+        updateField("highlights", next);
+      };
+
+      return (
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <TextInput label="Small Top Label (Eyebrow)" placeholder="e.g. Our Philosophy" maxLength={60} value={formData.eyebrow || ""} onChange={(v) => updateField("eyebrow", v)} />
+            <TextInput label="Main Heading" maxLength={120} value={formData.heading || ""} onChange={(v) => updateField("heading", v)} />
+            <TextInput label="Brand Story Text" maxLength={600} value={formData.body || ""} onChange={(v) => updateField("body", v)} multiline />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <TextInput label="Button Text" maxLength={50} value={formData.ctaLabel || ""} onChange={(v) => updateField("ctaLabel", v)} />
+              <TextInput label="Button Link" placeholder="/about" maxLength={200} value={formData.ctaLink || ""} onChange={(v) => updateField("ctaLink", v)} />
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h4 className="text-[11px] font-bold text-[#0F2A1D]">Benefit Checkpoints ({storyHighlights.length})</h4>
+                <p className="text-[10px] text-slate-500">Shown with gold check icons below the brand story text.</p>
+              </div>
+              <button
+                type="button"
+                onClick={addHighlight}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-xl bg-[#0F2A1D] px-3 text-[11px] font-bold text-white hover:bg-[#1C3D2C] transition shrink-0"
+              >
+                <Plus className="h-3.5 w-3.5" /> Add New
+              </button>
+            </div>
+            <div className="space-y-2">
+              {storyHighlights.map((point, idx) => (
+                <div key={idx} className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    maxLength={120}
+                    value={point}
+                    onChange={(e) => updateHighlight(idx, e.target.value)}
+                    placeholder="e.g. 100% Vegan & Cruelty-Free"
+                    className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[11px] text-[#0F2A1D] focus:border-[#0F2A1D] focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => moveHighlight(idx, -1)}
+                    disabled={idx === 0}
+                    title="Move up"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-30"
+                  >
+                    <ArrowUp className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => moveHighlight(idx, 1)}
+                    disabled={idx === storyHighlights.length - 1}
+                    title="Move down"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-30"
+                  >
+                    <ArrowDown className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => removeHighlight(idx)}
+                    title="Delete checkpoint"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              ))}
+              {storyHighlights.length === 0 && (
+                <p className="text-[11px] text-slate-500 py-2">No checkpoints added. Click &ldquo;Add New&rdquo; to add one.</p>
+              )}
+            </div>
+          </div>
+
+          <ImageUploadField
+            label="Story Video (MP4 / WebM)"
+            recommendedSize="Portrait or Square Video · Max 25MB"
+            uploadFolder="videos"
+            accept="video/*"
+            hideAlt
+            requiredAlt={false}
+            value={formData.videoUrl || ""}
+            altValue=""
+            onChangeUrl={(u) => updateField("videoUrl", u)}
+            onChangeAlt={() => {}}
+          />
+          <ImageUploadField
+            label="Story Poster / Feature Image"
+            recommendedSize={getRecommendedImageSize("story")}
+            uploadFolder="videos"
+            value={formData.image || ""}
+            altValue={formData.alt || ""}
+            onChangeUrl={(u) => updateField("image", u)}
+            onChangeAlt={(a) => updateField("alt", a)}
+          />
+        </div>
+      );
+    }
+
+    if (t === "routine") {
+      const steps = formData.steps || [];
+      return (
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <p className="text-[11px] font-bold text-[#0F2A1D]">Section Title</p>
+            <TextInput label="Heading" maxLength={100} value={formData.heading || ""} onChange={(v) => updateField("heading", v)} />
+            <TextInput label="Subheading" maxLength={200} value={formData.subheading || ""} onChange={(v) => updateField("subheading", v)} />
+          </div>
+
+          <div className="space-y-2.5">
+            <p className="text-[11px] font-bold text-[#0F2A1D]">Routine Steps ({steps.length})</p>
+            {steps.map((st: any, idx: number) => (
+              <CollapsibleItemCard
+                key={st.id || idx}
+                title={`Step ${st.stepNumber || String(idx + 1).padStart(2, "0")} · ${st.title || "Step"}`}
+                subtitle={st.description}
+                thumbnail={st.image}
+                isOpen={openIndex === idx}
+                onToggle={() => setOpenIndex(openIndex === idx ? -1 : idx)}
+                onMoveUp={() => moveListItem("steps", idx, -1)}
+                onMoveDown={() => moveListItem("steps", idx, 1)}
+                onDuplicate={() => duplicateListItem("steps", idx)}
+                onRemove={() => removeListItem("steps", idx)}
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <TextInput label="Step #" placeholder="01" maxLength={10} value={st.stepNumber || ""} onChange={(v) => updateListItem("steps", idx, { stepNumber: v })} />
+                  <div className="sm:col-span-2">
+                    <TextInput label="Step Title" placeholder="Cleanse" maxLength={60} value={st.title || ""} onChange={(v) => updateListItem("steps", idx, { title: v })} />
+                  </div>
+                </div>
+                <TextInput label="Short Description" maxLength={240} value={st.description || ""} onChange={(v) => updateListItem("steps", idx, { description: v })} multiline />
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-[#0F2A1D]">Linked Product</label>
+                  <select
+                    value={st.productSlug || ""}
+                    onChange={(e) => updateListItem("steps", idx, { productSlug: e.target.value })}
+                    className="w-full min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 text-xs text-[#0F2A1D]"
+                  >
+                    <option value="">-- Select a product --</option>
+                    {products.map((p) => (
+                      <option key={p.id} value={p.slug}>
+                        {p.name} (₹{p.price})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <ImageUploadField
+                  label="Step Image"
+                  recommendedSize={getRecommendedImageSize("routine")}
+                  value={st.image || ""}
+                  altValue={st.alt || ""}
+                  onChangeUrl={(u) => updateListItem("steps", idx, { image: u })}
+                  onChangeAlt={(a) => updateListItem("steps", idx, { alt: a })}
+                />
+              </CollapsibleItemCard>
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                addListItem("steps", {
+                  stepNumber: String(steps.length + 1).padStart(2, "0"),
+                  title: "New Step",
+                  description: "Describe how to use this step.",
+                  productSlug: "",
+                  image: "",
+                  alt: "",
+                })
+              }
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
+            >
+              <Plus className="h-4 w-4" /> Add Routine Step
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    if (t === "reviews") {
+      const items = formData.items || [];
+      return (
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <TextInput label="Section Heading" maxLength={100} value={formData.heading || ""} onChange={(v) => updateField("heading", v)} />
+            <TextInput label="Subheading" maxLength={200} value={formData.subheading || ""} onChange={(v) => updateField("subheading", v)} />
+          </div>
+
+          <div className="space-y-2.5">
+            <p className="text-[11px] font-bold text-[#0F2A1D]">Tip &amp; Review Cards ({items.length})</p>
+            {items.map((rev: any, idx: number) => (
+              <CollapsibleItemCard
+                key={rev.id || idx}
+                title={`${String(idx + 1).padStart(2, "0")} · ${rev.headline || rev.author || "Review"}`}
+                subtitle={rev.productName || rev.description || rev.quote}
+                thumbnail={rev.creatorImage}
+                badge={`${rev.rating || 5} ★`}
+                isOpen={openIndex === idx}
+                onToggle={() => setOpenIndex(openIndex === idx ? -1 : idx)}
+                onMoveUp={() => moveListItem("items", idx, -1)}
+                onMoveDown={() => moveListItem("items", idx, 1)}
+                onDuplicate={() => duplicateListItem("items", idx)}
+                onRemove={() => removeListItem("items", idx)}
+              >
+                <ImageUploadField
+                  label="Creator / Review Image"
+                  recommendedSize="600×750 px (4:5 Portrait) · WebP/JPG"
+                  uploadFolder="videos"
+                  value={rev.creatorImage || ""}
+                  altValue={rev.headline || rev.productName || "Creator review"}
+                  requiredAlt={false}
+                  onChangeUrl={(u) => updateListItem("items", idx, { creatorImage: u })}
+                  onChangeAlt={() => {}}
+                />
+                <TextInput
+                  label="Tip Headline"
+                  maxLength={160}
+                  value={rev.headline || ""}
+                  onChange={(v) => updateListItem("items", idx, { headline: v })}
+                />
+                <TextInput
+                  label="Tip / Review Description"
+                  maxLength={500}
+                  value={rev.description ?? rev.quote ?? ""}
+                  onChange={(v) => updateListItem("items", idx, { description: v, quote: v })}
+                  multiline
+                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <TextInput
+                    label="Product Name"
+                    maxLength={100}
+                    value={rev.productName || ""}
+                    onChange={(v) => updateListItem("items", idx, { productName: v })}
+                  />
+                  <TextInput
+                    label="Product Slug"
+                    placeholder="e.g. rice-ferment-ceramide-cloud-moisturizer"
+                    maxLength={160}
+                    value={rev.productSlug || ""}
+                    onChange={(v) => updateListItem("items", idx, { productSlug: v })}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[11px] font-semibold text-[#0F2A1D]">Rating</label>
+                  <div className="flex items-center gap-1 min-h-[34px]">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        key={star}
+                        type="button"
+                        onClick={() => updateListItem("items", idx, { rating: star })}
+                        className="p-1"
+                      >
+                        <Star
+                          className={cn(
+                            "h-4 w-4",
+                            star <= (rev.rating || 5)
+                              ? "fill-amber-400 text-amber-400"
+                              : "text-slate-300"
+                          )}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </CollapsibleItemCard>
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                addListItem("items", {
+                  creatorImage: "/images/creators/creator-1.webp",
+                  headline: "New Skincare Tip",
+                  description: "Share how to layer this step for best results.",
+                  productName: "OZELIS Product",
+                  productSlug: "pdrn-multi-peptide-glass-skin-serum",
+                  rating: 5,
+                })
+              }
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
+            >
+              <Plus className="h-3.5 w-3.5" /> Add Tip &amp; Review
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    if (t === "newsletter") {
+      return (
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+          <TextInput label="Box Heading" maxLength={100} value={formData.heading || ""} onChange={(v) => updateField("heading", v)} />
+          <TextInput label="Subheading / Offer Description" maxLength={240} value={formData.subheading || ""} onChange={(v) => updateField("subheading", v)} multiline />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <TextInput label="Button Text" maxLength={40} value={formData.buttonText || ""} onChange={(v) => updateField("buttonText", v)} />
+            <TextInput label="Small Perk Note" maxLength={120} value={formData.perkText || ""} onChange={(v) => updateField("perkText", v)} />
+          </div>
+        </div>
+      );
+    }
+
+    if (t === "combo") {
+      const combos: any[] = formData.combos || [];
+      return (
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <TextInput label="Section heading" maxLength={100} value={formData.heading || ""} onChange={(v) => updateField("heading", v)} />
+          </div>
+
+          <div className="space-y-2.5">
+            <p className="text-[11px] font-bold text-[#0F2A1D]">Combo Cards ({combos.length})</p>
+            {combos.map((c: any, idx: number) => (
+              <CollapsibleItemCard
+                key={c.id || idx}
+                title={`${String(idx + 1).padStart(2, "0")} · ${c.name || "Combo Kit"}`}
+                subtitle={`₹${c.price || 0}${c.mrp ? ` (MRP ₹${c.mrp})` : ""} · ${c.size || ""}`}
+                thumbnail={c.image}
+                badge={c.savePercent ? `Save ${c.savePercent}%` : undefined}
+                isOpen={openIndex === idx}
+                onToggle={() => setOpenIndex(openIndex === idx ? -1 : idx)}
+                onMoveUp={() => moveListItem("combos", idx, -1)}
+                onMoveDown={() => moveListItem("combos", idx, 1)}
+                onDuplicate={() => duplicateListItem("combos", idx)}
+                onRemove={() => removeListItem("combos", idx)}
+              >
+                <TextInput label="Combo Name" maxLength={120} value={c.name || ""} onChange={(v) => updateListItem("combos", idx, { name: v })} />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <TextInput label="Size / Pack Info" placeholder="e.g. 4 Full-Sized Essentials" maxLength={60} value={c.size || ""} onChange={(v) => updateListItem("combos", idx, { size: v })} />
+                  <TextInput label="Product Link Slug" placeholder="the-complete-ozelis-ritual-box" maxLength={120} value={c.slug || ""} onChange={(v) => updateListItem("combos", idx, { slug: v })} />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <TextInput label="Selling Price (₹)" value={String(c.price ?? 0)} onChange={(v) => updateListItem("combos", idx, { price: Number(v) || 0 })} />
+                  <TextInput label="MRP (₹)" value={String(c.mrp ?? 0)} onChange={(v) => updateListItem("combos", idx, { mrp: Number(v) || 0 })} />
+                  <TextInput label="Save (%)" value={String(c.savePercent ?? 0)} onChange={(v) => updateListItem("combos", idx, { savePercent: Number(v) || 0 })} />
+                </div>
+                <ImageUploadField
+                  label="Combo Image"
+                  recommendedSize="800×800 px (1:1 Square) · WebP/JPG"
+                  value={c.image || ""}
+                  altValue={c.name || "Combo Kit"}
+                  requiredAlt={false}
+                  onChangeUrl={(u) => updateListItem("combos", idx, { image: u })}
+                  onChangeAlt={() => {}}
+                />
+              </CollapsibleItemCard>
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                addListItem("combos", {
+                  productId: `combo-${Date.now()}`,
+                  name: "NEW COMBO KIT",
+                  slug: "the-complete-ozelis-ritual-box",
+                  price: 999,
+                  mrp: 1499,
+                  savePercent: 33,
+                  image: "/images/products/combo-set-of-2.webp",
+                  size: "2-Step Ritual",
+                  rating: 5,
+                  reviewsCount: 50,
+                })
+              }
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
+            >
+              <Plus className="h-3.5 w-3.5" /> Add Combo Card
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    if (t === "bestsellers") {
+      const reels: any[] = formData.reels || [];
+      return (
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <TextInput label="Section heading" maxLength={100} value={formData.heading || ""} onChange={(v) => updateField("heading", v)} />
+            <TextInput label="Subheading" maxLength={240} value={formData.subheading || ""} onChange={(v) => updateField("subheading", v)} />
+          </div>
+
+          <div className="space-y-2.5">
+            <p className="text-[11px] font-bold text-[#0F2A1D]">Bestseller Cards ({reels.length})</p>
+            {reels.map((r: any, idx: number) => (
+              <CollapsibleItemCard
+                key={r.id || idx}
+                title={`${String(idx + 1).padStart(2, "0")} · ${r.productName || r.title || "Bestseller"}`}
+                subtitle={`₹${r.price || 0}${r.step ? ` · ${r.step}` : ""}`}
+                thumbnail={r.poster || r.productImage}
+                badge={r.step}
+                isOpen={openIndex === idx}
+                onToggle={() => setOpenIndex(openIndex === idx ? -1 : idx)}
+                onMoveUp={() => moveListItem("reels", idx, -1)}
+                onMoveDown={() => moveListItem("reels", idx, 1)}
+                onDuplicate={() => duplicateListItem("reels", idx)}
+                onRemove={() => removeListItem("reels", idx)}
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <TextInput label="Step Badge" placeholder="01 Cleanse" maxLength={40} value={r.step || ""} onChange={(v) => updateListItem("reels", idx, { step: v })} />
+                  <TextInput label="Card Title" maxLength={80} value={r.title || ""} onChange={(v) => updateListItem("reels", idx, { title: v })} />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <TextInput label="Product Name" maxLength={100} value={r.productName || ""} onChange={(v) => updateListItem("reels", idx, { productName: v })} />
+                  <TextInput label="Product Link Slug" maxLength={120} value={r.slug || ""} onChange={(v) => updateListItem("reels", idx, { slug: v })} />
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
+                  <TextInput label="Price (₹)" value={String(r.price ?? 0)} onChange={(v) => updateListItem("reels", idx, { price: Number(v) || 0 })} />
+                  <TextInput label="Compare Price (₹)" value={String(r.comparePrice ?? 0)} onChange={(v) => updateListItem("reels", idx, { comparePrice: Number(v) || 0 })} />
+                  <TextInput
+                    label="Rating"
+                    value={String(r.rating ?? 4.9)}
+                    onChange={(v) => updateListItem("reels", idx, { rating: parseFloat(v) || 4.9 })}
+                  />
+                  <TextInput
+                    label="Reviews"
+                    value={String(r.reviewsCount ?? 0)}
+                    onChange={(v) => updateListItem("reels", idx, { reviewsCount: parseInt(v, 10) || 0 })}
+                  />
+                  <div className="col-span-2">
+                    <TextInput
+                      label="Climate / Formula Tag"
+                      placeholder="Non-comedogenic & pH 5.5"
+                      maxLength={80}
+                      value={r.badgeText ?? "Non-comedogenic & pH 5.5"}
+                      onChange={(v) => updateListItem("reels", idx, { badgeText: v })}
+                    />
+                  </div>
+                </div>
+                <TextInput
+                  label="Description"
+                  placeholder="Short product description shown in the popup"
+                  maxLength={300}
+                  value={r.description ?? r.highlight ?? ""}
+                  onChange={(v) => updateListItem("reels", idx, { description: v, highlight: v })}
+                  multiline
+                />
+                <TextInput
+                  label="Select Ritual Size / Options (comma-separated)"
+                  placeholder="100 ml - Daily Ritual, 200 ml - Value Pack, 50 ml - Travel Pack"
+                  value={Array.isArray(r.variants) ? r.variants.join(", ") : ""}
+                  onChange={(v) =>
+                    updateListItem("reels", idx, {
+                      variants: v
+                        .split(",")
+                        .map((s) => s.trim())
+                        .filter(Boolean),
+                    })
+                  }
+                />
+                <TextInput
+                  label="Key Botanical Actives (comma-separated)"
+                  placeholder="Rice Ferment Filtrate, Amino Acid Surfactants, Centella Asiatica"
+                  value={Array.isArray(r.keyActives) ? r.keyActives.join(", ") : ""}
+                  onChange={(v) =>
+                    updateListItem("reels", idx, {
+                      keyActives: v
+                        .split(",")
+                        .map((s) => s.trim())
+                        .filter(Boolean),
+                    })
+                  }
+                />
+                <ImageUploadField
+                  label="Bestseller Video"
+                  recommendedSize="9:16 Vertical MP4 / WebM · Max 25MB"
+                  uploadFolder="videos"
+                  accept="video/*"
+                  hideAlt
+                  requiredAlt={false}
+                  value={r.videoUrl || ""}
+                  altValue=""
+                  onChangeUrl={(u) => updateListItem("reels", idx, { videoUrl: u })}
+                  onChangeAlt={() => {}}
+                />
+                <ImageUploadField
+                  label="Poster / Thumbnail Image"
+                  recommendedSize="600×900 px (9:14 Portrait) · WebP/JPG"
+                  uploadFolder="videos"
+                  value={r.poster || ""}
+                  altValue={r.productName || r.title || "Bestseller"}
+                  requiredAlt={false}
+                  onChangeUrl={(u) => updateListItem("reels", idx, { poster: u, productImage: u })}
+                  onChangeAlt={() => {}}
+                />
+              </CollapsibleItemCard>
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                addListItem("reels", {
+                  step: "New Step",
+                  title: "New Bestseller",
+                  productName: "OZELIS Product",
+                  price: 699,
+                  comparePrice: 899,
+                  slug: "pdrn-multi-peptide-glass-skin-serum",
+                  poster: "/images/products/p-2.webp",
+                  productImage: "/images/products/p-2.webp",
+                  videoUrl: "",
+                  duration: "0:15",
+                  views: "10k",
+                  highlight: "Clean botanical care",
+                  description: "Clean botanical care crafted for daily balance.",
+                  badgeText: "Non-comedogenic & pH 5.5",
+                  size: "30 ml",
+                  rating: 4.9,
+                  reviewsCount: 120,
+                  variants: ["30 ml - Standard", "50 ml - Value Pack"],
+                  keyActives: ["Rice Ferment Filtrate", "Ceramide Complex"],
+                })
+              }
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
+            >
+              <Plus className="h-3.5 w-3.5" /> Add Bestseller Card
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    if (t === "products") {
+      const selectedSlugs: string[] = formData.productSlugs || [];
+      const isManual = formData.mode === "manual";
+      const visibleProducts = isManual ? products : products.slice(0, 4);
+
+      return (
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <TextInput label="Section heading" maxLength={100} value={formData.heading} onChange={(v) => updateField("heading", v)} />
+            <TextInput label="Subheading" maxLength={240} value={formData.subheading} onChange={(v) => updateField("subheading", v)} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <TextInput label="Button text" maxLength={50} value={formData.ctaLabel} onChange={(v) => updateField("ctaLabel", v)} />
+              <TextInput label="Button link" maxLength={300} value={formData.ctaLink} onChange={(v) => updateField("ctaLink", v)} />
+            </div>
+          </div>
+
+          <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="text-[11px] font-bold text-[#0F2A1D]">
+                Which products appear? ({products.length} active)
+              </label>
+              <Link
+                href="/admin/products"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2E6F40] hover:underline"
+              >
+                <span>Manage All Products</span>
+                <ExternalLink className="h-3 w-3" />
+              </Link>
+            </div>
+
             <select
               value={formData.mode || "automatic"}
               onChange={(e) => updateField("mode", e.target.value)}
-              className="w-full min-h-[42px] rounded-lg border border-slate-200 px-3 text-xs"
+              className="w-full min-h-[36px] rounded-xl border border-slate-200 bg-white px-3 text-[11px] text-[#0F2A1D]"
             >
               <option value="automatic">Automatic (show active published products)</option>
               <option value="manual">Choose specific products</option>
             </select>
 
-            {formData.mode === "manual" && (
-              <div className="mt-2 max-h-48 overflow-y-auto space-y-1.5 pt-2 border-t border-slate-100">
-                {products.map((p) => {
+            {products.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-4 text-center space-y-2">
+                <p className="text-[11px] text-slate-600">
+                  No active products found in your catalog yet.
+                </p>
+                <Link
+                  href="/admin/products/new"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#0F2A1D] px-3 text-[11px] font-semibold text-white hover:bg-black"
+                >
+                  <Plus className="h-3 w-3" />
+                  <span>Add Product</span>
+                </Link>
+              </div>
+            ) : (
+              <div className="space-y-1.5 pt-2 border-t border-slate-100 max-h-72 overflow-y-auto">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  {isManual
+                    ? `Select products to display (${selectedSlugs.length} selected)`
+                    : "Currently showing on storefront (Automatic)"}
+                </p>
+                {visibleProducts.map((p) => {
                   const checked = selectedSlugs.includes(p.slug);
                   return (
-                    <label key={p.id} className="flex items-center gap-2 text-xs text-[#0F2A1D] min-h-[36px]">
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => {
-                          const next = checked
-                            ? selectedSlugs.filter((s) => s !== p.slug)
-                            : [...selectedSlugs, p.slug];
-                          updateField("productSlugs", next);
-                        }}
-                      />
-                      <span>{p.name}</span>
-                      <span className="text-slate-400">(₹{p.price})</span>
-                    </label>
+                    <div
+                      key={p.id}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-[#FAF9F7] px-3 py-2"
+                    >
+                      <label className="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+                        {isManual && (
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => {
+                              const next = checked
+                                ? selectedSlugs.filter((s) => s !== p.slug)
+                                : [...selectedSlugs, p.slug];
+                              updateField("productSlugs", next);
+                            }}
+                          />
+                        )}
+                        {p.image ? (
+                          <img
+                            src={p.image}
+                            alt={p.name}
+                            className="h-9 w-9 shrink-0 rounded-lg border border-slate-200 bg-white object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400">
+                            <Package className="h-4 w-4" />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <p className="truncate text-[11px] font-semibold text-[#0F2A1D]">
+                            {p.name}
+                          </p>
+                          <p className="text-[10px] text-slate-500">₹{p.price}</p>
+                        </div>
+                      </label>
+
+                      <Link
+                        href={`/admin/products/${p.id}`}
+                        className="inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-[10px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
+                      >
+                        <span>Edit</span>
+                        <ExternalLink className="h-2.5 w-2.5" />
+                      </Link>
+                    </div>
                   );
                 })}
               </div>
@@ -477,7 +1275,7 @@ export function SectionEditorDrawer({
 
     if (t === "policy_richtext") {
       return (
-        <div className="space-y-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-4">
           <TextInput label="Page heading" maxLength={140} value={formData.heading} onChange={(v) => updateField("heading", v)} />
           <TextInput label="Last updated label" maxLength={60} value={formData.lastUpdated} onChange={(v) => updateField("lastUpdated", v)} />
           <TextInput
@@ -494,27 +1292,32 @@ export function SectionEditorDrawer({
       const items = formData.items || [];
       return (
         <div className="space-y-4">
-          <TextInput label="Section heading" maxLength={120} value={formData.heading} onChange={(v) => updateField("heading", v)} />
-          <TextInput label="Subheading" maxLength={240} value={formData.subheading} onChange={(v) => updateField("subheading", v)} />
-          {items.map((item: any, idx: number) => (
-            <div key={item.id || idx} className="rounded-xl border border-slate-200 p-3 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#0F2A1D]">Question #{idx + 1}</span>
-                <div className="flex items-center gap-1">
-                  <button type="button" onClick={() => moveListItem("items", idx, -1)} className="p-2 text-slate-500"><ArrowUp className="h-3.5 w-3.5" /></button>
-                  <button type="button" onClick={() => moveListItem("items", idx, 1)} className="p-2 text-slate-500"><ArrowDown className="h-3.5 w-3.5" /></button>
-                  <button type="button" onClick={() => duplicateListItem("items", idx)} className="p-2 text-slate-500"><Copy className="h-3.5 w-3.5" /></button>
-                  <button type="button" onClick={() => removeListItem("items", idx)} className="p-2 text-rose-600"><Trash2 className="h-3.5 w-3.5" /></button>
-                </div>
-              </div>
-              <TextInput label="Question" maxLength={200} value={item.question} onChange={(v) => updateListItem("items", idx, { question: v })} />
-              <TextInput label="Answer" maxLength={1000} value={item.answer} onChange={(v) => updateListItem("items", idx, { answer: v })} multiline />
-            </div>
-          ))}
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <TextInput label="Section heading" maxLength={120} value={formData.heading} onChange={(v) => updateField("heading", v)} />
+            <TextInput label="Subheading" maxLength={240} value={formData.subheading} onChange={(v) => updateField("subheading", v)} />
+          </div>
+          <div className="space-y-2.5">
+            {items.map((item: any, idx: number) => (
+              <CollapsibleItemCard
+                key={item.id || idx}
+                title={`Q${idx + 1}: ${item.question || "Question"}`}
+                subtitle={item.answer}
+                isOpen={openIndex === idx}
+                onToggle={() => setOpenIndex(openIndex === idx ? -1 : idx)}
+                onMoveUp={() => moveListItem("items", idx, -1)}
+                onMoveDown={() => moveListItem("items", idx, 1)}
+                onDuplicate={() => duplicateListItem("items", idx)}
+                onRemove={() => removeListItem("items", idx)}
+              >
+                <TextInput label="Question" maxLength={200} value={item.question} onChange={(v) => updateListItem("items", idx, { question: v })} />
+                <TextInput label="Answer" maxLength={1000} value={item.answer} onChange={(v) => updateListItem("items", idx, { answer: v })} multiline />
+              </CollapsibleItemCard>
+            ))}
+          </div>
           <button
             type="button"
             onClick={() => addListItem("items", { question: "New question?", answer: "Answer here." })}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 px-4 text-xs font-semibold text-[#0F2A1D]"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
           >
             <Plus className="h-4 w-4" /> Add FAQ
           </button>
@@ -522,7 +1325,7 @@ export function SectionEditorDrawer({
       );
     }
 
-    // Generic structured fallback for all other section types (categories, story, routine, reviews, newsletter, about_*, contact_info, products_config, checkout_config, wallet_config, header_nav, footer_layout)
+    // Generic structured fallback for any other section types
     return (
       <div className="space-y-4">
         {Object.entries(formData).map(([fieldKey, fieldVal]) => {
@@ -533,8 +1336,8 @@ export function SectionEditorDrawer({
               return (
                 <ImageUploadField
                   key={fieldKey}
-                  label={fieldKey}
-                  hint="Upload 800×1000 px, WebP or JPG"
+                  label={fieldKey.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase())}
+                  recommendedSize={getRecommendedImageSize(fieldKey)}
                   value={fieldVal}
                   altValue={String(formData[altKey] || "")}
                   onChangeUrl={(u) => updateField(fieldKey, u)}
@@ -566,7 +1369,7 @@ export function SectionEditorDrawer({
           }
           if (Array.isArray(fieldVal)) {
             return (
-              <div key={fieldKey} className="space-y-2 rounded-xl border border-slate-200 p-3">
+              <div key={fieldKey} className="space-y-2 rounded-2xl border border-slate-200 bg-white p-3.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[#0F2A1D] capitalize">{fieldKey}</span>
                   <button
@@ -586,7 +1389,7 @@ export function SectionEditorDrawer({
                   </button>
                 </div>
                 {fieldVal.map((item: any, idx: number) => (
-                  <div key={idx} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+                  <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-semibold text-slate-600">#{idx + 1}</span>
                       <div className="flex items-center gap-1">
@@ -615,8 +1418,8 @@ export function SectionEditorDrawer({
                           return (
                             <ImageUploadField
                               key={subK}
-                              label={subK}
-                              hint="Upload 800×1000 px, WebP or JPG"
+                              label={subK.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase())}
+                              recommendedSize={getRecommendedImageSize(subK)}
                               value={subV}
                               altValue={String(item.alt || "")}
                               onChangeUrl={(u) => updateListItem(fieldKey, idx, { [subK]: u })}
@@ -628,7 +1431,7 @@ export function SectionEditorDrawer({
                           return (
                             <TextInput
                               key={subK}
-                              label={subK}
+                              label={subK.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase())}
                               value={String(subV)}
                               onChange={(v) =>
                                 updateListItem(fieldKey, idx, {
@@ -653,86 +1456,141 @@ export function SectionEditorDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
-      <div className="fixed inset-0 bg-black/40 backdrop-blur-xs" onClick={handleClose} />
-      <div className="relative z-10 flex h-full w-full md:max-w-2xl flex-col bg-white shadow-2xl">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-          <div>
-            <h3 className="text-base font-bold text-[#0F2A1D]">{section.title}</h3>
-            {section.description && (
-              <p className="text-xs text-slate-500">{section.description}</p>
-            )}
+    <div className="space-y-6 pb-12">
+      {/* Page Header Bar */}
+      <div className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-[#F7F5F3] via-white to-emerald-50/40 p-5 sm:p-6 shadow-xs">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={handleClose}
+              className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 hover:text-[#0F2A1D] transition-colors"
+            >
+              <ArrowLeft className="h-3 w-3" />
+              <span>Back to {pageTitle || "Page"} Sections</span>
+            </button>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="font-heading text-lg sm:text-xl font-bold text-[#0F2A1D]">
+                Edit {section.title}
+              </h2>
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#1B4D3E]">
+                {section.type}
+              </span>
+              {dirty && (
+                <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[9px] font-bold text-amber-900">
+                  Unsaved changes
+                </span>
+              )}
+            </div>
           </div>
-          <div className="flex items-center gap-2">
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {section.versions && section.versions.length > 0 && (
               <button
                 type="button"
                 onClick={() => setShowVersions((v) => !v)}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-[#0F2A1D] hover:bg-slate-50"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
               >
-                <History className="h-3.5 w-3.5" />
-                <span>Restore previous version</span>
+                <History className="h-3 w-3" />
+                <span>History</span>
               </button>
             )}
             <button
               type="button"
               onClick={handleClose}
-              aria-label="Close editor"
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100"
+              className="min-h-[34px] rounded-lg border border-slate-200 bg-white px-3 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
             >
-              <X className="h-5 w-5" />
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => handleSave(false)}
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#0F2A1D] bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
+            >
+              <Save className="h-3 w-3" />
+              <span>Save Draft</span>
+            </button>
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => handleSave(true)}
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#0F2A1D] px-3.5 text-[11px] font-semibold text-white hover:bg-black"
+            >
+              <Send className="h-3 w-3" />
+              <span>{saving ? "Saving..." : "Save & Publish"}</span>
             </button>
           </div>
         </div>
 
-        {/* Version History Dropdown */}
+        {/* Version History Panel */}
         {showVersions && section.versions && (
-          <div className="border-b border-slate-200 bg-slate-50 px-5 py-3 max-h-52 overflow-y-auto space-y-2">
+          <div className="mt-4 pt-4 border-t border-slate-200/80 space-y-2 max-h-56 overflow-y-auto">
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Saved Versions (Last 20)
             </p>
-            {section.versions.map((ver) => (
-              <div
-                key={ver.id}
-                className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs"
-              >
-                <div>
-                  <p className="font-semibold text-[#0F2A1D]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {section.versions.map((ver) => (
+                <div
+                  key={ver.id}
+                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs"
+                >
+                  <p className="font-semibold text-[#0F2A1D] truncate">
                     {ver.createdBy || "Admin"} · {formatISTDateTime(ver.createdAt)}
                   </p>
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => handleRestoreVersion(ver.id)}
+                    className="min-h-[32px] shrink-0 rounded-lg bg-[#0F2A1D] px-3 text-[11px] font-semibold text-white"
+                  >
+                    Restore
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() => handleRestoreVersion(ver.id)}
-                  className="min-h-[36px] rounded-lg bg-[#0F2A1D] px-3 text-[11px] font-semibold text-white"
-                >
-                  Restore
-                </button>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         )}
+      </div>
 
-        {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-5">
-          {renderLivePreview()}
+      {errorMsg && (
+        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
+          {errorMsg}
+        </div>
+      )}
 
-          {errorMsg && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
-              {errorMsg}
-            </div>
-          )}
+      {savedMsg && (
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-900">
+          {savedMsg}
+        </div>
+      )}
 
-          {renderFormFields()}
+      {/* Clean Full-Width Form Layout */}
+      <div className="space-y-5">
+        {renderFormFields()}
 
-          {/* Optional Schedule Fields */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-3">
-            <p className="text-xs font-bold text-[#0F2A1D]">Schedule (Optional)</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {/* Collapsible Optional Schedule Fields */}
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setShowSchedule((v) => !v)}
+            className="flex w-full items-center justify-between px-4 py-3 text-[11px] font-bold text-[#0F2A1D] hover:bg-slate-50"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Calendar className="h-3.5 w-3.5 text-[#2E6F40]" />
+              <span>Schedule Visibility (Optional)</span>
+            </span>
+            {showSchedule ? (
+              <ChevronDown className="h-4 w-4 text-slate-400" />
+            ) : (
+              <ChevronRight className="h-4 w-4 text-slate-400" />
+            )}
+          </button>
+          {showSchedule && (
+            <div className="border-t border-slate-100 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="space-y-1 text-xs">
-                <span className="text-slate-600">Show from</span>
+                <span className="font-medium text-slate-600">Show from</span>
                 <input
                   type="datetime-local"
                   value={startsAt}
@@ -740,11 +1598,11 @@ export function SectionEditorDrawer({
                     setDirty(true);
                     setStartsAt(e.target.value);
                   }}
-                  className="w-full min-h-[40px] rounded-lg border border-slate-200 bg-white px-3 text-xs"
+                  className="w-full min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 text-xs"
                 />
               </label>
               <label className="space-y-1 text-xs">
-                <span className="text-slate-600">Show until</span>
+                <span className="font-medium text-slate-600">Show until</span>
                 <input
                   type="datetime-local"
                   value={endsAt}
@@ -752,43 +1610,13 @@ export function SectionEditorDrawer({
                     setDirty(true);
                     setEndsAt(e.target.value);
                   }}
-                  className="w-full min-h-[40px] rounded-lg border border-slate-200 bg-white px-3 text-xs"
+                  className="w-full min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 text-xs"
                 />
               </label>
             </div>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 bg-white px-5 py-4">
-          <button
-            type="button"
-            onClick={handleClose}
-            className="min-h-[44px] rounded-xl border border-slate-200 px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            Cancel
-          </button>
-          <button
-            type="button"
-            disabled={saving}
-            onClick={() => handleSave(false)}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#0F2A1D] bg-white px-4 text-xs font-semibold text-[#0F2A1D] hover:bg-slate-50"
-          >
-            <Save className="h-3.5 w-3.5" />
-            <span>Save Draft</span>
-          </button>
-          <button
-            type="button"
-            disabled={saving}
-            onClick={() => handleSave(true)}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#0F2A1D] px-5 text-xs font-semibold text-white hover:bg-black"
-          >
-            <Send className="h-3.5 w-3.5" />
-            <span>{saving ? "Saving..." : "Save & Publish"}</span>
-          </button>
+          )}
         </div>
       </div>
     </div>
   );
 }
-

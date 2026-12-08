@@ -5,7 +5,18 @@ import { db } from "@/lib/db";
 export const ADMIN_SESSION_COOKIE_NAME = "ozelis_admin_session";
 export const ADMIN_SESSION_MAX_AGE = 8 * 60 * 60; // 8 hours in seconds
 export const ADMIN_AUTH_SECRET =
-  process.env.ADMIN_AUTH_SECRET || "ozelis-luxury-admin-secret-2026-super-secure";
+  process.env.ADMIN_SESSION_SECRET ||
+  process.env.ADMIN_AUTH_SECRET ||
+  (process.env.NODE_ENV === "production"
+    ? ""
+    : "ozelis-luxury-admin-secret-2026-super-secure");
+
+function getAdminSecret(): string {
+  if (!ADMIN_AUTH_SECRET) {
+    throw new Error("ADMIN_SESSION_SECRET must be set in production.");
+  }
+  return ADMIN_AUTH_SECRET;
+}
 
 function getCrypto(): any {
   return typeof (crypto as any)?.createHmac === "function"
@@ -24,7 +35,7 @@ export interface AdminSessionPayload {
 export function createAdminSessionToken(payload: AdminSessionPayload): string {
   const data = Buffer.from(JSON.stringify(payload)).toString("base64url");
   const signature = getCrypto()
-    .createHmac("sha256", ADMIN_AUTH_SECRET)
+    .createHmac("sha256", getAdminSecret())
     .update(data)
     .digest("base64url");
   return `${data}.${signature}`;
@@ -36,11 +47,15 @@ export function verifyAdminSessionToken(token: string): AdminSessionPayload | nu
     if (!data || !signature) return null;
 
     const expectedSignature = getCrypto()
-      .createHmac("sha256", ADMIN_AUTH_SECRET)
+      .createHmac("sha256", getAdminSecret())
       .update(data)
       .digest("base64url");
 
-    if (signature !== expectedSignature) return null;
+    const sigBuf = Buffer.from(signature, "utf8");
+    const expBuf = Buffer.from(expectedSignature, "utf8");
+    if (sigBuf.length !== expBuf.length || !getCrypto().timingSafeEqual(sigBuf, expBuf)) {
+      return null;
+    }
 
     const payload: AdminSessionPayload = JSON.parse(
       Buffer.from(data, "base64url").toString("utf8")

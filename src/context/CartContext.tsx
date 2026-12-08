@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import { usePathname } from "next/navigation";
 import { usePublicSettings } from "@/context/PublicSettingsContext";
 import { useAuth } from "@/context/AuthContext";
+import { evaluateCartBundleTier, type CartBundleEvaluation } from "@/lib/pricing";
 
 export interface CartItem {
   id: string;
@@ -30,6 +31,8 @@ interface CartContextType {
   items: CartItem[];
   itemCount: number;
   subtotal: number;
+  bundleDiscount: number;
+  bundleEvaluation: CartBundleEvaluation;
   discountAmount: number;
   total: number;
   isCartOpen: boolean;
@@ -173,6 +176,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const amountNeededForFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
   const isFreeShipping = subtotal >= freeShippingThreshold;
 
+  const bundleEvaluation = useMemo(() => {
+    return evaluateCartBundleTier(
+      itemCount,
+      subtotal,
+      pricingSettings.cartBundleConfig,
+      items
+    );
+  }, [itemCount, subtotal, pricingSettings.cartBundleConfig, items]);
+
+  const bundleDiscount = bundleEvaluation.bundleDiscount;
+
   // Recalculate discount whenever subtotal or coupon changes
   const discountAmount = useMemo(() => {
     if (!coupon) return 0;
@@ -183,7 +197,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     return Math.min(coupon.discountValue, subtotal);
   }, [subtotal, coupon]);
 
-  const total = Math.max(0, subtotal - discountAmount);
+  const total = Math.max(0, subtotal - bundleDiscount - discountAmount);
 
   const addItem = useCallback(
     (newItem: Omit<CartItem, "quantity"> & { quantity?: number }) => {
@@ -322,7 +336,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const syncWithServer = useCallback(async () => {
-    if (!user) return;
+    const hasHintCookie =
+      typeof document !== "undefined" &&
+      document.cookie.split("; ").some((c) => c.startsWith("ozelis_logged_in=1"));
+    if (!user && !hasHintCookie) return;
     try {
       const res = await fetch("/api/cart", { cache: "no-store" });
       if (!res.ok) return;
@@ -385,7 +402,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
 
       try {
-        sessionStorage.setItem("ozelis_cart_loaded_user", user.id);
+        sessionStorage.setItem("ozelis_cart_loaded_user", user?.id || "session");
       } catch {}
       hasSyncedRef.current = true;
     } catch (e) {
@@ -394,20 +411,38 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [user]);
 
-  // Fetch server cart once per browser session (even if first page is /account/*),
-  // and skip on subsequent /account/* navigations once loaded.
+  // Fetch server cart in parallel with /api/bootstrap on mount when session hint exists
   useEffect(() => {
-    if (!isInitialized || !user) return;
+    if (!isInitialized) return;
 
-    const userChanged = prevUserIdRef.current !== user.id;
-    prevUserIdRef.current = user.id;
+    const hasHintCookie =
+      typeof document !== "undefined" &&
+      document.cookie.split("; ").some((c) => c.startsWith("ozelis_logged_in=1"));
 
-    let loadedForUser = false;
+    if (!user && !hasHintCookie) return;
+
+    const userId = user?.id || "session";
+    const userChanged = Boolean(user?.id && prevUserIdRef.current && prevUserIdRef.current !== user.id);
+    if (user?.id) {
+      prevUserIdRef.current = user.id;
+    }
+
+    let loadedKey: string | null = null;
     let hasGuestDirty = false;
     try {
-      loadedForUser = sessionStorage.getItem("ozelis_cart_loaded_user") === user.id;
+      loadedKey = sessionStorage.getItem("ozelis_cart_loaded_user");
       hasGuestDirty = localStorage.getItem("ozelis_guest_cart_dirty") === "1";
     } catch {}
+
+    const loadedForUser = Boolean(
+      loadedKey && (loadedKey === userId || (user?.id && loadedKey === "session"))
+    );
+
+    if (user?.id && loadedKey === "session") {
+      try {
+        sessionStorage.setItem("ozelis_cart_loaded_user", user.id);
+      } catch {}
+    }
 
     if (pathname?.startsWith("/account") && loadedForUser && !hasGuestDirty) {
       hasSyncedRef.current = true;
@@ -425,6 +460,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         items,
         itemCount,
         subtotal,
+        bundleDiscount,
+        bundleEvaluation,
         discountAmount,
         total,
         isCartOpen,

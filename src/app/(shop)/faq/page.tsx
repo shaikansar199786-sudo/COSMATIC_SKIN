@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site";
+import { getPublishedPage } from "@/lib/cms/queries";
 import Link from "next/link";
 import { ArrowLeft, HelpCircle } from "lucide-react";
 
@@ -9,8 +10,13 @@ export const metadata = {
   description: "Answers to common questions about OZELIS formulations, routine, and orders.",
 };
 
-export default function FAQPage() {
-  const faqs = [
+export default async function FAQPage() {
+  const cmsPolicies = await getPublishedPage("policies");
+  const faqSec = cmsPolicies?.sections.find((s) => s.key === "policies.faq")?.data as
+    | { heading?: string; subheading?: string; items?: Array<{ question?: string; answer?: string }> }
+    | undefined;
+
+  const defaultFaqs = [
     {
       q: "What makes OZELIS formulations distinct from conventional skincare?",
       a: "OZELIS combines centuries-old Korean & Japanese botanical fermentation with clinical biotechnology (PDRN, multi-molecular ceramides, and ectoin). Fermentation breaks botanical actives into smaller micron molecules, penetrating deeper into the skin barrier without sticky residues.",
@@ -36,6 +42,14 @@ export default function FAQPage() {
       a: "Upon dispatch, an AWB tracking code is sent via WhatsApp and SMS. You can also view live tracking anytime inside My Account or on our public Track Order page.",
     },
   ];
+
+  const faqs =
+    Array.isArray(faqSec?.items) && faqSec.items.length > 0
+      ? faqSec.items.map((item) => ({
+          q: item.question || "Question",
+          a: item.answer || "",
+        }))
+      : defaultFaqs;
 
   return (
     <div className="min-h-screen bg-[#FDFBF7] py-12 px-4 sm:px-6 lg:px-8">

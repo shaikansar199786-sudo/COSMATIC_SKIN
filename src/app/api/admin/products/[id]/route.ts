@@ -81,6 +81,7 @@ export async function PUT(
       ingredients,
       howToUse,
       benefits,
+      detailSections,
       tags = [],
       seoTitle,
       seoDescription,
@@ -90,13 +91,30 @@ export async function PUT(
       bundleChildIds = [],
     } = body;
 
-    const cleanSlug = slug.toLowerCase().replace(/[^a-z0-9_-]/g, "-");
+    const cleanSlug = String(slug || name || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
+    if (!cleanSlug) {
+      return NextResponse.json({ error: "Product name or slug is required." }, { status: 400 });
+    }
     const numPrice = Number(price) || 0;
     const numMrp = Number(mrp) || numPrice;
     const numStock = Number(stock) || 0;
     const numThreshold = Number(lowStockThreshold) || 5;
+    const cleanSku = String(sku || "").trim();
 
     const updated = await db.$transaction(async (tx) => {
+      const existingVariant = await tx.productVariant.findFirst({
+        where: { productId: params.id },
+      });
+      const resolvedSku =
+        cleanSku ||
+        existingVariant?.sku ||
+        `OZ-${cleanSlug.slice(0, 8).toUpperCase()}-${params.id.slice(-4).toUpperCase()}`;
+
       // 1. Update product main record
       const prod = await tx.product.update({
         where: { id: params.id },
@@ -104,18 +122,29 @@ export async function PUT(
           name,
           slug: cleanSlug,
           description: description || "",
-          categoryId,
+          ...(categoryId ? { categoryId } : {}),
           stepLabel: stepLabel || null,
           size: size || null,
           price: numPrice,
           mrp: numMrp,
-          sku: sku || `OZ-${cleanSlug.slice(0, 8).toUpperCase()}`,
+          sku: resolvedSku,
           stock: numStock,
           lowStockThreshold: numThreshold,
           transparentPng: transparentPng || null,
           ingredients: ingredients || null,
           howToUse: howToUse || null,
           benefits: benefits || null,
+          ...(Array.isArray(detailSections)
+            ? {
+                detailSections: detailSections
+                  .filter((s: any) => s && (String(s.title || "").trim() || String(s.content || "").trim()))
+                  .map((s: any, idx: number) => ({
+                    id: String(s.id || `sec-${idx + 1}`),
+                    title: String(s.title || "").trim(),
+                    content: String(s.content || "").trim(),
+                  })),
+              }
+            : {}),
           tags: Array.isArray(tags) ? tags : [],
           seoTitle: seoTitle || name,
           seoDescription: seoDescription || description,
@@ -125,15 +154,11 @@ export async function PUT(
       });
 
       // 2. Sync primary variant
-      const primaryVariant = await tx.productVariant.findFirst({
-        where: { productId: params.id },
-      });
-
-      if (primaryVariant) {
+      if (existingVariant) {
         await tx.productVariant.update({
-          where: { id: primaryVariant.id },
+          where: { id: existingVariant.id },
           data: {
-            sku: prod.sku || `OZ-${cleanSlug.slice(0, 8).toUpperCase()}`,
+            sku: resolvedSku,
             size: prod.size || "Standard",
             price: numPrice,
             mrp: numMrp,
@@ -145,7 +170,7 @@ export async function PUT(
         await tx.productVariant.create({
           data: {
             productId: prod.id,
-            sku: prod.sku || `OZ-${cleanSlug.slice(0, 8).toUpperCase()}`,
+            sku: resolvedSku,
             size: prod.size || "Standard",
             color: "Standard",
             price: numPrice,
@@ -220,7 +245,23 @@ export async function PUT(
     return NextResponse.json({ success: true, product: updated });
   } catch (error: any) {
     console.error("Update product error:", error);
-    return NextResponse.json({ error: "Failed to update product." }, { status: 500 });
+    if (error?.code === "P2002") {
+      const target = Array.isArray(error?.meta?.target) ? error.meta.target.join(", ") : "slug or SKU";
+      return NextResponse.json(
+        { error: `Duplicate value for ${target}. Please use a unique value.` },
+        { status: 400 }
+      );
+    }
+    if (error?.code === "P2003") {
+      return NextResponse.json(
+        { error: "Invalid category selected. Please choose a valid category." },
+        { status: 400 }
+      );
+    }
+    return NextResponse.json(
+      { error: error?.message || "Failed to update product." },
+      { status: 500 }
+    );
   }
 }
 

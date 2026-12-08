@@ -12488,6 +12488,7 @@ export namespace Prisma {
     ingredients: number
     howToUse: number
     benefits: number
+    detailSections: number
     tags: number
     seoTitle: number
     seoDescription: number
@@ -12587,6 +12588,7 @@ export namespace Prisma {
     ingredients?: true
     howToUse?: true
     benefits?: true
+    detailSections?: true
     tags?: true
     seoTitle?: true
     seoDescription?: true
@@ -12703,6 +12705,7 @@ export namespace Prisma {
     ingredients: string | null
     howToUse: string | null
     benefits: string | null
+    detailSections: JsonValue | null
     tags: string[]
     seoTitle: string | null
     seoDescription: string | null
@@ -12751,6 +12754,7 @@ export namespace Prisma {
     ingredients?: boolean
     howToUse?: boolean
     benefits?: boolean
+    detailSections?: boolean
     tags?: boolean
     seoTitle?: boolean
     seoDescription?: boolean
@@ -12787,6 +12791,7 @@ export namespace Prisma {
     ingredients?: boolean
     howToUse?: boolean
     benefits?: boolean
+    detailSections?: boolean
     tags?: boolean
     seoTitle?: boolean
     seoDescription?: boolean
@@ -12817,6 +12822,7 @@ export namespace Prisma {
     ingredients?: boolean
     howToUse?: boolean
     benefits?: boolean
+    detailSections?: boolean
     tags?: boolean
     seoTitle?: boolean
     seoDescription?: boolean
@@ -12869,6 +12875,7 @@ export namespace Prisma {
       ingredients: string | null
       howToUse: string | null
       benefits: string | null
+      detailSections: Prisma.JsonValue | null
       tags: string[]
       seoTitle: string | null
       seoDescription: string | null
@@ -13294,6 +13301,7 @@ export namespace Prisma {
     readonly ingredients: FieldRef<"Product", 'String'>
     readonly howToUse: FieldRef<"Product", 'String'>
     readonly benefits: FieldRef<"Product", 'String'>
+    readonly detailSections: FieldRef<"Product", 'Json'>
     readonly tags: FieldRef<"Product", 'String[]'>
     readonly seoTitle: FieldRef<"Product", 'String'>
     readonly seoDescription: FieldRef<"Product", 'String'>
@@ -58314,6 +58322,7 @@ export namespace Prisma {
     ingredients: 'ingredients',
     howToUse: 'howToUse',
     benefits: 'benefits',
+    detailSections: 'detailSections',
     tags: 'tags',
     seoTitle: 'seoTitle',
     seoDescription: 'seoDescription',
@@ -59145,6 +59154,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
    * Reference to a field of type 'OrderStatus'
    */
   export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
@@ -59211,13 +59227,6 @@ export namespace Prisma {
    * Reference to a field of type 'PaymentStatus[]'
    */
   export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Json'
-   */
-  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
     
 
 
@@ -59907,6 +59916,7 @@ export namespace Prisma {
     ingredients?: StringNullableFilter<"Product"> | string | null
     howToUse?: StringNullableFilter<"Product"> | string | null
     benefits?: StringNullableFilter<"Product"> | string | null
+    detailSections?: JsonNullableFilter<"Product">
     tags?: StringNullableListFilter<"Product">
     seoTitle?: StringNullableFilter<"Product"> | string | null
     seoDescription?: StringNullableFilter<"Product"> | string | null
@@ -59942,6 +59952,7 @@ export namespace Prisma {
     ingredients?: SortOrderInput | SortOrder
     howToUse?: SortOrderInput | SortOrder
     benefits?: SortOrderInput | SortOrder
+    detailSections?: SortOrderInput | SortOrder
     tags?: SortOrder
     seoTitle?: SortOrderInput | SortOrder
     seoDescription?: SortOrderInput | SortOrder
@@ -59980,6 +59991,7 @@ export namespace Prisma {
     ingredients?: StringNullableFilter<"Product"> | string | null
     howToUse?: StringNullableFilter<"Product"> | string | null
     benefits?: StringNullableFilter<"Product"> | string | null
+    detailSections?: JsonNullableFilter<"Product">
     tags?: StringNullableListFilter<"Product">
     seoTitle?: StringNullableFilter<"Product"> | string | null
     seoDescription?: StringNullableFilter<"Product"> | string | null
@@ -60015,6 +60027,7 @@ export namespace Prisma {
     ingredients?: SortOrderInput | SortOrder
     howToUse?: SortOrderInput | SortOrder
     benefits?: SortOrderInput | SortOrder
+    detailSections?: SortOrderInput | SortOrder
     tags?: SortOrder
     seoTitle?: SortOrderInput | SortOrder
     seoDescription?: SortOrderInput | SortOrder
@@ -60052,6 +60065,7 @@ export namespace Prisma {
     ingredients?: StringNullableWithAggregatesFilter<"Product"> | string | null
     howToUse?: StringNullableWithAggregatesFilter<"Product"> | string | null
     benefits?: StringNullableWithAggregatesFilter<"Product"> | string | null
+    detailSections?: JsonNullableWithAggregatesFilter<"Product">
     tags?: StringNullableListFilter<"Product">
     seoTitle?: StringNullableWithAggregatesFilter<"Product"> | string | null
     seoDescription?: StringNullableWithAggregatesFilter<"Product"> | string | null
@@ -64215,6 +64229,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -64249,6 +64264,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -64283,6 +64299,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -64317,6 +64334,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -64351,6 +64369,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -64380,6 +64399,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -64408,6 +64428,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -68945,6 +68966,28 @@ export namespace Prisma {
   export type CategorySumOrderByAggregateInput = {
     order?: SortOrder
   }
+  export type JsonNullableFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -69006,6 +69049,7 @@ export namespace Prisma {
     ingredients?: SortOrder
     howToUse?: SortOrder
     benefits?: SortOrder
+    detailSections?: SortOrder
     tags?: SortOrder
     seoTitle?: SortOrder
     seoDescription?: SortOrder
@@ -69084,6 +69128,31 @@ export namespace Prisma {
     mrp?: SortOrder
     stock?: SortOrder
     lowStockThreshold?: SortOrder
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type ProductRelationFilter = {
@@ -69619,28 +69688,6 @@ export namespace Prisma {
     notIn?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
   }
-  export type JsonNullableFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type PaymentCountOrderByAggregateInput = {
     id?: SortOrder
@@ -69717,31 +69764,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentStatusFilter<$PrismaModel>
     _max?: NestedEnumPaymentStatusFilter<$PrismaModel>
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type EnumRefundDestinationFilter<$PrismaModel = never> = {
@@ -74499,6 +74521,28 @@ export namespace Prisma {
     _min?: NestedIntFilter<$PrismaModel>
     _max?: NestedIntFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type NestedEnumOrderStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
@@ -74583,28 +74627,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentStatusFilter<$PrismaModel>
     _max?: NestedEnumPaymentStatusFilter<$PrismaModel>
-  }
-  export type NestedJsonNullableFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedEnumRefundDestinationFilter<$PrismaModel = never> = {
@@ -75931,6 +75953,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -75964,6 +75987,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -76103,6 +76127,7 @@ export namespace Prisma {
     ingredients?: StringNullableFilter<"Product"> | string | null
     howToUse?: StringNullableFilter<"Product"> | string | null
     benefits?: StringNullableFilter<"Product"> | string | null
+    detailSections?: JsonNullableFilter<"Product">
     tags?: StringNullableListFilter<"Product">
     seoTitle?: StringNullableFilter<"Product"> | string | null
     seoDescription?: StringNullableFilter<"Product"> | string | null
@@ -76473,6 +76498,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -76506,6 +76532,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -76544,6 +76571,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -76577,6 +76605,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -76626,6 +76655,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -76659,6 +76689,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -76703,6 +76734,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -76736,6 +76768,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -76769,6 +76802,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -76802,6 +76836,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -76931,6 +76966,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -76964,6 +77000,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -77082,6 +77119,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -77115,6 +77153,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -77164,6 +77203,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -77197,6 +77237,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -77577,6 +77618,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -77610,6 +77652,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -77718,6 +77761,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -77751,6 +77795,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83016,6 +83061,7 @@ export namespace Prisma {
     ingredients?: string | null
     howToUse?: string | null
     benefits?: string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductCreatetagsInput | string[]
     seoTitle?: string | null
     seoDescription?: string | null
@@ -83090,6 +83136,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83123,6 +83170,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83156,6 +83204,7 @@ export namespace Prisma {
     ingredients?: NullableStringFieldUpdateOperationsInput | string | null
     howToUse?: NullableStringFieldUpdateOperationsInput | string | null
     benefits?: NullableStringFieldUpdateOperationsInput | string | null
+    detailSections?: NullableJsonNullValueInput | InputJsonValue
     tags?: ProductUpdatetagsInput | string[]
     seoTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDescription?: NullableStringFieldUpdateOperationsInput | string | null

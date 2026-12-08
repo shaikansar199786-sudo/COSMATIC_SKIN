@@ -125,8 +125,28 @@ function revalidateStorefront() {
   try {
     revalidateTag("cms-pages");
     revalidateTag("cms-settings");
+    revalidateTag("settings");
     revalidateTag("homepage");
     revalidatePath("/", "layout");
+  } catch {}
+}
+
+async function syncHomeAnnouncementToSiteSettings(
+  sectionKey: string,
+  data: any,
+  isVisible: boolean
+) {
+  if (sectionKey !== "home.announcement") return;
+  const messages = isVisible
+    ? (Array.isArray(data?.messages) ? data.messages : [])
+        .map((m: any) => (typeof m?.text === "string" ? m.text.trim() : ""))
+        .filter(Boolean)
+    : [];
+  try {
+    await db.siteSettings.updateMany({
+      where: { id: "default" },
+      data: { announcementMessages: messages },
+    });
   } catch {}
 }
 
@@ -209,6 +229,7 @@ export async function PATCH(
         },
       });
       await recordVersionAndPrune(section.id, section.draftData, actor);
+      await syncHomeAnnouncementToSiteSettings(section.key, section.draftData, section.isVisible);
       await logAdminActivity({
         adminId: guard.user.id,
         action: "PUBLISH_PAGE_SECTION",
@@ -229,6 +250,7 @@ export async function PATCH(
             updatedBy: actor,
           },
         });
+        await syncHomeAnnouncementToSiteSettings(sec.key, sec.draftData, sec.isVisible);
       }
       await logAdminActivity({
         adminId: guard.user.id,
@@ -263,6 +285,11 @@ export async function PATCH(
         where: { id: section.id },
         data: { isVisible: payload.isVisible, updatedBy: actor },
       });
+      await syncHomeAnnouncementToSiteSettings(
+        section.key,
+        section.publishedData,
+        payload.isVisible
+      );
       await logAdminActivity({
         adminId: guard.user.id,
         action: "TOGGLE_SECTION_VISIBILITY",

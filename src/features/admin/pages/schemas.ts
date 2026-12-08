@@ -31,11 +31,11 @@ export const AnnouncementSectionSchema = z.object({
 
 export const HeroBannerItemSchema = z.object({
   id: z.string().optional(),
-  title: z.string().min(1, "Banner title is required").max(120),
+  title: z.string().max(120).optional().default(""),
   subtitle: z.string().max(260).optional().default(""),
   badge: z.string().max(50).optional().default(""),
-  buttonText: z.string().min(1, "Button text is required").max(40),
-  link: z.string().min(1, "Button link is required").max(300),
+  buttonText: z.string().max(40).optional().default(""),
+  link: z.string().min(1, "Banner link is required").max(300),
   desktopImage: z.string().min(1, "Desktop image is required"),
   desktopAlt: z.string().min(1, "Alt text is required for accessibility").max(160),
   mobileImage: z.string().optional().default(""),
@@ -73,6 +73,8 @@ export const ProductPickerSectionSchema = z.object({
   productSlugs: z.array(z.string()).default([]),
   ctaLabel: z.string().max(50).optional().default("Shop all"),
   ctaLink: z.string().max(300).optional().default("/products"),
+  combos: z.array(z.record(z.string(), z.any())).optional(),
+  reels: z.array(z.record(z.string(), z.any())).optional(),
 });
 
 export const StorySectionSchema = z.object({
@@ -81,8 +83,10 @@ export const StorySectionSchema = z.object({
   body: z.string().min(1).max(1200),
   image: z.string().min(1),
   alt: z.string().min(1).max(160),
+  videoUrl: z.string().max(400).optional().default(""),
   ctaLabel: z.string().max(50).optional().default("Read our story"),
   ctaLink: z.string().max(300).optional().default("/about"),
+  highlights: z.array(z.string().max(120)).optional(),
 });
 
 export const RoutineSectionSchema = z.object({
@@ -119,10 +123,14 @@ export const ReviewsSectionSchema = z.object({
   items: z.array(
     z.object({
       id: z.string().optional(),
-      author: z.string().min(1).max(80),
-      role: z.string().max(80).optional().default("Verified Customer"),
-      quote: z.string().min(1).max(500),
+      creatorImage: z.string().optional().default(""),
+      headline: z.string().max(160).optional().default(""),
+      description: z.string().max(500).optional().default(""),
+      author: z.string().max(80).optional().default(""),
+      role: z.string().max(80).optional().default(""),
+      quote: z.string().max(500).optional().default(""),
       productName: z.string().max(100).optional().default(""),
+      productSlug: z.string().max(160).optional().default(""),
       rating: z.number().int().min(1).max(5).default(5),
     })
   ),

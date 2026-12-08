@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { FileText, Globe, ArrowRight } from "lucide-react";
+import { FileText, Globe, ArrowRight, Users } from "lucide-react";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin/guard";
 import { ensureCmsSeeded } from "@/lib/cms/queries";
@@ -45,13 +45,22 @@ export default async function AdminPagesIndex() {
           </p>
         </div>
         {guard.user.role === "ADMIN" && (
-          <Link
-            href="/admin/pages/site-settings"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0F2A1D] px-4 text-xs font-semibold text-white hover:bg-black"
-          >
-            <Globe className="h-4 w-4" />
-            <span>Site Settings</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/admin/pages/permissions"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#0F2A1D] bg-white px-4 text-xs font-semibold text-[#0F2A1D] hover:bg-[#FAF9F7]"
+            >
+              <Users className="h-4 w-4" />
+              <span>Team &amp; Page Access</span>
+            </Link>
+            <Link
+              href="/admin/pages/site-settings"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0F2A1D] px-4 text-xs font-semibold text-white hover:bg-black"
+            >
+              <Globe className="h-4 w-4" />
+              <span>Site Settings</span>
+            </Link>
+          </div>
         )}
       </div>
 

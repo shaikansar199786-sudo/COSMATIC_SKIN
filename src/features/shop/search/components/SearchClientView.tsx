@@ -3,15 +3,18 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { Search as SearchIcon, X, TrendingUp, History, ArrowRight } from "lucide-react";
 import { searchAction } from "../actions";
 
 interface SearchClientViewProps {
   trendingSearches: string[];
+  initialQuery?: string;
 }
 
-export function SearchClientView({ trendingSearches }: SearchClientViewProps) {
-  const [query, setQuery] = useState("");
+export function SearchClientView({ trendingSearches, initialQuery = "" }: SearchClientViewProps) {
+  const router = useRouter();
+  const [query, setQuery] = useState(initialQuery);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [results, setResults] = useState<{
     products: any[];
@@ -65,12 +68,14 @@ export function SearchClientView({ trendingSearches }: SearchClientViewProps) {
     };
   }, [query]);
 
-  // Highlight matched substrings
+  // Highlight matched substrings safely
   const highlightMatch = (text: string, match: string) => {
-    if (!match.trim()) return text;
-    const parts = text.split(new RegExp(`(${match})`, "gi"));
+    const trimmed = match.trim();
+    if (!trimmed) return text;
+    const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const parts = text.split(new RegExp(`(${escaped})`, "gi"));
     return parts.map((part, i) =>
-      part.toLowerCase() === match.toLowerCase() ? (
+      part.toLowerCase() === trimmed.toLowerCase() ? (
         <span key={i} className="text-brand font-bold underline">
           {part}
         </span>
@@ -82,15 +87,23 @@ export function SearchClientView({ trendingSearches }: SearchClientViewProps) {
 
   const fallbackTrending = trendingSearches.length
     ? trendingSearches
-    : ["Cotton T-Shirt", "Chinos", "Denim Jacket", "Summer Dress", "Leather Bag"];
+    : ["Rice Water Face Wash", "PDRN Serum", "Cloud Cream", "Sunscreen SPF 50+", "Ritual Box"];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = query.trim();
+    if (!trimmed) return;
+    saveRecentSearch(trimmed);
+    router.push(`/products?search=${encodeURIComponent(trimmed)}`);
+  };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-4 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Search Input Bar */}
-      <div className="relative mb-6">
+      <form onSubmit={handleSubmit} className="relative mb-6">
         <input
           type="search"
-          placeholder="Search for clothes, bags, watches..."
+          placeholder="Search cleansers, serums, moisturizers, sunscreen..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           autoFocus
@@ -99,13 +112,15 @@ export function SearchClientView({ trendingSearches }: SearchClientViewProps) {
         <SearchIcon className="absolute left-4 top-4 h-5 w-5 text-muted pointer-events-none" />
         {query && (
           <button
+            type="button"
             onClick={() => setQuery("")}
             className="absolute right-4 top-4 text-muted hover:text-ink"
+            aria-label="Clear search"
           >
             <X className="h-4 w-4" />
           </button>
         )}
-      </div>
+      </form>
 
       {/* State 1: When user hasn't typed anything yet */}
       {!query.trim() && (
@@ -204,7 +219,7 @@ export function SearchClientView({ trendingSearches }: SearchClientViewProps) {
                   >
                     <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded bg-canvas border border-line">
                       <Image
-                        src={p.images[0]?.url || "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800"}
+                        src={p.images[0]?.url || "/images/products/p-1.webp"}
                         alt={p.name}
                         fill
                         className="object-cover"
@@ -215,7 +230,7 @@ export function SearchClientView({ trendingSearches }: SearchClientViewProps) {
                         {highlightMatch(p.name, query)}
                       </p>
                       <p className="text-[11px] font-semibold text-brand mt-0.5">
-                        ₹{p.variants[0]?.price || 1499}
+                        ₹{p.price || p.variants[0]?.price || 0}
                       </p>
                     </div>
                   </Link>

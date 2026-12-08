@@ -16,13 +16,14 @@ const SHOP_LINKS = [
   { label: "Rice Water Amino Acid Face Wash", href: "/products/rice-water-amino-acid-face-wash" },
   { label: "PDRN Multi-Peptide Glass Skin Serum", href: "/products/pdrn-multi-peptide-glass-skin-serum" },
   { label: "Rice Ferment Ceramide Cloud Cream", href: "/products/rice-ferment-ceramide-cloud-moisturizer" },
-  { label: "Rice Ferment Invisible Sunscreen", href: "/products/rice-ferment-ectoin-invisible-sunscreen" },
+  { label: "Rice Ferment Invisible Sunscreen", href: "/products/rice-ferment-ectoin-sunscreen-spf50" },
   { label: "View All Products", href: "/products" },
 ];
 
 const ABOUT_LINKS = [
   { label: "About OZELIS", href: "/about" },
-  { label: "Our Korean Actives & Science", href: "/about" },
+  { label: "Special Offers & Perks", href: "/offers" },
+  { label: "Skincare Journal (Blog)", href: "/blog" },
   { label: "Real Tips & Honest Reviews", href: "/#reviews" },
   { label: "The Barrier Protocol", href: "/#protocol" },
   { label: "Frequently Asked Questions", href: "/faq" },

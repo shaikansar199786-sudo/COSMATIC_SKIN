@@ -215,6 +215,7 @@ exports.Prisma.ProductScalarFieldEnum = {
   ingredients: 'ingredients',
   howToUse: 'howToUse',
   benefits: 'benefits',
+  detailSections: 'detailSections',
   tags: 'tags',
   seoTitle: 'seoTitle',
   seoDescription: 'seoDescription',

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { db } from "@/lib/db";
+import { verifySessionToken } from "@/lib/auth/session";
 import { OrderStatus, PaymentStatus } from "@/generated/client2";
 import { paymentProvider } from "@/lib/providers/payment";
 import { RazorpayPaymentProvider } from "@/lib/providers/payment/razorpay";
@@ -12,6 +14,13 @@ import { syncInfluencerOrderOnStatusChange } from "@/lib/influencers/attribution
 
 export async function POST(request: Request) {
   try {
+    const cookieStore = cookies();
+    const token = cookieStore.get("ozelis_session")?.value;
+    const session = token ? verifySessionToken(token) : null;
+    if (!session?.userId) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
+
     const body = await request.json();
     const { orderId, razorpay_order_id, razorpay_payment_id, razorpay_signature } = body;
 
@@ -32,6 +41,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
+    if (order.userId !== session.userId) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
     const primaryPayment = getPrimaryPayment(order.payments);
     const pendingWalletPayment = order.payments.find(
       (p) =>
@@ -44,11 +57,21 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, orderNumber: order.orderNumber });
     }
 
+    // Enforce exact Razorpay order ID match when not in MOCK mode
+    if (
+      primaryPayment?.gateway &&
+      primaryPayment.gateway !== "MOCK" &&
+      primaryPayment.gatewayOrderId &&
+      razorpay_order_id !== primaryPayment.gatewayOrderId
+    ) {
+      return NextResponse.json({ error: "Order ID mismatch during payment verification" }, { status: 400 });
+    }
+
     // Verify signature
     const isValid = paymentProvider.verifyPayment({
-      razorpay_order_id: razorpay_order_id || primaryPayment?.gatewayOrderId || "",
-      razorpay_payment_id: razorpay_payment_id || `pay_mock_${Date.now()}`,
-      razorpay_signature: razorpay_signature || "mock_signature",
+      razorpay_order_id: primaryPayment?.gatewayOrderId || razorpay_order_id || "",
+      razorpay_payment_id: razorpay_payment_id || "",
+      razorpay_signature: razorpay_signature || "",
     });
 
     if (!isValid) {
@@ -84,18 +107,21 @@ export async function POST(request: Request) {
           }
         }
 
-        // 2. Update Online Payment Record (saving pay_... ID)
+        // 2. Atomically claim PENDING Online Payment Record (saving pay_... ID)
         if (primaryPayment) {
-          await tx.payment.update({
-            where: { id: primaryPayment.id },
+          const claimed = await tx.payment.updateMany({
+            where: { id: primaryPayment.id, status: PaymentStatus.PENDING },
             data: {
               status: PaymentStatus.COMPLETED,
               gatewayPaymentId: razorpay_payment_id,
               razorpayPaymentId: razorpay_payment_id,
-              razorpayOrderId: razorpay_order_id,
+              razorpayOrderId: primaryPayment.gatewayOrderId || razorpay_order_id,
               razorpaySignature: razorpay_signature,
             },
           });
+          if (claimed.count === 0) {
+            return;
+          }
         }
 
         // 3. Update Order Status
@@ -107,18 +133,20 @@ export async function POST(request: Request) {
         // 4. Decrement Product Stock + StockMovement
         for (const item of order.items) {
           if (item.variantId) {
-            await tx.productVariant.updateMany({
+            const dec = await tx.productVariant.updateMany({
               where: { id: item.variantId, stock: { gte: item.quantity } },
               data: { stock: { decrement: item.quantity } },
             });
-            await tx.stockMovement.create({
-              data: {
-                variantId: item.variantId,
-                change: -item.quantity,
-                reason: `Prepaid order #${order.orderNumber}`,
-                orderId: order.id,
-              },
-            });
+            if (dec.count > 0) {
+              await tx.stockMovement.create({
+                data: {
+                  variantId: item.variantId,
+                  change: -item.quantity,
+                  reason: `Prepaid order #${order.orderNumber}`,
+                  orderId: order.id,
+                },
+              });
+            }
           }
         }
       });

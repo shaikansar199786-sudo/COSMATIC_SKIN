@@ -1,5 +1,5 @@
-import { HomepageListView } from "@/features/admin/homepage/HomepageListView";
+import { redirect } from "next/navigation";
 
 export default function AdminHomepagePage() {
-  return <HomepageListView />;
+  redirect("/admin/pages/home");
 }
