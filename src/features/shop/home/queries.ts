@@ -9,6 +9,7 @@ export interface SkincareProductCardData {
   price: number;
   comparePrice?: number | null;
   image: string;
+  images?: string[];
   categoryName?: string;
   badge?: string;
   size?: string;
@@ -176,7 +177,7 @@ async function fetchFeaturedProducts(): Promise<SkincareProductCardData[]> {
           tags: true,
           transparentPng: true,
           images: {
-            take: 1,
+            take: 6,
             orderBy: { order: "asc" },
             select: { url: true },
           },
@@ -226,6 +227,14 @@ async function fetchFeaturedProducts(): Promise<SkincareProductCardData[]> {
         FALLBACK_SKINCARE_PRODUCTS.find((f) => f.slug === p.slug)?.image ||
         "/images/products/ozelis-face-wash.webp";
 
+      const allImages = Array.from(
+        new Set(
+          [p.transparentPng, ...p.images.map((img) => img.url), primaryImage].filter(
+            (u): u is string => Boolean(u)
+          )
+        )
+      );
+
       return {
         id: p.id,
         name: p.name,
@@ -233,6 +242,7 @@ async function fetchFeaturedProducts(): Promise<SkincareProductCardData[]> {
         price: cheapestVariant?.price || p.price || 549,
         comparePrice: cheapestVariant?.mrp || p.mrp || 749,
         image: primaryImage,
+        images: allImages,
         categoryName: p.category?.name || "Skincare",
         badge: isSoldOut ? "Sold Out" : meta.badge,
         step: meta.step,

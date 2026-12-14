@@ -47,6 +47,8 @@ export function FeaturedProducts({ products, content }: FeaturedProductsProps) {
               price={p.price}
               comparePrice={p.comparePrice}
               image={p.image}
+              images={p.images}
+              enableImagePopup={true}
               categoryName={p.categoryName}
               badge={p.badge}
               size={p.size}

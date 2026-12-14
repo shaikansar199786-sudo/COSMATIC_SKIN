@@ -151,8 +151,8 @@ export function CartDrawer() {
             </button>
           </div>
 
-          {/* 2. Sticky Cart Tier Locking Progress Bar (when enabled in Admin) */}
-          {bundleEvaluation.active && (
+          {/* 2. Sticky Cart Tier Locking Progress Bar (only when bag has items and enabled in Admin) */}
+          {bundleEvaluation.active && items.length > 0 && (
             <div className="bg-canvas px-3.5 py-2 border-b border-line shrink-0">
               <CartTierProgress evaluation={bundleEvaluation} itemCount={itemCount} />
             </div>

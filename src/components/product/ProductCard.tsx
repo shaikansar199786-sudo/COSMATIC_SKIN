@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, ShoppingBag, Star, Check } from "lucide-react";
+import { Heart, ShoppingBag, Star, Check, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { formatPrice, cn, BLUR_DATA_URL } from "@/lib/utils";
 import { useToast } from "@/components/ui/Toast";
 import { useCart } from "@/context/CartContext";
@@ -16,6 +17,8 @@ export interface ProductCardProps {
   price: number;
   comparePrice?: number | null;
   image?: string;
+  images?: string[];
+  enableImagePopup?: boolean;
   categoryName?: string;
   badge?: string;
   featured?: boolean;
@@ -35,6 +38,8 @@ export function ProductCard({
   price,
   comparePrice,
   image = "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+  images,
+  enableImagePopup = false,
   categoryName,
   badge,
   featured = false,
@@ -51,6 +56,11 @@ export function ProductCard({
   const { isWishlisted: checkWishlisted, toggleWishlist } = useWishlist();
   const isWishlisted = checkWishlisted(id);
   const [isAdded, setIsAdded] = useState(false);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const galleryImages =
+    Array.isArray(images) && images.length > 0 ? images : [image];
 
   const isSoldOut = Boolean(propIsSoldOut || (stock !== undefined && stock <= 0));
 
@@ -113,65 +123,92 @@ export function ProductCard({
         featured && "md:col-span-2"
       )}
     >
-      {/* 1. TOP IMAGE CONTAINER: Image fully covers as the background of this container */}
-      <Link
-        href={`/products/${slug}`}
-        prefetch={true}
-        className="relative w-full aspect-[4/3] sm:aspect-[4/3.2] overflow-hidden bg-white block border-b border-gold/15 cursor-pointer"
-      >
-        {/* Full Image as Background of the Image Box */}
-        <Image
-          src={image}
-          alt={name}
-          fill
-          loading="lazy"
-          quality={75}
-          placeholder="blur"
-          blurDataURL={BLUR_DATA_URL}
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-contain sm:object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-
-        {/* Subtle Vignette Gradient for Badges */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent pointer-events-none" />
-
-        {/* Clean Step / Discount Badge / Sold Out Badge */}
-        <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
-          {isSoldOut ? (
-            <span className="rounded-full bg-red-600 text-white text-[9px] sm:text-[10px] font-bold px-2 py-0.5 uppercase tracking-wider shadow-xs">
-              Sold Out
-            </span>
-          ) : (
-            <>
-              {step && (
-                <span className="rounded-full bg-white/95 backdrop-blur-xs text-bronze-dark border border-gold/40 text-[9px] sm:text-[10px] font-bold px-2 py-0.5 tracking-wider uppercase shadow-xs">
-                  Step {step}
+      {/* 1. TOP IMAGE CONTAINER */}
+      {(() => {
+        const imageBoxContent = (
+          <>
+            <Image
+              src={image}
+              alt={name}
+              fill
+              loading="lazy"
+              quality={75}
+              placeholder="blur"
+              blurDataURL={BLUR_DATA_URL}
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-contain sm:object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
+              {isSoldOut ? (
+                <span className="rounded-full bg-red-600 text-white text-[9px] sm:text-[10px] font-bold px-2 py-0.5 uppercase tracking-wider shadow-xs">
+                  Sold Out
                 </span>
+              ) : (
+                <>
+                  {step && (
+                    <span className="rounded-full bg-white/95 backdrop-blur-xs text-bronze-dark border border-gold/40 text-[9px] sm:text-[10px] font-bold px-2 py-0.5 tracking-wider uppercase shadow-xs">
+                      Step {step}
+                    </span>
+                  )}
+                  {discountPercent ? (
+                    <span className="rounded-full bg-sale text-white text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 uppercase tracking-wider shadow-xs">
+                      {discountPercent}% OFF
+                    </span>
+                  ) : null}
+                </>
               )}
-              {discountPercent ? (
-                <span className="rounded-full bg-sale text-white text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 uppercase tracking-wider shadow-xs">
-                  {discountPercent}% OFF
-                </span>
-              ) : null}
-            </>
-          )}
-        </div>
+            </div>
 
-        {/* Wishlist Heart Button */}
-        <button
-          type="button"
-          onClick={handleWishlist}
-          className="absolute top-2.5 right-2.5 h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-xs text-ink/70 hover:text-sale hover:bg-white active:scale-90 transition-all shadow-xs border border-gold/20 z-10"
-          aria-label={isWishlisted ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
-        >
-          <Heart
-            className={cn(
-              "h-3.5 w-3.5 sm:h-4 sm:w-4 transition-colors",
-              isWishlisted ? "fill-sale text-sale" : "text-ink/80"
-            )}
-          />
-        </button>
-      </Link>
+            <button
+              type="button"
+              onClick={handleWishlist}
+              className="absolute top-2.5 right-2.5 h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-xs text-ink/70 hover:text-sale hover:bg-white active:scale-90 transition-all shadow-xs border border-gold/20 z-10"
+              aria-label={isWishlisted ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
+            >
+              <Heart
+                className={cn(
+                  "h-3.5 w-3.5 sm:h-4 sm:w-4 transition-colors",
+                  isWishlisted ? "fill-sale text-sale" : "text-ink/80"
+                )}
+              />
+            </button>
+          </>
+        );
+
+        if (enableImagePopup) {
+          return (
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => {
+                setActiveSlide(0);
+                setIsPopupOpen(true);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setActiveSlide(0);
+                  setIsPopupOpen(true);
+                }
+              }}
+              className="relative w-full aspect-[4/3] sm:aspect-[4/3.2] overflow-hidden bg-white block border-b border-gold/15 cursor-pointer"
+            >
+              {imageBoxContent}
+            </div>
+          );
+        }
+
+        return (
+          <Link
+            href={`/products/${slug}`}
+            prefetch={true}
+            className="relative w-full aspect-[4/3] sm:aspect-[4/3.2] overflow-hidden bg-white block border-b border-gold/15 cursor-pointer"
+          >
+            {imageBoxContent}
+          </Link>
+        );
+      })()}
 
       {/* 2. BOTTOM DETAILS AREA: Crisp White Section with Title, Rating, Price & Add to Bag */}
       <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-2.5 bg-white">
@@ -250,6 +287,118 @@ export function ProductCard({
           </button>
         </div>
       </div>
+
+      {/* Image-Only Full-Screen Slider Popup Modal (Portaled to document.body) */}
+      {isPopupOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[80] flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setIsPopupOpen(false)}
+          >
+            <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" />
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative z-10 w-full max-w-xl rounded-2xl md:rounded-3xl overflow-hidden bg-[#FAF8F5] shadow-2xl border border-gold/30"
+            >
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={() => setIsPopupOpen(false)}
+                className="absolute top-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink border border-line hover:bg-white shadow-md transition-transform hover:scale-105"
+                aria-label="Close image popup"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+              {/* Main Image + Slider Arrows */}
+              <div className="relative aspect-square w-full max-h-[75vh] bg-[#FAF8F5] flex items-center justify-center">
+                {galleryImages.length > 1 && (
+                  <div className="absolute top-3 inset-x-14 z-20 flex gap-1.5">
+                    {galleryImages.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setActiveSlide(idx)}
+                        className={cn(
+                          "h-1 flex-1 rounded-full transition-all",
+                          activeSlide === idx ? "bg-moss" : "bg-black/20"
+                        )}
+                        aria-label={`View image ${idx + 1}`}
+                      />
+                    ))}
+                  </div>
+                )}
+
+                <Image
+                  src={galleryImages[activeSlide] || image}
+                  alt={`${name} - view ${activeSlide + 1}`}
+                  fill
+                  sizes="(max-width: 640px) 92vw, 576px"
+                  quality={85}
+                  className="object-contain p-4"
+                />
+
+                {galleryImages.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveSlide(
+                          (prev) => (prev - 1 + galleryImages.length) % galleryImages.length
+                        )
+                      }
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink border border-line hover:border-gold shadow-md"
+                      aria-label="Previous image"
+                    >
+                      <ChevronLeft className="h-5 w-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveSlide((prev) => (prev + 1) % galleryImages.length)
+                      }
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink border border-line hover:border-gold shadow-md"
+                      aria-label="Next image"
+                    >
+                      <ChevronRight className="h-5 w-5" />
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {/* Thumbnail Strip (only when multiple images) */}
+              {galleryImages.length > 1 && (
+                <div className="flex items-center justify-center gap-2 px-4 py-3 bg-white border-t border-line/60 overflow-x-auto">
+                  {galleryImages.map((imgUrl, idx) => (
+                    <button
+                      key={`${imgUrl}-${idx}`}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      className={cn(
+                        "relative h-14 w-14 shrink-0 rounded-xl overflow-hidden border-2 transition-all",
+                        activeSlide === idx
+                          ? "border-moss scale-105"
+                          : "border-line opacity-70 hover:opacity-100"
+                      )}
+                    >
+                      <Image
+                        src={imgUrl}
+                        alt={`${name} thumbnail ${idx + 1}`}
+                        fill
+                        sizes="56px"
+                        className="object-contain p-1 bg-[#FAF8F5]"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

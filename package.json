@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "node --max-old-space-size=4096 node_modules/next/dist/bin/next build",
     "start": "next start",
-    "start:prod": "next build && next start",
+    "start:prod": "npm run build && npm run start",
     "check:api": "node scripts/check-api.mjs",
     "lint": "npm run check:api && next lint",
     "prisma:generate": "prisma generate",
