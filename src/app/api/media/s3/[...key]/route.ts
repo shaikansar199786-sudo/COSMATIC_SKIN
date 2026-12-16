@@ -16,6 +16,8 @@ export async function GET(
     ? "banners"
     : key.startsWith("videos/")
     ? "videos"
+    : key.startsWith("offers/")
+    ? "offers"
     : null;
 
   if (!target) {

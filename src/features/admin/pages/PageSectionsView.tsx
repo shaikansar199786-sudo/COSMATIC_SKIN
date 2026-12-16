@@ -223,6 +223,14 @@ export function PageSectionsView({ initialPage, products }: PageSectionsViewProp
       });
       if (res.ok) {
         await refreshPage();
+        try {
+          if (typeof BroadcastChannel !== "undefined") {
+            const ch = new BroadcastChannel("ozelis-cms-sync");
+            ch.postMessage({ type: "refresh", ts: Date.now() });
+            ch.close();
+          }
+          localStorage.setItem("ozelis-cms-updated", String(Date.now()));
+        } catch {}
         setFeedback({ type: "ok", text: "All changes published to the live storefront." });
       } else {
         setFeedback({ type: "err", text: "Failed to publish changes." });

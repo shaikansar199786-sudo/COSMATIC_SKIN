@@ -15,62 +15,17 @@ export interface CategoryItem {
   isBestValue?: boolean;
 }
 
-const NEW_CATEGORIES: CategoryItem[] = [
-  {
-    id: "cat-sun-protection",
-    name: "SUN PROTECTION",
-    slug: "sun-protection",
-    link: "/products?category=sun-protection",
-    image: "/images/categories/cat-sun-protection.webp",
-    alt: "OZELIS Sun Protection",
-  },
-  {
-    id: "cat-hydration-moisture",
-    name: "HYDRATION & MOISTURE",
-    slug: "hydration-moisture",
-    link: "/products?category=hydration-moisture",
-    image: "/images/categories/cat-hydration-moisture.webp",
-    alt: "OZELIS Hydration & Moisture",
-  },
-  {
-    id: "cat-face-cleansing",
-    name: "FACE CLEANSING",
-    slug: "face-cleansing",
-    link: "/products?category=face-cleansing",
-    image: "/images/categories/cat-face-cleansing.webp",
-    alt: "OZELIS Face Cleansing",
-  },
-  {
-    id: "cat-body-care",
-    name: "BODY CARE",
-    slug: "body-care",
-    link: "/products?category=body-care",
-    image: "/images/categories/cat-body-care.webp",
-    alt: "OZELIS Body Care",
-  },
-  {
-    id: "cat-new-trending",
-    name: "NEW & TRENDING",
-    slug: "new-trending",
-    link: "/products?sort=newest",
-    image: "/images/categories/cat-new-trending.webp",
-    alt: "OZELIS New & Trending Skincare",
-  },
-];
-
 interface ShopByCategoryProps {
   categories?: CategoryItem[];
   content?: any;
 }
 
 export function ShopByCategory({ categories, content }: ShopByCategoryProps) {
-  const newSlugs = new Set(NEW_CATEGORIES.map((c) => c.slug));
-  const hasNewCategories =
-    Array.isArray(categories) &&
-    categories.length === NEW_CATEGORIES.length &&
-    categories.every((c) => newSlugs.has(c.slug));
+  const displayCategories = Array.isArray(categories)
+    ? categories.filter((c) => Boolean(c?.name && c?.image))
+    : [];
+  if (displayCategories.length === 0) return null;
 
-  const displayCategories = hasNewCategories ? categories! : NEW_CATEGORIES;
   const title = content?.title || "SHOP BY CATEGORY.";
 
   return (

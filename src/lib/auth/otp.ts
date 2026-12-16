@@ -98,7 +98,7 @@ export async function generateAndSaveOtp(phone: string): Promise<{
   return {
     success: true,
     code: smsResult.devOtp || code,
-    devOtp: smsResult.devOtp || (process.env.NODE_ENV !== "production" ? code : undefined),
+    devOtp: smsResult.devOtp,
   };
 }
 

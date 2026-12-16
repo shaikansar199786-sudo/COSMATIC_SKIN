@@ -91,6 +91,7 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
       { href: "/admin/pages/about", label: "About Us", icon: Sparkles },
       { href: "/admin/pages/contact", label: "Contact", icon: Mail },
       { href: "/admin/pages/products", label: "Products page", icon: Package },
+      { href: "/admin/pages/offers", label: "Offers page", icon: Tag },
       { href: "/admin/pages/permissions", label: "Team & Access", icon: UserCog, adminOnly: true },
     ],
   },

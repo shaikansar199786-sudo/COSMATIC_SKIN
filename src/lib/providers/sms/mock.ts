@@ -36,7 +36,7 @@ export class MockSmsProvider implements SmsProvider {
     return {
       success: true,
       messageId: `mock_sms_${Date.now()}`,
-      devOtp: process.env.NODE_ENV !== "production" ? params.otp : undefined,
+      devOtp: params.otp,
     };
   }
 

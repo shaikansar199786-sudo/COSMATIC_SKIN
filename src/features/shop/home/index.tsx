@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { getHomePageData } from "./queries";
 import { getPublishedPage } from "@/lib/cms/queries";
 import { Hero } from "./components/Hero";
+import { LiveCmsSync } from "./components/LiveCmsSync";
 import { ShopByCategory } from "./components/ShopByCategory";
 import { FeaturedProducts } from "./components/FeaturedProducts";
 import { RoutineSteps } from "./components/RoutineSteps";
@@ -43,7 +44,7 @@ export async function HomeView() {
     name: c.name,
     slug: c.slug,
     link: c.link || `/products?category=${c.slug}`,
-    image: c.image || "/images/categories/category-cleanse.webp",
+    image: c.image || "",
     alt: `${c.name} category`,
     isBestValue: c.badge === "BEST VALUE",
   }));
@@ -68,7 +69,7 @@ export async function HomeView() {
                 name: item.label || item.name || "Category",
                 slug: item.categorySlug || "skincare",
                 link: item.link || `/products?category=${item.categorySlug || ""}`,
-                image: item.image || "/images/categories/category-cleanse.webp",
+                image: item.image || "",
                 alt: item.alt || item.label || "Category",
                 isBestValue: String(item.badge || "").toUpperCase().includes("BEST"),
               }))
@@ -172,11 +173,10 @@ export async function HomeView() {
                 Array.isArray(d.items) && d.items.length > 0
                   ? d.items.map((item: any, idx: number) => ({
                       id: item.id || `creator-${idx + 1}`,
-                      creatorImage:
-                        item.creatorImage || `/images/creators/creator-${(idx % 5) + 1}.webp`,
-                      headline: item.headline || item.author || "Skincare Tip",
+                      creatorImage: item.creatorImage || "",
+                      headline: item.headline || item.author || "",
                       description: item.description || item.quote || "",
-                      productName: item.productName || "OZELIS Skincare",
+                      productName: item.productName || "",
                       productSlug: item.productSlug || "products",
                       rating: item.rating || 5,
                     }))
@@ -228,22 +228,12 @@ export async function HomeView() {
 
   return (
     <div className="space-y-10 sm:space-y-14 md:space-y-20 pb-0">
+      <LiveCmsSync />
       {cmsHome && cmsHome.sections.length > 0
         ? cmsHome.sections.map((sec) => renderCmsSection(sec))
         : dbSections.length > 0
         ? dbSections.map((sec) => renderLegacySection(sec))
-        : [
-            <Hero key="hero" />,
-            <ShopByCategory key="categories" categories={fallbackCategories} />,
-            <FeaturedProducts key="products" products={products} />,
-            <ComboCollection key="combo-collection" />,
-            <BrandStoryVideo key="story" />,
-            <ProductVideos key="reels" />,
-            <RoutineSteps key="routine" />,
-            <PromoGrid key="banners" />,
-            <HomeFAQ key="faq" />,
-            <Reviews key="reviews" />,
-          ]}
+        : null}
     </div>
   );
 }

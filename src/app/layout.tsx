@@ -18,6 +18,7 @@ const cormorant = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://ozelisbeauty.com"),
   title: "OZELIS | Luxury Botanical Skincare",
   description:
     "Rice Ferment, PDRN & Ceramide luxury skincare engineered for the Indian climate. Dermatologist tested, glass skin finish, lightweight and non-comedogenic.",

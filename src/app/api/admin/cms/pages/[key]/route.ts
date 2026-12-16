@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
 import { ensureCmsSeeded } from "@/lib/cms/queries";
 import { validateSectionData } from "@/features/admin/pages/schemas";
+import { notifyStorefrontChange } from "@/lib/liveSync";
 
 async function canAccessPage(userId: string, role: string, pageKey: string) {
   if (role === "ADMIN") return true;
@@ -129,6 +130,7 @@ function revalidateStorefront() {
     revalidateTag("homepage");
     revalidatePath("/", "layout");
   } catch {}
+  notifyStorefrontChange("cms:page");
 }
 
 async function syncHomeAnnouncementToSiteSettings(
@@ -193,10 +195,16 @@ export async function PATCH(
       }
       const validated = validateSectionData(section.type, payload.data);
       if (!validated.success) {
+        const firstIssue = validated.error.issues[0];
+        const issueHint = firstIssue
+          ? `${firstIssue.path.join(".") || "field"}: ${firstIssue.message}`
+          : "";
         return NextResponse.json(
           {
             success: false,
-            error: "Please fix validation errors in section fields.",
+            error: issueHint
+              ? `Please fix validation errors (${issueHint}).`
+              : "Please fix validation errors in section fields.",
             fieldErrors: validated.error.flatten(),
           },
           { status: 400 }

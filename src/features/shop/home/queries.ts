@@ -22,141 +22,6 @@ export interface SkincareProductCardData {
   isSoldOut?: boolean;
 }
 
-// Metadata for the 4 core products
-const PRODUCT_METADATA_MAP: Record<
-  string,
-  {
-    step: string;
-    size: string;
-    keyActives: string;
-    rating: number;
-    reviewsCount: number;
-    badge?: string;
-    order: number;
-  }
-> = {
-  "rice-water-amino-acid-face-wash": {
-    step: "01",
-    size: "150 ml",
-    keyActives: "Rice Ferment + Amino Acids + Ceramide NP",
-    rating: 4.9,
-    reviewsCount: 148,
-    badge: "Step 01 · Low-Foam",
-    order: 1,
-  },
-  "pdrn-multi-peptide-glass-skin-serum": {
-    step: "02",
-    size: "30 ml",
-    keyActives: "PDRN + Multi-Peptides + 4% Niacinamide",
-    rating: 5.0,
-    reviewsCount: 215,
-    badge: "Step 02 · Glass Skin",
-    order: 2,
-  },
-  "rice-ferment-ceramide-cloud-moisturizer": {
-    step: "03",
-    size: "50 g",
-    keyActives: "Rice Ferment + Ceramide NP/AP/EOP + Squalane",
-    rating: 4.9,
-    reviewsCount: 182,
-    badge: "Step 03 · Gel-Cream",
-    order: 3,
-  },
-  "rice-ferment-ectoin-sunscreen-spf50": {
-    step: "04",
-    size: "50 ml",
-    keyActives: "Broad Spectrum SPF 50+ PA++++ + Ectoin",
-    rating: 4.9,
-    reviewsCount: 264,
-    badge: "Step 04 · Zero Cast",
-    order: 4,
-  },
-  "the-complete-ozelis-ritual-box": {
-    step: "Complete Ritual",
-    size: "4 Full-Sized Essentials",
-    keyActives: "Full 4-Step Barrier Protocol",
-    rating: 5.0,
-    reviewsCount: 412,
-    badge: "Best Value Set",
-    order: 5,
-  },
-};
-
-export const FALLBACK_SKINCARE_PRODUCTS: SkincareProductCardData[] = [
-  {
-    id: "prod-1",
-    name: "Rice Water & Amino Acid Barrier Face Wash",
-    slug: "rice-water-amino-acid-face-wash",
-    price: 549,
-    comparePrice: 749,
-    image: "/images/products/p-1.webp",
-    categoryName: "Cleanse",
-    badge: "Step 01 · Low-Foam",
-    step: "01",
-    size: "150 ml",
-    keyActives: "Rice Ferment + Amino Acids + Ceramide NP",
-    rating: 4.9,
-    reviewsCount: 148,
-    order: 1,
-    stock: 150,
-    isSoldOut: false,
-  },
-  {
-    id: "prod-2",
-    name: "PDRN & Multi-Peptide Glass Skin Face Serum",
-    slug: "pdrn-multi-peptide-glass-skin-serum",
-    price: 899,
-    comparePrice: 1299,
-    image: "/images/products/p-2.webp",
-    categoryName: "Treat",
-    badge: "Step 02 · Glass Skin",
-    step: "02",
-    size: "30 ml",
-    keyActives: "PDRN + Multi-Peptides + 4% Niacinamide",
-    rating: 5.0,
-    reviewsCount: 215,
-    order: 2,
-    stock: 120,
-    isSoldOut: false,
-  },
-  {
-    id: "prod-3",
-    name: "Rice Ferment & Ceramide Cloud Moisturizer",
-    slug: "rice-ferment-ceramide-cloud-moisturizer",
-    price: 749,
-    comparePrice: 999,
-    image: "/images/products/p-3.webp",
-    categoryName: "Moisturise",
-    badge: "Step 03 · Gel-Cream",
-    step: "03",
-    size: "50 g",
-    keyActives: "Rice Ferment + Ceramide NP/AP/EOP + Squalane",
-    rating: 4.9,
-    reviewsCount: 182,
-    order: 3,
-    stock: 100,
-    isSoldOut: false,
-  },
-  {
-    id: "prod-4",
-    name: "Rice Ferment & Ectoin Invisible Sunscreen SPF 50+ PA++++",
-    slug: "rice-ferment-ectoin-sunscreen-spf50",
-    price: 699,
-    comparePrice: 899,
-    image: "/images/products/p-4.webp",
-    categoryName: "Protect",
-    badge: "Step 04 · Zero Cast",
-    step: "04",
-    size: "50 ml",
-    keyActives: "Broad Spectrum SPF 50+ PA++++ + Ectoin",
-    rating: 4.9,
-    reviewsCount: 264,
-    order: 4,
-    stock: 180,
-    isSoldOut: false,
-  },
-];
-
 async function fetchFeaturedProducts(): Promise<SkincareProductCardData[]> {
   try {
     const [products, ratingsMap] = await Promise.all([
@@ -197,11 +62,7 @@ async function fetchFeaturedProducts(): Promise<SkincareProductCardData[]> {
     ]);
 
     if (!products || products.length === 0) {
-      return FALLBACK_SKINCARE_PRODUCTS.slice(0, 4).map((p) => ({
-        ...p,
-        rating: 0,
-        reviewsCount: 0,
-      }));
+      return [];
     }
 
     const mapped = products.map((p) => {
@@ -209,23 +70,9 @@ async function fetchFeaturedProducts(): Promise<SkincareProductCardData[]> {
       const stock = cheapestVariant ? cheapestVariant.stock : p.stock;
       const isSoldOut = stock <= 0;
 
-      const meta = PRODUCT_METADATA_MAP[p.slug] || {
-        step: p.stepLabel || "01",
-        size: p.size || cheapestVariant?.size || "Regular",
-        keyActives: "Rice Ferment, PDRN & Ceramides",
-        rating: 0,
-        reviewsCount: 0,
-        badge: p.tags?.[0] || undefined,
-        order: 99,
-      };
-
       const dbRating = ratingsMap.get(p.slug);
 
-      const primaryImage =
-        p.transparentPng ||
-        p.images[0]?.url ||
-        FALLBACK_SKINCARE_PRODUCTS.find((f) => f.slug === p.slug)?.image ||
-        "/images/products/ozelis-face-wash.webp";
+      const primaryImage = p.transparentPng || p.images[0]?.url || "";
 
       const allImages = Array.from(
         new Set(
@@ -239,76 +86,64 @@ async function fetchFeaturedProducts(): Promise<SkincareProductCardData[]> {
         id: p.id,
         name: p.name,
         slug: p.slug,
-        price: cheapestVariant?.price || p.price || 549,
-        comparePrice: cheapestVariant?.mrp || p.mrp || 749,
+        price: cheapestVariant?.price ?? p.price ?? 0,
+        comparePrice: cheapestVariant?.mrp ?? p.mrp ?? null,
         image: primaryImage,
         images: allImages,
         categoryName: p.category?.name || "Skincare",
-        badge: isSoldOut ? "Sold Out" : meta.badge,
-        step: meta.step,
-        size: p.size || meta.size,
-        keyActives: meta.keyActives,
+        badge: isSoldOut ? "Sold Out" : p.tags?.[0] || undefined,
+        step: p.stepLabel || undefined,
+        size: p.size || cheapestVariant?.size || undefined,
+        keyActives: undefined,
         rating: dbRating?.rating || 0,
         reviewsCount: dbRating?.reviewsCount || 0,
-        order: meta.order,
+        order: 99,
         stock,
         isSoldOut,
       };
     });
 
-    return mapped.sort((a, b) => (a.order || 99) - (b.order || 99)).slice(0, 4);
+    return mapped.slice(0, 4);
   } catch (error) {
-    console.error("Failed to load featured products from db, using fallback", error);
-    return FALLBACK_SKINCARE_PRODUCTS.slice(0, 4).map((p) => ({
-      ...p,
-      rating: 0,
-      reviewsCount: 0,
-    }));
+    console.error("Failed to load featured products from db", error);
+    return [];
   }
 }
 
-export const getFeaturedProducts = unstable_cache(
-  fetchFeaturedProducts,
-  ["home-featured-products"],
-  { revalidate: 300, tags: ["homepage", "products"] }
-);
+export const getFeaturedProducts = fetchFeaturedProducts;
 
-export const getHomePageData = unstable_cache(
-  async () => {
-    const [products, dbCategories, dbSections] = await Promise.all([
-      fetchFeaturedProducts(),
-      db.category.findMany({
-        where: { isVisible: true },
-        select: {
-          id: true,
-          name: true,
-          slug: true,
-          link: true,
-          image: true,
-          badge: true,
-        },
-        orderBy: { order: "asc" },
-      }),
-      db.homepageSection.findMany({
-        where: {
-          isVisible: true,
-          key: { notIn: ["announcement", "header", "footer"] },
-        },
-        select: {
-          id: true,
-          key: true,
-          contentJson: true,
-          sortOrder: true,
-        },
-        orderBy: { sortOrder: "asc" },
-      }),
-    ]);
+export const getHomePageData = async () => {
+  const [products, dbCategories, dbSections] = await Promise.all([
+    fetchFeaturedProducts(),
+    db.category.findMany({
+      where: { isVisible: true },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        link: true,
+        image: true,
+        badge: true,
+      },
+      orderBy: { order: "asc" },
+    }),
+    db.homepageSection.findMany({
+      where: {
+        isVisible: true,
+        key: { notIn: ["announcement", "header", "footer"] },
+      },
+      select: {
+        id: true,
+        key: true,
+        contentJson: true,
+        sortOrder: true,
+      },
+      orderBy: { sortOrder: "asc" },
+    }),
+  ]);
 
-    return { products, dbCategories, dbSections };
-  },
-  ["home-page-data"],
-  { revalidate: 300, tags: ["homepage", "products", "categories"] }
-);
+  return { products, dbCategories, dbSections };
+};
 
 export const getCachedSiteSettings = unstable_cache(
   async () => {

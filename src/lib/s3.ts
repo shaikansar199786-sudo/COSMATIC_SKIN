@@ -1,6 +1,6 @@
 import crypto from "crypto";
 
-export type S3Target = "products" | "banners" | "videos";
+export type S3Target = "products" | "banners" | "videos" | "offers";
 
 interface S3Config {
   accessKeyId: string;
@@ -15,24 +15,32 @@ function getS3Config(target: S3Target = "products"): S3Config | null {
       ? process.env.AWS_S3_BANNER_ACCESS_KEY_ID
       : target === "videos"
       ? process.env.AWS_S3_VIDEO_ACCESS_KEY_ID
+      : target === "offers"
+      ? process.env.AWS_S3_OFFER_ACCESS_KEY_ID
       : process.env.AWS_S3_ACCESS_KEY_ID;
   const secretAccessKey =
     target === "banners"
       ? process.env.AWS_S3_BANNER_SECRET_ACCESS_KEY
       : target === "videos"
       ? process.env.AWS_S3_VIDEO_SECRET_ACCESS_KEY
+      : target === "offers"
+      ? process.env.AWS_S3_OFFER_SECRET_ACCESS_KEY
       : process.env.AWS_S3_SECRET_ACCESS_KEY;
   const bucket =
     target === "banners"
       ? process.env.AWS_S3_BANNER_BUCKET
       : target === "videos"
       ? process.env.AWS_S3_VIDEO_BUCKET
+      : target === "offers"
+      ? process.env.AWS_S3_OFFER_BUCKET
       : process.env.AWS_S3_BUCKET;
   const region =
     target === "banners"
       ? process.env.AWS_S3_BANNER_REGION
       : target === "videos"
       ? process.env.AWS_S3_VIDEO_REGION
+      : target === "offers"
+      ? process.env.AWS_S3_OFFER_REGION
       : process.env.AWS_S3_REGION;
 
   if (!accessKeyId || !secretAccessKey || !bucket || !region) return null;

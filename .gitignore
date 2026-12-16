@@ -28,3 +28,5 @@ prisma/*.db-journal
 .DS_Store
 Thumbs.db
 
+
+*.tar.gz

@@ -1,21 +1,24 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
-import { siteConfig } from "@/lib/site";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function HomeFAQ({ content }: { content?: any } = {}) {
   const title = content?.title || "Frequently Asked Questions";
   const faqs =
-    content?.items && content.items.length > 0
-      ? content.items.map((i: any) => ({
-          question: i.q || i.question || "Question",
-          answer: i.a || i.answer || "Answer",
-        }))
-      : siteConfig.faqs;
+    Array.isArray(content?.items) && content.items.length > 0
+      ? content.items
+          .map((i: any) => ({
+            question: i.q || i.question || "",
+            answer: i.a || i.answer || "",
+          }))
+          .filter((i: any) => i.question && i.answer)
+      : [];
   const [openIdx, setOpenIdx] = useState<number | null>(0); // First question open by default
+
+  if (faqs.length === 0) return null;
 
   const toggle = (idx: number) => {
     setOpenIdx(openIdx === idx ? null : idx);

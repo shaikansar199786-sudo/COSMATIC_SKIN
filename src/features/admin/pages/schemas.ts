@@ -35,9 +35,9 @@ export const HeroBannerItemSchema = z.object({
   subtitle: z.string().max(260).optional().default(""),
   badge: z.string().max(50).optional().default(""),
   buttonText: z.string().max(40).optional().default(""),
-  link: z.string().min(1, "Banner link is required").max(300),
-  desktopImage: z.string().min(1, "Desktop image is required"),
-  desktopAlt: z.string().min(1, "Alt text is required for accessibility").max(160),
+  link: z.string().max(300).optional().default(""),
+  desktopImage: z.string().optional().default(""),
+  desktopAlt: z.string().max(160).optional().default(""),
   mobileImage: z.string().optional().default(""),
   mobileAlt: z.string().max(160).optional().default(""),
   sortOrder: z.number().int().min(0).default(0),
@@ -46,28 +46,28 @@ export const HeroBannerItemSchema = z.object({
 });
 
 export const HeroSectionSchema = z.object({
-  banners: z.array(HeroBannerItemSchema).min(1, "Add at least one hero banner"),
+  banners: z.array(HeroBannerItemSchema).optional().default([]),
 });
 
 export const CategoriesSectionSchema = z.object({
-  heading: z.string().min(1).max(100),
+  heading: z.string().max(100).optional().default(""),
   subheading: z.string().max(200).optional().default(""),
   items: z.array(
     z.object({
       id: z.string().optional(),
-      categorySlug: z.string().min(1),
-      label: z.string().min(1).max(60),
-      image: z.string().min(1),
-      alt: z.string().min(1, "Alt text is required").max(160),
+      categorySlug: z.string().optional().default(""),
+      label: z.string().max(60).optional().default(""),
+      image: z.string().optional().default(""),
+      alt: z.string().max(160).optional().default(""),
       badge: z.string().max(40).optional().default(""),
-      link: z.string().min(1).max(300),
+      link: z.string().max(300).optional().default(""),
       sortOrder: z.number().int().min(0).default(0),
     })
-  ),
+  ).optional().default([]),
 });
 
 export const ProductPickerSectionSchema = z.object({
-  heading: z.string().min(1).max(100),
+  heading: z.string().max(100).optional().default(""),
   subheading: z.string().max(240).optional().default(""),
   mode: z.enum(["automatic", "manual"]).default("automatic"),
   productSlugs: z.array(z.string()).default([]),
@@ -78,47 +78,47 @@ export const ProductPickerSectionSchema = z.object({
 });
 
 export const StorySectionSchema = z.object({
-  eyebrow: z.string().max(60).optional().default("Our Philosophy"),
-  heading: z.string().min(1).max(120),
-  body: z.string().min(1).max(1200),
-  image: z.string().min(1),
-  alt: z.string().min(1).max(160),
+  eyebrow: z.string().max(60).optional().default(""),
+  heading: z.string().max(120).optional().default(""),
+  body: z.string().max(1200).optional().default(""),
+  image: z.string().optional().default(""),
+  alt: z.string().max(160).optional().default(""),
   videoUrl: z.string().max(400).optional().default(""),
-  ctaLabel: z.string().max(50).optional().default("Read our story"),
-  ctaLink: z.string().max(300).optional().default("/about"),
+  ctaLabel: z.string().max(50).optional().default(""),
+  ctaLink: z.string().max(300).optional().default(""),
   highlights: z.array(z.string().max(120)).optional(),
 });
 
 export const RoutineSectionSchema = z.object({
-  heading: z.string().min(1).max(120),
+  heading: z.string().max(120).optional().default(""),
   subheading: z.string().max(240).optional().default(""),
   steps: z.array(
     z.object({
       id: z.string().optional(),
-      stepNumber: z.string().min(1).max(10),
-      title: z.string().min(1).max(80),
-      description: z.string().min(1).max(240),
+      stepNumber: z.string().max(10).optional().default(""),
+      title: z.string().max(80).optional().default(""),
+      description: z.string().max(240).optional().default(""),
       productSlug: z.string().optional().default(""),
       image: z.string().optional().default(""),
       alt: z.string().max(160).optional().default(""),
     })
-  ),
+  ).optional().default([]),
 });
 
 export const FaqSectionSchema = z.object({
-  heading: z.string().min(1).max(120),
+  heading: z.string().max(120).optional().default(""),
   subheading: z.string().max(240).optional().default(""),
   items: z.array(
     z.object({
       id: z.string().optional(),
-      question: z.string().min(1, "Question is required").max(200),
-      answer: z.string().min(1, "Answer is required").max(1000),
+      question: z.string().max(200).optional().default(""),
+      answer: z.string().max(1000).optional().default(""),
     })
-  ),
+  ).optional().default([]),
 });
 
 export const ReviewsSectionSchema = z.object({
-  heading: z.string().min(1).max(120),
+  heading: z.string().max(120).optional().default(""),
   subheading: z.string().max(240).optional().default(""),
   items: z.array(
     z.object({
@@ -131,9 +131,9 @@ export const ReviewsSectionSchema = z.object({
       quote: z.string().max(500).optional().default(""),
       productName: z.string().max(100).optional().default(""),
       productSlug: z.string().max(160).optional().default(""),
-      rating: z.number().int().min(1).max(5).default(5),
+      rating: z.coerce.number().int().min(1).max(5).default(5),
     })
-  ),
+  ).optional().default([]),
 });
 
 export const NewsletterSectionSchema = z.object({
@@ -164,8 +164,29 @@ export const AboutPillarsSchema = z.object({
   ),
 });
 
+export const AboutStorySchema = z.object({
+  eyebrow: z.string().max(80).optional().default(""),
+  heading: z.string().min(1).max(160),
+  paragraph1: z.string().max(1000).optional().default(""),
+  paragraph2: z.string().max(1000).optional().default(""),
+  stats: z
+    .array(
+      z.object({
+        value: z.string().max(40),
+        label: z.string().max(80),
+      })
+    )
+    .optional()
+    .default([]),
+  videoUrl: z.string().max(500).optional().default(""),
+  posterUrl: z.string().max(500).optional().default(""),
+  badgeText: z.string().max(100).optional().default(""),
+});
+
 export const AboutBenefitsSchema = z.object({
+  eyebrow: z.string().max(80).optional().default(""),
   heading: z.string().min(1).max(120),
+  subtitle: z.string().max(400).optional().default(""),
   benefits: z.array(
     z.object({
       id: z.string().optional(),
@@ -173,6 +194,11 @@ export const AboutBenefitsSchema = z.object({
       description: z.string().min(1).max(300),
     })
   ),
+  ctaBadge: z.string().max(80).optional().default(""),
+  ctaHeading: z.string().max(140).optional().default(""),
+  ctaDescription: z.string().max(300).optional().default(""),
+  ctaLabel: z.string().max(60).optional().default(""),
+  ctaLink: z.string().max(200).optional().default(""),
 });
 
 export const ContactInfoSchema = z.object({
@@ -273,6 +299,37 @@ export const SiteSettingsSchema = z.object({
     ),
 });
 
+export const OfferCategoriesSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        id: z.string().optional(),
+        label: z.string().max(60).optional().default(""),
+        offerText: z.string().max(60).optional().default(""),
+        image: z.string().optional().default(""),
+        alt: z.string().max(160).optional().default(""),
+        link: z.string().max(300).optional().default(""),
+      })
+    )
+    .optional()
+    .default([]),
+});
+
+export const OfferBannerGroupSchema = z.object({
+  heading: z.string().max(120).optional().default(""),
+  banners: z
+    .array(
+      z.object({
+        id: z.string().optional(),
+        image: z.string().optional().default(""),
+        alt: z.string().max(160).optional().default(""),
+        link: z.string().max(300).optional().default(""),
+      })
+    )
+    .optional()
+    .default([]),
+});
+
 export const SECTION_SCHEMAS: Record<string, z.ZodTypeAny> = {
   announcement: AnnouncementSectionSchema,
   hero: HeroSectionSchema,
@@ -286,8 +343,12 @@ export const SECTION_SCHEMAS: Record<string, z.ZodTypeAny> = {
   reviews: ReviewsSectionSchema,
   newsletter: NewsletterSectionSchema,
   about_hero: AboutHeroSchema,
+  about_story: AboutStorySchema,
   about_pillars: AboutPillarsSchema,
   about_benefits: AboutBenefitsSchema,
+  offer_categories: OfferCategoriesSchema,
+  offer_banner_row: OfferBannerGroupSchema,
+  offer_banner_grid: OfferBannerGroupSchema,
   contact_info: ContactInfoSchema,
   products_config: ProductsConfigSchema,
   checkout_config: CheckoutConfigSchema,

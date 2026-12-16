@@ -18,7 +18,7 @@ import {
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
-import { siteConfig, ProductVideoReel } from "@/lib/site";
+import type { ProductVideoReel } from "@/lib/site";
 import { formatPrice, cn, BLUR_DATA_URL } from "@/lib/utils";
 import { useToast } from "@/components/ui/Toast";
 import { Reveal } from "@/components/ui/Reveal";
@@ -200,14 +200,13 @@ function ReelCard({ reel, onSelect }: ReelCardProps) {
 export function ProductVideos({ content }: { content?: any } = {}) {
   const { success } = useToast();
   const { addItem } = useCart();
-  const reels = content?.reels && content.reels.length > 0 ? content.reels : siteConfig.videoReels;
-  const sectionTitle = content?.title || "BESTSELLERS";
-  const sectionSubtitle = content?.subtitle || "Watch, Learn & Shop the Routine";
-  // Double the list so desktop & widescreen views have seamless continuous scrolling content
-  const displayReels = React.useMemo(
-    () => [...reels, ...reels.map((r: any) => ({ ...r, id: `${r.id}-dup` }))],
-    [reels]
+  const reels = React.useMemo<ProductVideoReel[]>(
+    () => (Array.isArray(content?.reels) ? content.reels : []),
+    [content?.reels]
   );
+  const sectionTitle = content?.title || "BESTSELLERS";
+  const sectionSubtitle = content?.subtitle || "";
+  const displayReels = reels;
 
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const modalVideoRef = useRef<HTMLVideoElement | null>(null);
@@ -321,6 +320,8 @@ export function ProductVideos({ content }: { content?: any } = {}) {
       console.error(err);
     }
   };
+
+  if (reels.length === 0) return null;
 
   return (
     <section id="bestsellers" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6 scroll-mt-24" aria-label="Bestsellers in Motion">

@@ -3,44 +3,11 @@ import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
-const PROTOCOL_STEPS = [
-  {
-    step: "01",
-    title: "Cleanse",
-    time: "Daily AM / PM",
-    product: "Rice Water & Amino Acid Face Wash",
-    slug: "rice-water-amino-acid-face-wash",
-    desc: "Soft creamy low-foam amino acid gel cleanses impurities without disrupting the skin's acidic pH mantle (5.5).",
-  },
-  {
-    step: "02",
-    title: "Treat",
-    time: "Daily AM / PM",
-    product: "PDRN & Multi-Peptide Face Serum",
-    slug: "pdrn-multi-peptide-glass-skin-serum",
-    desc: "Cosmetic-grade PDRN, multi-peptides, and 4% niacinamide deliver deep cellular rejuvenation with a luminous glass skin finish.",
-  },
-  {
-    step: "03",
-    title: "Moisturise",
-    time: "Daily AM / PM",
-    product: "Rice Ferment & Ceramide Cloud Cream",
-    slug: "rice-ferment-ceramide-cloud-moisturizer",
-    desc: "Korean-style lightweight gel-cream with 3 essential ceramides and squalane for 24hr moisture lock with zero greasiness.",
-  },
-  {
-    step: "04",
-    title: "Protect",
-    time: "Daily AM Daily",
-    product: "Rice Ferment & Ectoin SPF 50+ PA++++",
-    slug: "rice-ferment-ectoin-sunscreen-spf50",
-    desc: "Invisible broad-spectrum mineral fluid shield with zero white cast and sweat resistance designed for Indian heat.",
-  },
-];
-
 export function RoutineSteps({ content }: { content?: any } = {}) {
-  const steps = content?.steps && content.steps.length > 0 ? content.steps : PROTOCOL_STEPS;
-  const title = content?.title || "How the 4 pieces work together";
+  const steps = Array.isArray(content?.steps) ? content.steps : [];
+  if (steps.length === 0) return null;
+
+  const title = content?.title || "Routine";
 
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="A routine in four steps">

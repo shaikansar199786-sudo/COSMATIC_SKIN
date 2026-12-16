@@ -4,11 +4,11 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { siteConfig } from "@/lib/site";
 import { cn, BLUR_DATA_URL } from "@/lib/utils";
 
 export function Hero({ content }: { content?: any } = {}) {
-  const banners = content?.banners && content.banners.length > 0 ? content.banners : siteConfig.heroBanners;
+  const rawBanners = Array.isArray(content?.banners) ? content.banners : [];
+  const banners = rawBanners.filter((b: any) => Boolean(b?.desktopImage || b?.image));
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -54,17 +54,7 @@ export function Hero({ content }: { content?: any } = {}) {
     touchStartX.current = null;
   };
 
-  const handleSecondaryClick = (e: React.MouseEvent, link?: string) => {
-    if (link && link.startsWith("#")) {
-      e.preventDefault();
-      e.stopPropagation();
-      const targetId = link.slice(1);
-      const el = document.getElementById(targetId) || document.getElementById("bestsellers");
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
+  if (totalSlides === 0) return null;
 
   return (
     <section
@@ -81,8 +71,7 @@ export function Hero({ content }: { content?: any } = {}) {
           style={{ transform: `translateX(-${currentSlide * 100}%)` }}
         >
           {banners.map((banner: any, index: number) => {
-            const mediaSrc =
-              banner.desktopImage || banner.image || "/images/ozelis-cloud-cream-banner.webp";
+            const mediaSrc = banner.desktopImage || banner.image;
             const isVideo = /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(mediaSrc);
 
             return (
@@ -94,7 +83,7 @@ export function Hero({ content }: { content?: any } = {}) {
                 {isVideo ? (
                   <video
                     src={mediaSrc}
-                    poster={banner.posterUrl || "/images/ozelis-cloud-cream-banner.webp"}
+                    poster={banner.posterUrl || undefined}
                     muted
                     loop
                     playsInline

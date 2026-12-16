@@ -4,12 +4,12 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ShoppingBag, ArrowRight } from "lucide-react";
-import { FALLBACK_SKINCARE_PRODUCTS } from "@/features/shop/home/queries";
+import type { SkincareProductCardData } from "@/features/shop/home/queries";
 import { BLUR_DATA_URL, formatPrice } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { useToast } from "@/components/ui/Toast";
 
-export function CollectionView() {
+export function CollectionView({ products }: { products: SkincareProductCardData[] }) {
   const { addItem } = useCart();
   const { success } = useToast();
 
@@ -34,8 +34,13 @@ export function CollectionView() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {FALLBACK_SKINCARE_PRODUCTS.map((item) => (
+      {products.length === 0 ? (
+        <div className="rounded-2xl border border-line/60 bg-white p-8 text-center text-sm text-muted">
+          No products available yet.
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {products.map((item) => (
           <div
             key={item.id}
             className="rounded-2xl border border-gold/25 bg-white overflow-hidden shadow-soft flex flex-col justify-between"
@@ -59,9 +64,11 @@ export function CollectionView() {
             </Link>
             <div className="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-gold-dark">
-                  Step {item.step}
-                </span>
+                {item.step && (
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-gold-dark">
+                    Step {item.step}
+                  </span>
+                )}
                 <Link
                   href={`/products/${item.slug}`}
                   prefetch={true}
@@ -96,8 +103,9 @@ export function CollectionView() {
               </button>
             </div>
           </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

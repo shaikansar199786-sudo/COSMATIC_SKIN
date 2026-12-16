@@ -2,8 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Play, Pause, Volume2, VolumeX, Sparkles, CheckCircle2 } from "lucide-react";
-import { siteConfig } from "@/lib/site";
+import { ArrowRight, Play, Pause, Volume2, VolumeX, CheckCircle2 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function BrandStoryVideo({ content }: { content?: any } = {}) {
@@ -13,15 +12,15 @@ export function BrandStoryVideo({ content }: { content?: any } = {}) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const headline = content?.headline || "Empowering Skin, Naturally Calibrated";
-  const paragraph =
-    content?.paragraph ||
-    `At ${siteConfig.name}, we believe true radiance is rooted in biological harmony. Our mission is to create high-potency, barrier-first formulas powered by Rice Ferment, cosmetic-grade PDRN, and bio-identical Ceramides that nurture your natural beauty while protecting against tropical heat, humidity, and pollution.`;
-  const videoSrc = content?.videoUrl || "/videos/reel-2.mp4";
-  const posterSrc =
-    content?.posterUrl ||
-    content?.image ||
-    "/images/ozelis-k-beauty-banner.webp";
+  const headline = content?.headline || "";
+  const paragraph = content?.paragraph || "";
+  const videoSrc = content?.videoUrl || "";
+  const posterSrc = content?.posterUrl || content?.image || "";
+  const highlights = Array.isArray(content?.highlights)
+    ? content.highlights.filter(
+        (item: unknown): item is string => typeof item === "string" && item.trim().length > 0
+      )
+    : [];
 
   useEffect(() => {
     const container = containerRef.current;
@@ -73,6 +72,8 @@ export function BrandStoryVideo({ content }: { content?: any } = {}) {
     setIsMuted(!isMuted);
   };
 
+  if (!headline && !paragraph && !videoSrc && !posterSrc) return null;
+
   return (
     <section
       className="w-full relative overflow-hidden bg-white text-ink border-y border-line/60 py-12 sm:py-16 md:py-20 lg:py-24"
@@ -94,33 +95,28 @@ export function BrandStoryVideo({ content }: { content?: any } = {}) {
                 </p>
 
                 {/* Benefit Checkpoints with Gold Checks */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs text-ink/90 font-medium">
-                  {(
-                    Array.isArray(content?.highlights) && content.highlights.length > 0
-                      ? content.highlights.filter((item: unknown): item is string => typeof item === "string" && item.trim().length > 0)
-                      : [
-                          "100% Vegan & Cruelty-Free",
-                          "Non-Comedogenic & pH 5.5",
-                          "Rice Water & Multi-Peptides",
-                          "Zero White Cast Sun Fluid",
-                        ]
-                  ).map((point: string, idx: number) => (
-                    <div key={`${point}-${idx}`} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-gold-dark shrink-0" />
-                      <span className="text-ink">{point}</span>
-                    </div>
-                  ))}
-                </div>
+                {highlights.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs text-ink/90 font-medium">
+                    {highlights.map((point: string, idx: number) => (
+                      <div key={`${point}-${idx}`} className="flex items-center gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-gold-dark shrink-0" />
+                        <span className="text-ink">{point}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
-                <div className="pt-2">
-                  <Link
-                    href="/about"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#122418] text-gold-light border border-gold/40 px-8 py-3 text-xs sm:text-sm font-bold shadow-md hover:bg-gold hover:text-ink hover:border-gold-dark hover:scale-[1.02] active:scale-95 transition-all"
-                  >
-                    <span>Read More</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
+                {content?.ctaLink && (
+                  <div className="pt-2">
+                    <Link
+                      href={content.ctaLink}
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#122418] text-gold-light border border-gold/40 px-8 py-3 text-xs sm:text-sm font-bold shadow-md hover:bg-gold hover:text-ink hover:border-gold-dark hover:scale-[1.02] active:scale-95 transition-all"
+                    >
+                      <span>{content.ctaLabel || "Read More"}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                )}
               </div>
             </Reveal>
           </div>

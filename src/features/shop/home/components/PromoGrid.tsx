@@ -4,37 +4,16 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { BLUR_DATA_URL } from "@/lib/utils";
 
-const PROMO_CARDS = [
-  {
-    id: "promo-deep-hydration",
-    src: "/images/banners/ozelis-deep-hydration-banner.webp",
-    alt: "Deep Hydration - Experience Natural Moisture with Rice Ferment & Ceramide (Serum + Cleanser)",
-    link: "/products/pdrn-multi-peptide-glass-skin-serum",
-    label: "Deep Hydration",
-  },
-  {
-    id: "promo-barrier-defense",
-    src: "/images/banners/ozelis-barrier-defense-banner.webp",
-    alt: "Barrier Defense - Strengthen & Nourish with Ceramides (Premium Moisturizer)",
-    link: "/products/rice-ferment-ceramide-cloud-moisturizer",
-    label: "Barrier Defense",
-  },
-  {
-    id: "promo-daily-protection",
-    src: "/images/banners/ozelis-daily-protection-banner.webp",
-    alt: "Daily Protection - SPF 50 PA++++ & Natural Radiance (Premium Sunscreen)",
-    link: "/products/rice-ferment-ectoin-sunscreen-spf50",
-    label: "Daily Protection",
-  },
-];
-
 export function PromoGrid({ content }: { content?: any } = {}) {
-  const cards =
+  const rawCards =
     content?.cards && content.cards.length > 0
       ? content.cards
       : content?.banners && content.banners.length > 0
       ? content.banners
-      : PROMO_CARDS;
+      : [];
+  const cards = rawCards.filter((card: any) => Boolean(card?.image || card?.src));
+
+  if (cards.length === 0) return null;
 
   return (
     <section
@@ -44,7 +23,7 @@ export function PromoGrid({ content }: { content?: any } = {}) {
       {/* 3 New Wide Campaign Banners: 3 columns on tablet/desktop, stacked on mobile */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         {cards.map((card: any, idx: number) => {
-          const imgSrc = card.image || card.src || "/images/banners/ozelis-deep-hydration-banner.webp";
+          const imgSrc = card.image || card.src;
           const altText = card.title || card.alt || card.label || card.headline || "OZELIS Campaign Banner";
           const linkHref = card.link || card.url || "/products";
 

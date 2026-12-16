@@ -373,6 +373,16 @@ export function SectionEditorDrawer({
       }
 
       setDirty(false);
+      if (andPublish) {
+        try {
+          if (typeof BroadcastChannel !== "undefined") {
+            const ch = new BroadcastChannel("ozelis-cms-sync");
+            ch.postMessage({ type: "refresh", ts: Date.now() });
+            ch.close();
+          }
+          localStorage.setItem("ozelis-cms-updated", String(Date.now()));
+        } catch {}
+      }
       setSavedMsg(
         andPublish
           ? "Saved & published to the live website."
@@ -466,7 +476,7 @@ export function SectionEditorDrawer({
           ))}
           <button
             type="button"
-            onClick={() => addListItem("messages", { text: "New offer announcement", link: "/products" })}
+            onClick={() => addListItem("messages", { text: "", link: "" })}
             className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
           >
             <Plus className="h-4 w-4" /> Add Announcement
@@ -500,7 +510,7 @@ export function SectionEditorDrawer({
               <ImageUploadField
                 label="Desktop Banner (Image or Video)"
                 recommendedSize="1600×700 px · Any Image or Video"
-                uploadFolder="banners"
+                uploadFolder={pageKey === "offers" ? "offers" : "banners"}
                 accept="image/*,video/*"
                 value={b.desktopImage || ""}
                 altValue={b.desktopAlt || ""}
@@ -510,7 +520,7 @@ export function SectionEditorDrawer({
               <ImageUploadField
                 label="Mobile Banner (Image or Video, optional)"
                 recommendedSize="800×1000 px · Any Image or Video"
-                uploadFolder="banners"
+                uploadFolder={pageKey === "offers" ? "offers" : "banners"}
                 accept="image/*,video/*"
                 value={b.mobileImage || ""}
                 altValue={b.mobileAlt || ""}
@@ -528,9 +538,9 @@ export function SectionEditorDrawer({
                 subtitle: "",
                 badge: "",
                 buttonText: "",
-                link: "/products",
-                desktopImage: "/images/ozelis-cloud-cream-banner.webp",
-                desktopAlt: "OZELIS skincare banner",
+                link: "",
+                desktopImage: "",
+                desktopAlt: "",
                 mobileImage: "",
                 mobileAlt: "",
                 sortOrder: banners.length,
@@ -592,9 +602,9 @@ export function SectionEditorDrawer({
               type="button"
               onClick={() =>
                 addListItem("items", {
-                  label: "New Category",
-                  categorySlug: "skincare",
-                  link: "/products",
+                  label: "",
+                  categorySlug: "",
+                  link: "",
                   badge: "",
                   image: "",
                   alt: "",
@@ -803,8 +813,8 @@ export function SectionEditorDrawer({
               onClick={() =>
                 addListItem("steps", {
                   stepNumber: String(steps.length + 1).padStart(2, "0"),
-                  title: "New Step",
-                  description: "Describe how to use this step.",
+                  title: "",
+                  description: "",
                   productSlug: "",
                   image: "",
                   alt: "",
@@ -910,11 +920,11 @@ export function SectionEditorDrawer({
               type="button"
               onClick={() =>
                 addListItem("items", {
-                  creatorImage: "/images/creators/creator-1.webp",
-                  headline: "New Skincare Tip",
-                  description: "Share how to layer this step for best results.",
-                  productName: "OZELIS Product",
-                  productSlug: "pdrn-multi-peptide-glass-skin-serum",
+                  creatorImage: "",
+                  headline: "",
+                  description: "",
+                  productName: "",
+                  productSlug: "",
                   rating: 5,
                 })
               }
@@ -990,15 +1000,15 @@ export function SectionEditorDrawer({
               onClick={() =>
                 addListItem("combos", {
                   productId: `combo-${Date.now()}`,
-                  name: "NEW COMBO KIT",
-                  slug: "the-complete-ozelis-ritual-box",
-                  price: 999,
-                  mrp: 1499,
-                  savePercent: 33,
-                  image: "/images/products/combo-set-of-2.webp",
-                  size: "2-Step Ritual",
+                  name: "",
+                  slug: "",
+                  price: 0,
+                  mrp: 0,
+                  savePercent: 0,
+                  image: "",
+                  size: "",
                   rating: 5,
-                  reviewsCount: 50,
+                  reviewsCount: 0,
                 })
               }
               className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
@@ -1044,8 +1054,24 @@ export function SectionEditorDrawer({
                   <TextInput label="Product Link Slug" maxLength={120} value={r.slug || ""} onChange={(v) => updateListItem("reels", idx, { slug: v })} />
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
-                  <TextInput label="Price (₹)" value={String(r.price ?? 0)} onChange={(v) => updateListItem("reels", idx, { price: Number(v) || 0 })} />
-                  <TextInput label="Compare Price (₹)" value={String(r.comparePrice ?? 0)} onChange={(v) => updateListItem("reels", idx, { comparePrice: Number(v) || 0 })} />
+                  <TextInput
+                    label="Original Value (₹)"
+                    placeholder="e.g. 699"
+                    value={r.price ? String(r.price) : ""}
+                    onChange={(v) =>
+                      updateListItem("reels", idx, { price: v.trim() === "" ? 0 : Number(v) || 0 })
+                    }
+                  />
+                  <TextInput
+                    label="MRP (₹)"
+                    placeholder="e.g. 899"
+                    value={r.comparePrice ? String(r.comparePrice) : ""}
+                    onChange={(v) =>
+                      updateListItem("reels", idx, {
+                        comparePrice: v.trim() === "" ? 0 : Number(v) || 0,
+                      })
+                    }
+                  />
                   <TextInput
                     label="Rating"
                     value={String(r.rating ?? 4.9)}
@@ -1074,32 +1100,75 @@ export function SectionEditorDrawer({
                   onChange={(v) => updateListItem("reels", idx, { description: v, highlight: v })}
                   multiline
                 />
-                <TextInput
-                  label="Select Ritual Size / Options (comma-separated)"
-                  placeholder="100 ml - Daily Ritual, 200 ml - Value Pack, 50 ml - Travel Pack"
-                  value={Array.isArray(r.variants) ? r.variants.join(", ") : ""}
-                  onChange={(v) =>
-                    updateListItem("reels", idx, {
-                      variants: v
-                        .split(",")
-                        .map((s) => s.trim())
-                        .filter(Boolean),
-                    })
-                  }
-                />
-                <TextInput
-                  label="Key Botanical Actives (comma-separated)"
-                  placeholder="Rice Ferment Filtrate, Amino Acid Surfactants, Centella Asiatica"
-                  value={Array.isArray(r.keyActives) ? r.keyActives.join(", ") : ""}
-                  onChange={(v) =>
-                    updateListItem("reels", idx, {
-                      keyActives: v
-                        .split(",")
-                        .map((s) => s.trim())
-                        .filter(Boolean),
-                    })
-                  }
-                />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {(
+                    [
+                      {
+                        field: "variants" as const,
+                        label: "Select Ritual Size / Options",
+                        placeholder: "e.g. 100 ml - Daily Ritual",
+                        addLabel: "Add New Ritual Size",
+                        removeLabel: "Remove ritual size",
+                      },
+                      {
+                        field: "keyActives" as const,
+                        label: "Key Botanical Actives",
+                        placeholder: "e.g. Rice Ferment Filtrate",
+                        addLabel: "Add New Botanical Active",
+                        removeLabel: "Remove botanical active",
+                      },
+                    ] as const
+                  ).map((cfg) => {
+                    const list = Array.isArray(r[cfg.field]) ? r[cfg.field] : [];
+                    return (
+                      <div
+                        key={cfg.field}
+                        className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3 space-y-2"
+                      >
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-black">
+                          {cfg.label}
+                        </label>
+                        <div className="space-y-1.5">
+                          {list.map((val: string, itemIdx: number) => (
+                            <div key={itemIdx} className="flex items-center gap-1.5">
+                              <input
+                                type="text"
+                                value={val}
+                                placeholder={cfg.placeholder}
+                                onChange={(e) => {
+                                  const next = [...list];
+                                  next[itemIdx] = e.target.value;
+                                  updateListItem("reels", idx, { [cfg.field]: next });
+                                }}
+                                className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-[#0F2A1D] focus:border-[#0F2A1D] focus:outline-none"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const next = list.filter((_: string, i: number) => i !== itemIdx);
+                                  updateListItem("reels", idx, { [cfg.field]: next });
+                                }}
+                                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400 hover:border-red-200 hover:bg-red-50 hover:text-red-600 transition-colors"
+                                aria-label={cfg.removeLabel}
+                              >
+                                <Trash2 className="h-3 w-3" />
+                              </button>
+                            </div>
+                          ))}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              updateListItem("reels", idx, { [cfg.field]: [...list, ""] });
+                            }}
+                            className="inline-flex min-h-[30px] items-center gap-1 rounded-lg border border-dashed border-slate-300 bg-white px-2.5 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
+                          >
+                            <Plus className="h-3 w-3" /> {cfg.addLabel}
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
                 <ImageUploadField
                   label="Bestseller Video"
                   recommendedSize="9:16 Vertical MP4 / WebM · Max 25MB"
@@ -1128,25 +1197,25 @@ export function SectionEditorDrawer({
               type="button"
               onClick={() =>
                 addListItem("reels", {
-                  step: "New Step",
-                  title: "New Bestseller",
-                  productName: "OZELIS Product",
-                  price: 699,
-                  comparePrice: 899,
-                  slug: "pdrn-multi-peptide-glass-skin-serum",
-                  poster: "/images/products/p-2.webp",
-                  productImage: "/images/products/p-2.webp",
+                  step: "",
+                  title: "",
+                  productName: "",
+                  price: 0,
+                  comparePrice: 0,
+                  slug: "",
+                  poster: "",
+                  productImage: "",
                   videoUrl: "",
-                  duration: "0:15",
-                  views: "10k",
-                  highlight: "Clean botanical care",
-                  description: "Clean botanical care crafted for daily balance.",
-                  badgeText: "Non-comedogenic & pH 5.5",
-                  size: "30 ml",
-                  rating: 4.9,
-                  reviewsCount: 120,
-                  variants: ["30 ml - Standard", "50 ml - Value Pack"],
-                  keyActives: ["Rice Ferment Filtrate", "Ceramide Complex"],
+                  duration: "",
+                  views: "",
+                  highlight: "",
+                  description: "",
+                  badgeText: "",
+                  size: "",
+                  rating: 5,
+                  reviewsCount: 0,
+                  variants: [],
+                  keyActives: [],
                 })
               }
               className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
@@ -1316,11 +1385,253 @@ export function SectionEditorDrawer({
           </div>
           <button
             type="button"
-            onClick={() => addListItem("items", { question: "New question?", answer: "Answer here." })}
+            onClick={() => addListItem("items", { question: "", answer: "" })}
             className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
           >
             <Plus className="h-4 w-4" /> Add FAQ
           </button>
+        </div>
+      );
+    }
+
+    if (t === "about_story") {
+      const stats = Array.isArray(formData.stats) ? formData.stats : [];
+      return (
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <TextInput label="Eyebrow" maxLength={80} value={formData.eyebrow || ""} onChange={(v) => updateField("eyebrow", v)} />
+            <TextInput label="Heading" maxLength={160} value={formData.heading || ""} onChange={(v) => updateField("heading", v)} />
+            <TextInput label="Paragraph 1" maxLength={1000} value={formData.paragraph1 || ""} onChange={(v) => updateField("paragraph1", v)} multiline />
+            <TextInput label="Paragraph 2" maxLength={1000} value={formData.paragraph2 || ""} onChange={(v) => updateField("paragraph2", v)} multiline />
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">Stats</p>
+            {stats.map((st: any, idx: number) => (
+              <div key={idx} className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <TextInput label="Value" maxLength={40} value={st.value || ""} onChange={(v) => updateListItem("stats", idx, { value: v })} />
+                <TextInput label="Label" maxLength={80} value={st.label || ""} onChange={(v) => updateListItem("stats", idx, { label: v })} />
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() => addListItem("stats", { value: "", label: "" })}
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
+            >
+              <Plus className="h-4 w-4" /> Add Stat
+            </button>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <ImageUploadField
+              label="Story Video (MP4 / WebM)"
+              recommendedSize="Portrait or Square Video · Max 25MB"
+              uploadFolder="videos"
+              accept="video/*"
+              hideAlt
+              requiredAlt={false}
+              value={formData.videoUrl || ""}
+              altValue=""
+              onChangeUrl={(u) => updateField("videoUrl", u)}
+              onChangeAlt={() => {}}
+            />
+            <ImageUploadField
+              label="Poster Image"
+              uploadFolder="videos"
+              value={formData.posterUrl || ""}
+              onChangeUrl={(url) => updateField("posterUrl", url)}
+              altValue=""
+              onChangeAlt={() => {}}
+              hideAlt
+              requiredAlt={false}
+            />
+            <TextInput label="Video Badge Text" maxLength={100} value={formData.badgeText || ""} onChange={(v) => updateField("badgeText", v)} />
+          </div>
+        </div>
+      );
+    }
+
+    if (t === "about_benefits") {
+      const benefits = Array.isArray(formData.benefits) ? formData.benefits : [];
+      return (
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <TextInput label="Eyebrow" maxLength={80} value={formData.eyebrow || ""} onChange={(v) => updateField("eyebrow", v)} />
+            <TextInput label="Section Heading" maxLength={120} value={formData.heading || ""} onChange={(v) => updateField("heading", v)} />
+            <TextInput label="Subtitle" maxLength={400} value={formData.subtitle || ""} onChange={(v) => updateField("subtitle", v)} multiline />
+          </div>
+
+          <div className="space-y-2.5">
+            {benefits.map((b: any, idx: number) => (
+              <CollapsibleItemCard
+                key={b.id || idx}
+                title={`${String(idx + 1).padStart(2, "0")} · ${b.title || "Benefit"}`}
+                subtitle={b.description}
+                isOpen={openIndex === idx}
+                onToggle={() => setOpenIndex(openIndex === idx ? -1 : idx)}
+                onMoveUp={() => moveListItem("benefits", idx, -1)}
+                onMoveDown={() => moveListItem("benefits", idx, 1)}
+                onDuplicate={() => duplicateListItem("benefits", idx)}
+                onRemove={() => removeListItem("benefits", idx)}
+              >
+                <TextInput label="Title" maxLength={100} value={b.title || ""} onChange={(v) => updateListItem("benefits", idx, { title: v })} />
+                <TextInput label="Description" maxLength={300} value={b.description || ""} onChange={(v) => updateListItem("benefits", idx, { description: v })} multiline />
+              </CollapsibleItemCard>
+            ))}
+            <button
+              type="button"
+              onClick={() => addListItem("benefits", { title: "", description: "" })}
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
+            >
+              <Plus className="h-4 w-4" /> Add Benefit
+            </button>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+              Complete Routine CTA Card
+            </p>
+            <TextInput label="CTA Badge" placeholder="Complete Routine" maxLength={80} value={formData.ctaBadge || ""} onChange={(v) => updateField("ctaBadge", v)} />
+            <TextInput label="CTA Heading" placeholder="Ready for the 4-Step Glass Skin Ritual?" maxLength={140} value={formData.ctaHeading || ""} onChange={(v) => updateField("ctaHeading", v)} />
+            <TextInput label="CTA Description" maxLength={300} value={formData.ctaDescription || ""} onChange={(v) => updateField("ctaDescription", v)} multiline />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <TextInput label="Button Label" placeholder="Shop All Products" maxLength={60} value={formData.ctaLabel || ""} onChange={(v) => updateField("ctaLabel", v)} />
+              <TextInput label="Button Link" placeholder="/products" maxLength={200} value={formData.ctaLink || ""} onChange={(v) => updateField("ctaLink", v)} />
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    if (t === "offer_categories") {
+      const items = Array.isArray(formData.items) ? formData.items : [];
+      return (
+        <div className="space-y-4">
+          <div className="space-y-2.5">
+            {items.map((item: any, idx: number) => (
+              <CollapsibleItemCard
+                key={item.id || idx}
+                title={`${String(idx + 1).padStart(2, "0")} · ${item.label || "Category"}`}
+                subtitle={item.offerText || item.link || "No offer text"}
+                thumbnail={item.image}
+                isOpen={openIndex === idx}
+                onToggle={() => setOpenIndex(openIndex === idx ? -1 : idx)}
+                onMoveUp={() => moveListItem("items", idx, -1)}
+                onMoveDown={() => moveListItem("items", idx, 1)}
+                onDuplicate={() => duplicateListItem("items", idx)}
+                onRemove={() => removeListItem("items", idx)}
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <TextInput
+                    label="Category Name"
+                    placeholder="e.g. Moisturisers"
+                    maxLength={60}
+                    value={item.label || ""}
+                    onChange={(v) => updateListItem("items", idx, { label: v })}
+                  />
+                  <TextInput
+                    label="Offer Text"
+                    placeholder="e.g. Up to 60% off"
+                    maxLength={60}
+                    value={item.offerText || ""}
+                    onChange={(v) => updateListItem("items", idx, { offerText: v })}
+                  />
+                </div>
+                <ImageUploadField
+                  label="Category Image"
+                  uploadFolder="offers"
+                  value={item.image || ""}
+                  altValue={item.alt || ""}
+                  onChangeUrl={(u) => updateListItem("items", idx, { image: u })}
+                  onChangeAlt={(a) => updateListItem("items", idx, { alt: a })}
+                />
+                <TextInput
+                  label="Click Destination Link"
+                  placeholder="/products?category=moisturisers"
+                  maxLength={300}
+                  value={item.link || ""}
+                  onChange={(v) => updateListItem("items", idx, { link: v })}
+                />
+              </CollapsibleItemCard>
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                addListItem("items", {
+                  label: "",
+                  offerText: "",
+                  image: "",
+                  alt: "",
+                  link: "",
+                })
+              }
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
+            >
+              <Plus className="h-4 w-4" /> Add Category Offer
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    if (t === "offer_banner_row" || t === "offer_banner_grid") {
+      const banners = Array.isArray(formData.banners) ? formData.banners : [];
+      return (
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <TextInput
+              label="Section Heading"
+              maxLength={120}
+              value={formData.heading || ""}
+              onChange={(v) => updateField("heading", v)}
+            />
+          </div>
+          <div className="space-y-2.5">
+            {banners.map((b: any, idx: number) => (
+              <CollapsibleItemCard
+                key={b.id || idx}
+                title={`Banner ${String(idx + 1).padStart(2, "0")}`}
+                subtitle={b.link || "No link"}
+                thumbnail={b.image}
+                isOpen={openIndex === idx}
+                onToggle={() => setOpenIndex(openIndex === idx ? -1 : idx)}
+                onMoveUp={() => moveListItem("banners", idx, -1)}
+                onMoveDown={() => moveListItem("banners", idx, 1)}
+                onDuplicate={() => duplicateListItem("banners", idx)}
+                onRemove={() => removeListItem("banners", idx)}
+              >
+                <ImageUploadField
+                  label="Banner Image or Video"
+                  uploadFolder="offers"
+                  accept="image/*,video/*"
+                  value={b.image || ""}
+                  altValue={b.alt || ""}
+                  onChangeUrl={(u) => updateListItem("banners", idx, { image: u })}
+                  onChangeAlt={(a) => updateListItem("banners", idx, { alt: a })}
+                />
+                <TextInput
+                  label="Click Destination Link"
+                  placeholder="/products"
+                  maxLength={300}
+                  value={b.link || ""}
+                  onChange={(v) => updateListItem("banners", idx, { link: v })}
+                />
+              </CollapsibleItemCard>
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                addListItem("banners", {
+                  image: "",
+                  alt: "",
+                  link: "",
+                })
+              }
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-3 text-[11px] font-semibold text-[#0F2A1D] hover:bg-slate-50"
+            >
+              <Plus className="h-4 w-4" /> Add Banner
+            </button>
+          </div>
         </div>
       );
     }

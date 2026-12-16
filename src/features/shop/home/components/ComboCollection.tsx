@@ -22,61 +22,6 @@ export interface ComboItem {
   reviewsCount?: number;
 }
 
-const DEFAULT_COMBOS: ComboItem[] = [
-  {
-    id: "combo-complete-ritual",
-    productId: "cmwt2p1li0001zb528oxqmvka",
-    name: "THE GLOW ESSENTIALS KIT (4-STEP RITUAL + FREE POUCH)",
-    slug: "the-complete-ozelis-ritual-box",
-    price: 2499,
-    mrp: 3946,
-    savePercent: 37,
-    image: "/images/products/combo-festive-glow-kit.webp",
-    size: "4 Full-Sized Essentials",
-    rating: 5,
-    reviewsCount: 412,
-  },
-  {
-    id: "combo-set-of-2",
-    productId: "combo-deep-hydration-duo",
-    name: "SET OF 2 OZELIS KOREAN SKINCARE GLOW COMBO",
-    slug: "pdrn-multi-peptide-glass-skin-serum",
-    price: 699,
-    mrp: 999,
-    savePercent: 30,
-    image: "/images/products/combo-set-of-2.webp",
-    size: "2-Step Ritual",
-    rating: 5,
-    reviewsCount: 164,
-  },
-  {
-    id: "combo-barrier-defense",
-    productId: "combo-barrier-repair-trio",
-    name: "3-STEP BARRIER & GLASS SKIN TRIO (WASH + SERUM + MOISTURIZER)",
-    slug: "rice-ferment-ceramide-cloud-moisturizer",
-    price: 1799,
-    mrp: 2197,
-    savePercent: 18,
-    image: "/images/products/combo-3-step-glow.webp",
-    size: "3-Step Ritual",
-    rating: 5,
-    reviewsCount: 128,
-  },
-  {
-    id: "combo-3in1-mini-kit",
-    productId: "combo-3in1-mini-kit",
-    name: "3 IN 1 MINI GLOW SKINCARE KIT",
-    slug: "the-complete-ozelis-ritual-box",
-    price: 899,
-    mrp: 1199,
-    savePercent: 25,
-    image: "/images/products/combo-3in1-mini-kit.webp",
-    size: "3-Piece Travel Kit",
-    rating: 5,
-    reviewsCount: 196,
-  },
-];
-
 export function ComboCollection({
   combos,
   heading,
@@ -84,10 +29,12 @@ export function ComboCollection({
   combos?: ComboItem[];
   heading?: string;
 } = {}) {
-  const displayCombos = combos && combos.length > 0 ? combos : DEFAULT_COMBOS;
+  const displayCombos = Array.isArray(combos) ? combos : [];
   const { addItem } = useCart();
   const { success } = useToast();
   const [addedId, setAddedId] = useState<string | null>(null);
+
+  if (displayCombos.length === 0) return null;
 
   const handleAddToCart = (combo: ComboItem) => {
     addItem({

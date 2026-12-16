@@ -96,8 +96,7 @@ export const getPublishedSiteSettings = unstable_cache(
   { revalidate: 300, tags: ["cms-settings", "settings"] }
 );
 
-export const getPublishedPage = unstable_cache(
-  async (pageKey: string) => {
+export const getPublishedPage = async (pageKey: string) => {
     const seed: CmsPageSeed | undefined = CMS_PAGE_SEEDS.find((p) => p.key === pageKey);
     try {
       const page = await db.page.findUnique({
@@ -165,10 +164,7 @@ export const getPublishedPage = unstable_cache(
         })),
       };
     }
-  },
-  ["cms-page"],
-  { revalidate: 60, tags: ["cms-pages"] }
-);
+  };
 
 export async function getPublishedSectionData<T = Record<string, any>>(
   pageKey: string,

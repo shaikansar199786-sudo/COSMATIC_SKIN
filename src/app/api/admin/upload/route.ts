@@ -12,7 +12,7 @@ import fs from "fs/promises";
 
 const execFileAsync = promisify(execFile);
 
-const S3_ALLOWED_FOLDERS = new Set<S3Target>(["products", "banners", "videos"]);
+const S3_ALLOWED_FOLDERS = new Set<S3Target>(["products", "banners", "videos", "offers"]);
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024; // 25 MB for images
 const MAX_VIDEO_BYTES = 10 * 1024 * 1024; // 10 MB for videos
 const VIDEO_WARN_BYTES = 3 * 1024 * 1024; // 3 MB recommendation threshold

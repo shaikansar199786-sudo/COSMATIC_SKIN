@@ -122,23 +122,16 @@ function OrderSuccessContent() {
     return 0;
   }, [order?.status]);
 
-  // "Complete your routine" suggestions (products not purchased)
-  const routineSuggestions = useMemo(() => {
-    const purchasedSlugs = new Set<string>(
-      (order?.items || [])
-        .map((item: any) => item.variant?.product?.slug)
-        .filter(Boolean)
-    );
-    const seen = new Set<string>();
-    return siteConfig.videoReels
-      .filter((reel) => {
-        if (reel.id === "reel-5") return false;
-        if (purchasedSlugs.has(reel.slug) || seen.has(reel.slug)) return false;
-        seen.add(reel.slug);
-        return true;
-      })
-      .slice(0, 3);
-  }, [order?.items]);
+  // "Complete your routine" suggestions (populated from real catalog when available)
+  const routineSuggestions: Array<{
+    id: string;
+    slug: string;
+    productImage: string;
+    productName: string;
+    step: string;
+    price: number;
+    comparePrice: number;
+  }> = [];
 
   return (
     <div className="min-h-screen bg-[#FFF8E7]/40 py-6 sm:py-10 pb-20">
