@@ -8,7 +8,11 @@ const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 // Admin Session Settings
 const ADMIN_AUTH_SECRET =
-  process.env.ADMIN_AUTH_SECRET || "ozelis-luxury-admin-secret-2026-super-secure";
+  process.env.ADMIN_SESSION_SECRET ||
+  process.env.ADMIN_AUTH_SECRET ||
+  (process.env.NODE_ENV === "production"
+    ? ""
+    : "ozelis-luxury-admin-secret-2026-super-secure");
 const ADMIN_SESSION_COOKIE_NAME = "ozelis_admin_session";
 const ADMIN_SESSION_MAX_AGE_MS = 8 * 60 * 60 * 1000; // 8 hours
 
@@ -153,29 +157,23 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(redirectUrl);
     }
 
-    // Role-based access control: STAFF role can access Orders and assigned CMS Pages
+    // Role-based access control: restrict ADMIN-only management routes for STAFF
     if (adminPayload.role === "STAFF") {
-      const isOrdersPage = pathname === "/admin/orders" || pathname.startsWith("/admin/orders/");
-      const isOrdersApi = pathname === "/api/admin/orders" || pathname.startsWith("/api/admin/orders/");
-      const isCmsPage =
-        pathname === "/admin/pages" ||
-        (pathname.startsWith("/admin/pages/") &&
-          !pathname.startsWith("/admin/pages/site-settings") &&
-          !pathname.startsWith("/admin/pages/permissions"));
-      const isCmsApi =
-        pathname === "/api/admin/cms/pages" ||
-        pathname.startsWith("/api/admin/cms/pages/") ||
-        pathname === "/api/admin/upload" ||
-        pathname === "/api/admin/media";
+      const isAdminOnlyPage =
+        pathname.startsWith("/admin/pages/permissions") ||
+        pathname.startsWith("/admin/pages/site-settings") ||
+        pathname.startsWith("/admin/influencers");
+      const isAdminOnlyApi =
+        pathname.startsWith("/api/admin/settings/users") ||
+        pathname.startsWith("/api/admin/influencers");
 
-      if (!isOrdersPage && !isOrdersApi && !isCmsPage && !isCmsApi) {
+      if (isAdminOnlyPage || isAdminOnlyApi) {
         if (pathname.startsWith("/api/admin")) {
           return NextResponse.json(
-            { error: "Forbidden: Staff accounts can access orders only." },
+            { error: "Forbidden: Admin access required." },
             { status: 403 }
           );
         }
-        // Redirect staff to /admin/orders
         return NextResponse.redirect(new URL("/admin/orders", request.url));
       }
     }

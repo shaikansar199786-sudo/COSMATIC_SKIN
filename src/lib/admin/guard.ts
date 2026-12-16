@@ -125,6 +125,32 @@ export async function requireAdmin(
   };
 }
 
+export async function ensureStaffPermission(
+  user: AdminGuardResult["user"],
+  pageKey: string
+): Promise<NextResponse | null> {
+  if (user.role === "ADMIN") return null;
+
+  const perm = await db.pagePermission.findUnique({
+    where: {
+      userId_pageKey: {
+        userId: user.id,
+        pageKey,
+      },
+    },
+    select: { id: true },
+  });
+
+  if (!perm) {
+    return NextResponse.json(
+      { error: "Forbidden: You do not have permission for this page." },
+      { status: 403 }
+    );
+  }
+
+  return null;
+}
+
 export async function logAdminActivity(params: {
   adminId?: string | null;
   action: string;

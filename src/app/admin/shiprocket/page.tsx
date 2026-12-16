@@ -308,18 +308,33 @@ export default function AdminShiprocketPage() {
                   </td>
                   <td className="py-3 px-4 text-right whitespace-nowrap">
                     <div className="inline-flex items-center gap-2">
-                      {!o.awb && ["PLACED", "CONFIRMED", "PACKED"].includes(o.status) && (
-                        <button
-                          type="button"
-                          disabled={busyId === o.id}
-                          onClick={() => handleCreateShipment(o.id, o.orderNumber)}
-                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#0F2A1D] px-3 text-xs font-semibold text-white hover:bg-black disabled:opacity-50"
+                      {!o.shipment?.shipmentId &&
+                        !o.awb &&
+                        ["PLACED", "CONFIRMED", "PACKED"].includes(o.status) && (
+                          <button
+                            type="button"
+                            disabled={busyId === o.id}
+                            onClick={() => handleCreateShipment(o.id, o.orderNumber)}
+                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#0F2A1D] px-3 text-xs font-semibold text-white hover:bg-black disabled:opacity-50"
+                          >
+                            <Send className="h-3.5 w-3.5" />
+                            <span>
+                              {busyId === o.id ? "Sending..." : "Send to Shiprocket"}
+                            </span>
+                          </button>
+                        )}
+                      {o.shipment?.shipmentId && !o.awb && (
+                        <a
+                          href="https://app.shiprocket.in/seller/orders/new"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
                         >
-                          <Send className="h-3.5 w-3.5" />
-                          <span>{busyId === o.id ? "Shipping..." : "Ship with Shiprocket"}</span>
-                        </button>
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          <span>Sent · Open Shiprocket</span>
+                        </a>
                       )}
-                      {o.shipment?.shipmentId && (
+                      {o.shipment?.shipmentId && o.awb && (
                         <button
                           type="button"
                           disabled={busyId === o.shipment.shipmentId}

@@ -7,6 +7,7 @@ import {
   recordFailedAdminAttempt,
   resetAdminRateLimit,
 } from "@/lib/admin/session";
+import { getDefaultPathForStaff } from "@/lib/admin/permissions";
 
 export async function POST(req: Request) {
   try {
@@ -105,8 +106,19 @@ export async function POST(req: Request) {
       createdAt: Date.now(),
     });
 
+    let redirectTo = "/admin";
+    if (admin.role === "STAFF") {
+      const perms = await db.pagePermission.findMany({
+        where: { userId: admin.id },
+        select: { pageKey: true },
+      });
+      const staffPath = getDefaultPathForStaff(perms.map((p) => p.pageKey));
+      if (staffPath) redirectTo = staffPath;
+    }
+
     return NextResponse.json({
       success: true,
+      redirectTo,
       admin: {
         id: admin.id,
         name: admin.name,

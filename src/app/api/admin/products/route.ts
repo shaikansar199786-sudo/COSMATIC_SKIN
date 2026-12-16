@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
-import { requireAdmin, logAdminActivity } from "@/lib/admin/guard";
+import { requireAdmin, ensureStaffPermission, logAdminActivity } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { revalidateProductStorefront } from "@/lib/liveSync";
 
 export async function GET(req: Request) {
-  const guard = await requireAdmin(req);
+  const guard = await requireAdmin(req, { allowedRoles: ["ADMIN", "STAFF"] });
   if (!guard.authorized) return guard.response;
+  const denied = await ensureStaffPermission(guard.user, "sidebar:products");
+  if (denied) return denied;
 
   try {
     const url = new URL(req.url);
@@ -67,8 +69,10 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const guard = await requireAdmin(req);
+  const guard = await requireAdmin(req, { allowedRoles: ["ADMIN", "STAFF"] });
   if (!guard.authorized) return guard.response;
+  const denied = await ensureStaffPermission(guard.user, "sidebar:products");
+  if (denied) return denied;
 
   try {
     const body = await req.json();
@@ -223,8 +227,10 @@ export async function POST(req: Request) {
 
 // Quick action: Toggle Active/Draft, Duplicate, Soft-Delete
 export async function PATCH(req: Request) {
-  const guard = await requireAdmin(req);
+  const guard = await requireAdmin(req, { allowedRoles: ["ADMIN", "STAFF"] });
   if (!guard.authorized) return guard.response;
+  const denied = await ensureStaffPermission(guard.user, "sidebar:products");
+  if (denied) return denied;
 
   try {
     const body = await req.json();

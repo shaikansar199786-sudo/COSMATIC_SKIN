@@ -34,6 +34,10 @@ import {
   Minimize2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  getDefaultPathForStaff,
+  getPermissionKeyForAdminPath,
+} from "@/lib/admin/permissions";
 
 interface NavItem {
   href: string;
@@ -93,21 +97,31 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
       { href: "/admin/pages/products", label: "Products page", icon: Package },
       { href: "/admin/pages/offers", label: "Offers page", icon: Tag },
       { href: "/admin/pages/permissions", label: "Team & Access", icon: UserCog, adminOnly: true },
+      { href: "/admin/activity", label: "Activity Log", icon: Activity, adminOnly: true },
     ],
   },
 ];
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export interface AdminSessionUser {
+  id?: string;
+  name?: string;
+  email?: string;
+  role?: string;
+  allowedPages?: string[];
+}
+
+export default function AdminLayoutClient({
+  children,
+  initialAdminUser = null,
+}: {
+  children: React.ReactNode;
+  initialAdminUser?: AdminSessionUser | null;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-  const [adminUser, setAdminUser] = useState<{
-    id?: string;
-    name?: string;
-    email?: string;
-    role?: string;
-  } | null>(null);
+  const [adminUser, setAdminUser] = useState<AdminSessionUser | null>(initialAdminUser);
   const [searchQuery, setSearchQuery] = useState("");
   const [navigatingTo, setNavigatingTo] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -147,13 +161,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }, [pathname, adminUser]);
 
   const handleLogout = async () => {
+    const logoutTarget = isStaff ? "/employee/login" : "/admin/login";
     try {
       await fetch("/api/admin/auth/logout", { method: "POST" });
-      router.push("/admin/login");
+      router.push(logoutTarget);
       router.refresh();
     } catch (err) {
       console.error("Logout failed:", err);
-      window.location.href = "/admin/login";
+      window.location.href = logoutTarget;
     }
   };
 
@@ -163,15 +178,43 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     router.push(`/admin/orders?q=${encodeURIComponent(searchQuery.trim())}`);
   };
 
+  const isStaff = adminUser?.role === "STAFF";
+  const staffAllowed = Array.isArray(adminUser?.allowedPages) ? adminUser.allowedPages : null;
+
+  useEffect(() => {
+    if (!isStaff || !staffAllowed || pathname === "/admin/login") return;
+    const neededKey = getPermissionKeyForAdminPath(pathname);
+    if (neededKey && !staffAllowed.includes(neededKey)) {
+      const fallbackPath = getDefaultPathForStaff(staffAllowed);
+      if (fallbackPath && fallbackPath !== pathname) {
+        router.replace(fallbackPath);
+      }
+    }
+  }, [isStaff, staffAllowed, pathname, router]);
+
   if (pathname === "/admin/login") {
     return <>{children}</>;
   }
 
+  if (!adminUser) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#C9A24B] border-t-transparent" />
+      </div>
+    );
+  }
+
   const activePath = navigatingTo || pathname;
-  const isStaff = adminUser?.role === "STAFF";
+
   const visibleGroups = ADMIN_NAV_GROUPS.map((group) => ({
     ...group,
-    items: group.items.filter((item) => !(isStaff && item.adminOnly)),
+    items: group.items.filter((item) => {
+      if (!isStaff) return true;
+      if (item.adminOnly) return false;
+      if (!staffAllowed) return true;
+      const key = getPermissionKeyForAdminPath(item.href);
+      return key ? staffAllowed.includes(key) : true;
+    }),
   })).filter((group) => group.items.length > 0);
 
   return (
@@ -195,7 +238,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 OZELIS
               </span>
               <span className="rounded bg-[#C9A24B]/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#C9A24B]">
-                Admin
+                {isStaff ? "Employee" : "Admin"}
               </span>
             </Link>
           )}

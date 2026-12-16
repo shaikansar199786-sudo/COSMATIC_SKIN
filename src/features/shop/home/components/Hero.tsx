@@ -77,7 +77,7 @@ export function Hero({ content }: { content?: any } = {}) {
             return (
               <div
                 key={banner.id || banner._id || banner.image || banner.desktopImage || `hero-banner-${index}`}
-                className="w-full shrink-0 relative aspect-[3/1] max-h-[560px] overflow-hidden bg-[#FAF7F2]"
+                className="w-full shrink-0 relative aspect-[16/8] sm:aspect-[3/1] max-h-[560px] overflow-hidden bg-[#FAF7F2]"
               >
                 {/* Full Banner Media (Video or Image) */}
                 {isVideo ? (

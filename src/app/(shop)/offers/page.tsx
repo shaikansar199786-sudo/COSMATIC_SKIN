@@ -68,28 +68,28 @@ export default async function OffersPage() {
       {/* 1. Circular Category Offers Strip at Top (from Admin -> Pages -> Offers or Admin -> Categories) */}
       {topCategories.length > 0 && (
         <section className="bg-white border-b border-line/60">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
-            <div className="flex items-start justify-start lg:justify-center gap-6 sm:gap-10 overflow-x-auto no-scrollbar">
+          <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+            <div className="flex items-start justify-start lg:justify-center gap-4 sm:gap-10 overflow-x-auto no-scrollbar snap-x snap-mandatory">
               {topCategories.map((cat: any, idx: number) => (
                 <Link
                   key={cat.id || idx}
                   href={cat.link || "/products"}
-                  className="group shrink-0 min-w-[130px] sm:min-w-[165px] text-center flex flex-col items-center"
+                  className="group shrink-0 snap-start min-w-[108px] sm:min-w-[165px] text-center flex flex-col items-center"
                 >
-                  <div className="relative h-24 w-24 sm:h-28 sm:w-28 rounded-full overflow-hidden bg-[#FAF7F2] ring-2 ring-gold/30 group-hover:ring-gold shadow-soft transition-all duration-300 group-hover:scale-105">
+                  <div className="relative h-20 w-20 sm:h-28 sm:w-28 rounded-full overflow-hidden bg-[#FAF7F2] ring-2 ring-gold/30 group-hover:ring-gold shadow-soft transition-all duration-300 group-hover:scale-105">
                     <Image
                       src={cat.image}
                       alt={cat.alt || cat.label}
                       fill
-                      sizes="(max-width: 640px) 96px, 112px"
+                      sizes="(max-width: 640px) 80px, 112px"
                       className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <span className="mt-3 font-heading text-sm sm:text-[15px] font-bold text-ink group-hover:text-moss transition-colors whitespace-nowrap">
+                  <span className="mt-2 sm:mt-3 font-heading text-xs sm:text-[15px] font-bold text-ink group-hover:text-moss transition-colors whitespace-nowrap">
                     {cat.label}
                   </span>
                   {cat.offerText && (
-                    <span className="mt-1 font-heading text-sm sm:text-[15px] font-extrabold text-[#1E2A78] leading-tight whitespace-nowrap">
+                    <span className="mt-0.5 sm:mt-1 font-heading text-xs sm:text-[15px] font-extrabold text-[#1E2A78] leading-tight whitespace-nowrap">
                       {cat.offerText}
                     </span>
                   )}
@@ -107,23 +107,23 @@ export default async function OffersPage() {
         </div>
       )}
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12 pt-8 sm:pt-10">
+      <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-8 space-y-7 sm:space-y-12 pt-5 sm:pt-10">
         {/* 2. Horizontal Wide Banner Carousel ("Best Sellers" style from reference) */}
         {featuredStrips.length > 0 && (
-          <section className="space-y-4">
+          <section className="space-y-3 sm:space-y-4">
             {featuredStripsData?.heading && (
-              <h2 className="font-heading text-xl sm:text-2xl md:text-[26px] font-semibold tracking-tight text-ink">
+              <h2 className="font-heading text-lg sm:text-2xl md:text-[26px] font-semibold tracking-tight text-ink">
                 {featuredStripsData.heading}
               </h2>
             )}
-            <div className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
+            <div className="flex gap-3 sm:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
               {featuredStrips.map((banner: any, idx: number) => {
                 const isVideo = /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(banner.image);
                 return (
                   <Link
                     key={banner.id || idx}
                     href={banner.link || "/products"}
-                    className="group relative shrink-0 snap-start w-[84vw] sm:w-[460px] lg:w-[520px] aspect-[16/8.2] rounded-2xl overflow-hidden bg-[#FAF7F2] border border-line/60 shadow-soft hover:shadow-card transition-all duration-300"
+                    className="group relative shrink-0 snap-start w-[86vw] sm:w-[460px] lg:w-[520px] aspect-[16/9] sm:aspect-[16/8.2] rounded-2xl overflow-hidden bg-[#FAF7F2] border border-line/60 shadow-soft hover:shadow-card transition-all duration-300"
                   >
                     {isVideo ? (
                       <video

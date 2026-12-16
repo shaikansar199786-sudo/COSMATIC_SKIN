@@ -88,56 +88,16 @@ export class ShiprocketShippingProvider implements ShippingProvider {
 
       const shipmentId = String(createData.shipment_id);
       const shiprocketOrderId = createData.order_id ? String(createData.order_id) : undefined;
-      let awb = createData.awb_code || "";
-      let courier = createData.courier_name || "";
 
-      // Step 2: Assign AWB if not auto-assigned
-      if (!awb) {
-        const awbRes = await fetch(`${BASE_URL}/courier/assign/awb`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ shipment_id: Number(shipmentId) }),
-        });
-        const awbData = await awbRes.json().catch(() => ({}));
-        const assigned = awbData?.response?.data;
-        if (assigned?.awb_code) {
-          awb = assigned.awb_code;
-          courier = assigned.courier_name || courier || "Shiprocket Courier";
-        }
-      }
-
-      // Step 3: Request pickup if AWB exists (non-fatal if courier pickup slot is queued)
-      let pickupScheduledDate: string | undefined;
-      if (awb) {
-        try {
-          const pickupRes = await fetch(`${BASE_URL}/courier/generate/pickup`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`,
-            },
-            body: JSON.stringify({ shipment_id: [Number(shipmentId)] }),
-          });
-          const pickupData = await pickupRes.json().catch(() => ({}));
-          pickupScheduledDate = pickupData?.response?.pickup_scheduled_date || undefined;
-        } catch {
-          // Non-fatal
-        }
-      }
-
-      const trackingUrl = awb ? `https://shiprocket.co/tracking/${awb}` : "";
-
+      // Details-only push: courier selection, AWB assignment, and pickup scheduling
+      // are completed manually in the Shiprocket dashboard (app.shiprocket.in).
       return {
         success: true,
-        awb,
-        courier: courier || "Shiprocket",
-        trackingUrl,
+        awb: "",
+        courier: "",
+        trackingUrl: "",
         shipmentId,
         shiprocketOrderId,
-        pickupScheduledDate,
       };
     } catch (err: any) {
       console.error("[ShiprocketShippingProvider] Error:", err);

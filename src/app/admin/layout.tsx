@@ -1,6 +1,10 @@
 import React from "react";
 import localFont from "next/font/local";
-import AdminLayoutClient from "./AdminLayoutClient";
+import AdminLayoutClient, { type AdminSessionUser } from "./AdminLayoutClient";
+import { getCurrentAdmin } from "@/lib/admin/session";
+import { db } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
 
 const inter = localFont({
   src: "../../fonts/inter-latin.woff2",
@@ -9,14 +13,38 @@ const inter = localFont({
   variable: "--font-inter",
 });
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  let initialAdminUser: AdminSessionUser | null = null;
+  try {
+    const admin = await getCurrentAdmin();
+    if (admin) {
+      let allowedPages: string[] | undefined;
+      if (admin.role === "STAFF") {
+        const perms = await db.pagePermission.findMany({
+          where: { userId: admin.id },
+          select: { pageKey: true },
+        });
+        allowedPages = perms.map((p) => p.pageKey);
+      }
+      initialAdminUser = {
+        id: admin.id,
+        name: admin.name,
+        email: admin.email,
+        role: admin.role,
+        allowedPages,
+      };
+    }
+  } catch {
+    initialAdminUser = null;
+  }
+
   return (
     <div className={inter.variable}>
-      <AdminLayoutClient>{children}</AdminLayoutClient>
+      <AdminLayoutClient initialAdminUser={initialAdminUser}>{children}</AdminLayoutClient>
     </div>
   );
 }

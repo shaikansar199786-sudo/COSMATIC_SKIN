@@ -20,6 +20,12 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/Toast";
 import { CMS_PAGE_SEEDS } from "./defaults";
+import { SIDEBAR_PERMISSION_PAGES } from "@/lib/admin/permissions";
+
+const ALL_PERMISSION_KEYS = [
+  ...SIDEBAR_PERMISSION_PAGES.map((p) => p.key),
+  ...CMS_PAGE_SEEDS.map((p) => p.key),
+];
 
 interface TeamMember {
   id: string;
@@ -461,7 +467,7 @@ export function TeamPermissionsView({ currentAdminId }: { currentAdminId: string
                           >
                             <SlidersHorizontal className="h-3.5 w-3.5" />
                             <span>
-                              Pages ({assignedCount}/{CMS_PAGE_SEEDS.length})
+                              Pages ({assignedCount}/{ALL_PERMISSION_KEYS.length})
                             </span>
                           </button>
                         )}
@@ -710,7 +716,7 @@ export function TeamPermissionsView({ currentAdminId }: { currentAdminId: string
 
             <div className="flex items-center justify-between text-[11px] px-1">
               <span className="font-semibold text-slate-500">
-                {editingAssigned.length} of {CMS_PAGE_SEEDS.length} On
+                {editingAssigned.length} of {ALL_PERMISSION_KEYS.length} On
               </span>
               <div className="flex items-center gap-2">
                 <button
@@ -718,7 +724,7 @@ export function TeamPermissionsView({ currentAdminId }: { currentAdminId: string
                   onClick={() =>
                     setPageAccessMap((prev) => ({
                       ...prev,
-                      [editingMember.id]: CMS_PAGE_SEEDS.map((pg) => pg.key),
+                      [editingMember.id]: ALL_PERMISSION_KEYS,
                     }))
                   }
                   className="font-bold text-[#0F2A1D] hover:underline"
@@ -738,44 +744,92 @@ export function TeamPermissionsView({ currentAdminId }: { currentAdminId: string
               </div>
             </div>
 
-            <div className="max-h-72 overflow-y-auto divide-y divide-slate-100 rounded-xl border border-slate-200 bg-[#FAF9F7]">
-              {CMS_PAGE_SEEDS.map((pg) => {
-                const isOn = editingAssigned.includes(pg.key);
-                return (
-                  <div
-                    key={pg.key}
-                    className="flex items-center justify-between px-3.5 py-2.5"
-                  >
-                    <span className="text-xs font-semibold text-[#0F2A1D]">{pg.title}</span>
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={isOn}
-                      onClick={() => togglePageKey(editingMember.id, pg.key)}
-                      className="inline-flex items-center gap-2 cursor-pointer select-none"
+            <div className="max-h-80 overflow-y-auto rounded-xl border border-slate-200 bg-[#FAF9F7]">
+              <div className="px-3.5 py-2 bg-slate-100/80 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                Admin Sidebar Pages
+              </div>
+              <div className="divide-y divide-slate-100">
+                {SIDEBAR_PERMISSION_PAGES.map((pg) => {
+                  const isOn = editingAssigned.includes(pg.key);
+                  return (
+                    <div
+                      key={pg.key}
+                      className="flex items-center justify-between px-3.5 py-2.5"
                     >
-                      <span
-                        className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-                          isOn ? "bg-[#0F2A1D]" : "bg-slate-300"
-                        }`}
+                      <span className="text-xs font-semibold text-[#0F2A1D]">{pg.title}</span>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={isOn}
+                        onClick={() => togglePageKey(editingMember.id, pg.key)}
+                        className="inline-flex items-center gap-2 cursor-pointer select-none"
                       >
                         <span
-                          className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-xs transition-transform ${
-                            isOn ? "translate-x-4" : "translate-x-1"
+                          className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
+                            isOn ? "bg-[#0F2A1D]" : "bg-slate-300"
                           }`}
-                        />
-                      </span>
-                      <span
-                        className={`w-6 text-right text-[11px] font-bold ${
-                          isOn ? "text-[#0F2A1D]" : "text-slate-400"
-                        }`}
+                        >
+                          <span
+                            className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-xs transition-transform ${
+                              isOn ? "translate-x-4" : "translate-x-1"
+                            }`}
+                          />
+                        </span>
+                        <span
+                          className={`w-6 text-right text-[11px] font-bold ${
+                            isOn ? "text-[#0F2A1D]" : "text-slate-400"
+                          }`}
+                        >
+                          {isOn ? "On" : "Off"}
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="px-3.5 py-2 bg-slate-100/80 border-y border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                Storefront CMS Pages
+              </div>
+              <div className="divide-y divide-slate-100">
+                {CMS_PAGE_SEEDS.map((pg) => {
+                  const isOn = editingAssigned.includes(pg.key);
+                  return (
+                    <div
+                      key={pg.key}
+                      className="flex items-center justify-between px-3.5 py-2.5"
+                    >
+                      <span className="text-xs font-semibold text-[#0F2A1D]">{pg.title}</span>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={isOn}
+                        onClick={() => togglePageKey(editingMember.id, pg.key)}
+                        className="inline-flex items-center gap-2 cursor-pointer select-none"
                       >
-                        {isOn ? "On" : "Off"}
-                      </span>
-                    </button>
-                  </div>
-                );
-              })}
+                        <span
+                          className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
+                            isOn ? "bg-[#0F2A1D]" : "bg-slate-300"
+                          }`}
+                        >
+                          <span
+                            className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-xs transition-transform ${
+                              isOn ? "translate-x-4" : "translate-x-1"
+                            }`}
+                          />
+                        </span>
+                        <span
+                          className={`w-6 text-right text-[11px] font-bold ${
+                            isOn ? "text-[#0F2A1D]" : "text-slate-400"
+                          }`}
+                        >
+                          {isOn ? "On" : "Off"}
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
