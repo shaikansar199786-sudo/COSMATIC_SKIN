@@ -591,6 +591,7 @@ export function SectionEditorDrawer({
                 <ImageUploadField
                   label="Category Thumbnail"
                   recommendedSize={getRecommendedImageSize("categories")}
+                  uploadFolder="banners"
                   value={cat.image || ""}
                   altValue={cat.alt || ""}
                   onChangeUrl={(u) => updateListItem("items", idx, { image: u })}
@@ -801,6 +802,7 @@ export function SectionEditorDrawer({
                 <ImageUploadField
                   label="Step Image"
                   recommendedSize={getRecommendedImageSize("routine")}
+                  uploadFolder="banners"
                   value={st.image || ""}
                   altValue={st.alt || ""}
                   onChangeUrl={(u) => updateListItem("steps", idx, { image: u })}
@@ -987,6 +989,7 @@ export function SectionEditorDrawer({
                 <ImageUploadField
                   label="Combo Image"
                   recommendedSize="800×800 px (1:1 Square) · WebP/JPG"
+                  uploadFolder="products"
                   value={c.image || ""}
                   altValue={c.name || "Combo Kit"}
                   requiredAlt={false}
@@ -1649,6 +1652,7 @@ export function SectionEditorDrawer({
                   key={fieldKey}
                   label={fieldKey.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase())}
                   recommendedSize={getRecommendedImageSize(fieldKey)}
+                  uploadFolder={pageKey === "offers" ? "offers" : "banners"}
                   value={fieldVal}
                   altValue={String(formData[altKey] || "")}
                   onChangeUrl={(u) => updateField(fieldKey, u)}
@@ -1731,6 +1735,7 @@ export function SectionEditorDrawer({
                               key={subK}
                               label={subK.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase())}
                               recommendedSize={getRecommendedImageSize(subK)}
+                              uploadFolder={pageKey === "offers" ? "offers" : "banners"}
                               value={subV}
                               altValue={String(item.alt || "")}
                               onChangeUrl={(u) => updateListItem(fieldKey, idx, { [subK]: u })}
