@@ -36,8 +36,35 @@ export function FeaturedProducts({ products, content }: FeaturedProductsProps) {
         </div>
       </Reveal>
 
-      {/* Product Grid: Exactly 4 Compact Luxury Cards Matching Bestsellers Reel Height */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+      {/* Mobile Only: Continuous Marquee */}
+      <div className="md:hidden overflow-hidden -mx-4 px-4 py-1">
+        <div className="flex w-max gap-3 pr-3 animate-marquee hover:[animation-play-state:paused] active:[animation-play-state:paused]">
+          {[...displayProducts, ...displayProducts].map((p, index) => (
+            <div key={`${p.id}-m-${index}`} className="w-[190px] shrink-0">
+              <ProductCard
+                id={p.id}
+                name={p.name}
+                slug={p.slug}
+                price={p.price}
+                comparePrice={p.comparePrice}
+                image={p.image}
+                images={p.images}
+                enableImagePopup={true}
+                categoryName={p.categoryName}
+                badge={p.badge}
+                size={p.size}
+                keyActives={p.keyActives}
+                step={p.step}
+                rating={p.rating}
+                reviewsCount={p.reviewsCount}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Tablet & Desktop: Product Grid (Unchanged) */}
+      <div className="hidden md:grid md:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
         {displayProducts.map((p, index) => (
           <Reveal key={p.id} delay={index * 120} duration={650} direction="up">
             <ProductCard

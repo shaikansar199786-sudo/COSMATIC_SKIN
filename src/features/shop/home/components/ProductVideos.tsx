@@ -324,7 +324,7 @@ export function ProductVideos({ content }: { content?: any } = {}) {
   if (reels.length === 0) return null;
 
   return (
-    <section id="bestsellers" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6 scroll-mt-24" aria-label="Bestsellers in Motion">
+    <section id="bestsellers" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6 !mt-4 md:!mt-20 scroll-mt-24" aria-label="Bestsellers in Motion">
       {/* 1. Section Header: BESTSELLERS */}
       <Reveal direction="up" duration={600}>
         <div className="flex flex-col items-center text-center">
@@ -339,10 +339,23 @@ export function ProductVideos({ content }: { content?: any } = {}) {
         </div>
       </Reveal>
 
-      {/* 2. Carousel Container with Floating Arrow Buttons */}
+      {/* 2. Mobile Only: Continuous Marquee */}
+      <div className="md:hidden overflow-hidden -mx-4 px-4 pb-2 select-none">
+        <div className="flex w-max gap-3 pr-3 animate-marquee hover:[animation-play-state:paused] active:[animation-play-state:paused]">
+          {[...displayReels, ...displayReels].map((reel, idx) => (
+            <ReelCard
+              key={`${reel.id}-m-${idx}`}
+              reel={reel}
+              onSelect={(selected) => setActiveReel(selected)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* 2. Tablet & Desktop: Carousel Container with Floating Arrow Buttons (Unchanged) */}
       <Reveal direction="up" delay={150} duration={700}>
         <div
-          className="relative group select-none"
+          className="hidden md:block relative group select-none"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onTouchStart={() => setIsPaused(true)}

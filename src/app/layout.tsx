@@ -22,6 +22,10 @@ export const metadata: Metadata = {
   title: "OZELIS | Luxury Botanical Skincare",
   description:
     "Rice Ferment, PDRN & Ceramide luxury skincare engineered for the Indian climate. Dermatologist tested, glass skin finish, lightweight and non-comedogenic.",
+  icons: {
+    icon: "/images/ozelis-logo.png",
+    apple: "/images/ozelis-logo.png",
+  },
 };
 
 export default function RootLayout({

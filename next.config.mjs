@@ -63,6 +63,27 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/produts",
+        destination: "/products",
+        permanent: true,
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/favicon.ico",
+        destination: "/images/ozelis-logo.png",
+      },
+      {
+        source: "/images/logo-ozelis.png",
+        destination: "/images/ozelis-logo.png",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

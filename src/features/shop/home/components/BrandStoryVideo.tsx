@@ -76,7 +76,7 @@ export function BrandStoryVideo({ content }: { content?: any } = {}) {
 
   return (
     <section
-      className="w-full relative overflow-hidden bg-white text-ink border-y border-line/60 py-12 sm:py-16 md:py-20 lg:py-24"
+      className="w-full relative overflow-hidden bg-white text-ink border-y border-line/60 py-6 md:py-20 lg:py-24"
       aria-label="Brand Philosophy and Video"
     >
       {/* Full-width container with centered max-w-7xl content */}

@@ -8,7 +8,9 @@ import { cn, BLUR_DATA_URL } from "@/lib/utils";
 
 export function Hero({ content }: { content?: any } = {}) {
   const rawBanners = Array.isArray(content?.banners) ? content.banners : [];
-  const banners = rawBanners.filter((b: any) => Boolean(b?.desktopImage || b?.image));
+  const banners = rawBanners.filter((b: any) =>
+    Boolean(b?.desktopImage || b?.image || b?.mobileImage)
+  );
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -71,19 +73,20 @@ export function Hero({ content }: { content?: any } = {}) {
           style={{ transform: `translateX(-${currentSlide * 100}%)` }}
         >
           {banners.map((banner: any, index: number) => {
-            const mediaSrc = banner.desktopImage || banner.image;
-            const isVideo = /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(mediaSrc);
+            const desktopSrc = banner.desktopImage || banner.image || banner.mobileImage;
+            const mobileSrc = banner.mobileImage || desktopSrc;
+            const hasSeparateMobile = Boolean(
+              banner.mobileImage && desktopSrc && banner.mobileImage !== desktopSrc
+            );
 
-            return (
-              <div
-                key={banner.id || banner._id || banner.image || banner.desktopImage || `hero-banner-${index}`}
-                className="w-full shrink-0 relative aspect-[16/8] sm:aspect-[3/1] max-h-[560px] overflow-hidden bg-[#FAF7F2]"
-              >
-                {/* Full Banner Media (Video or Image) */}
-                {isVideo ? (
+            const renderMedia = (src: string, altText: string) => {
+              const isVideo = /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(src);
+              if (isVideo) {
+                return (
                   <video
-                    src={mediaSrc}
+                    src={src}
                     poster={banner.posterUrl || undefined}
+                    autoPlay
                     muted
                     loop
                     playsInline
@@ -93,19 +96,55 @@ export function Hero({ content }: { content?: any } = {}) {
                     }}
                     className="object-cover object-center w-full h-full"
                   />
+                );
+              }
+              return (
+                <Image
+                  src={src}
+                  alt={altText}
+                  fill
+                  priority={index === 0}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  quality={75}
+                  placeholder="blur"
+                  blurDataURL={BLUR_DATA_URL}
+                  sizes="100vw"
+                  className="object-cover object-center w-full h-full"
+                />
+              );
+            };
+
+            return (
+              <div
+                key={banner.id || banner._id || banner.image || banner.desktopImage || `hero-banner-${index}`}
+                className={cn(
+                  "w-full shrink-0 relative overflow-hidden bg-[#FAF7F2]",
+                  hasSeparateMobile
+                    ? "aspect-[4/5] md:aspect-[3/1] md:max-h-[560px]"
+                    : "aspect-[16/8] sm:aspect-[3/1] max-h-[560px]"
+                )}
+              >
+                {/* Full Banner Media (Mobile & Desktop) */}
+                {hasSeparateMobile ? (
+                  <>
+                    <div className="block md:hidden absolute inset-0">
+                      {renderMedia(
+                        mobileSrc,
+                        banner.mobileAlt || banner.headline || banner.desktopAlt || "OZELIS Luxury Skincare"
+                      )}
+                    </div>
+                    <div className="hidden md:block absolute inset-0">
+                      {renderMedia(
+                        desktopSrc,
+                        banner.headline || banner.desktopAlt || "OZELIS Luxury Skincare"
+                      )}
+                    </div>
+                  </>
                 ) : (
-                  <Image
-                    src={mediaSrc}
-                    alt={banner.headline || banner.desktopAlt || "OZELIS Luxury Skincare"}
-                    fill
-                    priority={index === 0}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    quality={75}
-                    placeholder="blur"
-                    blurDataURL={BLUR_DATA_URL}
-                    sizes="100vw"
-                    className="object-cover object-center w-full h-full"
-                  />
+                  renderMedia(
+                    desktopSrc,
+                    banner.headline || banner.desktopAlt || "OZELIS Luxury Skincare"
+                  )
                 )}
 
                 {/* Entire Banner Clickable Link */}

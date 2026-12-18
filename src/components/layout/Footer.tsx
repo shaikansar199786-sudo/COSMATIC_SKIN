@@ -53,7 +53,8 @@ export async function Footer() {
   const phone = settings.helplinePhone || siteConfig.company.phone;
   const email = settings.supportEmail || siteConfig.company.email;
   const hours = settings.supportHours || siteConfig.company.supportHours;
-  const logo = settings.logo || siteConfig.logo;
+  const rawLogo = settings.logo || siteConfig.logo;
+  const logo = rawLogo === "/images/logo-ozelis.png" ? siteConfig.logo : rawLogo;
   const brandName = settings.brandName || siteConfig.name;
 
   return (
@@ -64,7 +65,7 @@ export async function Footer() {
           {/* Brand Info & Contact */}
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="inline-block group" aria-label="OZELIS Home">
-              <div className="relative h-14 sm:h-16 w-36 sm:w-44 shrink-0 rounded-2xl overflow-hidden bg-white/10 p-1.5 border border-gold/40 transition-transform group-hover:scale-102">
+              <div className="relative h-14 sm:h-16 w-40 sm:w-48 shrink-0 rounded-2xl overflow-hidden bg-white p-2 border border-gold/40 shadow-soft transition-transform group-hover:scale-102">
                 <Image
                   src={logo}
                   alt={brandName}

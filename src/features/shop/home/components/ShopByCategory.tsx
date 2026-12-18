@@ -43,14 +43,46 @@ export function ShopByCategory({ categories, content }: ShopByCategoryProps) {
         )}
       </div>
 
-      {/* Compact 6-Column-Scale Category Row (Centered) */}
-      <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+      {/* Mobile Only: Continuous Marquee with Full Category Names */}
+      <div className="md:hidden overflow-hidden -mx-4 px-4 py-1">
+        <div className="flex w-max gap-2.5 pr-2.5 animate-marquee hover:[animation-play-state:paused] active:[animation-play-state:paused]">
+          {[...displayCategories, ...displayCategories].map((cat, idx) => (
+            <Link
+              key={`${cat.id}-m-${idx}`}
+              href={cat.link}
+              prefetch={true}
+              className="group relative flex flex-col shrink-0 overflow-hidden rounded-xl aspect-square w-[116px] shadow-soft"
+              aria-label={`Shop ${cat.name}`}
+            >
+              <Image
+                src={cat.image}
+                alt={cat.alt}
+                fill
+                loading="lazy"
+                quality={75}
+                placeholder="blur"
+                blurDataURL={BLUR_DATA_URL}
+                sizes="120px"
+                className="object-cover object-bottom transition-transform duration-500 ease-out group-hover:scale-105"
+              />
+              <div className="relative z-10 mx-1.5 mt-1.5 rounded-lg bg-white px-1.5 py-1 text-center shadow-sm">
+                <span className="block font-heading text-[9px] leading-[1.2] font-extrabold uppercase tracking-wide text-ink whitespace-normal break-words">
+                  {cat.name}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* Tablet & Desktop: Compact 6-Column-Scale Category Row (Centered, Unchanged) */}
+      <div className="hidden md:flex md:flex-wrap md:justify-center md:gap-4">
         {displayCategories.map((cat) => (
           <Link
             key={cat.id}
             href={cat.link}
             prefetch={true}
-            className="group relative flex flex-col overflow-hidden rounded-2xl aspect-square w-[calc((100%-12px)/2)] sm:w-[calc((100%-32px)/3)] md:w-[calc((100%-48px)/4)] lg:w-[calc((100%-80px)/6)] shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card"
+            className="group relative flex flex-col overflow-hidden rounded-2xl aspect-square md:w-[calc((100%-48px)/4)] lg:w-[calc((100%-80px)/6)] shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card"
             aria-label={`Shop ${cat.name}`}
           >
             {/* Full-Bleed Solid-Backdrop Product Image (1:1 Square) */}
@@ -62,13 +94,13 @@ export function ShopByCategory({ categories, content }: ShopByCategoryProps) {
               quality={75}
               placeholder="blur"
               blurDataURL={BLUR_DATA_URL}
-              sizes="(max-width: 640px) 48vw, (max-width: 1024px) 25vw, 18vw"
+              sizes="(max-width: 1024px) 25vw, 18vw"
               className="object-cover object-bottom transition-transform duration-500 ease-out group-hover:scale-105"
             />
 
             {/* Floating White Pill Label at Top */}
-            <div className="relative z-10 mx-2 mt-2 sm:mx-2.5 sm:mt-2.5 rounded-lg bg-white px-2 py-1 text-center shadow-sm">
-              <span className="block font-heading text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-ink truncate transition-colors group-hover:text-moss">
+            <div className="relative z-10 mx-2.5 mt-2.5 rounded-lg bg-white px-2 py-1 text-center shadow-sm">
+              <span className="block font-heading text-[10px] font-extrabold uppercase tracking-wider text-ink truncate transition-colors group-hover:text-moss">
                 {cat.name}
               </span>
             </div>

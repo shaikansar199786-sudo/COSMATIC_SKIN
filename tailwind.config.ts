@@ -124,12 +124,17 @@ const config: Config = {
           "0%": { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
         },
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards",
         "pulse-slow": "pulse-slow 5s ease-in-out infinite",
         float: "float 4s ease-in-out infinite",
         shimmer: "shimmer 2.5s ease-in-out infinite",
+        marquee: "marquee 22s linear infinite",
       },
     },
   },

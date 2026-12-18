@@ -99,44 +99,6 @@ export function AccountLayout({ children }: AccountLayoutProps) {
           <span className="text-ink font-medium">My account</span>
         </nav>
 
-        {/* Mobile Horizontal Nav */}
-        <nav
-          aria-label="Account sections"
-          className="flex md:hidden gap-2 overflow-x-auto no-scrollbar border-b border-gray-200 pb-3 mb-6"
-        >
-          {SIDEBAR_ITEMS.slice(0, 6).map((tab) => {
-            const Icon = tab.icon;
-            const isActive = tab.exact
-              ? pathname === tab.href
-              : pathname.startsWith(tab.href);
-
-            return (
-              <Link
-                key={tab.href}
-                href={tab.href}
-                prefetch={true}
-                className={cn(
-                  "flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-all whitespace-nowrap",
-                  isActive
-                    ? "bg-[#E7EFE9] text-[#162B1F] font-semibold"
-                    : "bg-gray-50 text-muted hover:text-ink border border-gray-200"
-                )}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                <span>{tab.label}</span>
-              </Link>
-            );
-          })}
-          <button
-            type="button"
-            onClick={logout}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-red-600 bg-red-50/70 border border-red-200 whitespace-nowrap"
-          >
-            <LogOut className="h-3.5 w-3.5" />
-            <span>Logout</span>
-          </button>
-        </nav>
-
         {/* Desktop 2-Column Layout */}
         <div className="flex flex-col md:flex-row gap-8 lg:gap-14 items-start">
           {/* Left Sidebar (Desktop) */}

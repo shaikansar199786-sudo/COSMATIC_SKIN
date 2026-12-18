@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,49 +10,17 @@ import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/Button";
 import { CartTierProgress } from "@/components/cart/CartTierProgress";
 
-// All 4 core OZELIS products for dynamic upsell
-const ALL_UPSELL_PRODUCTS = [
-  {
-    productId: "cmwpzlutx00026twk1oop8ps7",
-    name: "Rice Water & Amino Acid Face Wash",
-    slug: "rice-water-amino-acid-face-wash",
-    price: 549,
-    mrp: 749,
-    image: "/images/products/p-1.webp",
-    size: "150 ml",
-    step: "01 Cleanse",
-  },
-  {
-    productId: "cmwpzluuh00096twkskdqfw6g",
-    name: "PDRN & Multi-Peptide Face Serum",
-    slug: "pdrn-multi-peptide-glass-skin-serum",
-    price: 899,
-    mrp: 1299,
-    image: "/images/products/p-2.webp",
-    size: "30 ml",
-    step: "02 Treat",
-  },
-  {
-    productId: "cmwpzluum000g6twkpek6bizz",
-    name: "Rice Ferment Cloud Moisturizer",
-    slug: "rice-ferment-ceramide-cloud-moisturizer",
-    price: 749,
-    mrp: 999,
-    image: "/images/products/p-3.webp",
-    size: "50 g",
-    step: "03 Moisturise",
-  },
-  {
-    productId: "cmwpzluus000n6twkflpa2ylp",
-    name: "Rice Ferment Invisible Sunscreen SPF 50+",
-    slug: "rice-ferment-ectoin-sunscreen-spf50",
-    price: 699,
-    mrp: 899,
-    image: "/images/products/p-4.webp",
-    size: "50 ml",
-    step: "04 Protect",
-  },
-];
+interface UpsellProduct {
+  productId: string;
+  name: string;
+  slug: string;
+  price: number;
+  mrp: number;
+  stock: number;
+  image: string;
+  size: string;
+  step?: string;
+}
 
 export function CartDrawer() {
   const router = useRouter();
@@ -81,7 +49,24 @@ export function CartDrawer() {
   const { user, openLoginModal } = useAuth();
   const [couponInput, setCouponInput] = useState("");
   const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
+  const [catalogProducts, setCatalogProducts] = useState<UpsellProduct[]>([]);
   const sliderRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!isCartOpen) return;
+    let active = true;
+    fetch("/api/products")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.products)) {
+          setCatalogProducts(data.products);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isCartOpen]);
 
   const scrollSlider = (dir: "left" | "right") => {
     if (!sliderRef.current) return;
@@ -91,11 +76,30 @@ export function CartDrawer() {
     });
   };
 
-  // All remaining products not currently in the bag for the horizontal slider
-  const cartProductIds = new Set(items.map((i) => i.productId));
-  const upsellItems = ALL_UPSELL_PRODUCTS.filter(
-    (p) => !cartProductIds.has(p.productId)
-  );
+  // Dynamic upsell products from Admin catalog, prioritized to reach the next unreached milestone
+  const upsellItems = useMemo(() => {
+    const cartProductIds = new Set(items.map((i) => i.productId));
+    const available = catalogProducts.filter(
+      (p) => p.stock > 0 && !cartProductIds.has(p.productId)
+    );
+
+    const gap =
+      bundleEvaluation.active && bundleEvaluation.nextTier
+        ? Math.max(0, bundleEvaluation.valueNeeded || 0)
+        : 0;
+
+    return [...available].sort((a, b) => {
+      if (gap > 0) {
+        const aMeets = a.price >= gap;
+        const bMeets = b.price >= gap;
+        if (aMeets && !bMeets) return -1;
+        if (!aMeets && bMeets) return 1;
+        if (aMeets && bMeets) return a.price - b.price; // closest >= gap first
+        return b.price - a.price; // closest < gap next
+      }
+      return a.price - b.price;
+    });
+  }, [catalogProducts, items, bundleEvaluation]);
 
   const handleApplyCoupon = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -124,7 +128,7 @@ export function CartDrawer() {
   );
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-[60] overflow-hidden" role="dialog" aria-modal="true">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-ink/60 backdrop-blur-xs transition-opacity duration-300"
@@ -132,22 +136,22 @@ export function CartDrawer() {
         aria-hidden="true"
       />
 
-      <div className="fixed inset-y-0 right-0 flex max-w-full pl-6">
-        <div className="relative flex w-screen max-w-md flex-col bg-surface shadow-2xl border-l border-gold/30">
+      <div className="fixed inset-y-0 right-0 flex w-full max-w-md pl-4 sm:pl-6">
+        <div className="relative flex w-full flex-col bg-surface shadow-2xl border-l border-gold/30">
           {/* 1. Ultra-Compact Header */}
-          <div className="flex items-center justify-between border-b border-line px-3.5 py-1 bg-canvas-dark shrink-0">
-            <div className="flex items-center gap-1.5">
-              <ShoppingBag className="h-3.5 w-3.5 text-moss" />
-              <h2 className="font-heading text-xs font-bold text-ink">
+          <div className="flex items-center justify-between border-b border-line px-4 py-2.5 bg-canvas-dark shrink-0">
+            <div className="flex items-center gap-2">
+              <ShoppingBag className="h-4 w-4 text-moss" />
+              <h2 className="font-heading text-sm font-bold text-ink">
                 Your Bag ({itemCount})
               </h2>
             </div>
             <button
               onClick={closeCart}
-              className="flex h-6 w-6 items-center justify-center rounded-full text-ink/70 hover:bg-canvas hover:text-ink active:scale-90 transition-all"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-ink/70 hover:bg-canvas hover:text-ink active:scale-90 transition-all"
               aria-label="Close cart"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
 
@@ -206,7 +210,7 @@ export function CartDrawer() {
                       </Link>
 
                       {/* Info & Quantity */}
-                      <div className="flex flex-1 flex-col justify-between">
+                      <div className="flex flex-1 min-w-0 flex-col justify-between">
                         <div>
                           <div className="flex items-start justify-between gap-2">
                             <Link
@@ -357,7 +361,7 @@ export function CartDrawer() {
 
             {/* 6. Scrollable Checkout Block */}
             {items.length > 0 && (
-              <div className="border-t border-line bg-white px-4 py-4 space-y-3">
+              <div className="border-t border-line bg-white px-4 py-4 pb-6 sm:pb-4 space-y-3">
                 {/* Price Breakdown */}
                 <div className="space-y-1.5 text-xs">
                   <div className="flex justify-between text-muted">

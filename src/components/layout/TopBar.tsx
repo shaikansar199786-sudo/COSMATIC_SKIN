@@ -18,6 +18,9 @@ import {
   Wallet,
   LogOut,
   ChevronDown,
+  MapPin,
+  Heart,
+  ShieldCheck,
 } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -191,7 +194,7 @@ export function TopBar() {
         )}
 
         {/* 2. Main Navigation Bar */}
-        <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             {/* Mobile Hamburger Button (< md) */}
             <button
@@ -204,24 +207,42 @@ export function TopBar() {
               <Menu className="h-5 w-5" />
             </button>
 
-            {/* Brand Logo (larger visual size without increasing header height) */}
+            {/* Desktop Brand Logo (md: and above, unchanged) */}
             <Link
               href="/"
-              className="flex items-center py-0.5 group overflow-visible"
+              className="hidden md:flex items-center py-0.5 group overflow-visible"
               aria-label={`${siteConfig.name} Home`}
             >
-              <div className="relative h-[4.5rem] w-40 sm:w-44 md:w-48 shrink-0">
+              <div className="relative h-[4.5rem] w-48 shrink-0">
                 <Image
                   src={siteConfig.logo}
                   alt={siteConfig.name}
                   fill
-                  sizes="(max-width: 640px) 160px, 192px"
+                  sizes="192px"
                   className="object-contain object-left transition-transform duration-300 group-hover:scale-105"
                   priority
                 />
               </div>
             </Link>
           </div>
+
+          {/* Mobile Centered Brand Logo (< md) */}
+          <Link
+            href="/"
+            className="md:hidden absolute left-1/2 -translate-x-1/2 flex items-center justify-center py-0.5 group"
+            aria-label={`${siteConfig.name} Home`}
+          >
+            <div className="relative h-14 w-44 sm:h-16 sm:w-48 shrink-0">
+              <Image
+                src={siteConfig.logo}
+                alt={siteConfig.name}
+                fill
+                sizes="192px"
+                className="object-contain object-center transition-transform duration-300 group-hover:scale-105"
+                priority
+              />
+            </div>
+          </Link>
 
           {/* Desktop Navigation Links (md: and above) */}
           <nav
@@ -394,8 +415,8 @@ export function TopBar() {
               {mobileSearchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
             </button>
 
-            {/* Account Icon / Dropdown */}
-            <div className="relative" ref={accountMenuRef}>
+            {/* Account Icon / Dropdown (Hidden on mobile < md) */}
+            <div className="hidden md:block relative" ref={accountMenuRef}>
               <button
                 type="button"
                 onClick={handleAccountClick}
@@ -478,13 +499,17 @@ export function TopBar() {
               )}
             </div>
 
-            {user && <NotificationBell />}
+            {user && (
+              <div className="hidden md:flex items-center">
+                <NotificationBell />
+              </div>
+            )}
 
-            {/* Shopping Bag Icon Button: Triggers Right-Side Drawer */}
+            {/* Shopping Bag Icon Button: Triggers Right-Side Drawer (Hidden on mobile < md) */}
             <button
               type="button"
               onClick={openCart}
-              className="relative flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink hover:bg-canvas hover:text-moss active:scale-95 transition-all cursor-pointer"
+              className="hidden md:flex relative h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink hover:bg-canvas hover:text-moss active:scale-95 transition-all cursor-pointer"
               aria-label={`Shopping bag with ${itemCount} items`}
             >
               <ShoppingBag className="h-5 w-5" />
@@ -589,7 +614,7 @@ export function TopBar() {
 
       {/* 3. Mobile Navigation Drawer Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 md:hidden flex" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-[60] md:hidden flex" role="dialog" aria-modal="true">
           {/* Backdrop */}
           <div
             className="fixed inset-0 bg-ink/60 backdrop-blur-xs transition-opacity duration-300"
@@ -627,106 +652,130 @@ export function TopBar() {
               </button>
             </div>
 
-            {/* Mobile Account Section */}
-            <div className="py-3 border-b border-line">
-              {user ? (
-                <div className="bg-gold-surface/40 border border-gold/25 rounded-2xl p-3 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-xs font-bold text-ink">{user.name || "OZELIS Member"}</p>
-                      <p className="text-[11px] text-muted">{user.phone || user.email}</p>
+            {/* Scrollable Drawer Body */}
+            <div className="flex-1 overflow-y-auto py-3 space-y-4">
+              {/* Mobile User / Login Header */}
+              <div className="pb-3 border-b border-line">
+                {user ? (
+                  <div className="bg-gold-surface/40 border border-gold/25 rounded-2xl p-3 flex items-center justify-between">
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-ink truncate">
+                        {user.name || "OZELIS Member"}
+                      </p>
+                      <p className="text-[11px] text-muted truncate">
+                        {user.phone || user.email}
+                      </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        logout();
-                      }}
-                      className="text-xs text-red-600 font-semibold"
-                    >
-                      Logout
-                    </button>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-gold/20">
-                    <Link
-                      href="/account/wallet"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="text-[11px] font-bold text-moss flex items-center gap-1"
-                    >
-                      <Wallet className="h-3.5 w-3.5" />
-                      <span>Wallet</span>
-                    </Link>
-                    <Link
-                      href="/account/collection"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="text-[11px] font-bold text-moss flex items-center gap-1"
-                    >
-                      <Sparkles className="h-3.5 w-3.5" />
-                      <span>Collection</span>
-                    </Link>
-                    <Link
-                      href="/account/orders"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="text-[11px] font-bold text-moss flex items-center gap-1"
-                    >
-                      <Package className="h-3.5 w-3.5" />
-                      <span>Order List</span>
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    openLoginModal();
-                  }}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-moss text-white text-xs font-bold uppercase tracking-wider"
-                >
-                  <UserIcon className="h-4 w-4" />
-                  <span>Login / Register</span>
-                </button>
-              )}
-            </div>
-
-            {/* Navigation Links */}
-            <div className="py-4 flex-1 space-y-2 overflow-y-auto">
-              <span className="text-xs uppercase font-bold tracking-wider text-muted px-3 block mb-2">
-                Navigation
-              </span>
-              {NAV_ITEMS.map((item) => {
-                const active = isLinkActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={cn(
-                      "flex items-center justify-between px-4 py-3 min-h-[48px] rounded-2xl text-base font-bold transition-all",
-                      active
-                        ? "bg-gold-surface text-moss border border-gold/30"
-                        : "text-ink hover:bg-canvas"
-                    )}
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openLoginModal();
+                    }}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-moss text-white text-xs font-bold uppercase tracking-wider"
                   >
-                    <span>{item.label}</span>
-                    <ArrowRight
-                      className={cn(
-                        "h-5 w-5 transition-transform",
-                        active ? "text-gold translate-x-1" : "text-muted"
-                      )}
-                    />
-                  </Link>
-                );
-              })}
+                    <UserIcon className="h-4 w-4" />
+                    <span>Login / Register</span>
+                  </button>
+                )}
+              </div>
 
-              <div className="pt-4 mt-3 border-t border-line space-y-2">
+              {/* Navigation Links (First, matching account font size & style) */}
+              <div className="space-y-1">
+                <span className="text-[10px] uppercase font-bold tracking-wider text-muted px-3 block mb-1">
+                  Navigation
+                </span>
+                {NAV_ITEMS.map((item) => {
+                  const active = isLinkActive(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={cn(
+                        "flex items-center justify-between px-3 py-2.5 min-h-[40px] rounded-xl text-xs font-semibold transition-all",
+                        active
+                          ? "bg-gold-surface text-moss border border-gold/30 font-bold"
+                          : "text-ink hover:bg-canvas"
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight
+                        className={cn(
+                          "h-4 w-4 transition-transform",
+                          active ? "text-gold translate-x-0.5" : "text-muted"
+                        )}
+                      />
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {/* Mobile Account Section (Same font size & style) */}
+              {user && (
+                <div className="pt-3 border-t border-line space-y-1">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-muted px-3 block mb-1">
+                    My Account
+                  </span>
+                  {[
+                    { label: "Account overview", href: "/account", icon: UserIcon, exact: true },
+                    { label: "My profile", href: "/account/profile", icon: UserIcon, exact: false },
+                    { label: "My orders", href: "/account/orders", icon: Package, exact: false },
+                    { label: "My addresses", href: "/account/addresses", icon: MapPin, exact: false },
+                    { label: "Wallet", href: "/account/wallet", icon: Wallet, exact: false },
+                    ...(isInfluencer
+                      ? [{ label: "Affiliate", href: "/account/affiliate", icon: Sparkles, exact: false }]
+                      : []),
+                    { label: "Wishlist / saved items", href: "/wishlist", icon: Heart, exact: false },
+                    { label: "Help & support", href: "/contact", icon: HelpCircle, exact: false },
+                    { label: "Privacy & security", href: "/privacy", icon: ShieldCheck, exact: false },
+                  ].map((item) => {
+                    const Icon = item.icon;
+                    const active = item.exact
+                      ? pathname === item.href
+                      : pathname.startsWith(item.href);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={cn(
+                          "flex items-center gap-3 px-3 py-2.5 min-h-[40px] rounded-xl text-xs font-semibold transition-all",
+                          active
+                            ? "bg-gold-surface text-moss border border-gold/30 font-bold"
+                            : "text-ink hover:bg-canvas"
+                        )}
+                      >
+                        <Icon className="h-4 w-4 text-moss shrink-0" />
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      logout();
+                    }}
+                    className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[40px] rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50 transition-all"
+                  >
+                    <LogOut className="h-4 w-4 shrink-0" />
+                    <span>Logout</span>
+                  </button>
+                </div>
+              )}
+
+              {/* Customer Care */}
+              <div className="pt-3 border-t border-line space-y-1">
                 <span className="text-[10px] uppercase font-bold tracking-wider text-muted px-3 block mb-1">
                   Customer Care
                 </span>
                 <Link
                   href="/contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-3 px-4 py-2 min-h-[40px] rounded-xl text-xs font-medium text-ink hover:bg-canvas"
+                  className="flex items-center gap-3 px-3 py-2 min-h-[40px] rounded-xl text-xs font-semibold text-ink hover:bg-canvas"
                 >
                   <Phone className="h-4 w-4 text-gold" />
                   <span>Skincare Helpline</span>
@@ -734,7 +783,7 @@ export function TopBar() {
                 <Link
                   href="/track-order"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-3 px-4 py-2 min-h-[40px] rounded-xl text-xs font-medium text-ink hover:bg-canvas"
+                  className="flex items-center gap-3 px-3 py-2 min-h-[40px] rounded-xl text-xs font-semibold text-ink hover:bg-canvas"
                 >
                   <HelpCircle className="h-4 w-4 text-muted" />
                   <span>Track Order</span>
